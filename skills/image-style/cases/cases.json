@@ -1,130 +1,131 @@
 [
   {
     "type": "case",
-    "title": "Zine composition from an industrial scene, regenerated once",
-    "description": "A painted golden-hour view of three rusted hot-blast stoves and a blast furnace was turned into a vertical zine poster. The first pass redrew the stoves as line art above the photographed stoves, doubling the domes, filled the canvas width and re-rendered the painting as etching. A tear that keeps the stoves complete, an exactly-once rule and a named source medium fixed all three in one regeneration.",
+    "title": "同一张图，五种风格",
+    "description": "同一张首钢二高炉暮色插画，用风格库里的五种风格各跑一次，再用对比模式排成一张图。每张成品都完整显示、不裁切，可以直接比较同一场景在不同风格下的样子。各风格的过程和修正见后面的案例。",
     "input": {
       "items": [
-        "cases/artifacts/source-shougang.jpg",
-        "Request: stylize this image after the zine composition approach"
+        "原图：首钢二高炉暮色插画，用户提供，16:9",
+        "风格：Zine 构图、Riso 孔版、蓝图、水墨、动画光影"
       ]
     },
-    "prompt": "cases/prompts/zine-composition-vermilion.prompt.txt",
+    "prompt": "对比模式：把同一张图的五种风格成品排成一张对比图",
     "output": {
       "items": [
-        "cases/artifacts/zine-composition-first-pass-duplicated.jpg (rejected: doubled domes, little negative space)",
-        "cases/artifacts/zine-composition-vermilion.jpg (accepted, 1664x2496 at 2K)"
+        "五张 2K 成图，加一张 2390×1000 对比图",
+        "对比图由 scripts/compare_sheet.py 用浏览器排版生成，标签是真实文字"
       ]
     },
-    "cover": "cases/artifacts/zine-composition-vermilion.jpg"
+    "cover": "cases/artifacts/compare-five-styles.jpg"
   },
   {
     "type": "case",
-    "title": "Accent variant: the same zine poster in Klein blue",
-    "description": "The user asked for another version in Klein blue. Only the accent parameter changed in the saved prompt; the result kept the composition rules and rendered the accent a little brighter than #002FA7, which was reported.",
+    "title": "Zine 构图：朱红与克莱因蓝",
+    "description": "原图被做成竖版 zine 海报：撕纸照片放在暖白纸上，结构线从撕口延伸到纸面，再加一种强调色和三行小标注。首轮的线稿把三座热风炉又画了一遍，穹顶重复，纸片也几乎占满画幅；改成沿穹顶撕开、每个结构只出现一次、保留原图画法后通过。之后只改强调色参数，出了克莱因蓝版本。",
     "input": {
       "items": [
-        "cases/artifacts/source-shougang.jpg",
-        "Request: 换成克莱因蓝再出一版"
+        "原图：首钢二高炉暮色插画",
+        "风格 zine-composition，2:3 竖版，强调色朱红，再换克莱因蓝"
       ]
     },
-    "prompt": "cases/prompts/zine-composition-klein-blue.prompt.txt",
+    "prompt": "基于 zine 构图风格把这张图风格化；换成克莱因蓝再出一版",
     "output": {
       "items": [
-        "cases/artifacts/zine-composition-klein-blue.jpg (accepted, 1664x2496 at 2K)"
+        "朱红版与克莱因蓝版，各 1664×2496",
+        "首轮失败稿（穹顶重复）留档，修法写进了风格文件"
       ]
     },
-    "cover": "cases/artifacts/zine-composition-klein-blue.jpg"
+    "cover": "cases/artifacts/compare-zine.jpg"
   },
   {
     "type": "case",
-    "title": "Riso print of the same scene with three inks",
-    "description": "The scene was rebuilt as fluorescent orange, medium blue and black spot-ink layers with halftone, overprint mixes, slight misregistration and a paper margin. Passed on the first run; the street sign became a blank plate, as the prompt allowed.",
+    "title": "Riso 孔版：橙、蓝、黑三色套印",
+    "description": "画面用荧光橙、中蓝和黑三层专色重建，叠印处混出新色，网点、轻微错版和纸边都在，读起来是印刷品而不是加了颗粒的照片。首轮通过；路牌按提示简化成色块。",
     "input": {
       "items": [
-        "cases/artifacts/source-shougang.jpg",
-        "Style riso-print, ink set warm-industrial, aspect 4:5"
+        "原图：首钢二高炉暮色插画",
+        "风格 riso-print，墨色组 warm-industrial，4:5"
       ]
     },
-    "prompt": "cases/prompts/riso-print.prompt.txt",
+    "prompt": "首测：把这张图做成三色 Riso 孔版印刷",
     "output": {
       "items": [
-        "cases/artifacts/riso-print.jpg (accepted, 1792x2240 at 2K)"
+        "1792×2240 成图，一次通过"
       ]
     },
-    "cover": "cases/artifacts/riso-print.jpg"
+    "cover": "cases/artifacts/compare-riso.jpg"
   },
   {
     "type": "case",
-    "title": "Blueprint of the same scene, invented dimensions removed",
-    "description": "The first pass drew an accurate cyanotype line drawing but labeled two dimension lines with made-up values. Requiring pure dimension lines and making the title block the only text fixed it; the title block was read at 100% crop.",
+    "title": "蓝图：工程线稿，不编造尺寸",
+    "description": "在原透视下重绘成普鲁士蓝晒图上的白色线稿，带构造线、尺寸线和右下角标题栏。首轮在尺寸线上编出了「60.0m」「72.0m」；要求尺寸线不带数字、标题栏是唯一的文字后通过，标题栏已逐字核对。",
     "input": {
       "items": [
-        "cases/artifacts/source-shougang.jpg",
-        "Style blueprint, aspect 16:9"
+        "原图：首钢二高炉暮色插画",
+        "风格 blueprint，保持原图 16:9"
       ]
     },
-    "prompt": "cases/prompts/blueprint.prompt.txt",
+    "prompt": "首测：把这张图做成工程蓝图",
     "output": {
       "items": [
-        "cases/artifacts/blueprint-first-pass-invented-dimensions.jpg (rejected: 60.0m and 72.0m invented)",
-        "cases/artifacts/blueprint.jpg (accepted, 2560x1440 at 2K)"
+        "2560×1440 成图",
+        "首轮失败稿（编造尺寸数字）留档，修法写进了风格文件"
       ]
     },
-    "cover": "cases/artifacts/blueprint.jpg"
+    "cover": "cases/artifacts/compare-blueprint.jpg"
   },
   {
     "type": "case",
-    "title": "Ink wash of the same scene",
-    "description": "The scene was repainted in monochrome ink with dry-brush rust, an ochre wash only on the stoves and furnace, dotted-moss hedge strokes and an empty-paper sky. Accepted on the first run; the structures stayed more detailed than traditional brushwork, recorded as a known failure mode with its fix.",
+    "title": "水墨：干笔、赭石与留白",
+    "description": "用浓淡墨色重画，干笔表现锈蚀的铁，只在热风炉和高炉上淡施赭石，天空留白，地面化进烟雾，没有印章和文字。首轮通过；建筑细节偏密，接近钢笔淡彩，已记进修法表。",
     "input": {
       "items": [
-        "cases/artifacts/source-shougang.jpg",
-        "Style ink-wash, aspect 4:3"
+        "原图：首钢二高炉暮色插画",
+        "风格 ink-wash，4:3"
       ]
     },
-    "prompt": "cases/prompts/ink-wash.prompt.txt",
+    "prompt": "首测：把这张图做成水墨画",
     "output": {
       "items": [
-        "cases/artifacts/ink-wash.jpg (accepted, 2304x1728 at 2K)"
+        "2304×1728 成图，一次通过"
       ]
     },
-    "cover": "cases/artifacts/ink-wash.jpg"
+    "cover": "cases/artifacts/compare-ink-wash.jpg"
   },
   {
     "type": "case",
-    "title": "Anime skyscape from a plain overcast street photo",
-    "description": "The user asked for the look often called Makoto Shinkai style. The prompt described the look in visual terms without naming the artist or any film. Because the user's own image was already anime background art, a plain overcast street photo was first generated through the text-to-image path as a synthetic test input, then re-lit at blue hour. Layout, pole, wires, store, bicycles and scooter stayed in place; the sky, window lights and wet reflections carry the style. Passed on the first run.",
+    "title": "动画光影：二高炉的蓝调时刻",
+    "description": "原图本身就是暖色动画背景画风，所以靠光线做出区别：改成日落后的蓝调时刻，热风炉成为带轮廓光的剪影，路灯和平台工作灯亮起，路面打湿后映出灯光。结构位置不变，「二高炉南路」路牌逐字核对。首轮通过。",
     "input": {
       "items": [
-        "cases/artifacts/synthetic-street-photo.jpg (synthetic test input, generated with cases/prompts/synthetic-street-photo.prompt.txt)",
-        "Style anime-skyscape, light preset blue-hour, aspect 16:9"
+        "原图：首钢二高炉暮色插画",
+        "风格 anime-skyscape，光线 blue-hour，16:9，保留路牌文字"
       ]
     },
-    "prompt": "cases/prompts/anime-skyscape.prompt.txt",
+    "prompt": "刚刚锅炉那张试了吗（用新海诚风格试这张图）",
     "output": {
       "items": [
-        "cases/artifacts/anime-skyscape.jpg (accepted, 2560x1440 at 2K)"
+        "2560×1440 成图，一次通过"
       ]
     },
-    "cover": "cases/artifacts/anime-skyscape.jpg"
+    "cover": "cases/artifacts/compare-anime-furnace.jpg"
   },
   {
     "type": "case",
-    "title": "Anime skyscape on a painting that is already anime-styled",
-    "description": "The industrial source was already warm golden-hour anime background art, so the style was applied through light: the blue-hour preset turned the stoves and furnace into rim-lit silhouettes under pink-gold cumulus and first stars, lit the street lamps and platform work lights, and wet the paving into reflections. Structures stayed in place and the street sign was kept and verified character by character. Passed on the first run.",
+    "title": "动画光影：普通阴天街景",
+    "description": "先用文生图生成一张平淡的阴天街景作为测试原图（合成图，不是实拍），再重绘成蓝调时刻：粉金积云、星星、亮起的窗灯和湿路面倒影；布局、电线杆、便利店和自行车都在原位。Prompt 只描述画面特征，不写艺术家名字，也不复刻具体作品。首轮通过。",
     "input": {
       "items": [
-        "cases/artifacts/source-shougang.jpg",
-        "Style anime-skyscape, light preset blue-hour, aspect 16:9, keep the street sign text"
+        "原图：文生图生成的阴天街景，合成测试图",
+        "风格 anime-skyscape，光线 blue-hour，16:9"
       ]
     },
-    "prompt": "cases/prompts/anime-skyscape-furnace.prompt.txt",
+    "prompt": "再加个新海诚风格（首测）",
     "output": {
       "items": [
-        "cases/artifacts/anime-skyscape-furnace.jpg (accepted, 2560x1440 at 2K)"
+        "2560×1440 成图，一次通过；测试原图本身验证了文生图路径"
       ]
     },
-    "cover": "cases/artifacts/anime-skyscape-furnace.jpg"
+    "cover": "cases/artifacts/compare-anime-street.jpg"
   }
 ]

@@ -62,7 +62,7 @@ and style parameters such as accent color, ink set and labels.
 
 ## Skill Version
 
-0.1.0
+0.2.0
 
 ## Ethical Considerations
 
@@ -94,5 +94,5 @@ Free. See [`pricing-card.yaml`](pricing-card.yaml).
 |---|---|---|
 | local | installed | 2026-11-30: host skill entries resolve to this source |
 | github | private-source | 2026-11-30: private repository; the public copy comes from the `lovstudio/skills` mirror |
-| lovstudio | live | 2026-11-30: lovstudio/skills#133 merged (30f80ad); lovstudio.ai/skills/image-style returns 200 with 0.1.0; isolated install of 0.1.0 passed. lovstudio.cn waits for the domestic mirror job |
+| lovstudio | pending | 2026-11-30: 0.1.0 is live (lovstudio/skills#133, #134); the 0.2.0 catalog update is not yet merged, page version and install not yet verified |
 | workbuddy, skillpay | not-published | — |

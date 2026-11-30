@@ -1,12 +1,14 @@
 # 图像风格工坊 · Image Style Studio
 
-![Version](https://img.shields.io/badge/version-0.1.0-CC785C)
+![Version](https://img.shields.io/badge/version-0.2.0-CC785C)
 
 把一张照片或参考图按风格库里的一种风格重新做一遍：画面认得出来，风格是重建出来的，
 不是滤镜。每种风格都带 Prompt 模板、参数、质检项和实跑出来的失败修法；风格库可以一次
 加一种地长大。
 
 ## 内置风格
+
+![同一张图，五种风格：原图、Zine 构图、Riso 孔版、蓝图、水墨、动画光影](https://raw.githubusercontent.com/lovstudio/skills/main/skills/image-style/cases/artifacts/compare-five-styles.jpg)
 
 | id | 名称 | 适合 | 默认比例 |
 |---|---|---|---|
@@ -40,6 +42,8 @@ npx lovstudio skills add image-style -g -y
 - “把这张照片做成 zine 构图海报” → `zine-composition`，2:3，默认朱红强调色。
 - “换成克莱因蓝再出一版” → 只改强调色参数，另存为下一个版本。
 - “这张厂房做成蓝图风” → `blueprint`，保持原图比例，只有右下角标题栏有字。
+- “几种风格都试一下，放一起对比” → 对比模式：每种风格各跑一次，再用
+  `scripts/compare_sheet.py` 把原图和成品排成一张对比图，每张都完整显示。
 - “把这个仓库的风格加进风格库” → 按 [`references/style-authoring.md`](references/style-authoring.md)
   提炼、实跑一次、登记案例。
 
@@ -53,7 +57,14 @@ python3 scripts/generate.py --prompt-file out/poster.prompt.txt \
   --image photo.jpg --out out/poster-v0.1 --dry-run   # 不调用 API，只检查请求
 ```
 
-脚本只用 Python 标准库，网络错误自动重试，4xx 直接停；输出一行 JSON（路径、像素尺寸、
+拼对比图（需要本机有 Chrome、Chromium 或 Edge）：
+
+```bash
+python3 scripts/compare_sheet.py --out out/compare.png --size 2390x1000 --label-size 52 \
+  --item "原图=photo.jpg" --item "Zine 构图=out/poster-v0.1.png" --item "水墨=out/ink-v0.1.png"
+```
+
+两个脚本都只用 Python 标准库。生成脚本网络错误自动重试，4xx 直接停；输出一行 JSON（路径、像素尺寸、
 费用），不会自动打开图片。2K 实测尺寸：2:3 → 1664×2496，4:5 → 1792×2240，
 4:3 → 2304×1728，16:9 → 2560×1440；单次费用约 USD 0.28–0.40。
 

@@ -8,7 +8,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.1.0"
+  version: "0.2.0"
   card_standard: lovstudio/skill-card/v1
   content_class: microcopy
   tags:
@@ -34,9 +34,11 @@ metadata:
 
 - 用户说“把这张图风格化”“按 zine 风格做一版”“做成孔版印刷/蓝图/水墨风”“做成新海诚风格”“换个风格再出一版”。
 - 用户给出照片和一种风格名（或一个风格仓库、参考样图），要一张风格化的成图。
+- 用户要比较风格：“几种风格都试一下”“做一张风格对比图”“原图和成品放一起看”。
 - 用户要往风格库里加新风格：“把这个风格加进去”“新增一种风格”。
 - The user asks to “stylize this photo”, “turn this into a zine poster”, “make a
-  blueprint / Riso / ink-wash version”, or “add a new style to the library”.
+  blueprint / Riso / ink-wash version”, “compare a few styles”, or “add a new style
+  to the library”.
 
 ### Do not activate when
 
@@ -153,6 +155,32 @@ faithful to the source, check results, cost, and the prompt file path. For anoth
 variant ("换成克莱因蓝再出一版"), change only that parameter in the saved prompt, write
 it as the next version, and keep earlier files.
 
+## Compare mode
+
+Use it when the user wants to see styles side by side, or whenever two or more results
+of the same source exist and the user is choosing between them.
+
+1. Run Steps 2–5 once per requested style on the same source (default: every style in
+   the table whose "适合的输入" fits the source). Generations are independent and may run
+   in parallel; check each result on its own before comparing.
+2. Lay out the source and the accepted results with `scripts/compare_sheet.py`. Each
+   image is shown whole in an equal cell, labeled with its style name; labels are real
+   text typeset by a local Chrome/Chromium/Edge, never drawn by the image model.
+
+   ```bash
+   python3 "$SKILL_DIR/scripts/compare_sheet.py" --out <out-base>-compare.png \
+     --size 2390x1000 --label-size 52 \
+     --item "原图=<source>" --item "Zine 构图=<zine.png>" --item "水墨=<ink.png>"
+   ```
+
+   - `--size 2390x1000 --label-size 52`: one wide card or slide; labels stay legible
+     when the sheet is shown about 500 px wide.
+   - `--size 2400x1600 --cols 3`: a larger review sheet; add `--title` when useful.
+   - Before/after for one style: two items, source first.
+3. Read the labels on the rendered sheet, then deliver the sheet first and the
+   individual images after it, with each style's parameters and check result. Without
+   a local browser, pass `--html-only --html <path>` and deliver the HTML.
+
 ## Completion Criteria
 
 - The output exists at the reported path with the requested aspect and size.
@@ -163,7 +191,9 @@ it as the next version, and keep earlier files.
 
 ## Dependencies
 
-- Python 3.8+ (standard library only) for `scripts/generate.py`
+- Python 3.8+ (standard library only) for `scripts/generate.py` and `scripts/compare_sheet.py`
+- A local Chrome, Chromium or Edge to render comparison sheets (`--browser` or
+  `CHROME_PATH` to point at one)
 - `OPENROUTER_API_KEY` with credit for `openai/gpt-5.4-image-2` (override with
   `--model` or `IMAGE_STYLE_MODEL`)
 - An agent runtime that can view images for the quality gate
