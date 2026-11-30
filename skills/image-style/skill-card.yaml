@@ -1,0 +1,107 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+description: "Restyles a photo or reference image with one style from a built-in library (zine composition, Riso print, blueprint, ink wash, anime skyscape), or generates from text in that style, then checks the result against the style's own rules. The library grows one verified style at a time."
+owner:
+  team: "LovStudio"
+  contact: "https://lovstudio.ai"
+license:
+  name: MIT
+  terms: "The Skill source may be used and modified under MIT. Users remain responsible for source-image rights, provider terms, model charges and the final use of generated images. The zine-composition style credits an external public repository that carries no license file; its wording here is original."
+  url: "LICENSE"
+use_case:
+  audience: "Creators, designers and editors who want a recognizable scene turned into a distinct print or illustration style."
+  scenario: "A user supplies a photo or painting and names a style, or asks for another variant of an earlier result."
+  tasks:
+    - "Pick a style, inspect the source, fill the style's prompt template"
+    - "Generate through OpenRouter image-to-image or text-to-image"
+    - "Check faithfulness, style rules and every visible text, regenerate once on failure"
+    - "Add a new style with one real case"
+deployment:
+  geography: global
+  environments:
+    - "Agent runtime with image viewing, Python 3.8+ and network access to OpenRouter."
+requirements:
+  credentials: "OPENROUTER_API_KEY with credit for the image model."
+  dependencies: []
+  runtime:
+    - "Python 3.8+ standard library"
+    - "Image viewing for the quality gate"
+risks:
+  - risk: "The model duplicates structures or invents facts such as dimension values."
+    mitigation: "Style templates carry an exactly-once rule and a no-invented-numbers rule; the quality gate checks both and allows one targeted regeneration."
+  - risk: "The model garbles newly typeset CJK text, seals or long copy."
+    mitigation: "Styles generate without such text; exact text is added afterward with a layout tool, and every visible text is read at 100% crop."
+  - risk: "A filter-like result passes as the style."
+    mitigation: "Each style file lists checks that require the look to be rebuilt, not overlaid."
+  - risk: "Source images may carry third-party rights."
+    mitigation: "The Skill never uploads results publicly; rights clearance stays with the user."
+references:
+  - title: "Primary Skill instructions"
+    path: "SKILL.md"
+  - title: "Quality gate"
+    path: "references/quality-gate.md"
+  - title: "Adding a style"
+    path: "references/style-authoring.md"
+output:
+  types:
+    - "Styled raster image"
+    - "Final prompt text file"
+  formats:
+    - "PNG as returned by the model"
+    - "UTF-8 text"
+  parameters:
+    - "style id"
+    - "aspect ratio"
+    - "image size, 2K verified"
+    - "style parameters such as accent color, ink set and labels"
+  validation:
+    - "Recognizable and faithful to the source, nothing duplicated or invented"
+    - "Style-specific checks from the style file"
+    - "Every visible text read at 100% crop"
+  description: "One image per run saved next to its prompt file, with pixel size and cost reported."
+ethical_considerations: "Use only images the user may transform. Styles describe a look in general visual terms; prompts never name a living artist or reproduce a specific film, artwork, scene or character. Do not present generated scenes as documentary photographs. Credit external style sources and check their license before redistributing derived material."
+dimensions:
+  - id: recognizability
+    label: "Source recognizability"
+    description: "The source scene stays identifiable in every style."
+    evidence: "Every accepted case output keeps its source structures in place: the stoves, furnace, gantry and hedge across five styles, and the street layout, pole, wires, store and bicycles in the synthetic street run."
+    score: 0.9
+  - id: style_fidelity
+    label: "Style fidelity"
+    description: "The style is rebuilt in the image rather than applied as a filter."
+    evidence: "Riso shows real overprint and halftone, blueprint is pure line on cyanotype, zine keeps the source medium inside a torn fragment, anime skyscape repaints a plain photo as a lit background plate; ink wash is accepted but leans toward pen-and-wash detail, recorded as a known failure mode."
+    score: 0.85
+  - id: factual_integrity
+    label: "Factual integrity"
+    description: "No duplicated structures, invented numbers or misspelled text."
+    evidence: "Zine first pass doubled the stove domes and blueprint first pass invented dimension values; both were fixed with one targeted regeneration and the fixes are now in the templates. Labels and the street sign were verified by crop."
+    score: 0.75
+  - id: efficiency
+    label: "Run efficiency"
+    description: "A usable result within one or two generations at known cost."
+    evidence: "Ten generations in the cases: riso, ink wash, both anime skyscape runs, the Klein blue variant and the text-to-image test input passed on the first run; zine and blueprint each passed after one regeneration. Each 2K call cost USD 0.28 to 0.40."
+    score: 0.8
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: "Instruction, template and quality-gate layer; users pay their own model usage."
+  boundary: "Includes styles, generator script, quality gate and style authoring; excludes model credits, hosted generation and rights clearance."
+  review_trigger: "Ten verified styles, 100 verified external uses, or hosted generation added."
+  confidence: internal
+distribution:
+  local:
+    status: installed
+    evidence: "2026-11-30: the Claude Code and Codex skill entries link through the shared agents entry to this source; readlink -f resolves to the source directory."
+  paid:
+    - channel: workbuddy
+      status: not-published
+    - channel: skillpay
+      status: not-published
+  free:
+    - channel: github
+      status: private-source
+      evidence: "2026-11-30: source is the private repository lovstudio/image-style-skill; the public copy of this free Skill comes from the lovstudio/skills catalog mirror."
+    - channel: lovstudio
+      status: pending
+      evidence: "2026-11-30: catalog entry not yet merged; detail page, visible version and catalog install command not yet verified."

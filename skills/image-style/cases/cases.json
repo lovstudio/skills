@@ -1,0 +1,130 @@
+[
+  {
+    "type": "case",
+    "title": "Zine composition from an industrial scene, regenerated once",
+    "description": "A painted golden-hour view of three rusted hot-blast stoves and a blast furnace was turned into a vertical zine poster. The first pass redrew the stoves as line art above the photographed stoves, doubling the domes, filled the canvas width and re-rendered the painting as etching. A tear that keeps the stoves complete, an exactly-once rule and a named source medium fixed all three in one regeneration.",
+    "input": {
+      "items": [
+        "cases/artifacts/source-shougang.jpg",
+        "Request: stylize this image after the zine composition approach"
+      ]
+    },
+    "prompt": "cases/prompts/zine-composition-vermilion.prompt.txt",
+    "output": {
+      "items": [
+        "cases/artifacts/zine-composition-first-pass-duplicated.jpg (rejected: doubled domes, little negative space)",
+        "cases/artifacts/zine-composition-vermilion.jpg (accepted, 1664x2496 at 2K)"
+      ]
+    },
+    "cover": "cases/artifacts/zine-composition-vermilion.jpg"
+  },
+  {
+    "type": "case",
+    "title": "Accent variant: the same zine poster in Klein blue",
+    "description": "The user asked for another version in Klein blue. Only the accent parameter changed in the saved prompt; the result kept the composition rules and rendered the accent a little brighter than #002FA7, which was reported.",
+    "input": {
+      "items": [
+        "cases/artifacts/source-shougang.jpg",
+        "Request: 换成克莱因蓝再出一版"
+      ]
+    },
+    "prompt": "cases/prompts/zine-composition-klein-blue.prompt.txt",
+    "output": {
+      "items": [
+        "cases/artifacts/zine-composition-klein-blue.jpg (accepted, 1664x2496 at 2K)"
+      ]
+    },
+    "cover": "cases/artifacts/zine-composition-klein-blue.jpg"
+  },
+  {
+    "type": "case",
+    "title": "Riso print of the same scene with three inks",
+    "description": "The scene was rebuilt as fluorescent orange, medium blue and black spot-ink layers with halftone, overprint mixes, slight misregistration and a paper margin. Passed on the first run; the street sign became a blank plate, as the prompt allowed.",
+    "input": {
+      "items": [
+        "cases/artifacts/source-shougang.jpg",
+        "Style riso-print, ink set warm-industrial, aspect 4:5"
+      ]
+    },
+    "prompt": "cases/prompts/riso-print.prompt.txt",
+    "output": {
+      "items": [
+        "cases/artifacts/riso-print.jpg (accepted, 1792x2240 at 2K)"
+      ]
+    },
+    "cover": "cases/artifacts/riso-print.jpg"
+  },
+  {
+    "type": "case",
+    "title": "Blueprint of the same scene, invented dimensions removed",
+    "description": "The first pass drew an accurate cyanotype line drawing but labeled two dimension lines with made-up values. Requiring pure dimension lines and making the title block the only text fixed it; the title block was read at 100% crop.",
+    "input": {
+      "items": [
+        "cases/artifacts/source-shougang.jpg",
+        "Style blueprint, aspect 16:9"
+      ]
+    },
+    "prompt": "cases/prompts/blueprint.prompt.txt",
+    "output": {
+      "items": [
+        "cases/artifacts/blueprint-first-pass-invented-dimensions.jpg (rejected: 60.0m and 72.0m invented)",
+        "cases/artifacts/blueprint.jpg (accepted, 2560x1440 at 2K)"
+      ]
+    },
+    "cover": "cases/artifacts/blueprint.jpg"
+  },
+  {
+    "type": "case",
+    "title": "Ink wash of the same scene",
+    "description": "The scene was repainted in monochrome ink with dry-brush rust, an ochre wash only on the stoves and furnace, dotted-moss hedge strokes and an empty-paper sky. Accepted on the first run; the structures stayed more detailed than traditional brushwork, recorded as a known failure mode with its fix.",
+    "input": {
+      "items": [
+        "cases/artifacts/source-shougang.jpg",
+        "Style ink-wash, aspect 4:3"
+      ]
+    },
+    "prompt": "cases/prompts/ink-wash.prompt.txt",
+    "output": {
+      "items": [
+        "cases/artifacts/ink-wash.jpg (accepted, 2304x1728 at 2K)"
+      ]
+    },
+    "cover": "cases/artifacts/ink-wash.jpg"
+  },
+  {
+    "type": "case",
+    "title": "Anime skyscape from a plain overcast street photo",
+    "description": "The user asked for the look often called Makoto Shinkai style. The prompt described the look in visual terms without naming the artist or any film. Because the user's own image was already anime background art, a plain overcast street photo was first generated through the text-to-image path as a synthetic test input, then re-lit at blue hour. Layout, pole, wires, store, bicycles and scooter stayed in place; the sky, window lights and wet reflections carry the style. Passed on the first run.",
+    "input": {
+      "items": [
+        "cases/artifacts/synthetic-street-photo.jpg (synthetic test input, generated with cases/prompts/synthetic-street-photo.prompt.txt)",
+        "Style anime-skyscape, light preset blue-hour, aspect 16:9"
+      ]
+    },
+    "prompt": "cases/prompts/anime-skyscape.prompt.txt",
+    "output": {
+      "items": [
+        "cases/artifacts/anime-skyscape.jpg (accepted, 2560x1440 at 2K)"
+      ]
+    },
+    "cover": "cases/artifacts/anime-skyscape.jpg"
+  },
+  {
+    "type": "case",
+    "title": "Anime skyscape on a painting that is already anime-styled",
+    "description": "The industrial source was already warm golden-hour anime background art, so the style was applied through light: the blue-hour preset turned the stoves and furnace into rim-lit silhouettes under pink-gold cumulus and first stars, lit the street lamps and platform work lights, and wet the paving into reflections. Structures stayed in place and the street sign was kept and verified character by character. Passed on the first run.",
+    "input": {
+      "items": [
+        "cases/artifacts/source-shougang.jpg",
+        "Style anime-skyscape, light preset blue-hour, aspect 16:9, keep the street sign text"
+      ]
+    },
+    "prompt": "cases/prompts/anime-skyscape-furnace.prompt.txt",
+    "output": {
+      "items": [
+        "cases/artifacts/anime-skyscape-furnace.jpg (accepted, 2560x1440 at 2K)"
+      ]
+    },
+    "cover": "cases/artifacts/anime-skyscape-furnace.jpg"
+  }
+]
