@@ -29,7 +29,7 @@ mkdir -p "${LOVSTUDIO_SKILLS_INSTALL_DIR:?请设置本地 Skills 目录}"
 ln -s "$(pwd)" "$LOVSTUDIO_SKILLS_INSTALL_DIR/lov-image-style"
 ```
 
-在 Lovstudio 官网上架后可用：
+从 Lovstudio 官网安装（详情页：https://lovstudio.ai/skills/image-style）：
 
 ```bash
 npx lovstudio skills add image-style -g -y
