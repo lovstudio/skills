@@ -105,7 +105,7 @@ distribution:
     - github
     - lovstudio
   status:
-    github: "private source; public mirror pending (2026-11-30)"
-    lovstudio: "pending (2026-11-30): catalog entry not merged yet, detail page and install not verified"
+    github: "private source; public mirror in lovstudio/skills since 2026-11-30"
+    lovstudio: "live (2026-11-30): detail page returns HTTP 200 and shows 0.1.0; the catalog install command succeeded in an isolated project directory"
     workbuddy: not-planned
     skillpay: not-planned
