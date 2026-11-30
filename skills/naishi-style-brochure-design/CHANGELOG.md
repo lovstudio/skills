@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 - 2026-11-30
+
+- Display name changed to 奈势风格宣传册设计 · Naishi Style Brochure Design; the Skill ID,
+  install name and behaviour are unchanged.
+
 ## 0.1.0 - 2026-11-30
 
 - Initial release: square 1080 × 1080 brochure theme distilled from the 奈势 AI brochure
