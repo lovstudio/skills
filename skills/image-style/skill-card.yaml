@@ -107,5 +107,5 @@ distribution:
       status: private-source
       evidence: "2026-11-30: source is the private repository lovstudio/image-style-skill; the public copy of this free Skill comes from the lovstudio/skills catalog mirror."
     - channel: lovstudio
-      status: pending
-      evidence: "2026-11-30: 0.1.0 is live (lovstudio/skills#133 and #134, page 200, isolated install passed); the 0.2.0 catalog update is not yet merged, so the page version and the 0.2.0 install are not yet verified."
+      status: live
+      evidence: "2026-11-30: lovstudio/skills#135 merged (268b461) and the site read that commit; lovstudio.ai/skills/image-style returns 200 and shows 0.2.0 with the five-style overview case first; an isolated project-local install put 0.2.0 on disk and compare_sheet.py rendered a 2390x1000 sheet. lovstudio.cn waits for the domestic mirror job."
