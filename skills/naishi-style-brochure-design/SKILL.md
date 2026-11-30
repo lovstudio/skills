@@ -11,8 +11,8 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.1.0"
-  display_name: 奈势宣传册设计 · Naishi Brochure Design
+  version: "0.1.1"
+  display_name: 奈势风格宣传册设计 · Naishi Style Brochure Design
   card_standard: lovstudio/skill-card/v1
   content_class: authored-prose
   tags:
@@ -23,7 +23,7 @@ metadata:
     - pdf
 ---
 
-# 奈势宣传册设计 · Naishi Brochure Design
+# 奈势风格宣传册设计 · Naishi Style Brochure Design
 
 把奈势 AI 宣传册的版式与主题迁移到当前品牌：1080 × 1080 方形册页，纯白底、冷灰圆角卡片、
 常规字重的双色大标题、粗体数字、深色数字条。文字、数字、照片、Logo 与二维码全部是当前品牌自己的。
@@ -34,7 +34,7 @@ metadata:
 
 ### Activate when
 
-- 「按奈势宣传册的风格，给我们做一份品牌手册」「做一份奈势式的宣传册」。
+- 「按奈势宣传册的风格，给我们做一份品牌手册」「做一份奈势风格的宣传册」。
 - 「做一份方形册页的品牌手册，白底、灰卡片、双色标题那种」。
 - 「手册的主题要和奈势那份宣传册对齐，强调色用我们自己的」。
 - "Make a square brand brochure in the Naishi style."

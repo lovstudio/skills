@@ -1,6 +1,6 @@
-# 奈势宣传册设计 · Naishi Brochure Design
+# 奈势风格宣传册设计 · Naishi Style Brochure Design
 
-![Version](https://img.shields.io/badge/version-0.1.0-CC785C)
+![Version](https://img.shields.io/badge/version-0.1.1-CC785C)
 
 把奈势 AI 宣传册的方形册页主题迁移到你的品牌：纯白底、冷灰圆角卡片、常规字重的双色大标题、深色数字条。
 文字、数字、照片、Logo 与二维码全部是你自己的。交付原生可编辑的 PPTX、矢量 PDF、全稿预览和一份记录

@@ -1,6 +1,6 @@
-# 奈势宣传册设计 · Pricing Card
+# 奈势风格宣传册设计 · Pricing Card
 
-版本：0.1.0（目录 ID `naishi-style-brochure-design`、调用 ID `lov-naishi-style-brochure-design`）。价格：0 Credits，免费入口。
+版本：0.1.1（目录 ID `naishi-style-brochure-design`、调用 ID `lov-naishi-style-brochure-design`）。价格：0 Credits，免费入口。
 以 MIT 许可免费提供。证据只有作者自己的一份品牌手册，主题固定、容易复制，先免费积累使用案例；同系列的风格克隆 Skill 也是免费入口。
 
 把奈势 AI 宣传册的方形册页主题迁移到你的品牌：1080 × 1080 册页，纯白底、冷灰圆角卡片、常规字重的双色大标题、深色数字条。
