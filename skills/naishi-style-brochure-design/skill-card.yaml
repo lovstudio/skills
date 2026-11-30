@@ -1,0 +1,111 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+description: "把奈势 AI 宣传册的方形册页主题迁移到当前品牌：纯白底、冷灰圆角卡片、常规字重双色标题与深色数字条，内容全部换成当前品牌自己的；交付原生可编辑 PPTX、矢量 PDF、全稿预览与记录版本、来源和校验结果的 manifest。"
+owner:
+  team: "Lovstudio.AI"
+  contact: "https://lovstudio.ai"
+license:
+  name: MIT
+  terms: "源码以 MIT 发布。生成的手册使用用户自己的品牌资料与素材，权利归用户。本 Skill 只迁移参考宣传册的版式与配色手法，不附带也不复制其文字、图片、Logo 或吉祥物；与奈势 AI 没有关联。"
+  url: "../LICENSE"
+use_case:
+  audience: "想要一份方形品牌手册或宣传册、并认可这套白底灰卡片视觉的创始人与市场负责人"
+  scenario: "把品牌定位、服务、现场、团队与合作方式排成一份主题与参考册对齐、可编辑、可转发的品牌手册，并在品牌色与参考紫之间选定强调色"
+  tasks:
+    - "按提纲与品牌资料搭章节与证据台账"
+    - "用主题助手写页面，渲染出 PPTX、PDF 与预览"
+    - "品牌色与参考紫两套并排出稿，供用户选择"
+    - "按反馈出新版本并保留旧版成品"
+deployment:
+  geography: global
+  environments:
+    - "macOS：Quick Look 与 swift 用于 QA 对比和二维码解码"
+    - "其他系统可以渲染出稿，但要跳过二维码门禁并人工检查"
+requirements:
+  credentials: "none"
+  dependencies:
+    - lov-branding-consistency
+  runtime:
+    - "Node.js 18+，playwright 1.62.1、pptxgenjs 4.0.1、sharp 0.35.5"
+    - "已安装的 Google Chrome"
+    - "Python 3.8+，pypdf 与 fontTools"
+    - "PingFang SC 与 Avenir Next 字体"
+risks:
+  - risk: "把参考册的文字、图片、Logo 或吉祥物带进成品"
+    mitigation: "Skill 不附带参考册素材；脚手架默认把参考册的品牌词写入禁用词，门禁在成品 PDF 里检查"
+  - risk: "主题被改回品牌自己的设计系统，与参考册对不上"
+    mitigation: "工作流第一步明确主题不改，只换 Logo、内容、照片与强调色；交付前对照风格契约检查封面与内容页"
+  - risk: "强调色选错"
+    mitigation: "用户没有指定时品牌色与参考紫两套都出，并排给用户选，决定写进 manifest"
+  - risk: "把内部数字、客户名称或个人联系方式带进对外稿"
+    mitigation: "内容门禁规则、交付目录之外的禁用词表、邮箱与手机号扫描；命中项人工确认并登记后才放行"
+  - risk: "人物头衔或照片未经本人确认"
+    mitigation: "只用本人最新确认的来源；对外前列出待本人确认的人与项"
+  - risk: "PPTX 里图片错位或二维码失效"
+    mitigation: "同图多处出现时各用各的坐标；每个带 data-qr 的页面解码后与源文件比对；Quick Look 逐页对比"
+references:
+  - title: "Primary Skill instructions"
+    path: "SKILL.md"
+  - title: "Naishi brochure style contract"
+    path: "references/naishi-style.md"
+  - title: "Render engine contract"
+    path: "references/engine.md"
+  - title: "Content, evidence and privacy gates"
+    path: "references/content-gates.md"
+output:
+  types:
+    - "方形品牌手册"
+    - "版本与来源记录"
+  formats:
+    - "PPTX：方形版式，原生文本、形状、图片与演讲备注"
+    - "PDF：矢量，810 × 810 pt，文字层可复制可搜索"
+    - "PNG：逐页 2700 × 2700 与全稿预览"
+    - "Markdown：deck-manifest.md"
+  parameters:
+    - "accent：品牌主色色值，或参考紫"
+    - "variant：brand、reference，或两套都出"
+    - "brand：名称、标语、官网、白底用官方 Logo、公开二维码"
+  validation:
+    - "run_gates.py 全部通过：成品齐全、起步页已替换、无孤字、无溢出、页数与讲稿数一致、无 EXIF、PDF 文字层无部首码位、关键词齐全、禁用词与敏感信息扫描、PPTX 包结构、二维码解码"
+    - "人工查看全稿预览、改动页与 Quick Look 拼图"
+  description: "一份主题与参考册对齐、内容属于当前品牌、可在 PowerPoint 里继续编辑的方形品牌手册，以及说明每版改了什么、素材从哪来、校验结果如何的 manifest。"
+ethical_considerations: "只迁移版式与配色手法，不复制参考册的文字、图片、Logo 与吉祥物，也不暗示与奈势 AI 有合作或授权；只使用用户有权使用的品牌资料与照片；人物姓名、头衔与肖像对外前需本人确认；不放个人联系方式与内部经营数据；不生成或重绘任何 Logo。"
+dimensions:
+  - id: correctness
+    label: "主题对齐"
+    description: "底色、灰阶、卡片色、标题字重与留白和参考册一致，品牌只通过 Logo、内容、照片与强调色出现。"
+    evidence: "首个真实案例中，封面、总览、服务三页与参考册并排比对：底色、卡片色、标题字重与留白一致，强调色出品牌色与参考紫两套。"
+    score: null
+  - id: editability
+    label: "可编辑性"
+    description: "PPTX 里的文字都是原生文本框，断行与浏览器渲染一致，圆角照片与交替位置的 Logo 导出后不走样。"
+    evidence: "案例 16 页重放：PPTX 16 页、16 份讲稿，Quick Look 与浏览器渲染逐页比对，平均差值最高 12.53（第 2 页，已目检）。"
+    score: null
+  - id: effectiveness
+    label: "交付质量"
+    description: "成品通过版面、文字层、隐私扫描、包结构与二维码门禁。"
+    evidence: "用本 Skill 的脚手架与主题重放案例内容，品牌色与参考紫两套各 13 项通过、1 项提示、0 项失败，记录在 cases/shougongchuan-2026-11-30/。"
+    score: null
+  - id: efficiency
+    label: "出稿效率"
+    description: "一条命令搭好工作区，两套强调色共用一份页面，门禁一条命令跑完。"
+    evidence: "六页起步样册从脚手架到两套强调色出稿在一次会话内完成，版面报告 0 处溢出、行报告 0 处孤字。"
+    score: null
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: "六维加权约 2.5/5，属轻量入口：证据只有一个案例，主题固定、以 MIT 提供容易复制；同系列的风格克隆 Skill 也是免费入口。先免费积累使用案例。"
+  boundary: "包含脚手架、渲染引擎、一套主题与两种强调色、六个起步页型、门禁脚本与风格契约；不包含代写内容、拍摄素材、吉祥物绘制或代为联系页面中的人物。"
+  review_trigger: "出现外部用户案例时，或新增更多页型、字体方案、印刷出血等能力时复评。"
+  confidence: internal
+distribution:
+  paid: []
+  free:
+    - github
+    - lovstudio
+  status:
+    github: "private source; public mirror pending (2026-11-30)"
+    lovstudio: "pending (2026-11-30): catalog entry not merged yet, detail page and install not verified"
+    workbuddy: not-planned
+    skillpay: not-planned

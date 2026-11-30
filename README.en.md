@@ -41,7 +41,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 ## Skills
 
 <!-- COUNT:START -->
-> **247 skills** — 221 Free + 26 Paid.
+> **248 skills** — 222 Free + 26 Paid.
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -117,6 +117,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 | ![Free](https://img.shields.io/badge/Free-green) | [Lookalike Meme](https://github.com/lovstudio/lookalike-meme-skill) (`lookalike-meme`) | Turn a friend's photo and the character they resemble into a punchy lookalike meme: original AI chibi, tilted stickers, one bold title. — requires: `branding-consistency`; related: `spectacular-ps` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Partner Directory](https://github.com/lovstudio/maintain-partners-skill) (`maintain-partners`) | Scrape, normalize, and wire brand logos into the partners section across 4 locales in one shot. — requires: `find-logo`, `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Mobile Infographic](https://github.com/lovstudio/mobile-infographic-skill) (`mobile-infographic`) | Turn an existing conclusion into vertical infographics a phone can actually read, with type floors, safe areas, and an audit report. — requires: `branding-consistency`; related: `professional-infographic` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Naishi Brochure Design](https://github.com/lovstudio/naishi-style-brochure-design-skill) (`naishi-style-brochure-design`) | Make a square brand brochure in the Naishi theme with your own brand, photos and accent — an editable PPTX and a vector PDF. — requires: `branding-consistency` |
 | ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Website Whiz](https://github.com/lovstudio/oh-my-landingpage-skill) (`oh-my-landingpage`) | Turn product truth into a distinctive landing page, with brand, story, visual direction, implementation, and production review working as one system. |
 | ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Professional Infographic](https://github.com/lovstudio/professional-infographic-skill) (`professional-infographic`) | Turn dense material or an investment path into one sourced visual argument, from entry and staged exits to the decision that follows. — related: `image-creator`, `mobile-infographic` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Professional Portrait](https://github.com/lovstudio/professional-portrait-skill) (`professional-portrait`) | Turn one photo into a clean, identity-preserving professional portrait. — related: `image-creator`, `riso-portrait`, `bw-portrait` |

@@ -1,0 +1,10 @@
+{
+  "name": "naishi-brochure-engine",
+  "private": true,
+  "description": "HTML pages to page PNGs, vector PDF, native editable PPTX and a full-deck preview.",
+  "dependencies": {
+    "playwright": "1.62.1",
+    "pptxgenjs": "4.0.1",
+    "sharp": "0.35.5"
+  }
+}
