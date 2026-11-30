@@ -85,4 +85,4 @@ See [`pricing-card.yaml`](pricing-card.yaml). 免费入口；出现外部用户�
 
 ### Distribution
 
-免费渠道：`lovstudio` 于 2026-11-30 处于 pending，目录条目尚未合并，详情页与安装未验证；`github` 源仓库为私有，公开镜像待目录合并。付费渠道 `workbuddy`、`skillpay` 不在计划内。
+免费渠道：`lovstudio` 于 2026-11-30 上线，详情页返回 HTTP 200 并显示 0.1.0，目录安装命令在隔离的项目目录里安装成功；`github` 源仓库为私有，公开镜像在 `lovstudio/skills`。付费渠道 `workbuddy`、`skillpay` 不在计划内。
