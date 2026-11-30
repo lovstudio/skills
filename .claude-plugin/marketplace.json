@@ -11,7 +11,7 @@
     {
       "name": "design",
       "source": "./",
-      "description": "Design — 13 free skills bundled together.",
+      "description": "Design — 14 free skills bundled together.",
       "category": "Design",
       "skills": [
         "./skills/frontend-design",
@@ -24,6 +24,7 @@
         "./skills/mobile-infographic",
         "./skills/business-card",
         "./skills/jessy-style-card-design",
+        "./skills/naishi-style-brochure-design",
         "./skills/gen-card",
         "./skills/image-decorator",
         "./skills/spectacular-ps",

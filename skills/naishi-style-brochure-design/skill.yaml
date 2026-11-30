@@ -1,0 +1,79 @@
+schema: skill-manifest/v1
+id: lov-naishi-style-brochure-design
+version: "0.1.0"
+runtime: skill-runtime/v1
+context:
+  profile:
+    schema: user-profile/v1
+    source: shared-profile
+    read:
+      - user
+      - brand
+      - workspace
+      - preferences
+      - skills.lov-naishi-style-brochure-design
+    persist:
+      enabled: true
+      namespace: skills.lov-naishi-style-brochure-design
+      records_path: skills.lov-naishi-style-brochure-design.records
+      write_policy: direct-user-statement
+      atomic: true
+    fields:
+      - path: user.name
+        aliases:
+          - identity.name
+        required: false
+        question: 手册的作者署名用什么名字？
+      - path: user.language
+        required: false
+        question: 希望使用哪种语言输出？
+      - path: user.timezone
+        required: false
+        question: 需要使用哪个时区处理日期和时间？
+      - path: brand.name
+        aliases:
+          - identity.name
+        required: true
+        question: 这份品牌手册介绍的是哪个品牌（工作室、公司或个人品牌）？
+      - path: brand.tagline
+        required: false
+        question: 品牌有没有一句定位或标语要放在封面？
+      - path: brand.site
+        required: false
+        question: 封面和总览页要放的官网地址是什么？
+      - path: brand.logo_dark
+        required: true
+        question: 白底用的官方 Logo 文件在哪里？
+      - path: brand.primary_color
+        required: false
+        question: 品牌主色的色值是什么（#RRGGBB）？不提供时用参考册的紫色。
+      - path: brand.qr_official
+        required: false
+        question: 要放哪一个官方账号的二维码图片？
+      - path: brand.qr_contact
+        required: false
+        question: 封底要放哪一个可以公开的联系二维码？
+      - path: brand.tone
+        required: false
+        question: 品牌语气或审美关键词有哪些？
+      - path: workspace.output_root
+        required: false
+        question: 生成的手册放在哪个输出目录？
+      - path: skills.lov-naishi-style-brochure-design.records.accent_choice
+        required: false
+        question: 强调色默认用品牌色（brand）、参考紫（reference），还是两套都出（both）？
+      - path: skills.lov-naishi-style-brochure-design.records.deny_file
+        required: false
+        question: 内部名称禁用词表放在哪里（应在交付目录之外）？
+  preferences:
+    namespace: lov_naishi_style_brochure_design
+    fields:
+      - path: user.language
+        required: false
+        question: 希望使用哪种语言输出？
+      - path: user.timezone
+        required: false
+        question: 需要使用哪个时区处理日期和时间？
+  interaction:
+    ask_missing: true
+    max_questions: 1

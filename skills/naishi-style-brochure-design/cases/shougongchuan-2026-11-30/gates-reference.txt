@@ -1,0 +1,15 @@
+PASS  outputs            replay-v0.1-reference.pptx / .pdf / -preview.png
+PASS  starter pages      replaced
+PASS  line report        no orphan lines
+PASS  layout             16 slides, no overflow
+PASS  counts             pptx 16 slides / 16 notes, pdf 16 pages, expected 16
+PASS  media metadata     no EXIF, no video location
+PASS  pdf text layer     radical code points 0, text chars 6302
+PASS  required keywords  19 present
+PASS  banned words       17 absent
+PASS  sweep              no hits; deny words 0
+PASS  pictures           120 pictures, 0 full-page, video on []
+PASS  pptx lint          package structure clean
+PASS  qr codes           1 page(s) decode to the source payload
+WARN  quick look         max mean diff 12.53 on slide 2 (look at it when above 12)
+gates: 13 pass, 1 warn, 0 fail  (reference: replay-v0.1-reference)

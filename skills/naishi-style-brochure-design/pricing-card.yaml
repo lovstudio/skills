@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: "替代请设计师按参考件重排一份方形品牌手册并逐项校对的人工：一份主题对齐、可编辑、过了版面与隐私门禁的品牌手册。"
+basis: "六维加权约 2.5/5，属轻量入口：证据只有一个案例，主题固定、以 MIT 提供容易复制；同系列的风格克隆 Skill 也是免费入口。先免费积累使用案例。"
+boundary: "包含脚手架、渲染引擎、一套主题与两种强调色、六个起步页型、门禁脚本与风格契约；不包含代写内容、拍摄素材、吉祥物绘制或代为联系页面中的人物。"
+review_trigger: "出现外部用户案例时，或新增更多页型、字体方案、印刷出血等能力时复评。"
+confidence: internal
