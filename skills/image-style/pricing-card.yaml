@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: "A growing library of verified image styles, each with a filled prompt template, parameters, style checks and a failure-mode table learned from real runs, plus a dependency-free OpenRouter generator."
+basis: "Users bring their own OpenRouter key and pay model usage directly; the Skill is an instruction, template and quality-gate layer. Five styles with one or two real cases each, mostly on a single scene, are not yet enough evidence to charge for. Six-dimension weighted score 2.8/5."
+boundary: "Includes style selection, source inspection, prompt construction, image-to-image or text-to-image generation through the bundled script, quality checks with one regeneration, and the style-authoring workflow. Excludes model credits, hosted generation, rights clearance for source images, CJK typesetting inside images, and guaranteed deterministic output."
+review_trigger: "Reassess at ten verified styles, after 100 verified external uses, or when hosted generation, batch processing or proprietary style packs are added."
+confidence: internal

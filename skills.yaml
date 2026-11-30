@@ -176,6 +176,7 @@ skills:
   - riso-portrait
   - image-translation-errata
   - bw-portrait
+  - image-style
   pricing:
     model: free_entry
     visibility: public
@@ -2109,6 +2110,7 @@ skills:
   - image-creator
   - professional-portrait
   - bw-portrait
+  - image-style
   pricing:
     model: free_entry
     visibility: public
@@ -10610,3 +10612,44 @@ skills:
     review_trigger_zh: 十次真实使用、新增版式模板或批量生成需求出现时复评。
     review_trigger_en: "Review after ten real uses, a new layout template, or demand for batch generation."
     card_path: pricing-cards/lookalike-meme.md
+- name: image-style
+  runtime_name: lov-image-style
+  display_name: Image Style Studio
+  name_zh: 图像风格工坊
+  repo: lovstudio/image-style-skill
+  paid: false
+  category: Design
+  version: 0.1.0
+  updated_at: 2026-11-30 13:14:11+00:00
+  depends_on:
+  - branding-consistency
+  description: "Restyle a photo or reference image with a built-in style library (zine collage, Riso print, blueprint, ink wash, anime skyscape) or from text, then check the result against each style's own rules."
+  tagline_en: "Restyle a photo with a built-in style library: zine collage, Riso print, blueprint, ink wash or anime skyscape, each with its own checks."
+  tagline_zh: 用内置风格库把照片重绘成 Zine 撕纸构图、Riso 孔版、蓝图、水墨或新海诚式动画光影，并按风格逐项质检
+  related:
+  - image-creator
+  - riso-portrait
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits:
+    - 0
+    - 0
+    delivery_unit_zh: 当前版本 Skill：五种风格的 Prompt 模板、参数与失败修法表，通用质检门与加风格流程，标准库 OpenRouter 生成脚本，七组真实案例
+    delivery_unit_en: "Current Skill with prompt templates, parameters and failure-mode tables for five styles, a shared quality gate and style-authoring workflow, a standard-library OpenRouter generator, and seven real cases"
+    value_zh: 一句话把照片做成指定风格的 2K 成图：画面认得出来、结构不重复、不编造数字，成图旁保存最终 Prompt 并报告质检结果与调用费用；换颜色或换光线只改一个参数。
+    value_en: "Turn a photo into a 2K image in a named style that stays recognizable, with no duplicated structures or invented numbers; the final prompt is saved beside the image with the check results and call cost, and a new color or light needs one parameter."
+    anchor_zh: 一次使用可保守省下约 30–90 分钟的 Prompt 试错与返工；实测踩过的结构重复、编造尺寸、整幅被重绘成蚀刻和强调色偏差都已写进模板与修法表。
+    anchor_en: "One use can conservatively save about 30-90 minutes of prompt trial and rework; duplicated structures, invented dimensions, unwanted etching and accent drift seen in real runs are already fixed in the templates."
+    basis_zh: 六维加权 2.8/5：五种风格都有真实案例，但多数在同一场景上测试、尚无外部用户，生图额度由用户承担，公开镜像易复制，作为免费入口积累风格与案例。
+    basis_en: "Six-dimension score 2.8/5: every style has a real case, but most were tested on one scene with no external users yet, users pay their own image-generation credit, and the public mirror is easy to copy, so it ships as a free entry to grow styles and cases."
+    boundary_zh: 包含风格选择、原图检查、Prompt 组装、图生图或文生图、质检与一次重生、加风格流程；不含模型额度、托管生成、原图授权、图内中文排版与代发布。单人头像请用人像类 Skill。
+    boundary_en: "Includes style choice, source inspection, prompt assembly, image-to-image or text-to-image generation, checks with one regeneration, and style authoring; excludes model credit, hosted generation, source rights, CJK typesetting inside images and publishing. Use a portrait Skill for single-person avatars."
+    maintenance_zh: 随 OpenRouter 模型标识与参数、图像模型行为和真实使用反馈复评，无托管服务或更新时限承诺。
+    maintenance_en: "Review as OpenRouter model identifiers and parameters, image-model behavior and real usage change; no hosted service or update SLA is included."
+    confidence: case-backed
+    review_trigger_zh: 风格达到十种、100 次真实外部使用，或加入托管生成、批处理、专有风格包时复评。
+    review_trigger_en: "Review at ten verified styles, after 100 verified external uses, or when hosted generation, batch processing or proprietary style packs are added."
+    card_path: pricing-cards/image-style.md
