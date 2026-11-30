@@ -10619,8 +10619,8 @@ skills:
   repo: lovstudio/image-style-skill
   paid: false
   category: Design
-  version: 0.1.0
-  updated_at: 2026-11-30 13:14:11+00:00
+  version: 0.2.0
+  updated_at: 2026-11-30 13:27:11+00:00
   depends_on:
   - branding-consistency
   description: "Restyle a photo or reference image with a built-in style library (zine collage, Riso print, blueprint, ink wash, anime skyscape) or from text, then check the result against each style's own rules."
@@ -10637,8 +10637,8 @@ skills:
     price_range_credits:
     - 0
     - 0
-    delivery_unit_zh: 当前版本 Skill：五种风格的 Prompt 模板、参数与失败修法表，通用质检门与加风格流程，标准库 OpenRouter 生成脚本，七组真实案例
-    delivery_unit_en: "Current Skill with prompt templates, parameters and failure-mode tables for five styles, a shared quality gate and style-authoring workflow, a standard-library OpenRouter generator, and seven real cases"
+    delivery_unit_zh: 当前版本 Skill：五种风格的 Prompt 模板、参数与失败修法表，通用质检门与加风格流程，标准库 OpenRouter 生成脚本与风格对比图脚本，七组“原图 → 成品”对比案例
+    delivery_unit_en: "Current Skill with prompt templates, parameters and failure-mode tables for five styles, a shared quality gate and style-authoring workflow, a standard-library OpenRouter generator and comparison-sheet script, and seven source-to-result cases"
     value_zh: 一句话把照片做成指定风格的 2K 成图：画面认得出来、结构不重复、不编造数字，成图旁保存最终 Prompt 并报告质检结果与调用费用；换颜色或换光线只改一个参数。
     value_en: "Turn a photo into a 2K image in a named style that stays recognizable, with no duplicated structures or invented numbers; the final prompt is saved beside the image with the check results and call cost, and a new color or light needs one parameter."
     anchor_zh: 一次使用可保守省下约 30–90 分钟的 Prompt 试错与返工；实测踩过的结构重复、编造尺寸、整幅被重绘成蚀刻和强调色偏差都已写进模板与修法表。

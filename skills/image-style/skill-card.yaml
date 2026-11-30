@@ -1,5 +1,5 @@
 schema: lovstudio/skill-card/v1
-version: "0.1.0"
+version: "0.2.0"
 description: "Restyles a photo or reference image with one style from a built-in library (zine composition, Riso print, blueprint, ink wash, anime skyscape), or generates from text in that style, then checks the result against the style's own rules. The library grows one verified style at a time."
 owner:
   team: "LovStudio"
@@ -15,6 +15,7 @@ use_case:
     - "Pick a style, inspect the source, fill the style's prompt template"
     - "Generate through OpenRouter image-to-image or text-to-image"
     - "Check faithfulness, style rules and every visible text, regenerate once on failure"
+    - "Compare several styles on one source in a comparison sheet"
     - "Add a new style with one real case"
 deployment:
   geography: global
@@ -26,6 +27,7 @@ requirements:
   runtime:
     - "Python 3.8+ standard library"
     - "Image viewing for the quality gate"
+    - "A local Chrome, Chromium or Edge to render comparison sheets"
 risks:
   - risk: "The model duplicates structures or invents facts such as dimension values."
     mitigation: "Style templates carry an exactly-once rule and a no-invented-numbers rule; the quality gate checks both and allows one targeted regeneration."
@@ -46,9 +48,11 @@ output:
   types:
     - "Styled raster image"
     - "Final prompt text file"
+    - "Comparison sheet of the source and several results"
   formats:
     - "PNG as returned by the model"
     - "UTF-8 text"
+    - "PNG comparison sheet, 2390x1000 by default"
   parameters:
     - "style id"
     - "aspect ratio"
@@ -58,7 +62,7 @@ output:
     - "Recognizable and faithful to the source, nothing duplicated or invented"
     - "Style-specific checks from the style file"
     - "Every visible text read at 100% crop"
-  description: "One image per run saved next to its prompt file, with pixel size and cost reported."
+  description: "One image per run saved next to its prompt file, with pixel size and cost reported; compare mode adds one sheet that shows the source and every result whole, with real-text labels."
 ethical_considerations: "Use only images the user may transform. Styles describe a look in general visual terms; prompts never name a living artist or reproduce a specific film, artwork, scene or character. Do not present generated scenes as documentary photographs. Credit external style sources and check their license before redistributing derived material."
 dimensions:
   - id: recognizability
@@ -103,5 +107,5 @@ distribution:
       status: private-source
       evidence: "2026-11-30: source is the private repository lovstudio/image-style-skill; the public copy of this free Skill comes from the lovstudio/skills catalog mirror."
     - channel: lovstudio
-      status: live
-      evidence: "2026-11-30: lovstudio/skills#133 merged (30f80ad) and the site read that commit; lovstudio.ai/skills/image-style returns 200 and shows 0.1.0; an isolated project-local install of image-style put 0.1.0 with five style files and lov-branding-consistency on disk, and generate.py dry-run started. lovstudio.cn waits for the domestic mirror job."
+      status: pending
+      evidence: "2026-11-30: 0.1.0 is live (lovstudio/skills#133 and #134, page 200, isolated install passed); the 0.2.0 catalog update is not yet merged, so the page version and the 0.2.0 install are not yet verified."
