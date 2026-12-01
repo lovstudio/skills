@@ -1447,13 +1447,13 @@ skills:
     card_path: pricing-cards/writing-style.md
 - name: article-creator
   runtime_name: lov-article-creator
-  updated_at: 2026-11-16 15:55:49+00:00
+  updated_at: 2026-12-01 16:00:19+00:00
   display_name: Genius Writer
   repo: lovstudio/article-creator-skill
   name_zh: 天才写手
   paid: true
   category: Content Creation
-  version: 0.10.1
+  version: 0.11.0
   description: Create, rewrite, brand, or faithfully repost complete WeChat article
     packages with body-figure decisions, branded dual-ratio covers, and traceable
     quality evidence.
@@ -1472,10 +1472,10 @@ skills:
       source from the private repository at the released version (downloaded by member
       accounts), WeChat article-package workflows, regression tests, and current-version
       notes'
-    value_zh: 把正文写作、模板装配、正文配图、品牌封面、4:3 正文首图、转载保真与发布前验收连接成一个可复测的文章包。
-    value_en: Connect writing, template assembly, body figures, branded covers, a
-      4:3 hero image, repost fidelity, and pre-publication acceptance into one reproducible
-      article package.
+    value_zh: 把正文写作、模板装配、正文配图、品牌封面、可按偏好关闭的 4:3 正文首图、转载保真与发布前验收连接成一个可复测的文章包。
+    value_en: Connect writing, template assembly, body figures, branded covers, an
+      optional 4:3 hero image, repost fidelity, and pre-publication acceptance into
+      one reproducible article package.
     anchor_zh: 一次完整任务可替代公众号创作、品牌包装、配图整理、转载整理和发布前验收中的多轮手工拼接。
     anchor_en: One complete task can replace several manual passes across writing,
       branding, figure preparation, repost preparation, and pre-publication review.
