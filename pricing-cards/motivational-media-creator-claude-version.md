@@ -1,4 +1,4 @@
-# 励志短片 · Claude 版 · v0.2.0
+# 励志短片 · Claude 版 · v0.2.1
 
 **0 Credits · 当前版本 Skill 包**
 

@@ -8,7 +8,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: skill-publisher
-  version: "0.2.0"
+  version: "0.2.1"
   card_standard: lovstudio/skill-card/v1
   content_class: authored-prose
   tags:
@@ -95,6 +95,7 @@ python3 "$SKILL_DIR/scripts/profile_store.py" read \
 
 - 用 `SKILL_DIR`；没有就从已安装 Skill 目录推断。核对 `scripts/`、`assets/reference-envelope.json`、`references/` 都在。
 - 读 Profile。确认本次是哪种模式：**拆参考片**（study）、**做新片**（make）、**体检**（check）。
+- 这部片接着之前的片子做（同一系列，或用户说“参考上一部”）时，先读上一部片的项目记录，再看它已发布的成片和封面：片名卡、品牌标记、片尾、封面、发布文案各是怎么做的，用户当时改过什么。这些地方照上一部做；想改，先写进节拍表给用户批。本 Skill 的案例快照可能早于那部片的最后几版，以项目记录和线上成片为准。
 
 ### Step 1：证据账本（make 模式）
 
@@ -129,7 +130,7 @@ python3 "$SKILL_DIR/scripts/profile_store.py" read \
 - 中文旁白每秒 4–5 字；一句一个意思，写给耳朵听。
 - 原话出现时旁白停。转折、决定性时刻、结尾，优先用本人原话。
 - 峰值段落旁白收声，让音乐和画面走；收尾最多一句话。
-- 做品牌片时读 `lov-branding-consistency`，品牌只在片尾出现一次。
+- 做品牌片时读 `lov-branding-consistency`。品牌标记放哪里、用哪一种，见 [节奏与声音规则](references/rhythm-and-sound.md) 的“片名卡与片尾”。
 
 稿子写完先交用户，**文字和音色都确认了才排时间线、进画面**：
 
@@ -172,12 +173,13 @@ python3 "$SKILL_DIR/scripts/study_reference.py" final.mp4 \
 
 - `comparison.outside` 里的每一项都要解释：有意为之，还是要回到混音或剪辑。
 - 另外核对交付响度（Profile 的 `delivery_lufs`）、真峰值、抽帧总览、成片旁白转写与稿子是否一致。
+- 品牌核对要看画面：在工程里找出每一处图片、Logo、印章的引用，各抽一帧看。只审文案的检查看不见图片，不能据此报告品牌出现在哪里。
 - 机器复测通过不等于有人看过。没人从头到尾看过、听过，就写“未经人审”。
 
 ### Step 9：报告
 
 报告用这五个状态，一个一个说清楚：方案（节拍表/稿）、时间线体检、渲染、人审、发布。
-发布交给 `lov-media-publisher`，只在用户要求时做。
+发布交给 `lov-media-publisher`，只在用户要求时做；交接前在同一工程里备好封面，见 [节奏与声音规则](references/rhythm-and-sound.md) 的“封面”。
 
 ## Study 模式：拆参考片
 
@@ -207,6 +209,7 @@ python3 "$SKILL_DIR/scripts/build_envelope.py" profiles/*.json \
 - 旁白不压在原话上；两段原话之间最多交叉淡化 0.15 秒。
 - 旁白的文字稿和音色没有经用户确认，不进时间线和画面。
 - 每首歌一条连续音乐床，全片最多换一次歌。
+- 品牌标记（Logo、印章、片尾动画）只放在上一部片已有、或节拍表里用户批过的位置，不自行添加。
 - 涉及自杀或自伤：不出现方式、地点、速度等细节；写求助，不写意志力战胜一切；片尾求助信息每次从官方来源核实。
 - 不羞辱观众（不用“你们大多数人就是懒”的腔调）、不歌颂透支（不熬夜、不过劳当美德）、不承诺成功。
 - 未清权素材的片子最高到 `review`，不能叫“可发布”。

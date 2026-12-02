@@ -1,6 +1,6 @@
 # 励志短片 · Claude 版
 
-![Version](https://img.shields.io/badge/version-0.2.0-CC785C)
+![Version](https://img.shields.io/badge/version-0.2.1-CC785C)
 
 `lov-motivational-media-creator-claude-version` · Motivational Film (Claude edition)
 

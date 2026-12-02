@@ -16,7 +16,7 @@ actual input/output contract.
 | `lov-fact-check` | optional upstream atom | Verifies a claim before it enters the claims ledger as `verified`. |
 | `lov-media-creator` | optional downstream atom | Render and edit executor (Remotion, continuous music bed, subtitles, horizontal/vertical). Receives `timeline.json`, narration script, and the rhythm-and-sound handoff list; owns the rendered file. |
 | `lov-logo-sting` | optional downstream atom | Brand outro animation when the user asks for one. |
-| `lov-channels-cover` | optional downstream atom | Cover pair for WeChat Channels after the film is approved. |
+| `lov-channels-cover` | optional downstream atom | Cover pair for WeChat Channels after the film is approved, when the series has no cover layout of its own. |
 | `lov-media-publisher` | optional downstream atom | Publishes an approved render; owns platform state. |
 | `lov-interview-media-creator` | not composed | Turns one interview into a vertical short with question cards; different film type. |
 | `lov-motion-media-creator`, `lov-3d-motion-media-creator` | not composed | No live footage; chapter cards and HUD. Different visual grammar. |
