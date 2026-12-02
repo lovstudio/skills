@@ -59,6 +59,12 @@ person or team. In addition to the contract above:
 - **Ledger before line.** Every factual narration line cites a claim id. A
   `single-source` claim is softened ("据…", "约"); a `disputed` claim is not
   voiced at all.
+- **State, do not conclude.** Narration states what happened: dates, ages,
+  numbers, who said or wrote what. It does not announce the film's thesis in
+  slogan-like chapter titles, stage a reveal, close on a mirrored couplet, or
+  use a colon to tease an answer; colons introduce real quotations only. A
+  line cut for these reasons is not replaced. On-screen chapter cards and word
+  cards follow the same rule.
 - **Closure.** End on what happened and what the protagonist said, not on a
   promise to the viewer that they will succeed too.
 - **The material decides length.** If the losses outnumber the wins, the wound

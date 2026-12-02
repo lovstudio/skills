@@ -56,7 +56,7 @@ Global；本地 Agent Skills 宿主。
 
 ## Skill Version
 
-0.1.0
+0.2.0
 
 ## Ethical Considerations
 
@@ -81,4 +81,9 @@ Global；本地 Agent Skills 宿主。
 
 ### Distribution
 
-`workbuddy`、`skillpay`、`github`、`lovstudio` 均未发布。本地已安装。
+| 渠道 | 状态 | 依据 |
+|---|---|---|
+| local | installed | 2026-12-02：宿主的 Skill 入口解析到本源码目录 |
+| github | private-source | 2026-12-02：私有仓库；公开副本来自 `lovstudio/skills` 目录镜像 |
+| lovstudio | pending | 2026-12-02：0.1.0 已上架；0.2.0 的目录更新尚未合并，详情页版本与隔离目录安装待核验 |
+| workbuddy、skillpay | not-published | |

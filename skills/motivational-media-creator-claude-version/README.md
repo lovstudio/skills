@@ -1,6 +1,6 @@
 # 励志短片 · Claude 版
 
-![Version](https://img.shields.io/badge/version-0.1.0-CC785C)
+![Version](https://img.shields.io/badge/version-0.2.0-CC785C)
 
 `lov-motivational-media-creator-claude-version` · Motivational Film (Claude edition)
 
@@ -26,7 +26,7 @@ ln -s ../../.agents/skills/lov-motivational-media-creator-claude-version \
 
 > 做一条励志短片，讲我们工作室产品停服之后怎么重新上线的，用团队成员自己的话。
 
-Skill 会先建证据账本，选片型（这里是多声部 `chorus`），给你批节拍表，再写旁白稿和 `timeline.json`，跑体检，交给剪辑执行器渲染，最后复测成片。
+Skill 会先建证据账本，选片型（这里是多声部 `chorus`），给你批节拍表，再写旁白稿并发来整段试听，文字和音色都确认后写 `timeline.json`，跑体检，交给剪辑执行器渲染，最后复测成片。
 
 只体检：
 
