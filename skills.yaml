@@ -10163,8 +10163,8 @@ skills:
   repo: lovstudio/motivational-media-creator-claude-version-skill
   paid: false
   category: Video Creation
-  version: 0.1.0
-  updated_at: '2026-10-27T20:07:46Z'
+  version: 0.2.0
+  updated_at: 2026-12-02 07:02:26+00:00
   depends_on:
   - branding-consistency
   description: "Make motivational short films measured against reference rhythm: archetype,

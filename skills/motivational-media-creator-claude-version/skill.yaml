@@ -1,6 +1,6 @@
 schema: skill-manifest/v1
 id: lov-motivational-media-creator-claude-version
-version: "0.1.0"
+version: "0.2.0"
 runtime: skill-runtime/v1
 context:
   profile:
@@ -58,7 +58,7 @@ context:
         question: 成片交付的整体响度目标是多少 LUFS？
       - path: skills.lov-motivational-media-creator-claude-version.records.narration_voice
         required: false
-        question: 旁白用哪个已批准的音色？
+        question: 上一部片确认过的旁白音色是哪个？（只作试听对照）
       - path: skills.lov-motivational-media-creator-claude-version.records.reference_envelope
         required: false
         question: 是否有自建的参考片节奏包络文件要长期使用？

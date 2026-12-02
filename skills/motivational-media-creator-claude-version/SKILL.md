@@ -1,14 +1,14 @@
 ---
 name: lov-motivational-media-creator-claude-version
 description: >
-  按参考片实测节奏，把一个人或团队真实的倒下与起来做成 2–6 分钟励志短片：选片型、排节拍、写旁白、时间线体检、成片复测。用于“做励志短片”“按参考片节奏体检成片”；Make a measured motivational film.
+  按参考片实测节奏，把一个人或团队真实的倒下与起来做成 2–6 分钟励志短片：选片型、排节拍、写旁白、时间线体检、成片复测。用于“做励志短片”“按参考片节奏体检成片”。Use when asked to make or check a motivational film.
 license: MIT
 compatibility: "Python 3.8+ standard library; FFmpeg/ffprobe on PATH for study and render checks; PyYAML only for Skill validation. Rendering uses the user's own Remotion or editing executor."
 depends_on:
   - lov-branding-consistency
 metadata:
   author: skill-publisher
-  version: "0.1.0"
+  version: "0.2.0"
   card_standard: lovstudio/skill-card/v1
   content_class: authored-prose
   tags:
@@ -69,7 +69,7 @@ python3 "$SKILL_DIR/scripts/profile_store.py" read \
 | `default_archetype` | `single-arc` 或 `chorus` | 用户没说时的默认片型 |
 | `aspect` | 如 `16:9`、`9:16` | 时间线与渲染画幅 |
 | `delivery_lufs` | 交付整体响度，如 `-16` | 成片复测 |
-| `narration_voice` | 已批准的旁白音色名 | 合成旁白前不再重复问 |
+| `narration_voice` | 上一部片确认过的旁白音色名 | 只放进试听当对照；每部片的音色都要重新试听确认 |
 | `reference_envelope` | 自建包络 JSON 的位置 | 替换内置包络 |
 
 用户直接说出的长期偏好，用 `scripts/profile_store.py record ... --confirm` 保存并报告路径。
@@ -122,13 +122,21 @@ python3 "$SKILL_DIR/scripts/profile_store.py" read \
 按 [片型与节拍](references/archetypes-and-beats.md) 排节拍：每拍写角色、起止时间、这拍要让观众知道什么、用哪段原话、强度 1–10。
 把节拍表给用户看，**批了再写稿**。用户最在意的是叙事：贯穿的矛盾、层层加码、转折配本人原话、首尾呼应；不要“日期 + 一句话”的碎片字幕。
 
-### Step 4：写稿
+### Step 4：写稿与试听 → 用户批
 
 - 先读 [作者性约束](references/authorship-integrity.md)。旁白只写账本里有的事；不替主人公编内心独白、不编“那一刻他想到了……”。
+- 旁白只陈述：时间、年龄、数字、谁说了或写了什么。结论留给观众：不写口号式的章节标题，不写反转和揭晓句，不写对仗收束，不用冒号卖关子（冒号只用来引出原话）。删掉这类句子以后不补别的话；屏幕上的章节卡、词卡按同一条规则处理。
 - 中文旁白每秒 4–5 字；一句一个意思，写给耳朵听。
 - 原话出现时旁白停。转折、决定性时刻、结尾，优先用本人原话。
 - 峰值段落旁白收声，让音乐和画面走；收尾最多一句话。
 - 做品牌片时读 `lov-branding-consistency`，品牌只在片尾出现一次。
+
+稿子写完先交用户，**文字和音色都确认了才排时间线、进画面**：
+
+- 交文字稿（按节拍分段，标出原话的位置）和整段试听：同一份文字至少两种音色，各自整段一次合成、调到同一响度；另附一条多种音色读同一小段的对比，把上一部片用过的音色放进去当对照。
+- 音色按这部片子的题材选，不沿用上一部片的。
+- 合成试听要花钱，先报字符数和费用（Step 6 的花费清单可以提前到这里一起批）。
+- 进画面用的就是确认过的那条整读：同文字、同音色、同语速，不重新合成。文字有改动就整段重新合成，再确认一次。
 
 ### Step 5：时间线与体检
 
@@ -150,7 +158,7 @@ python3 "$SKILL_DIR/scripts/check_timeline.py" timeline.json \
 
 ### Step 7：渲染（交给执行器）
 
-本 Skill 不自带渲染引擎。把 `timeline.json`、旁白稿、[节奏与声音规则](references/rhythm-and-sound.md) 交给用户的 Remotion 工程或 `lov-media-creator`。
+本 Skill 不自带渲染引擎。把 `timeline.json`、旁白稿、用户确认过的那条整段旁白、[节奏与声音规则](references/rhythm-and-sound.md) 交给用户的 Remotion 工程或 `lov-media-creator`。
 执行时守住：每首歌只挂一次、整段连续；原话下压低配乐；峰值段旁白停；结尾按节拍表收。
 
 ### Step 8：成片复测
@@ -197,6 +205,7 @@ python3 "$SKILL_DIR/scripts/build_envelope.py" profiles/*.json \
 - 参考片只提供节奏和手法，不搬运其中的演讲、电影画面或音乐。
 - 不编造原话、内心独白、因果；`disputed` 的事实不进旁白，`single-source` 的要软化措辞。
 - 旁白不压在原话上；两段原话之间最多交叉淡化 0.15 秒。
+- 旁白的文字稿和音色没有经用户确认，不进时间线和画面。
 - 每首歌一条连续音乐床，全片最多换一次歌。
 - 涉及自杀或自伤：不出现方式、地点、速度等细节；写求助，不写意志力战胜一切；片尾求助信息每次从官方来源核实。
 - 不羞辱观众（不用“你们大多数人就是懒”的腔调）、不歌颂透支（不熬夜、不过劳当美德）、不承诺成功。
