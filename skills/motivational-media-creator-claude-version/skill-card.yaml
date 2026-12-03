@@ -1,5 +1,5 @@
 schema: lovstudio/skill-card/v1
-version: "0.2.1"
+version: "0.2.2"
 display_name: 励志短片 · Claude 版
 display_name_en: Motivational Film (Claude edition)
 description: >-
@@ -120,5 +120,5 @@ distribution:
       status: private-source
       evidence: "2026-12-02：源码是私有仓库 lovstudio/motivational-media-creator-claude-version-skill；免费 Skill 的公开副本由 lovstudio/skills 目录镜像提供。"
     - channel: lovstudio
-      status: live
-      evidence: "2026-12-02：0.2.1 的目录更新已合并（lovstudio/skills b5c32d0）；lovstudio.ai 详情页返回 200 并显示 v0.2.1；在隔离目录按目录的安装命令做项目级安装，装到的是 0.2.1，与源码提交 4d9af9a 逐文件一致，自带脚本可以启动。lovstudio.cn 读的副本当时仍是 0.2.0，等目录这一次渲染完成后更新。"
+      status: pending
+      evidence: "2026-12-04：0.2.2 的源码已提交，目录更新还没有合并；lovstudio.ai 上架的仍是 0.2.1。"

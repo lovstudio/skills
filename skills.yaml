@@ -3060,7 +3060,7 @@ skills:
     card_path: pricing-cards/media-creator.md
 - name: media-publisher
   runtime_name: lov-media-publisher
-  updated_at: 2026-11-21 17:22:39+00:00
+  updated_at: 2026-12-03 17:13:06+00:00
   display_name: Video Publisher
   repo: lovstudio/media-publisher-skill
   name_zh: 视频分发助手
@@ -3076,7 +3076,7 @@ skills:
   - motion-media-creator
   - motivational-media-creator
   - promo-media-creator
-  version: 0.21.0
+  version: 0.23.0
   description: Publish videos to WeChat Channels, Bilibili, Xiaohongshu, or Douyin
     with preflight, frozen user-edited copy, cover gates, final confirmation, and
     status readback.
@@ -10163,8 +10163,8 @@ skills:
   repo: lovstudio/motivational-media-creator-claude-version-skill
   paid: false
   category: Video Creation
-  version: 0.2.1
-  updated_at: 2026-12-02 10:26:41+00:00
+  version: 0.2.2
+  updated_at: 2026-12-03 17:13:06+00:00
   depends_on:
   - branding-consistency
   description: "Make motivational short films measured against reference rhythm: archetype,

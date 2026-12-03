@@ -248,7 +248,7 @@ console.log({ ownership: task.ownership, page: page.label, openedBy: hits[0].ope
 // 回调在页面里运行，读不到外层变量；字段读法与终稿确认时那次整表读取相同，照 page-anatomy 写全
 const form = await page.evaluate(() => ({
   title: document.querySelector('input[placeholder="请输入稿件标题"]')?.value ?? null,
-  desc: document.querySelector('.ql-container')?.__quill?.getText() ?? null,
+  desc: document.querySelector('.desc-container .ql-container')?.__quill?.getText() ?? null,
   submitted: document.body.innerText.includes('稿件投递成功'),
 }))
 const archives = await page.evaluate(async () => {
