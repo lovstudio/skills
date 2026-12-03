@@ -3,6 +3,18 @@
 All notable changes to this skill are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/)
 
+## [0.23.1] - 2026-12-04
+
+### Removed
+
+- 「按 Profile 偏好免终稿确认」里 0.23.0 加的那条退回条件（平台的发布前检测给出带违规字样的结论时停下交作者）。作者 2026-12-04 要求删除。
+  涉及 `SKILL.md`、`README.md`、`references/publish-gates.md`、`references/douyin/platform-constraints.md`、`references/douyin/page-anatomy.md`。
+
+### Changed
+
+- 抖音「发文助手」的检测结论只作记录：带违规字样也照常往下走，需要终稿确认时列进终稿确认，`auto` 时写进发布后的报告
+  （`SKILL.md` 的 `auto` 处理清单多一行）。`references/douyin/platform-constraints.md` 的这一节改名为「发文助手的检测结论」。
+
 ## [0.23.0] - 2026-12-04
 
 四个平台的页面读数更新。来源是 2026-12-02 一条横版成片在视频号、B 站、抖音、小红书的发布实测，和 2026-12-04 对抖音、小红书列表的复读。
