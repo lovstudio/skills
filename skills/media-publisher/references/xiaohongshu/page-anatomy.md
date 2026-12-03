@@ -108,7 +108,7 @@ A browser permission prompt for location access has appeared. The user now contr
 也不要为了省一次交接而预先授权定位。
 
 2026-10-12（同一 ego-browser 环境）提交视频后**没有**弹出定位请求，表单直接可填。是不是因为之前在弹窗里
-做过选择、被浏览器记住了，**未实测**。所以仍按「可能弹」准备，弹了照上面硬停。
+做过选择、被浏览器记住了，**未实测**。2026-12-02 也没有弹。所以仍按「可能弹」准备，弹了照上面硬停。
 
 ## 标题：真点击 + `Input.insertText`，隔 1.2 秒再读
 
@@ -526,7 +526,7 @@ if (vp.vw !== vp0.vw || vp.vh !== vp0.vh) throw new Error('viewport not restored
 
 ### 什么时候走上传、什么时候停下
 
-1. 有本期批准的 3:4 封面文件（来源规则见 SKILL.md）就走上面的上传顺序；第一帧本来就是批准封面时
+1. 有本期批准的封面文件（竖版视频用 3:4，横版视频用 4:3，见文末 2026-11-25、2026-12-02 补记；来源规则见 SKILL.md）就走上面的上传顺序；第一帧本来就是批准封面时
    也可以保留默认第一帧（离线抽一帧到 scratchpad **只用来看**，不拿它当封面素材）。2026-10-12 默认第一帧是全黑，这种情况必须上传批准封面；
 2. **浮层没挂出、命中断言失败，或点一次 `编辑封面` 后编辑器没开**：不要重试、不要换点法，
    停下交接——把批准封面的绝对路径交给用户手动上传，交接后只回读 `封面预览` 截图；
@@ -535,7 +535,7 @@ if (vp.vw !== vp0.vw || vp.vh !== vp0.vh) throw new Error('viewport not restored
 
 **小红书封面验收 = 「封面效果评估通过」回读 + 最新一张「封面预览」截图里批准封面的标题完整可读、
 没被裁切或遮挡。** 截图要在封面相关操作之后现拍，旧图作废。本次缩略图约 113×151，与上传的 3:4
-封面一致；横版等其他画幅的视频下缩略图比例 **未实测**，不要拿固定比例去预裁或判定。编辑器里的
+封面一致；横版视频的缩略图是 4:3（约 194×147，2026-11-25、2026-12-02 读到），其他画幅 **未实测**，不要拿固定比例去预裁或判定。编辑器里的
 裁剪框本次没有拿来验收，报告里照实写「封面按评估结果与封面预览截图验收」。
 
 ## 内容设置
@@ -715,6 +715,8 @@ if (loc.error || !loc.ok) throw new Error(JSON.stringify(loc))
 可见范围读到的文本应为 `公开可见`（除非用户另有要求），定时开关应为关。
 
 - 可见范围的其他选项 **未实测**；
+- 2026-12-02 这里多了一个「允许向我送礼物」开关，页面原值是开（下面一行「留言：谢谢你的喜欢 修改」）。用户没要求就不动，
+  把读到的值写进字段表。多了这张卡片以后，按卡片文字读开关的写法见文末「2026-12-02 补记」；
 - 打开定时发布之后的时间选择器、时区显示与提交流程 **未实测**；
 - 定时开关也是 `.d-switch-simulator`：2026-10-12 下文字段表的 `switchNear('定时发布')` 读到 `unchecked`。
   `switchNear` 只在「同一行/卡片里恰好一个开关、且那一行写着 `定时发布`、不含 `原创声明` / `PK封面`」
@@ -757,7 +759,8 @@ const { errors } = await js(`({ errors: [...document.querySelectorAll('[class*=e
 3. **截图**（本轮独立文件名），看图找红色的 `发布`，它在 `暂存离开` 右侧，读出它在**原图像素**
    里的坐标 `IMG_X, IMG_Y`。参考：888×734 视口里 `暂存离开` 在 (496, 689)、`发布` 在 (640, 689)；
    2026-10-12 的 900×765 视口（`devicePixelRatio` 2，`captureScreenshot` 出图仍是 900×765，换算系数 1）
-   里是 (496, 720) 与 (640, 720)——只是参考，**每次都从最新截图取坐标**；
+   里是 (496, 720) 与 (640, 720)；2026-12-02 的 1500×798 视口（DPR 2，出图 1500×798）里是 (636, 753) 与 (780, 753)——
+   只是参考，**每次都从最新截图取坐标**；
 4. 下一轮先断言：截图像素尺寸与当前 `innerWidth × innerHeight`（× `devicePixelRatio`）对得上，
    换算后的点落在恰好一个 `xhs-publish-btn` 宿主里，且 `elementFromPoint` 就是这个宿主；
 5. 断言通过立即 CDP 真鼠标点**一次**，然后只做回读。
@@ -982,3 +985,61 @@ const state = await js(`(() => {
 - 封面编辑器改版：左侧多了默认激活的「AI修改」tab（AI 改图，不要碰）、右侧 `编辑 / 预览` 与「获取封面建议」；原有 `裁剪 / 模版 / 贴纸 / 文字 / 滤镜` 仍在，图片 input 仍恰好一个，「完成」语义 `.click()` 照样关得掉。
 - 「封面效果评估通过，未发现封面质量问题」在编辑器关闭后约 3–5 秒才出现，立刻读会漏。
 - 横版成片片尾含域名的资源页：作者 2026-11-25 决定本期试发（原话「它应该只是不允许明确的二维码导流吧？」），发布后按审核结果校准「禁止站外导流」口径。
+
+## 2026-12-02 补记（横版 16:9 视频，视口 1500×798、DPR 2）
+
+- 提交视频后没有弹定位权限请求。上传页原文「支持时长4小时以内，最大20GB的视频文件」，传完显示「检测为高清视频」。
+- 正文计数器是两个节点，数字和 `/1000` 分开。下文整表读取的写法能读到 `27 /1000`；自己另写探针时，只找「没有子元素的
+  叶子节点」再配 `^\d+\s*\/\s*1000$` 会什么都读不到。
+- 封面：横版缩略图 `.cover-plugin-preview .cover > .default.row.default--ai-cover-layout`（194×147）再次读到。1b 的选择器换成
+  `.cover > .default`（去掉 `artistic-bg`）并断言唯一、尺寸断言按 4:3 放宽后，「已实测的上传顺序」的 2–7 步照原样走通：
+  移到附近 → 移到缩略图上 → 等约 0.95 秒 → 对 `.cover-edit-entry` 真鼠标点一次，编辑器打开。编辑器 tab 是
+  AI修改 / 裁剪 / 模版 / 贴纸 / 文字 / 滤镜，图片 `input[type=file][accept*="image"]` 恰好一个，「完成」用语义 `.click()`，
+  几秒后读到「封面效果评估通过，未发现封面质量问题」。「智能推荐封面 / 一键生成」「PK封面」没有碰。
+- 封面预览：1500 宽的视口里「封面预览」的 `.button-switch-item` 在 x≈1212，预览面板在视口内，不用放宽视口，切过去直接截。
+- 更多设置多了「允许向我送礼物」开关，`.custom-switch-card` 现在有三张：原创声明、允许向我送礼物、定时发布。
+  按卡片文字的开头取卡片再读开关，恰好一张才给值：
+
+  ```js
+  const sw = (s) => !s ? null : s.classList.contains('checked') ? 'checked' : s.classList.contains('unchecked') ? 'unchecked' : s.className
+  const cardSw = (label) => {
+    const cs = [...document.querySelectorAll('.custom-switch-card')].filter((c) => c.innerText.trim().startsWith(label))
+    return cs.length === 1 ? sw(cs[0].querySelector('.d-switch .d-switch-simulator')) : null
+  }
+  // cardSw('原创声明') / cardSw('允许向我送礼物') / cardSw('定时发布')；null = 未核实，不是「关」
+  ```
+
+- 原创声明弹窗原文没变：「笔记完成原创声明后，将获得以下权益 1. 获得原创笔记标记 2. 平台保护你的作品，识别并打击搬运
+  我已阅读并同意 《原创声明须知》 ，如滥用声明，平台将驳回并予以相关处置」。复选框在这行字的左边；勾上之前「声明原创」按钮是禁用的。
+- 发布按钮宿主的属性没变（`is-publish`、`is-save-draft`、`submit-text="发布"`、`save-text="暂存离开"`、`submit-disabled`、
+  `submit-loading`、`save-disabled`）。宿主矩形 [368, 708, 680, 90]，「暂存离开」约 (636, 753)、「发布」约 (780, 753)。
+- 笔记管理：发布后约 20 秒，卡片带「审核中」；2026-12-04 凌晨（约 28 小时后）复读，笔记在「已发布」页签下第一张、没有标签。
+  什么时候过审的没有观测到。这次读到的结构：页签 `.tab-item`（激活态多 `tab-item--active`，文字是「全部 n」/ 已发布 / 审核中 / 未通过）；
+  卡片 `.note-card`，里面有 `note-card__title`、`note-card__time`、`note-card__row--stats > note-card__stat`（只有图标和数字），
+  状态标签是 `[class*="note-card__tag"]`（如 `note-card__tag--red`「未通过」）。页签用语义 `.click()` 也能切，切完读激活页签的文字确认：
+
+  ```js
+  for (const label of ['已发布', '审核中', '未通过', '全部']) {
+    const c = await page.evaluate((label) => {
+      const ts = [...document.querySelectorAll('.tab-item')].filter((e) => (e.innerText || '').trim().replace(/\s*\d+$/, '') === label)
+      if (ts.length !== 1) return { error: 'tab count ' + ts.length }
+      ts[0].click()
+      return { ok: true }
+    }, label)
+    if (c.error) throw new Error(label + ' ' + c.error)
+    await page.waitForTimeout(3000)
+    const r = await page.evaluate((title) => {
+      const cards = [...document.querySelectorAll('.note-card')]
+      const tags = (e) => [...e.querySelectorAll('[class*="note-card__tag"]')].map((t) => (t.innerText || '').trim())
+      return {
+        active: [...document.querySelectorAll('.tab-item--active')].map((e) => (e.innerText || '').trim().replace(/\s+/g, ' ')),
+        n: cards.length,
+        mine: cards.filter((e) => (e.innerText || '').includes(title))
+          .map((e) => ({ tags: tags(e), lines: (e.innerText || '').split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 10) })),
+      }
+    }, TITLE)
+    console.log(label, JSON.stringify(r))
+  }
+  ```
+
+  判定仍按 [小红书约束](platform-constraints.md)「回读：笔记管理列表」：`active` 是所选页签、在「已发布」下找到本期条目才记 `published`。

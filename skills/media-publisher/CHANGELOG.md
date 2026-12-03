@@ -3,6 +3,43 @@
 All notable changes to this skill are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/)
 
+## [0.23.0] - 2026-12-04
+
+四个平台的页面读数更新。来源是 2026-12-02 一条横版成片在视频号、B 站、抖音、小红书的发布实测，和 2026-12-04 对抖音、小红书列表的复读。
+
+### Changed
+
+- 抖音：作品管理列表改版，卡片上不再有状态文字，状态改按顶部「审核状态」筛选读；旧选择器 `[class*=video-card-info]`、`[class*=info-status]` 已命中 0。
+  涉及 `references/douyin/page-anatomy.md`、`references/douyin/platform-constraints.md`、`references/publish-gates.md` 和 `SKILL.md` 第 12 步。
+- 抖音：保存权限不再把「允许」当默认值，保持页面读到的值（2026-11-21 读到「允许」，2026-12-02 读到「不允许」）。
+- 小红书：横版视频传 4:3 封面，竖版仍传 3:4（`SKILL.md`、`references/publish-gates.md`）。
+- B 站：简介的 Quill 限定到 `.desc-container .ql-container`，页面上另有一个隐藏的「粉丝动态」编辑器；平台自动带入的标签，
+  在没有用户确认过的标签清单时按相关性取舍，有清单时照旧清掉。
+- 视频号：4:3 分享卡片的封面不再写「可以居中」，正中叠着播放按钮。
+- `SKILL.md`、`README.md`：Profile 自动发布的现状更正为抖音也已登记 `auto`（2026-11-26），并写明以 Profile 现值为准。
+
+### Added
+
+- 「按 Profile 偏好免终稿确认」多一条退回条件：平台的发布前检测给出带违规字样的结论时，把结论全文和详情截图交给作者再决定
+  （抖音「发文助手」的「快速检测」；`references/douyin/platform-constraints.md`「发文助手给出违规结论」）。
+- 抖音：「快速检测」的读法（检测失败后点一次「重新检测」、「详情」弹窗全文）、横版视频时横封面槽在前、封面编辑器左栏的「为你推荐」、
+  「视频章节」一行、上传进度文案、发布请求在 `XMLHttpRequest` 一层、新作品约两分半后才进列表。
+- 小红书：`.custom-switch-card` 按卡片文字读开关（多了「允许向我送礼物」）、1500 宽视口下的封面预览与发布按钮参考坐标、
+  笔记管理按 class 读的脚本、审核约 28 小时内通过的一个样本、素材自带来源标记的一个过审样本。
+- B 站：预渲染的「批量填写」弹窗里有合集入口等控件的副本，按可见性取；稿件接口的 `state` 值；公开 `view` 的 `ugc_season`；
+  创作声明初始值已是「内容无需标注」时只回读不重选。
+- 视频号：分享卡片正中播放按钮的安全区、列表过审后没有「已发表」字样时的判据、登录态失效的 `errCode: 300334`、上传区的新文案
+  （建议分辨率 1080p）、队列里多个平台要代勾须知时在第一问里一并点名。
+
+## [0.22.0] - 2026-11-27
+
+视频号描述的 @ 提及门禁。来源是 2026-11-27《最后一张无聊的幻灯片》发布实测：描述里原作者署名「@某账号」被转成了提及节点。
+
+### Added
+
+- `references/wechat-channels/page-anatomy.md`：描述里的半角 `@xxx` 会被自动转成 `span.hl.at` 提及节点；写入前改用全角「＠」，写入后回读 `span[data-type=at]` 个数必须为 0。
+- 同文件：`ShadowRoot` 没有 `innerText`（返回 `undefined`、不报错），整页文本改读 `textContent`。
+
 ## [0.21.0] - 2026-11-27
 
 视频号改发整篇。来源是作者 2026-11-27 原话「我的视频号也是不做切片的，请换成整片」。

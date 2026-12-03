@@ -1,6 +1,7 @@
 « 2026-11-21 一次真实视频发布的记录（个人创作者账号，ego-browser 2.2.1 的 Page API，视口 1500×741、DPR 2）。
 平台前端会改版，这里的每条都要能被当场的快照推翻——以页面为准，本文只用来省掉从零摸索的那几轮。
-写明「本次读到 / 本次点过」的指 2026-11-21 这次运行；标 **未实测** 的没有走通或没有走到。
+写明「本次读到 / 本次点过」的指 2026-11-21 这次运行；2026-12-02 第二次发布（一条横版成片）补读的项单独标日期；
+标 **未实测** 的没有走通或没有走到。
 class 名带构建哈希后缀（如 `container-sGoJ9f`），下一次构建就会变，片段里一律按前缀 `[class*=...]` 或可见文字定位。 »
 
 # 抖音视频发布页结构与可复用探针
@@ -56,10 +57,12 @@ await page.setInputFiles('input[type=file][accept*="video"]', [VIDEO_ABS_PATH])
 **提交视频后立刻弹出浏览器定位权限请求**（本次 `setInputFiles` 那一轮就报
 `A browser permission prompt for location access has appeared. The user now controls this task space`）。这是硬停：
 通知用户按隐私优先点「拒绝」（地点可以在表单里按名称搜），`task.waitForControl()` 等归还，不 `takeOverTaskSpace()`。
-用户处理后页面已在发布表单上，视频照常在传。
+用户处理后页面已在发布表单上，视频照常在传。2026-12-02 同一步没有弹这个请求，提交后直接到了发布表单；
+弹不弹都按这一条准备，不要因为上一次没弹就省掉。
 
-上传进度文案 **未观测到**：30 MiB 的片子，接手后第一次读表单时已经没有进度条，只有底部一句「点击发布后，如作品还在上传中，
-请勿关闭页面，等待上传发布完成。」。大文件的进度、转码提示长什么样，下次遇到再记。
+上传进度文案：2026-11-21 那条 30 MiB 的片子没观测到，接手后第一次读表单时已经没有进度条，只有底部一句「点击发布后，
+如作品还在上传中，请勿关闭页面，等待上传发布完成。」。2026-12-02 传一条约 130 MB 的片子时，表单上读到过「85%」
+「剩余时间：4秒」「取消上传」三行；转码提示长什么样仍没读到。
 
 发布表单上同时有好几个文件输入（本次读到），**都不是**上传页那个：
 
@@ -204,6 +207,20 @@ const log = await page.evaluate(() => window.__dyLog.map((x) => x.t))
 - 验收以截图为准：裁切框里是批准封面、两种信息流预览卡片（右侧「预览封面/标题」里的「横封面 / 竖封面」切换）标题和人像完整、
   槽上方「封面效果检测通过」。
 
+### 横版视频：横封面槽排在前面（2026-12-02）
+
+传的是横版成片时，「设置封面」一行的顺序反过来：第一个 `[class*=coverControl]` 是「横封面4:3」（缩略图约 160×147），
+第二个才是「竖封面3:4」（约 90×147）；11-21 那条竖版是竖槽在前。所以**按 `[class*=cover-tip]` 的文字认槽，不按位置**。
+按「第一个槽是竖封面」去点，3:4 的图就进了横槽。
+
+- 两个槽都还是「选择封面」时，编辑器仍是两步式：点「竖封面3:4」槽进到「设置竖封面」这一步，底部按钮「封面检测 / 完成 / 设置横封面」；
+  进到第二步后底部是「设置竖封面 / 完成」。上面「第一次设置」的 1–6 步照走。
+- 这次数了弹窗里的文件输入，一共 4 个：`list-*` 下两个（「生成参考图」和它的 `-replace` 孪生），`selectArea-*` 下两个
+  （「上传封面」和它的 `-replace` 孪生）。`[class*=selectArea] input.semi-upload-hidden-input` 仍恰好命中 1 个。
+- 编辑器左栏多了「为你推荐」：平台按视频自己生成的封面，带「AI」角标，上面还有平台配的标题字。它和表单上的
+  「Ai智能推荐封面」一样不是批准封面，不要点。表单上那一排这次打开时还在「生成中」，不用等它。
+- 点「完成」后槽上方先是「封面检测中0%」，随后「封面效果检测通过」，「发文助手」显示「封面检测通过 / 暂未发现封面低质问题」。
+
 ## 合集
 
 一行两个 `semi-select`：类型「合集」+「请选择合集」。本次账号没有合集，「请选择合集」展开后只有「不选择合集」。
@@ -227,8 +244,11 @@ const log = await page.evaluate(() => window.__dyLog.map((x) => x.t))
 
 ## 扩展信息
 
+- 「视频章节」（2026-12-02 新读到的一行，文案「为进度条增加章节信息，让视频结构更清晰」「已添加的章节数量会在这里显示」）：
+  没有打开过，用户没要求不填；章节怎么写 **未实测**。
 - 「添加标签」：类型 `semi-select`（选项 位置 / 影视演艺 / 小程序 / 标记万物，默认「位置」）+ 输入框「输入地理位置」。
-  用户没要求就不填；按名称搜索地点的写法 **未实测**。
+  用户没要求就不填；按名称搜索地点的写法 **未实测**。2026-12-02 输入框下面多了一排「为你推荐：」的附近地点，
+  没有弹定位权限时也在；点了就会填进位置，用户没要求不点。
 - 「关联热点」：「点击输入热点词」，用户没要求不填。
 
 ## 发布设置：单选是 checkbox 实现的
@@ -238,10 +258,11 @@ const log = await page.evaluate(() => window.__dyLog.map((x) => x.t))
 | 组 | 选项（input.value） | 默认 |
 | --- | --- | --- |
 | 谁可以看 | 公开（0）/ 好友可见（2）/ 仅自己可见（1） | 公开 |
-| 保存权限 | 允许（1）/ 不允许（0） | 允许 |
+| 保存权限 | 允许（1）/ 不允许（0） | 2026-11-21 读到「允许」，2026-12-02 读到「不允许」 |
 | 发布时间 | 立即发布（0）/ 定时发布（1） | 立即发布 |
 
-用户没要求就保持默认。定时发布的时间控件 **未实测**。
+用户没要求就保持页面读到的值，不改，并把读到的值写进字段表。保存权限两次读到的不一样，原因没查
+（平台改了默认，还是账号侧记住了设置，都有可能），所以不要照表里的「默认」去改它。定时发布的时间控件 **未实测**。
 
 表单里还有隐藏的「付费视频」开关、售价和付费标题（`maxLength 28`，默认 `@昵称的付费视频`），尺寸为 0，不要碰。
 
@@ -286,9 +307,32 @@ const form = await page.evaluate(() => {
 - `covers[].img` 是缩略图地址尾部。两个槽默认是同一个首帧地址；上传批准封面后应各自换成新地址，且「选择封面」字样消失。
 - `declare` 只区分「未添加」与已选；选了别的项时去页面上读原文。
 
+## 发文助手「快速检测」（2026-12-02）
+
+表单右侧「发文助手」里的「快速检测」是平台在发布前用机器扫一遍作品。字段表「发文助手」一行记的就是它的结论原文。
+
+- 第一次的结果可能是检测失败，原文「作品检测失败 / 抱歉，当前检测人数过多，请稍后再试」。这次点了一次「重新检测」就出了结论。
+  「重新检测」不是 `button`，是一个 `<p>`（class 以 `btn-`、`onlyQuickContentBtn-` 开头），按 `innerText` 全等找，
+  断言只有 1 个、`elementFromPoint` 命中后真鼠标点一次。点过一次还是失败的情况 **未实测**：照录原文，不反复点。
+- 面板里的结论是截断的（这次是「待优化点 / 涉及不适宜展示的内容: 作品违反《抖音社区自律公约》。请遵...详情」），全文在「详情」里。
+  「详情」是一个没有 `href` 的 `a.semi-typography-ellipsis-expand`，点了在当前页弹出 `.semi-modal-content`「作品快速检测详情」，
+  地址不变。读完截图，用右上角的 `button.semi-button-tertiary`（里面是 `svg.semi-icons-close`）或底部「我知道了」关掉。
+- 这次详情弹窗的全文：
+
+  ```text
+  检测结果  已获取全部作品建议。由机器检测提供结果，在检测范围内发现以下优化项，作品审核通过率较低
+  待优化点  涉及不适宜展示的内容 / 画面 / 作品违反《抖音社区自律公约》。请遵守相关规定，与我们共同维护抖音社区的健康良好氛围
+  修改建议  删除/替换作品中不符合社区规范的内容后，可重新检测，发文小助手将为你持续产出建议
+  检测范围  基本社区规范 / 无危险行为、无青少年不良行为、无引人不适内容、无违法违规内容、无色情低俗内容、无诱导互动内容、符合公序良俗
+  ```
+
+  它只说到「画面」，没有指出是哪一段、哪一帧。
+- 读到这类带违规字样的结论怎么办，见 [抖音约束](platform-constraints.md)「发文助手给出违规结论」：停下，把原文和详情截图交给作者。
+
 ## 发布
 
-主提交是表单底部的普通 `button`，文字「发布」（`button[class*=primary]`，旁边是「暂存离开」）。表单滚在顶部时它在视口外
+主提交是表单底部的普通 `button`，文字「发布」（`button[class*=primary]`，旁边是「暂存离开」）。导航里还有一个文字是
+「作品发布」的按钮（2026-12-02 读到），按文字找主按钮时用**全等**「发布」并断言只命中 1 个，不用 `includes`。表单滚在顶部时它在视口外
 （本次读到 `y=1285`、视口高 741），按 [浏览器工作流](../browser-workflow.md)「视口外的按钮」：
 第一轮 `scrollIntoView({ block: 'center', behavior: 'instant' })`，第二轮重读 rect，断言在视口内、`elementFromPoint` 命中、
 `disabled === false`，真鼠标点一次（本次 `(452, 645)`）。
@@ -304,32 +348,92 @@ const form = await page.evaluate(() => {
 `item_id` 就是作品 ID。提示、接口返回和跳转都只证明提交成功，状态以作品管理列表为准。点之前同一页还会请求
 `/aweme/v1/open/publish/limit_app_groups/`（「同时发布到」其他应用的授权列表，本次为空），不用理会。
 
+2026-12-02 复核：`create_v2` 是在 `XMLHttpRequest` 那一层抓到的，只包 `fetch` 抓不到，两层都要包。跳到作品管理是页内
+路由切换，不是整页加载，装在页面里的记录器跳转后还在，可以接着读。
+
 本次没有出现任何确认弹窗，自主声明留空也没有被拦下。
 
 ## 作品管理：回读与查重
 
-`https://creator.douyin.com/creator-micro/content/manage`，重载后等「作品 (n)」和 `[class*=video-card-info]` 出现再读。
-每张卡片的文字依次是：时长 → 「标题 + 空格 + 简介 + 话题」一段 → 编辑作品 / 设置权限 / 作品置顶 / 分享 / 删除作品 →
-发布时间 → 状态（`[class*=info-status]`）→ 数据。卡片里没有作品链接。
+`https://creator.douyin.com/creator-micro/content/manage`，直链和重载都可用。**2026-12-02 读到列表已经改版**：卡片上不再有
+状态文字，状态要靠顶部「审核状态」筛选来读。11-21 的旧结构留在本节末尾备查。
+
+### 卡片（2026-12-02）
+
+- 卡片根节点按 `[class*="video-card-v2"]` 找（class 是 `creator-work-card-… video-card-… video-card-v2-… creator-diagnose-card-…` 一串）。
+  卡片里面还有同前缀的子节点，**只取最外层**。部件是 `creator-work-card__cover / __title / __labels / __publish / __metrics / __summary`。
+- 一张卡片的文字依次是：时长 → 标题那一段（11-21 读到的是「标题 + 空格 + 简介 + 话题」）→ 编辑作品 / 设置权限 / 作品置顶 /
+  分享 / 删除作品 → 发布时间（如 `2026年12月02日 20:37`）→ 播放 / 点赞 / 评论 / 分享 / 收藏，各带数字。卡片里没有作品链接。
+- **卡片上没有状态文字**：已发布的旧作品和刚发的新作品，`creator-work-card__labels` 都是空的。审核中、未通过的卡片带不带标签，没有读到。
+- 旧选择器 `[class*=video-card-info]`、`[class*=info-status]` 现在都命中 0 个，查不到也不报错。
+- 列表一次只渲染 12 张。顶部「作品 (n)」是总数，**切到任何筛选它都不变**，不能拿它判断筛选有没有生效。
+- 任何列表的末尾都有一句「没有更多作品」，有卡片时也在。判空看卡片数是不是 0，不看这句话。
+
+### 状态：切「审核状态」筛选（2026-12-02 走通，12-04 复读）
+
+筛选触发器是 `[class*="manage-v2-status-select"]`（一个 `div.dy-creator-content-select`，没选时显示占位文字「审核状态」），
+选项是 `.dy-creator-content-select-option-text`：全部 / 已发布 / 审核中 / 未通过。选中后触发器显示所选项的文字，选「全部」时变回「审核状态」。
 
 ```js
-const r = await page.evaluate(() => ({
-  head: (document.body.innerText.match(/作品 \(\d+\)/) || [''])[0],
-  cards: [...document.querySelectorAll('[class*=video-card-info]')].map((c) => {
-    let card = c
-    for (let i = 0; i < 4 && card.parentElement; i++) { card = card.parentElement; if (/\d\d:\d\d/.test(card.innerText.split('\n')[0])) break }
-    return { text: card.innerText.split('\n').slice(0, 10).join(' | '), status: c.querySelector('[class*=info-status]')?.innerText.trim() ?? null }
-  }),
-}))
+async function pick(page, label) {
+  const trig = await page.evaluate(() => {
+    const e = document.querySelector('[class*="manage-v2-status-select"]')
+    if (!e) return null
+    e.scrollIntoView({ block: 'center', behavior: 'instant' })
+    const b = e.getBoundingClientRect()
+    return { x: Math.round(b.x + b.width / 2), y: Math.round(b.y + b.height / 2) }
+  })
+  if (!trig) throw new Error('审核状态筛选不在')
+  await page.mouse.click(trig.x, trig.y, { label: 'open review status filter' })
+  await page.waitForTimeout(800)
+  const opt = await page.evaluate((label) => {
+    const os = [...document.querySelectorAll('.dy-creator-content-select-option-text')]
+      .filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 })
+    const hit = os.filter((e) => (e.innerText || '').trim() === label)
+    if (hit.length !== 1) return { error: 'match ' + hit.length, names: os.map((e) => (e.innerText || '').trim()) }
+    const b = hit[0].getBoundingClientRect()
+    const x = Math.round(b.x + b.width / 2), y = Math.round(b.y + b.height / 2)
+    const at = document.elementFromPoint(x, y)
+    return { x, y, ok: !!at && (at === hit[0] || hit[0].contains(at) || at.contains(hit[0])) }
+  }, label)
+  if (opt.error || !opt.ok) throw new Error(label + ' ' + JSON.stringify(opt))
+  await page.mouse.click(opt.x, opt.y, { label: 'choose review status' })
+  await page.waitForTimeout(3500)
+  return page.evaluate(() => {
+    const all = [...document.querySelectorAll('[class*="video-card-v2"]')]
+    const roots = all.filter((e) => !all.some((o) => o !== e && o.contains(e)))
+    const trig = document.querySelector('[class*="manage-v2-status-select"]')
+    return {
+      trigger: trig ? trig.innerText.trim() : null,
+      head: ((document.body.innerText || '').match(/作品\s*[（(]\s*\d+\s*[)）]/) || [''])[0],
+      cards: roots.map((c) => c.innerText.split('\n').map((s) => s.trim()).filter(Boolean)),
+    }
+  })
+}
 ```
 
-本次：提交前「作品 (3)」、没有本期条目（查重）；提交后约 1 分钟重载读到「作品 (4)」，第一张就是本期：
+- 读回的 `trigger` 等于所选项的文字，才算筛选生效；之后在 `cards` 里按标题 + 发布时间 + 时长找本期条目。
+- 三个筛选都读一遍再下结论：只在「已发布」下找到 → `published`；在「审核中」下找到 → `platform_pending`；在「未通过」下找到 →
+  `publish_failed`。读完选回「全部」。
+- 只读「全部」分不出状态：卡片上没有状态字，在「全部」里找到本期条目只说明它进了列表。
+
+### 新作品进列表要等两三分钟
+
+2026-12-02：20:37:46 点「发布」→ 20:38 重载，「作品 (n)」没变、没有本期卡片 → 20:40 再重载，计数加 1，本期在第一张 →
+20:41 在「已发布」筛选下找到它，「审核中」筛选下 0 张（这次没有读到过「审核中」）。2026-12-04 凌晨复读，它仍在「已发布」下。
+11-21 那次是约 1 分钟后出现。提交后十几秒在列表里找不到不代表没发出去：隔一两分钟重载再读，**不要再点一次发布**。
+
+### 2026-11-21 的旧结构（备查）
+
+当时卡片是 `[class*=video-card-info]`，状态在卡片里的 `[class*=info-status]`，文字依次是时长 → 「标题 + 空格 + 简介 + 话题」→
+操作入口 → 发布时间 → 状态 → 数据。提交前「作品 (3)」、没有本期条目；约 1 分钟后重载读到「作品 (4)」，第一张就是本期：
 
 ```text
 00:54 | 一张照片，能只用旋转的圆画出来吗？ 想用你自己的照片，也做一条同款吗？ #傅里叶级数 #傅里叶变换 #数学之美 #数学可视化 #AI创作 | 编辑作品 | … | 2026年11月22日 00:00 | 审核中
 ```
 
-状态原文「审核中」→ `platform_pending`；约 8 分钟后再重载，同一张卡片读到「已发布」→ `published`。很早的作品没有状态节点（`status: null`），不要把 null 当成已发布。
+状态原文「审核中」，约 8 分钟后再重载同一张卡片读到「已发布」。很早的作品当时没有状态节点。页面要是又改回卡片带状态字的样子，
+按卡片原文读，并把读到的结构记回本节。
 
 ## 账号探针跟着预览栏变
 

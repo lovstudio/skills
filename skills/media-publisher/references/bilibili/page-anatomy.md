@@ -102,12 +102,13 @@ const t = await js(`(() => {
 （观测：736 字 → 22 字）。拿 Quill 实例以用户来源写入并主动失焦：
 
 ```js
-const q = document.querySelector('.ql-container').__quill
+const q = document.querySelector('.desc-container .ql-container').__quill
 q.setText(text, 'user')
 q.blur()
 ```
 
-实例挂在 `.ql-container` 的 `__quill` 双下划线属性上。写入必须下一轮读取
+实例挂在 `.ql-container` 的 `__quill` 双下划线属性上。页面上有两个 Quill，另一个是隐藏的「粉丝动态」（见文末
+「2026-12-02 补记」），所以限定到 `.desc-container`，不取页面上第一个 `.ql-container`。写入必须下一轮读取
 `.ql-editor > p` / `.ql-editor.innerText` 或 `q.getText()`，与冻结全文逐字比较；只看编辑器里
 出现文字不代表提交模型已更新。2026-08-30 实测首次提交公开 `view.data.desc` 为空，按上述
 `setText(text, 'user') → blur → 下一轮回读` 修正后才真正发布简介。
@@ -243,6 +244,8 @@ EP.02 的 `pic` 是随机抽的一帧。
 
 ## `captureScreenshot` 在封面编辑器里出全白图
 
+2026-12-02 用 Page API 的 `page.screenshot()` 在封面编辑器里出图正常。先直接截；截出来是白图，再用下面的办法。
+
 改用页内 canvas 抠图再 `Read`：
 
 ```js
@@ -363,6 +366,9 @@ wrapper active；再点击第二个 inactive wrapper / canvas，回读其 class 
 留空点「立即投稿」会被 toast「请添加创作声明」拦下，下拉自动展开，页面停在表单，没有生成稿件。
 这一下不算提交：确认 URL 仍是 `/platform/upload/video/frame`、没有「稿件投递成功」、可见 toast 是「请添加创作声明」
 之后，补选并回读 `input.value`，再按原流程点一次。正常做法是在终稿确认**之前**就主动选好并回读，字段表不能写「未添加」。
+
+2026-12-02 的初始值又是「内容无需标注」（没有人选过）。所以先读 `input.value`：为空就选「内容无需标注」并回读；已经是它就只回读、
+不重选（添加后不可再改）。字段表里写清楚是「页面默认」还是「本次选的」。
 
 选项是隐藏的 `li.bcc-option`（`ul.bcc-select-option-list`），
 观测到：内容无需标注 / 含AI生成内容 / 含虚构演绎内容 / 内容含营销信息 / 个人观点，仅供参考 /
@@ -518,3 +524,20 @@ await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', x: p.x, y: p.y, b
 - 上传按文件名猜分区，本次一次猜「音乐」、一次猜「vlog」，写完标题后又一次改猜「人工智能」；分区要在标题之后显式选，下拉一级分区「人工智能」可选。
 - 封面编辑器「完成」按钮在 1512×810 视口里落在 y=837（视口外），`scrollIntoView` 后再按命中断言点，编辑器才关。
 - `!document.body.innerText.includes('上传中')` 作为上传完成判据会超时（页面隐藏处仍有这几个字），以文件行「上传完成」+ 绿色进度条为准。
+
+## 2026-12-02 补记（一条横版成片，稿件接口与公开接口都回读过）
+
+- 投稿页有两个 Quill 编辑器：`.desc-container` 里的是简介；`.fans-container` 里的是「粉丝动态」，在下方的设置卡片
+  （`.video-setting`）里，默认隐藏、尺寸 0×0，占位文字以「有趣的动态描述」开头。这次 `document.querySelector('.ql-container')`
+  取到的仍是简介（它在前），但不要靠顺序：写简介用 `.desc-container .ql-container`，写完再读一次 `.fans-container` 那个，确认是空的。
+  写错了简介是空的，文字进了粉丝动态那一栏（会不会因此发出一条动态 **未实测**）。
+- 页面里预渲染了一个「批量填写」弹窗（`.batch-fill.batch-fill-dialog`），里面有 `.video-season`、`.season-enter` 等控件的副本，
+  尺寸 0×0。这次 `.video-season` 和 `.season-enter` 各查到两个：表单里可见的一个，弹窗里 0×0 的一个。合集入口这类控件按可见性取：
+  `getBoundingClientRect().width > 0` 的那一个，`scrollIntoView`、命中断言后真鼠标点；不要取 `querySelector` 的第一个就当成表单里的。
+- 封面编辑器里 `page.screenshot()` 出图正常，没有出现全白图。
+- 「立即投稿」命中的是 `span.submit-add`；点完没有出现「封面制作」弹窗，直接到「稿件投递成功」，提示里带「已加入合集」。
+- 稿件接口 `ps=20` 也能用。`arc_audits[].Archive.state` 审核中是 `-1`（`state_desc`「审核中」），过审后是 `0`（「开放浏览」）。
+  这次 20:12 投出、20:12 读到「审核中」，20:33 读到「开放浏览」，公开接口的发布时间是 20:20。审核中公开 `view` 仍返回 `-404`。
+- 公开 `view` 带 `ugc_season`（合集 ID、标题与分集），可以当作稿件已在合集里的公开证据；`copyright` 这次读到 `3`，含义没有核对，只照录。
+- 平台自动带入的标签这次和内容相关（像是按标题推出来的），保留了。这次的标签是 agent 拟的，所以按相关性取舍：无关的（比如按账号名
+  塞进来的）删掉，相关的留下，在字段表里标「平台带入」。用户给过或确认过标签清单时不适用：清单里没有的照旧清掉。
