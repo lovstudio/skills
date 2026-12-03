@@ -85,5 +85,5 @@ Global；本地 Agent Skills 宿主。
 |---|---|---|
 | local | installed | 2026-12-02：宿主的 Skill 入口解析到本源码目录 |
 | github | private-source | 2026-12-02：私有仓库；公开副本来自 `lovstudio/skills` 目录镜像 |
-| lovstudio | pending | 2026-12-04：0.2.2 的源码已提交，目录更新还没有合并；lovstudio.ai 上架的仍是 0.2.1 |
+| lovstudio | live | 2026-12-04：0.2.2 的目录更新已合并（`lovstudio/skills` 694b690）；lovstudio.ai 详情页显示 v0.2.2；隔离目录项目级安装得到 0.2.2。lovstudio.cn 的副本同日更新到同一次目录提交，详情页显示 v0.2.2 |
 | workbuddy、skillpay | not-published | |
