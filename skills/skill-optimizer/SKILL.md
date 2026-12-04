@@ -20,7 +20,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.13.7"
+  version: "0.14.0"
   tags: meta skill-maintenance versioning changelog lint portability sync
 ---
 
@@ -140,7 +140,10 @@ Prioritize findings in this order:
 The baseline must include version-source drift between README.md, SKILL.md
 frontmatter, skill.yaml, skill-card.yaml and pricing-card.yaml. A card that
 declares a top-level `version` must equal SKILL.md `metadata.version`; the
-skill-publisher source gate rejects the release otherwise.
+skill-publisher source gate rejects the release otherwise. The `Skill Version`
+section of skill-card.md is display copy outside that gate: its first x.y.z must
+equal `metadata.version` too, and drift or an empty section is a warning
+(`SKILL_CARD_VERSION_DRIFT`, `SKILL_CARD_VERSION_EMPTY`).
 
 Portability findings are high priority for a reusable Skill: move personal
 paths to flags, environment variables, or
@@ -184,7 +187,8 @@ The linter checks both root `SKILL.md` repositories and paid/encrypted
   `npx lovstudio skills add <name> -g -y`; a bare `npx skills add <name>`
   cannot install and is an error;
 - `metadata.version`, README badge, `skill.yaml`, `skill-card.yaml` and
-  `pricing-card.yaml` version consistency;
+  `pricing-card.yaml` version consistency, plus the skill-card.md
+  `Skill Version` section (warning only);
 - CLI use of argparse and obvious script hygiene;
 - TODO placeholders and oversized instruction bodies;
 - personal paths, fixed runtime paths, and missing user configuration;
@@ -209,9 +213,13 @@ Choose `patch` for bug, wording, frontmatter, or lint fixes; `minor` for a new
 flag, reference, module, or expanded workflow; `major` for a breaking CLI or
 removed behavior. Stay in `0.x` unless the user explicitly requests otherwise.
 The tool updates README.md, the authored SKILL.md, paid-skill public wrappers,
-skill.yaml, skill-card.yaml, pricing-card.yaml and CHANGELOG.md and refuses to
-duplicate an existing changelog version. A card moves only when it already
-declares a top-level `version`; prices and other card fields stay untouched.
+skill.yaml, skill-card.yaml, pricing-card.yaml, the `Skill Version` section of
+skill-card.md and CHANGELOG.md and refuses to duplicate an existing changelog
+version. A YAML card moves only when it already declares a top-level `version`.
+In skill-card.md only the first x.y.z of the section changes, so a trailing date
+or note such as `0.5.1（2026-11-17）` survives; a missing section is not
+created, and a section without a version is left alone with a warning. Prices
+and other card fields stay untouched.
 Never hand-edit the version line of one surface: a partial bump is exactly the
 drift the publisher gate rejects.
 
@@ -284,7 +292,7 @@ Inspect `git diff --check`, then stage explicitly every path in the
 Skill does not have):
 
 ```bash
-git add -- SKILL.md README.md CHANGELOG.md skill.yaml skill-card.yaml pricing-card.yaml scripts references
+git add -- SKILL.md README.md CHANGELOG.md skill.yaml skill-card.yaml pricing-card.yaml skill-card.md scripts references
 git diff --cached --name-only
 git commit -m "fix(<skill-name>): <one-line summary>"
 git push origin HEAD
