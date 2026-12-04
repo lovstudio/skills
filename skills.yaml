@@ -2849,6 +2849,7 @@ skills:
   - media-publisher
   - logo-sting
   - promo-media-creator
+  - media-creator
   display_name: Talking-head Short
   repo: lovstudio/koubo-media-creator-skill
   name_zh: 口播短片
@@ -2975,6 +2976,7 @@ skills:
   - koubo-media-creator
   - logo-sting
   - media-publisher
+  - media-creator
   display_name: Product Promo
   repo: lovstudio/promo-media-creator-skill
   name_zh: 产品宣传片
@@ -3016,28 +3018,35 @@ skills:
   - motivational-media-creator
   - logo-sting
   - fourier-portrait
+  - koubo-media-creator
+  - promo-media-creator
+  - media-cloner
+  - 3d-motion-media-creator
+  - motivational-media-creator-claude-version
   updated_at: 2026-11-16 15:55:49+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
   name_zh: 天才剪辑师
   paid: true
   category: Video Creation
-  version: 0.40.0
-  description: Turn screen recordings into review-first video deliveries with editable-subtitle
-    MKV, approved platform files, rendered covers for every required slot, protected
-    source audio, and QC evidence.
-  tagline_en: Turn recordings and Screen Studio projects into reviewable video, then
-    deliver approved horizontal and vertical videos, covers, and quality reports.
-  tagline_zh: 把录屏和 Screen Studio 源工程整理为可审校视频，以批准字幕生成横竖版成片、封面和质检报告。
+  version: 0.41.1
+  description: 'One entry for seven kinds of video: talking-head shorts, interviews,
+    footage edits, motion design, motivational films, product promos and style clones.
+    Setup and delivery are shared, each style loads on demand pinned by version and
+    SHA-256, and footage editing ships built in with subtitle review and file-level
+    QC.'
+  tagline_en: One entry for seven video styles, from talking-head and interview shorts
+    to footage edits, motion design, motivational films, promos and style clones.
+  tagline_zh: 一个入口做口播、采访、实录精剪、动态设计、励志、产品宣传片与风格复刻七类视频，片型模块按需加载并校验，共用质检与交付。
   pricing:
     model: vip_membership
     visibility: public
     delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的工作流、脚本、模板与使用说明
     delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the current
       workflow, scripts, templates, and usage notes
-    value_zh: 把录屏和 Screen Studio 源工程整理为可审校视频，以批准字幕生成横竖版成片、封面和质检报告。
-    value_en: Turn recordings and Screen Studio projects into reviewable video, then
-      deliver approved horizontal and vertical videos, covers, and quality reports.
+    value_zh: 一个入口做口播、采访、实录精剪、动态设计、励志、产品宣传片与风格复刻七类视频，片型模块按需加载并校验，共用质检与交付。
+    value_en: One entry for seven video styles, from talking-head and interview shorts
+      to footage edits, motion design, motivational films, promos and style clones.
     anchor_zh: 一次长录屏到成片任务保守可省 2–8 小时的剪辑、字幕回灌、封面返工和交付排错。
     anchor_en: A long-recording workflow can conservatively save 2–8 hours of editing,
       subtitle rework, cover iteration, and delivery debugging.
@@ -10031,6 +10040,8 @@ skills:
     card_path: pricing-cards/claude-account-migrate.md
 - name: 3d-motion-media-creator
   runtime_name: lov-3d-motion-media-creator
+  related:
+  - media-creator
   display_name: 3D Motion Atlas
   repo: lovstudio/3d-motion-media-creator-skill
   name_zh: 三维图志
@@ -10158,6 +10169,8 @@ skills:
     card_path: pricing-cards/laozhang-style-media-creator.md
 - name: motivational-media-creator-claude-version
   runtime_name: lov-motivational-media-creator-claude-version
+  related:
+  - media-creator
   display_name: Motivational Film (Claude edition)
   name_zh: 励志短片 · Claude 版
   repo: lovstudio/motivational-media-creator-claude-version-skill
@@ -10277,6 +10290,7 @@ skills:
   tagline_zh: 把任一博主的公开作品变成可追溯的八维风格包、留出检验、风格说明书与 Remotion 包装模板，不复制原作者身份。
   related:
   - blogger-cloner
+  - media-creator
   pricing:
     model: free_entry
     visibility: public
