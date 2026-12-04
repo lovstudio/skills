@@ -3022,7 +3022,7 @@ skills:
   name_zh: 天才剪辑师
   paid: true
   category: Video Creation
-  version: 0.38.0
+  version: 0.40.0
   description: Turn screen recordings into review-first video deliveries with editable-subtitle
     MKV, approved platform files, rendered covers for every required slot, protected
     source audio, and QC evidence.
