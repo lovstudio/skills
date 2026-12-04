@@ -26,6 +26,10 @@ FRONTMATTER_REQUIRED = ["name", "description", "license", "compatibility", "meta
 METADATA_REQUIRED = ["author", "version", "tags"]
 STANDARD_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
+# Keep in step with bump_version.py, which rewrites the first x.y.z of this section.
+SKILL_CARD_MD = "skill-card.md"
+CARD_VERSION_HEADING_RE = re.compile(r"(?m)^(#{1,6})[ \t]+Skill Version[ \t]*$")
+PROSE_SEMVER_RE = re.compile(r"(?<![0-9.])[0-9]+\.[0-9]+\.[0-9]+(?![0-9]|\.[0-9])")
 AUDIENCE_ACTION_RE = re.compile(
     r"\b(?:create|generate|write|edit|polish|proofread|typeset|render|publish|package)\b|"
     r"创建|生成|撰写|写成|编辑|润色|审校|排版|渲染|发布|打包|制作|创作",
@@ -215,6 +219,16 @@ def read_manifest_fields(path: Path) -> dict[str, str]:
             continue
         fields[match.group(1)] = match.group(2).strip().strip('"').strip("'")
     return fields
+
+
+def skill_card_version_section(text: str) -> str | None:
+    """Return the body of the card's Skill Version section, up to the next same-or-higher heading."""
+    heading = CARD_VERSION_HEADING_RE.search(text)
+    if not heading:
+        return None
+    level = len(heading.group(1))
+    next_heading = re.compile(r"(?m)^#{1,%d}[ \t]" % level).search(text, heading.end())
+    return text[heading.end() : next_heading.start() if next_heading else len(text)]
 
 
 def runtime_manifest(skill_dir: Path) -> Path:
@@ -590,6 +604,38 @@ class Linter:
                 f"skill.yaml id '{manifest_id}' does not match SKILL.md name '{skill_name}'",
                 "Keep the runtime manifest id and Agent Skills name in sync",
                 file="skill.yaml",
+            )
+
+        spec_version = str(metadata.get("version", "")) if isinstance(metadata, dict) else ""
+        self.check_skill_card_version(spec_version, skill_rel)
+
+    def check_skill_card_version(self, spec_version: str, skill_rel: str):
+        """skill-card.md is display copy outside the publisher gate, so its drift warns instead of failing."""
+        card = self.dir / SKILL_CARD_MD
+        if not card.exists():
+            return
+        section = skill_card_version_section(card.read_text(encoding="utf-8", errors="replace"))
+        if section is None:
+            return
+        match = PROSE_SEMVER_RE.search(section)
+        if not match:
+            state = "is empty" if not section.strip() else "states no x.y.z version"
+            self.add(
+                "warn",
+                "SKILL_CARD_VERSION_EMPTY",
+                f"{SKILL_CARD_MD} 'Skill Version' section {state}",
+                f"Write {spec_version or f'the {skill_rel} metadata.version'} at the start of the section; "
+                "bump_version.py then keeps it in step",
+                file=SKILL_CARD_MD,
+            )
+        elif spec_version and match.group(0) != spec_version:
+            self.add(
+                "warn",
+                "SKILL_CARD_VERSION_DRIFT",
+                f"{SKILL_CARD_MD} 'Skill Version' is {match.group(0)}, {skill_rel} metadata.version is {spec_version}",
+                f"Replace {match.group(0)} with {spec_version} and keep the rest of the section; "
+                "bump_version.py moves it with the version set from now on",
+                file=SKILL_CARD_MD,
             )
 
     def check_portability(self):

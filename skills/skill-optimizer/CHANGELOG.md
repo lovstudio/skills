@@ -3,6 +3,16 @@
 All notable changes to this skill are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/)
 
+## [0.14.0] - 2026-12-04
+
+### Added
+
+- skill-card.md 的「Skill Version」段纳入版本集合：bump_version.py 只替换段内第一个 x.y.z，版本号后面的日期和说明原样保留（`0.5.1（2026-11-17）`、`0.1.0，2026-10-24。`、`0.3.0。由本地……整理而来`、`0.4.0. This release …`）；没有该段不新建，段内没有版本号时不改并在 stderr 提示；dry-run 输出、`changed` 列表与 `versions_before` 同步报告该文件。此前升版只改五处版本面，本机 Skill 源码 187 张卡片里有 121 张（顶层仓库 102 个、Kit 模块 19 个）落后于 SKILL.md。
+- lint_skill.py 新增 SKILL_CARD_VERSION_DRIFT（warn）：该段第一个版本号与 SKILL.md `metadata.version` 不一致；SKILL_CARD_VERSION_EMPTY（warn）：该段存在但为空或没有版本号。卡片 md 是展示文案、不在 publisher 门禁内，所以报 warn，不并入 VERSION_DRIFT（error）。
+- 段落按标题识别，层级不限 `##`：全文用一级标题的两张卡片（`# Skill Version`）同样处理；段落止于下一个同级或更高级标题，段外和段内其后的版本号（如「由 frontend-design 0.2.0 整理而来」）不动。
+- tests/test_versions.py 新增 5 项（4 种写法、无该段与空段用子用例覆盖）：只换段内第一个版本号且升版后 lint 不再报漂移、无该段或空段不改、dry-run 只报告不写入、lint 报漂移与空段、对齐或无该段时不报；共 31 项。
+- SKILL.md Step 2/3/4/7 与 README 写明这处版本面，Step 7 的 git add 示例补上 skill-card.md。
+
 ## [0.13.7] - 2026-11-20
 
 ### Fixed

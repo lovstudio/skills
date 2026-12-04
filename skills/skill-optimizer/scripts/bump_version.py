@@ -2,11 +2,14 @@
 """
 Bump an Agent Skill's version and append a CHANGELOG entry.
 
-README.md, SKILL.md frontmatter, skill.yaml, skill-card.yaml and
-pricing-card.yaml are treated as one version set and are kept in sync when
-present. A card only moves when it already declares a top-level `version`;
-its other fields (such as prices) are never touched. Use --path for a standalone or installed
-skill; no particular repository layout is required.
+README.md, SKILL.md frontmatter, skill.yaml, skill-card.yaml,
+pricing-card.yaml and the "Skill Version" section of skill-card.md are treated
+as one version set and are kept in sync when present. A card only moves when it
+already declares a version: a top-level `version` in the YAML cards, the first
+x.y.z inside the Markdown card's section (the prose after it is kept). Other
+card fields (such as prices) are never touched and no section is created. Use
+--path for a standalone or installed skill; no particular repository layout is
+required.
 
 Usage:
     python bump_version.py <skill-name> --type patch --message "fix frontmatter trigger phrases"
@@ -38,6 +41,11 @@ FM_VERSION_RE = re.compile(r'(?m)^(\s*version:\s*["\']?)(\d+\.\d+\.\d+)(["\']?\s
 MANIFEST_VERSION_RE = re.compile(r'(?m)^(version:\s*["\']?)(\d+\.\d+\.\d+)(["\']?\s*)$')
 # The catalog, website and publisher gate read these cards' top-level version.
 CARD_FILES = ("skill-card.yaml", "pricing-card.yaml")
+# skill-card.md states the version in prose, e.g. "0.5.1（2026-11-17）" or
+# "0.4.0. This release ...". Some cards use H1 for every section.
+SKILL_CARD_MD = "skill-card.md"
+CARD_VERSION_HEADING_RE = re.compile(r"(?m)^(#{1,6})[ \t]+Skill Version[ \t]*$")
+PROSE_SEMVER_RE = re.compile(r"(?<![0-9.])[0-9]+\.[0-9]+\.[0-9]+(?![0-9]|\.[0-9])")
 
 
 def canonical_skill_md(skill_dir: Path) -> Path:
@@ -58,6 +66,16 @@ def frontmatter_text(path: Path) -> str:
         return ""
     end = text.find("\n---", 3)
     return text[: end + 4] if end >= 0 else ""
+
+
+def skill_card_version_span(text: str) -> tuple[int, int] | None:
+    """Return the body span of the card's Skill Version section, up to the next same-or-higher heading."""
+    heading = CARD_VERSION_HEADING_RE.search(text)
+    if not heading:
+        return None
+    level = len(heading.group(1))
+    next_heading = re.compile(r"(?m)^#{1,%d}[ \t]" % level).search(text, heading.end())
+    return heading.end(), next_heading.start() if next_heading else len(text)
 
 
 def find_repo_root(start: Path) -> Path:
@@ -126,6 +144,14 @@ def read_version_sources(skill_dir: Path) -> dict[str, str]:
             match = MANIFEST_VERSION_RE.search(path.read_text(encoding="utf-8", errors="replace"))
             if match:
                 versions[name] = match.group(2)
+
+    card = skill_dir / SKILL_CARD_MD
+    if card.exists():
+        text = card.read_text(encoding="utf-8", errors="replace")
+        span = skill_card_version_span(text)
+        match = PROSE_SEMVER_RE.search(text[span[0] : span[1]]) if span else None
+        if match:
+            versions[SKILL_CARD_MD] = match.group(0)
     return versions
 
 
@@ -205,6 +231,29 @@ def update_manifest_version(skill_dir: Path, new_version: str, dry: bool, name: 
     new_text = MANIFEST_VERSION_RE.sub(rf'\g<1>{new_version}\g<3>', text, count=1)
     if new_text != text and not dry:
         manifest.write_text(new_text, encoding="utf-8")
+    return new_text != text
+
+
+def update_skill_card_md(skill_dir: Path, new_version: str, dry: bool) -> bool:
+    card = skill_dir / SKILL_CARD_MD
+    if not card.exists():
+        return False
+    text = card.read_text(encoding="utf-8")
+    span = skill_card_version_span(text)
+    if span is None:
+        return False
+    start, end = span
+    match = PROSE_SEMVER_RE.search(text[start:end])
+    if not match:
+        print(
+            f"warning: {SKILL_CARD_MD} has a 'Skill Version' section without an x.y.z version; "
+            f"left unchanged — write {new_version} into it by hand",
+            file=sys.stderr,
+        )
+        return False
+    new_text = text[: start + match.start()] + new_version + text[start + match.end() :]
+    if new_text != text and not dry:
+        card.write_text(new_text, encoding="utf-8")
     return new_text != text
 
 
@@ -307,6 +356,8 @@ def main():
     for name in ("skill.yaml", *CARD_FILES):
         if update_manifest_version(skill_dir, new_version, args.dry_run, name):
             changed.append(name)
+    if update_skill_card_md(skill_dir, new_version, args.dry_run):
+        changed.append(SKILL_CARD_MD)
     update_changelog(skill_dir, new_version, args.message, args.change, kind, args.dry_run)
     changed.append("CHANGELOG.md")
 
