@@ -3,6 +3,31 @@
 All notable changes to this skill are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/)
 
+## [0.24.0] - 2026-12-04
+
+生成内容标注的默认值改了：从「原则上不勾」改为按平台规则如实标。旧默认来自作者 2026-10-01 的个人要求，却写在了所有安装者都会用的
+默认规则里；现在改成一条可选的 Profile 偏好。
+
+### Changed
+
+- 来源证据显示含生成素材（TTS 旁白、AI 配乐、生成的画面或封面）时，勾选各平台的 AI 声明：视频号「视频标注」与 B 站「创作声明」
+  选「含AI生成内容」，小红书「内容类型声明」选 AI 生成类选项（选项原文未实测，找不到就交用户决定），抖音「自主声明」选
+  「内容由AI生成」；没有生成素材时保持无需标注 / 未添加，B 站创作声明照旧必填、选「内容无需标注」。选了哪一项、依据哪份来源证据，
+  写进字段回读和终稿确认，`auto` 平台写进发布后的报告。话题与素材来源分开判断、平台强制添加的标识不移除、B 站创作声明
+  「添加后不可再次编辑」的提醒都保留。
+- 「按 Profile 偏好免终稿确认」：生成内容标注那一行改为只说 `skip` 平台的处理；多一条退回条件，按 `follow-platform` 该标注却定不下来
+  （素材来源查证后仍不明，或页面找不到对应的 AI 声明选项）时，这一次停下等用户确认。
+- 涉及 `SKILL.md`、`README.md`、`references/publish-gates.md`，以及视频号、B 站、小红书、抖音的 `page-anatomy.md` 与
+  `platform-constraints.md` 里写着「按作者偏好不标」的段落（小红书 `platform-constraints.md` 的「作者偏好（2026-10-01）」一节
+  改名为「生成内容标注」）。
+
+### Added
+
+- Profile 记录 `skills.lov-media-publisher.records.generated_content_label`，键名同 `auto_publish`
+  （`wechat_channels` / `bilibili` / `xiaohongshu` / `douyin`）。值为 `follow-platform`（默认，没登记时也按它）或 `skip`（不选 AI 声明，
+  含生成素材时终稿确认或报告写「含生成素材，按偏好未标注」）。只有用户亲口说出的长期偏好才能写入，写入、撤销规则同 `auto_publish`。
+  升级前依赖旧默认、想继续不标的账号，按平台登记 `skip` 即可。
+
 ## [0.23.1] - 2026-12-04
 
 ### Removed

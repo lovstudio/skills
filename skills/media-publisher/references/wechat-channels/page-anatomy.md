@@ -128,7 +128,8 @@ const ctrl = label.closest('.form-item').querySelector('input, button')
 内容为转载\n添加转载来源(选填)
 ```
 
-默认按作者偏好保持「无需标注」或不选，见 SKILL.md「生成内容标注默认不勾」。
+含生成素材时选「含AI生成内容」，否则保持「无需标注」或不选；Profile 的 `generated_content_label.wechat_channels` 为 `skip`
+时一律保持「无需标注」。规则见 SKILL.md「生成内容标注按平台规则如实标」。
 
 按选项文本精确匹配后 `click()`，再读 `.select-display`。不要按序号点——顺序会变。
 
