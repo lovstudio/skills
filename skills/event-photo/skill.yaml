@@ -1,0 +1,56 @@
+schema: skill-manifest/v1
+id: lov-event-photo
+version: "0.1.0"
+runtime: skill-runtime/v1
+context:
+  profile:
+    schema: user-profile/v1
+    source: shared-profile
+    read:
+      - user
+      - brand
+      - workspace
+      - preferences
+      - skills.lov-event-photo
+    persist:
+      enabled: true
+      namespace: skills.lov-event-photo
+      records_path: skills.lov-event-photo.records
+      write_policy: direct-user-statement
+      atomic: true
+    fields:
+      - path: user.language
+        required: false
+        question: 希望使用哪种语言输出？
+      - path: brand.name
+        aliases:
+          - identity.name
+        required: false
+        question: 成片文件名里要用哪个品牌名？
+      - path: brand.logo
+        required: false
+        question: 官方 Logo 文件在哪里？
+      - path: workspace.project_root
+        required: false
+        question: 成片要放到哪个目录下？
+      - path: skills.lov-event-photo.records.logo_file
+        required: false
+        question: 每次都用哪个 Logo 文件？
+      - path: skills.lov-event-photo.records.logo_corner
+        required: false
+        question: Logo 默认放哪个角？
+      - path: skills.lov-event-photo.records.logo_width
+        required: false
+        question: Logo 宽度默认占图宽的多少？
+      - path: skills.lov-event-photo.records.strength
+        required: false
+        question: 默认美颜强度是多少？
+  preferences:
+    namespace: lov_event_photo
+    fields:
+      - path: user.language
+        required: false
+        question: 希望使用哪种语言输出？
+  interaction:
+    ask_missing: true
+    max_questions: 1

@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: 一场活动几十到几百张照片，逐张美颜、逐张摆 Logo 很费时间，还容易摆得大小不一；这里一次设好，全组一致，并且能从像素上验收。
+basis: 免费。六维加权 2.9/5；只有一次真实交付，相邻的人像和照片类 Skill 都是免费入口，先积累更多活动和更多人群的结果。
+boundary: 交付源码、处理脚本、人脸检测模型与文档；不含 Logo 设计、去水印、AI 重绘、人工精修、云相册托管和发布。
+review_trigger: 累计 10 场不同活动的真实交付，或加入托管处理、人工精修时复评。
+confidence: low

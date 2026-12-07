@@ -2057,6 +2057,7 @@ skills:
   tagline_en: Turn one photo into a clean, identity-preserving professional portrait.
   tagline_zh: 把一张普通人像修成干净、自然、仍然像本人的职业形象照。
   related:
+  - event-photo
   - image-creator
   - riso-portrait
   - bw-portrait
@@ -5500,6 +5501,8 @@ skills:
   tagline_zh: 从课程和活动视频挑选真实瞬间，完成色彩还原与统一提亮，交付可回溯的照片组。
   depends_on:
   - branding-consistency
+  related:
+  - event-photo
   pricing:
     model: free_entry
     visibility: public
@@ -8888,6 +8891,8 @@ skills:
   tagline_zh: 为现有PNG、JPEG或WebP增加底部caption与右下品牌Logo，并按艺术图片或软件截图选择带框、无框版式
   depends_on:
   - branding-consistency
+  related:
+  - event-photo
   pricing:
     model: free_entry
     visibility: public
@@ -10706,3 +10711,43 @@ skills:
     card_path: pricing-cards/gmail-cowork.md
   depends_on:
   - branding-consistency
+- name: event-photo
+  runtime_name: lov-event-photo
+  display_name: Event Photo Retoucher
+  name_zh: 活动修图师
+  repo: lovstudio/event-photo-skill
+  paid: false
+  category: Design
+  version: 0.1.0
+  updated_at: 2026-12-07 13:03:39+00:00
+  description: "Batch-retouch event photos: natural skin cleanup that keeps people looking like themselves, one logo rule for the whole set, originals untouched, results measured from pixels."
+  tagline_en: "Retouch a whole folder of event photos naturally and put your logo in the same place on every one, all on your own computer."
+  tagline_zh: 活动照片批量修图：自然美颜还是本人，Logo 全组位置大小一致，照片不出本机。
+  related:
+  - professional-portrait
+  - video-moments
+  - image-decorator
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits:
+    - 0
+    - 0
+    delivery_unit_zh: 当前版本 Skill：看图、小样、批处理、验收四步脚本，随包的人脸检测模型，14 项离线测试与两组真实测试记录
+    delivery_unit_en: "Current Skill with scan, sample, batch and verify commands, a bundled face-detection model, 14 offline tests and records of two real test sets"
+    value_zh: 一个照片文件夹加一个 Logo，换回一套能直接发的成片：人看着精神、仍然是本人，Logo 每张都在同一个位置、一样大，原图不动。
+    value_en: "Turn a photo folder and a logo into a share-ready set: people look fresh and still themselves, the logo sits in the same place at the same size on every photo, and the originals stay untouched."
+    anchor_zh: 一场 32 张照片的课程，批处理约 40 秒，Logo 实测最大偏差为图宽的 0.047%；看图与确认小样的时间另算，尚无人工修图的耗时对照。
+    anchor_en: "On a 32-photo course the batch ran in about 40 seconds with a measured logo deviation of at most 0.047% of image width; review time is extra, and no manual-retouching baseline has been measured."
+    basis_zh: 六维加权 2.9/5：跨 6 场活动测试通过，但真实交付只有一次，相邻的照片类 Skill 都是免费入口，公开副本也易复制，先免费积累证据。
+    basis_en: "Six-dimension score 2.9/5: tested across six events but delivered only once, sibling photo Skills are free entries, and the public mirror is easy to copy, so it starts free to collect evidence."
+    boundary_zh: 在本机运行，自备照片与 Logo；不含 Logo 设计、去水印、瘦脸换脸与 AI 重绘、RAW 解码、人工精修、云相册和发布。
+    boundary_en: "Runs locally on your own photos and logo; excludes logo design, watermark removal, face reshaping or AI redraw, RAW decoding, manual retouching, cloud albums and publishing."
+    maintenance_zh: 随 OpenCV 与 Pillow 的变化、更多灯光场地和人群的真实反馈复评，无托管服务或更新时限承诺。
+    maintenance_en: "Review as OpenCV and Pillow change and as feedback arrives from more venues and people; no hosted service or update SLA is included."
+    confidence: case-backed
+    review_trigger_zh: 累计 10 场不同活动的真实交付，或加入托管处理、人工精修时复评。
+    review_trigger_en: "Review after real deliveries for ten different events, or when hosted processing or manual retouching is added."
+    card_path: pricing-cards/event-photo.md

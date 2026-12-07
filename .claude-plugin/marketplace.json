@@ -11,7 +11,7 @@
     {
       "name": "design",
       "source": "./",
-      "description": "Design — 15 free skills bundled together.",
+      "description": "Design — 16 free skills bundled together.",
       "category": "Design",
       "skills": [
         "./skills/frontend-design",
@@ -29,7 +29,8 @@
         "./skills/image-decorator",
         "./skills/spectacular-ps",
         "./skills/lookalike-meme",
-        "./skills/image-style"
+        "./skills/image-style",
+        "./skills/event-photo"
       ],
       "strict": false
     },

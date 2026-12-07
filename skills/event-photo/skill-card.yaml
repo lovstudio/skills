@@ -1,0 +1,110 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+description: 给一个活动照片文件夹和一个 Logo，批量做自然美颜，并在每张照片的同一位置加同样大小的 Logo；原图不动，从成片像素验收。
+owner:
+  team: lovstudio
+  contact: local-skill-source
+license:
+  name: MIT
+  terms: 允许使用、修改与分发，保留来源与许可证。随包的 YuNet 模型同为 MIT。照片和 Logo 的权利归各自所有者，本许可不涉及。
+  url: LICENSE
+use_case:
+  audience: 办活动、上课、做社群的主办方和运营，拿到一批现场照片要对外发
+  scenario: 照片横竖混排、灯光不一，想让人看着精神，并统一加上自己的 Logo
+  tasks:
+    - 看完全部照片，找出已有水印、投屏人像和已经调过色的
+    - 出三张小样给用户确认
+    - 批量美颜并统一加 Logo
+    - 从成片像素上验收
+deployment:
+  geography: global
+  environments:
+    - macOS（已实测）
+    - Linux、Windows（脚本可移植，未实测）
+requirements:
+  credentials: none
+  dependencies:
+    - Python 3.9+
+    - opencv-python 4.8+
+    - Pillow 10.1+
+    - NumPy
+  runtime:
+    - 宿主能看图
+    - SVG Logo 需要 rsvg-convert
+risks:
+  - risk: 修得不像本人，或者把肤色深的人修白。
+    mitigation: 只处理皮肤的斑块、色差和油光，不动脸型五官；提亮和校色按整张照片来；verify 检查人与人的深浅顺序。
+  - risk: 把屏幕或海报里的人也修了，或者把真人漏掉。
+    mitigation: 默认全部修，由 Agent 看人脸编号图排除，不靠颜色猜；检测不到的背影和遮挡如实告诉用户。
+  - risk: Logo 压到人脸或合作方的 Logo。
+    mitigation: 压到人脸的逐张列出；其余由 Agent 看总览图发现，交给用户决定全组换角还是接受。
+  - risk: 真人照片外泄。
+    mitigation: 全程本机处理，脚本不联网；成片去掉 GPS、机身序列号和机主名；Skill 包里没有任何真人照片。
+  - risk: 覆盖或损坏原图。
+    mitigation: 原图只读；输出目录必须是新的，且不能放在照片文件夹里；verify 核对原图校验和。
+references:
+  - title: Primary Skill instructions
+    path: SKILL.md
+  - title: Skill group composition
+    path: references/skill-composition.md
+  - title: YuNet notice
+    path: assets/yunet/NOTICE.md
+output:
+  types:
+    - 成片目录
+    - 处理清单
+    - 小样、总览图与前后对比图
+  formats:
+    - JPEG
+    - CSV
+  parameters:
+    - 照片文件夹
+    - Logo 文件、角落、宽度与边距
+    - 美颜强度、调色、提亮
+    - 按编号排除的人脸或照片
+  validation:
+    - 成片实测 Logo 位置和宽度的偏差不超过图宽的 0.1%
+    - 尺寸与原图一致，不带 GPS
+    - 原图校验和不变
+    - 同一张照片里肤色深浅顺序不反
+    - 坏图写进清单，其余照常出片
+  description: 一个新的版本目录，里面是与原图同尺寸的成片和一份处理清单。
+ethical_considerations: 照片里是真人，全程本机处理，不上传；不改长相、不美白；不去别人的水印；人脸检测只找位置，不识别身份；对外发布前由主办方确认肖像授权。
+dimensions:
+  - id: consistency
+    label: 全组一致
+    description: Logo 在每张照片上的位置和大小都一样。
+    evidence: 两组真实照片共 55 张成片，像素实测最大偏差为图宽的 0.047%；自动测试覆盖四个角和五种尺寸，并确认挪动、改大小、漏加都会被验出来。
+    score: null
+  - id: naturalness
+    label: 还是本人
+    description: 修完不变形、不美白。
+    evidence: 合影里 242 个人次的深浅排序相关系数最低 0.9；自动测试用三种深浅肤色和三种灯光检查差距不缩小、没有人被压暗。
+    score: null
+  - id: robustness
+    label: 换场地也能用
+    description: 灯光、尺寸、格式变了还能用，坏图不拖垮整批。
+    evidence: 6 场活动 26 个文件混合测试，23 张出片、3 个坏文件写进清单。
+    score: null
+  - id: privacy
+    label: 照片不外流
+    description: 真人照片只在本机，原图不动。
+    evidence: 脚本没有任何联网代码；自动测试确认 GPS、序列号、机主名被去掉，原图校验和不变。
+    score: null
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: 只有一次真实交付，先积累更多活动和更多人群的结果。
+  boundary: 交付源码、处理脚本、人脸检测模型与文档；不含 Logo 设计、去水印、AI 重绘、人工精修和发布。
+  review_trigger: 累计 10 场不同活动的真实交付，或加入托管处理、人工精修时复评。
+  confidence: low
+distribution:
+  paid: []
+  free:
+    - channel: github
+      status: pending
+      note: 2026-12-07 私有源码仓库；公开副本在 lovstudio/skills，合并前未验证。
+    - channel: lovstudio
+      status: pending
+      note: 2026-12-07 待目录合并后回读详情页与安装结果。
