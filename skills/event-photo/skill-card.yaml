@@ -103,8 +103,8 @@ distribution:
   paid: []
   free:
     - channel: github
-      status: pending
-      note: 2026-12-07 私有源码仓库；公开副本在 lovstudio/skills，合并前未验证。
+      status: live
+      note: 2026-12-07 公开副本已随 https://github.com/lovstudio/skills/pull/152 合并；源码仓库为私有。
     - channel: lovstudio
-      status: pending
-      note: 2026-12-07 待目录合并后回读详情页与安装结果。
+      status: live
+      note: 2026-12-07 https://lovstudio.ai/skills/event-photo 返回 200 并显示 0.1.0；隔离目录安装成功，自带 14 项测试通过。

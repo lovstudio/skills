@@ -77,4 +77,4 @@ MIT。随包的 YuNet 人脸检测模型同为 MIT。照片和 Logo 的权利归
 
 ### Distribution
 
-付费渠道：无。免费渠道 `github`、`lovstudio`：2026-12-07 待上架验证。
+付费渠道：无。免费渠道 `github`、`lovstudio`：2026-12-07 已上线，详情页与隔离安装均已验证。
