@@ -73,6 +73,6 @@ MIT。对方公司的名字、标识、照片和录音归对方或拍摄者，�
 
 ## Distribution
 
-- GitHub：公开副本待合并；源码仓库为私有（2026-12-07）。
-- Lovstudio.AI 官网：待上架，页面和安装还没核对（2026-12-07）。
+- GitHub：2026-12-07 公开副本已随 https://github.com/lovstudio/skills/pull/155 合并；源码仓库为私有。
+- Lovstudio.AI 官网：2026-12-07 https://lovstudio.ai/skills/visit-media-creator 返回 200 并显示 0.2.0；没有登录，在隔离目录安装成功，自带 39 项测试通过。
 - WorkBuddy、SkillPay：未发布。
