@@ -3390,6 +3390,7 @@ skills:
   - wdb-networkx-analysis
   - wdb-cowork
   - wdb-export
+  - wdb-avatar-history
   distribution:
     workbuddy: review
     skillpay: review
@@ -9961,6 +9962,7 @@ skills:
   tagline_zh: 把微信好友和群聊看成一张网：枢纽、桥、核心圈与单线关系，一份本地报告讲清楚。
   related:
   - wdb-cli
+  - wdb-avatar-history
   pricing:
     model: vip_membership
     visibility: public
@@ -10066,6 +10068,7 @@ skills:
   related:
   - wdb-cli
   - wdb-cowork
+  - wdb-avatar-history
   pricing:
     model: vip_membership
     visibility: public
@@ -10845,3 +10848,41 @@ skills:
     review_trigger_zh: 累计 10 场不同活动的真实交付，或加入托管处理、人工精修时复评。
     review_trigger_en: "Review after real deliveries for ten different events, or when hosted processing or manual retouching is added."
     card_path: pricing-cards/event-photo.md
+- name: wdb-avatar-history
+  runtime_name: lov-wdb-avatar-history
+  updated_at: 2026-12-07 14:42:23+00:00
+  display_name: WeChat Avatar Time Machine
+  repo: lovstudio/wdb-avatar-history-skill
+  name_zh: 微信头像时光机
+  paid: true
+  category: General
+  skill_path: ''
+  version: 0.1.0
+  description: "Recover your own past WeChat avatars from group icons via lov-wdb-cli: crop, deduplicate, check and date them, then lay them out by year on one image and save each as a file."
+  tagline_en: "Find the avatars you used to have on WeChat and see them year by year on one image. Only your own, and no chats are read."
+  tagline_zh: 找回你微信用过的旧头像，按年份排成一张图，每张单独存好；只找自己的，不读聊天。
+  related:
+  - wdb-cli
+  - wdb-export
+  - wdb-networkx-analysis
+  pricing:
+    model: vip_membership
+    visibility: public
+    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：找回、去重、核对、定日期、出图和找清晰版的脚本，22 项自测
+    delivery_unit_en: "Included in the full Lovstudio.AI VIP Membership, with scripts that recover, deduplicate, check and date your avatars, lay them out and look for sharper originals, and 22 self-tests"
+    value_zh: 微信只能看到上一张头像。这个 Skill 把更早的也找回来，按年份排成一张图，每张另存一个文件。
+    value_en: "WeChat only shows your previous avatar. This finds the earlier ones too, lays them out by year on one image and saves each as a file."
+    anchor_zh: 靠自己翻，要一个群一个群点开群头像截图、裁切、去重，几百个群估计要一两天，还分不清先后；尚无用户统计。
+    anchor_en: "By hand this means opening group icons one by one to screenshot, crop and compare them: an estimated day or two for a few hundred groups, with no way to tell the order. User measurements are not yet available."
+    basis_zh: 会员专享，不单独定价、不兑换 Credits。在一个有 3,000 多个群的真实账号上验证：不到 2 分钟找回 72 张，与手工还原的结果一一对应。会员价格以当前会员方案为准。
+    basis_en: "Members only; not sold separately or redeemable with Credits. Verified on one real account with over 3,000 groups: 72 avatars in under two minutes, matching a hand-made reconstruction one to one. Membership pricing follows the current plan."
+    boundary_zh: 需 macOS、微信 4.x、已准备好密钥的万能微信秘钥、Python 3.9+、Pillow 和 NumPy；只找本人的头像；群越多、越老，找回的越多，没被群头像留住的找不回来；不含密钥准备、Windows 和手机。
+    boundary_en: "Requires macOS, WeChat 4.x, Universal WeChat Key with keys ready, Python 3.9+, Pillow and NumPy. Finds your own avatars only. More and older groups mean more avatars; ones no group icon kept cannot be recovered. Excludes key preparation, Windows and phones."
+    maintenance_zh: 随微信群头像的拼法、服务器返回的日期和万能微信秘钥的变化复评。
+    maintenance_en: "Review when WeChat changes how it builds or dates group icons, or when Universal WeChat Key changes."
+    confidence: medium-low
+    review_trigger_zh: 会员权益范围或商业模式调整、出现第 3 个真实案例，或微信改动群头像时复评。
+    review_trigger_en: "Review when membership scope or the business model changes, at the third real case, or when WeChat changes group icons."
+    card_path: pricing-cards/wdb-avatar-history.md
+  depends_on:
+  - branding-consistency
