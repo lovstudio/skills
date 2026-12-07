@@ -9,16 +9,6 @@ compatibility: >
   let them read when a photo or clip was taken. Cutting the film uses lov-media-creator when it is installed, or any editing tool.
 depends_on:
   - lov-branding-consistency
-dependencies:
-  - name: "lov-media-creator（可选：天才剪辑师，会员 Skill，装了就用它剪片；没装用自己的剪辑软件）"
-    check: 'test -f "${MEDIA_CREATOR_DIR:-$HOME/.agents/skills/lov-media-creator}/references/styles/footage.md"'
-    install: "npx -y lovstudio@latest skills add media-creator -y"
-  - name: "lov-wdb-cowork（可选：对方在微信里提意见时读原话；没有就请作者转述）"
-    check: 'test -f "$HOME/.agents/skills/lov-wdb-cowork/SKILL.md"'
-    install: "npx -y lovstudio@latest skills add wdb-cowork -y"
-  - name: "lov-media-publisher（可选：定稿后发布；只做片子不需要）"
-    check: 'test -f "$HOME/.agents/skills/lov-media-publisher/SKILL.md"'
-    install: "npx -y lovstudio@latest skills add media-publisher -y"
 metadata:
   author: lovstudio
   version: "0.2.0"
@@ -91,9 +81,11 @@ python3 "$SKILL_DIR/scripts/profile_store.py" record --skill-id lov-visit-media-
 
 ### Step 0: 看看用什么剪
 
+下面命令里的 `SKILL_DIR` 是本 Skill 所在的目录。
+
 - 由天才剪辑师加载进来的：它的「开工」已经做完，从 Step 1 开始。
-- 装了天才剪辑师：先完整读取 `$HOME/.agents/skills/lov-media-creator/SKILL.md`，做完「总 · 开工」，片型按实录精剪，再回到这里。
-- 没装：直接从 Step 1 开始。只有 Step 5 剪片的做法不一样，别的都一样。
+- 装了天才剪辑师（有 `$HOME/.agents/skills/lov-media-creator/SKILL.md`）：先完整读取这个文件，做完「总 · 开工」，片型按实录精剪，再回到这里。
+- 没装：直接从 Step 1 开始。转写和剪片用别的工具，做法写在 Step 2 和 Step 5；其余都一样。
 
 ### Step 1: 定主角
 
@@ -113,10 +105,12 @@ python3 "$SKILL_DIR/scripts/profile_store.py" record --skill-id lov-visit-media-
 
 - 有字的照片（门头、展板、演示屏、奖项墙、宣传册）另列一份：它们是出处，不只是画面。
 - 同一张照片有原片也有修过的，优先用修过的；门头、作品和奖项要让人信，用实拍。
+- 讲解录音先转成带时间的文字，用来找原话在哪里。没有天才剪辑师的，用 `lov-voice2srt` 或手边的转写工具。
 
 ### Step 3: 列出处
 
 ```bash
+mkdir -p work deliverables
 cp -n "$SKILL_DIR/assets/templates/visit.example.json" work/visit.json
 ```
 
@@ -205,4 +199,10 @@ python3 "$SKILL_DIR/scripts/visit_check.py" check "$SKILL_DIR/assets/templates/v
 - Python 3.9+ 标准库；`validate_skill.py` 另需 PyYAML。
 - 读拍摄时间：照片用 exiftool 或 macOS 自带的 sips，录像用 FFprobe；都没有时用出处表里手填的时间。
 - `lov-branding-consistency`：字卡、标题和封面文字交付前过一遍。
-- 可选：`lov-media-creator`（天才剪辑师，会员 Skill）剪片，`lov-wdb-cowork` 读对方在微信里的意见，`lov-media-publisher` 发布。
+
+下面几个没有也能做，作者要用时再装，命令是 `npx -y lovstudio@latest skills add NAME -y`：
+
+- `media-creator`：天才剪辑师，会员 Skill，管转写、剪辑、配乐、字幕和质检。
+- `voice2srt`：把讲解录音转成带时间的文字；Skill 免费，用云端转写要另付费，花钱前会先报价。
+- `wdb-cowork`：会员 Skill，读对方在微信里提的意见；没有就请作者转述。
+- `media-publisher`：免费，定稿后发布。

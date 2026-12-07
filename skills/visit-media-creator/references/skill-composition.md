@@ -8,6 +8,7 @@
 | `lov-branding-consistency` | 观众看得到的文字过品牌和语境 | **门禁**：字卡、标题、封面文字 |
 | `lov-wdb-cowork` | 读微信会话，起草回复，从不发送 | **可选上游**：对方在群里提的意见；也能起草回复 |
 | `lov-media-publisher` | 把定稿发到视频号、B 站、小红书、抖音 | **下游**：作者同意公开之后 |
+| `lov-voice2srt` | 录音转成带时间的文字 | **可选上游**：没有天才剪辑师时，用它转写讲解录音 |
 | `lov-interview-media-creator` | 一场采访剪成竖版短片 | 不组合：主角是一个人，原话本身就是全部依据 |
 | `lov-group-interview-media-creator` | 多人饭局、沙龙剪成主片和单人片 | 不组合：按人组织，不替一家公司说话 |
 | `lov-promo-media-creator` | 用产品官网和口播稿做产品宣传片 | 不组合：没有参观和讲解，画面来自产品界面 |
