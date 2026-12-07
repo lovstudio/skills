@@ -39,17 +39,25 @@ files. The page stops only files over 20 MB, so check before uploading:
 `unzip -l` lists each file's unpacked size and the total. If files that the Skill
 needs at run time exceed a limit, report them instead of leaving them out.
 
+SkillPay also rejects a package in which one `SKILL.md` sits below another, with
+the message 能力包不允许嵌套的 SKILL.md. For a Skill Kit, rename each module's
+`SKILL.md` inside the package, for example to `GUIDE.md`, and update the links to
+it. Leave the source repository as it is.
+
 ## Submission workflow
 
 1. Open `https://skillpay.alipay.com/creator/products` in the configured merchant
    browser session and look for an existing product of this Skill. Editing a
    product that is on sale is a version change: it requires a 版本修改说明 of at
-   most 200 characters, and the files on sale change only after approval.
+   most 200 characters, and the files on sale change only after approval. People
+   who bought it outright keep the version they bought.
 2. For a new product, open `https://skillpay.alipay.com/creator/product-new` and
    select the Skill ZIP through the page's file chooser.
-3. Wait until the page explicitly reports that Skill parsing has completed.
-4. The page fills the title and description from `SKILL.md`. Replace them with
-   the public title and description.
+3. Wait until the page explicitly reports that Skill parsing has completed. To
+   upload a corrected ZIP under the same name, reload the page first; otherwise
+   the page does not parse it again.
+4. Fill the public title and description after the last upload, because each
+   upload overwrites both fields with the values from `SKILL.md`.
 5. Choose the selling mode. The form starts on 订阅制, so select 买断制 by hand.
    It cannot be changed afterwards.
 6. Fill the exact CNY price from the release manifest generated from the current
@@ -63,8 +71,8 @@ needs at run time exceed a limit, report them instead of leaving them out.
 10. Once the product is on sale, add it to the public shelf, which shows only the
     products selected for it. Open `https://skillpay.alipay.com/creator/shelf`,
     choose 编辑货架 and then 从在售 Skill 中选择, select the product while keeping
-    the current ones, and choose 确认展示 and 发布更新. The update may be reviewed
-    before it takes effect.
+    the current ones, and choose 确认展示 and 发布更新. The update takes effect
+    after its own review, which takes about 2 minutes.
 
 Do not expose browser credentials, session data, or merchant identifiers in
 logs; only the merchant code in public shelf links is public. Do not report
@@ -86,7 +94,8 @@ purchase command to check a listing.
     加载更多商品 has loaded every product;
   - the product page,
     `https://skillpay.alipay.com/shelf/product?productId=PRODUCT_ID&merchantCode=MERCHANT_CODE`.
-    A product that is not on sale shows 商品信息加载失败 there.
+    Until the product is on the shelf, this page shows 商品信息加载失败, even
+    when the product is already on sale.
 
 ## Catalog record
 
@@ -106,3 +115,5 @@ distribution:
 - Leave out `skillpay_purchase_url`. These links name a SKU, and on 2026-12-07
   every link recorded for a product on sale named a SKU that was no longer that
   product's. The website builds the product link from the product ID.
+- Leave out the QR code from 分享商品 as well: its `alipays://` link contains the
+  merchant's account number.

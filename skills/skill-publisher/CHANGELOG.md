@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.9.4] - 2026-12-07
+
+### Added
+
+- skillpay.md: rules found while listing a product on 2026-12-07. A package must not contain one `SKILL.md` below another; a corrected ZIP of the same name is parsed only after the page is reloaded; each upload overwrites the title and description; people who bought a product outright keep the version they bought; and the 分享商品 QR code stays out of the catalog because it contains the merchant's account number.
+
+### Fixed
+
+- skillpay.md: a product page fails to load until the product is on the public shelf, even when the product is already on sale. 0.9.3 said that only products not on sale fail.
+
 ## [0.9.3] - 2026-12-07
 
 ### Fixed

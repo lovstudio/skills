@@ -4395,7 +4395,7 @@ skills:
 - name: skill-publisher
   runtime_name: lov-skill-publisher
   display_name: Skill Publisher
-  updated_at: 2026-12-07 15:51:35+00:00
+  updated_at: 2026-12-07 15:55:31+00:00
   skillpay_product_id: P0806000200863857
   distribution:
     skillpay: planned
@@ -4403,7 +4403,7 @@ skills:
   name_zh: Skill 发布助手
   paid: false
   category: Dev Tools
-  version: 0.9.3
+  version: 0.9.4
   description: Publish or submit a validated Skill, defaulting to the LovStudio official
     website with automatic pricing and using other channels only when explicitly requested.
   tagline_en: Auto-price every release, publish to the LovStudio website by default,
