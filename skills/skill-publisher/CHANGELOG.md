@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.2] - 2026-12-07
+
+### Changed
+
+- skillpay.md: the SkillPay merchant pages moved to `https://skillpay.alipay.com/creator/products` and, for a new product, `/creator/product-new`; the previous `/ais/products` address returns 404. The guide now covers the new form: the file size limits, the 500-character description, choosing one-time purchase instead of the preselected subscription, the 0.01–50 CNY price range, clearing the preselected contest entry, and the two agreements that only the merchant can sign.
+- skillpay.md: check `live` on the public shelf and product page, and record the product in the catalog with an explicit `distribution.skillpay` and without `skillpay_purchase_url`.
+- Cause: on 2026-12-07 the LovStudio catalog marked 58 Skills as published on SkillPay while 11 were on sale, and every product link on the website returned 404.
+
 ## [0.9.1] - 2026-11-20
 
 ### Fixed
