@@ -10914,6 +10914,9 @@ skills:
   description: "Recover your own past WeChat avatars from group icons via lov-wdb-cli: crop, deduplicate, check and date them, then lay them out by year on one image and save each as a file."
   tagline_en: "Find the avatars you used to have on WeChat and see them year by year on one image. Only your own, and no chats are read."
   tagline_zh: 找回你微信用过的旧头像，按年份排成一张图，每张单独存好；只找自己的，不读聊天。
+  skillpay_product_id: P0806000216862310
+  distribution:
+    skillpay: live
   related:
   - wdb-cli
   - wdb-export
