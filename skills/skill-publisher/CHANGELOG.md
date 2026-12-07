@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.9.3] - 2026-12-07
+
+### Fixed
+
+- skillpay.md: the public shelf shows a product only after it is selected at `https://skillpay.alipay.com/creator/shelf` and the shelf update is published. 0.9.2 left this step out, so an approved product could stay off the shelf.
+
 ## [0.9.2] - 2026-12-07
 
 ### Changed

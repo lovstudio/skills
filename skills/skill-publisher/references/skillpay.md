@@ -59,7 +59,12 @@ needs at run time exceed a limit, report them instead of leaving them out.
    default and enters the product once it is approved.
 8. Submit the form and wait for the product-success notice.
 9. Re-open the product list and record whether the product is reviewing, rejected,
-   or live. Review usually takes 1–3 minutes.
+   or on sale. Review usually takes 1–3 minutes.
+10. Once the product is on sale, add it to the public shelf, which shows only the
+    products selected for it. Open `https://skillpay.alipay.com/creator/shelf`,
+    choose 编辑货架 and then 从在售 Skill 中选择, select the product while keeping
+    the current ones, and choose 确认展示 and 发布更新. The update may be reviewed
+    before it takes effect.
 
 Do not expose browser credentials, session data, or merchant identifiers in
 logs; only the merchant code in public shelf links is public. Do not report
@@ -81,7 +86,7 @@ purchase command to check a listing.
     加载更多商品 has loaded every product;
   - the product page,
     `https://skillpay.alipay.com/shelf/product?productId=PRODUCT_ID&merchantCode=MERCHANT_CODE`.
-    A product that is off the shelf shows 商品信息加载失败 there.
+    A product that is not on sale shows 商品信息加载失败 there.
 
 ## Catalog record
 
