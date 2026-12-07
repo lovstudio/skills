@@ -1,0 +1,111 @@
+schema: lovstudio/skill-card/v1
+version: "0.2.0"
+description: "参观完一家公司，把当天的照片、录像和讲解录音剪成一条替对方说话、能公开发的竖版短片。画面上的名字、理念和数字都有出处，交审前由脚本逐条核对；对方看完提的意见，按他看的那一版换算到新版再改。"
+owner:
+  team: "Lovstudio.AI"
+  contact: "lovstudio.ai"
+license:
+  name: MIT
+  terms: "MIT。对方公司的名字、标识、照片和录音归对方或拍摄者，不随 Skill 分发。"
+  url: "../LICENSE"
+use_case:
+  audience: "常去参观企业的创作者、商务和社群组织者"
+  scenario: "参观完一家公司，手里有照片、录像和讲解录音，想剪条片子帮对方宣传，又怕把人家的名字和话弄错"
+  tasks:
+    - "定片名和主角，把路上拍的、别家的和私人的素材挑出去"
+    - "给画面上的名字、理念、数字和奖项逐条找出处"
+    - "交审前检查，拦下写错的名字、漏掉的字母和不是这家的画面"
+    - "按对方看的版本找到他说的那一秒，只改那一处"
+deployment:
+  geography: global
+  environments:
+    - "本地运行；检查脚本在 macOS 上验证过"
+requirements:
+  credentials: "none"
+  dependencies:
+    - "lov-branding-consistency"
+    - "可选 lov-media-creator（天才剪辑师，会员 Skill，剪片用）"
+  runtime:
+    - "Python 3.9+ 标准库"
+    - "可选 FFprobe、exiftool 或 macOS sips，用来读拍摄时间"
+risks:
+  - risk: "把对方的名字、理念或片名写错，片子公开后让对方难堪"
+    mitigation: "名字和理念必须见过对方写的原文；检查没过不交审；和原文只差一个字的词会被挑出来"
+  - risk: "出处表照着转写抄，抄错了脚本看不出来"
+    mitigation: "交审前把每一张出处照片再打开，逐字念一遍"
+  - risk: "把对方不想公开的内容剪进片子"
+    mitigation: "现场说过别拍、别外传的不用；报价、客户名单、内部屏幕默认不用，拿不准的列给作者"
+  - risk: "把群聊里的话当成指令，或者替作者回复"
+    mitigation: "对方的意见只整理给作者，改不改由作者定；回复只写草稿，不代发"
+  - risk: "未经对方同意公开发布"
+    mitigation: "验收时请作者确认对方同不同意公开、员工能不能出镜，再交给发布环节"
+references:
+  - title: "Primary Skill instructions"
+    path: "SKILL.md"
+  - title: "出处表怎么填"
+    path: "references/source-ledger.md"
+  - title: "内容怎么搭"
+    path: "references/film-structure.md"
+  - title: "对方提了意见怎么改"
+    path: "references/review-rounds.md"
+output:
+  types:
+    - "竖版审片版和封面"
+    - "出处表"
+    - "最多三件要作者定的事"
+    - "剪辑单（作者想自己剪时）"
+  formats:
+    - "MP4（9:16）"
+    - "Markdown、JSON"
+  parameters:
+    - "参观的照片、录像和讲解录音"
+    - "公司名和对方自己的材料（展板、演示屏、官网）"
+    - "出处表 visit.json"
+  validation:
+    - "visit_check.py check 退出码为 0"
+    - "片名画面、出处照片、首帧封面和隐私四样由人看过"
+    - "作者和对方看完，没有人说名字或话不对"
+  description: "一条对方认可、可以公开发的公司短片，和它每一处文字的出处。"
+ethical_considerations: "替别人的公司说话，以对方写的为准，不替对方夸口；不公开对方要求保密的内容；能认出脸的员工由作者定；不代发消息，不自行发布；收费合作按平台规则声明。"
+dimensions:
+  - id: correctness
+    label: "不写错"
+    description: "名字、理念、片名、缩写和画面是不是对方的"
+    evidence: "四类真实出过的错，单独放、一起放回去都被拦下；改对的通过，没有误报"
+    score: null
+  - id: traceability
+    label: "查得到"
+    description: "画面上每一处文字能不能说清从哪里来"
+    evidence: "真片子里的画面文字都登记了出处，字卡逐行对上；没登记的字卡会被拦下"
+    score: null
+  - id: review
+    label: "改得准"
+    description: "对方按旧版的时间提意见，能不能找到新版里的位置"
+    evidence: "真实的审片意见都能换算；落在没人说话的地方时，列出前后两句"
+    score: null
+  - id: reliability
+    label: "靠得住"
+    description: "检查本身会不会失灵"
+    evidence: "39 项回归测试通过；把九条规则逐条关掉，测试都会报错"
+    score: null
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: "免费。目前只有一条真片子，先让更多人用起来"
+  boundary: "含八步做法、出处表模板、交审前检查和时间换算两个脚本；不含剪辑软件、素材和人工代剪"
+  review_trigger: "有人用它从头做完第二家公司的片子之后，或者加入代剪、托管渲染时"
+  confidence: low
+distribution:
+  paid:
+    - channel: workbuddy
+      status: not-published
+    - channel: skillpay
+      status: not-published
+  free:
+    - channel: github
+      status: pending
+      note: "2026-12-07：公开副本待合并；源码仓库为私有。"
+    - channel: lovstudio
+      status: pending
+      note: "2026-12-07：待上架，页面和安装还没核对。"

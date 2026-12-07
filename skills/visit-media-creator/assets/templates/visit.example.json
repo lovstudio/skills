@@ -1,0 +1,85 @@
+{
+  "schema": "visit-ledger/v1",
+  "_note": "示例：南坡蜂场是虚构的公司。复制一份到项目里，改成真实内容。",
+  "host": {
+    "name": "南坡蜂场",
+    "aliases": ["SLOW"],
+    "visit": { "from": "2026-03-14 10:00", "to": "2026-03-14 16:30" }
+  },
+  "title": {
+    "text": "花开便启程",
+    "source": "sign",
+    "at": "0:09",
+    "appears": {
+      "首帧": "花开便启程",
+      "片名卡": "花开便启程",
+      "封面": "花开便启程",
+      "文件名": "花开便启程-竖版-v0.1.mp4"
+    }
+  },
+  "sources": [
+    {
+      "id": "sign",
+      "kind": "written",
+      "where": "蜂场门口的木牌（官网上的照片）",
+      "url": "https://example.com/nanpo/sign.jpg",
+      "text": "南坡蜂场 SLOW 花开便启程"
+    },
+    {
+      "id": "site",
+      "kind": "public",
+      "where": "官网「关于我们」",
+      "url": "https://example.com/nanpo/about",
+      "text": "S 向阳 South，L 土地 Land，O 开箱 Open，W 等待 Wait。2025 年获山货节银奖。"
+    },
+    {
+      "id": "guide-steps",
+      "kind": "spoken",
+      "where": "讲解录音 00:12:31",
+      "text": "一瓶蜜要走 32 个山头，少一个都不装瓶"
+    },
+    {
+      "id": "review-1",
+      "kind": "reviewer",
+      "where": "对方审片时给的原句，2026-03-16",
+      "text": "每一箱蜂都记得路，也都等得起花"
+    }
+  ],
+  "claims": [
+    { "text": "南坡蜂场", "role": "name", "source": "sign", "at": "0:10" },
+    { "text": "花开便启程", "role": "idea", "source": "sign", "at": "1:52" },
+    { "text": "一瓶蜜，32 个山头", "role": "number", "source": "guide-steps", "at": "0:41" },
+    { "text": "2025 山货节 · 银奖", "role": "award", "source": "site", "at": "1:05" },
+    { "text": "每一箱蜂都记得路，也都等得起花", "role": "quote", "source": "review-1", "at": "1:31" },
+    { "text": "谢谢你看到这里", "role": "plain" }
+  ],
+  "acronyms": [
+    {
+      "letters": "SLOW",
+      "at": "0:18",
+      "parts": [
+        { "letter": "S", "text": "向阳", "source": "site" },
+        { "letter": "L", "text": "土地", "source": "site" },
+        { "letter": "O", "text": "开箱", "source": "site" },
+        { "letter": "W", "text": "等待", "source": "site" }
+      ]
+    }
+  ],
+  "subject_shots": [
+    {
+      "for": "片名",
+      "taken": "2026-03-14 10:06",
+      "mark": "木牌上的「南坡蜂场」"
+    }
+  ],
+  "similar_ok": [],
+  "privacy": {
+    "qr": "全片没有",
+    "contact": "全片没有",
+    "screen": "0:33 的转场日程表已打码",
+    "faces": "0:27 场主、1:10 两位养蜂人，列给作者定"
+  },
+  "ask_author": [
+    "1:10 两位养蜂人能认出脸，要不要留？"
+  ]
+}

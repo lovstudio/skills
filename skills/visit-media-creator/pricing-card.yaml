@@ -1,0 +1,14 @@
+schema: lovstudio/pricing-card/v1
+version: "0.2.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: "替一家公司说话的片子，最怕把人家的名字和话弄错。自己做要一版一版靠人挑错，这里交审前一次查完，还带上怎么搭内容、怎么按对方的意见改"
+basis: "免费。六维加权 3.1/5；目前只有一条真片子，先让更多人用起来"
+boundary: "含八步做法、出处表模板、交审前检查和时间换算两个脚本；不含剪辑软件、素材和人工代剪"
+review_trigger: "有人用它从头做完第二家公司的片子之后，或者加入代剪、托管渲染时"
+confidence: low
+evidence_gaps:
+  - "只有一条真片子，而且本 Skill 是片子做完之后整理的，还没有从头用它做过一条"
+  - "没装天才剪辑师时怎么剪，还没有完整走过一遍"
+  - "没有其他用户的案例和使用量"
