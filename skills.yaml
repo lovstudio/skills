@@ -2852,6 +2852,7 @@ skills:
   - logo-sting
   - promo-media-creator
   - media-creator
+  - review-media-creator
   display_name: Talking-head Short
   repo: lovstudio/koubo-media-creator-skill
   name_zh: 口播短片
@@ -2980,6 +2981,7 @@ skills:
   - media-publisher
   - media-creator
   - visit-media-creator
+  - review-media-creator
   display_name: Product Promo
   repo: lovstudio/promo-media-creator-skill
   name_zh: 产品宣传片
@@ -3019,6 +3021,7 @@ skills:
   - media-publisher
   - promo-media-creator
   - wdb-cowork
+  - review-media-creator
   display_name: Company Visit Film
   repo: lovstudio/visit-media-creator-skill
   name_zh: 企业探访片
@@ -3053,6 +3056,46 @@ skills:
     review_trigger_zh: 有人用它从头做完第二家公司的片子、10 次真实使用，或加入代剪、托管渲染时复评。
     review_trigger_en: Review once a second company's film has been made with it from scratch, after 10 real uses, or when editing or hosted rendering is added.
     card_path: pricing-cards/visit-media-creator.md
+- name: review-media-creator
+  runtime_name: lov-review-media-creator
+  depends_on:
+  - branding-consistency
+  - media-creator
+  related:
+  - koubo-media-creator
+  - media-creator
+  - media-publisher
+  - promo-media-creator
+  - visit-media-creator
+  display_name: Hands-on Review
+  repo: lovstudio/review-media-creator-skill
+  name_zh: 产品实测片
+  paid: true
+  category: Video Creation
+  version: 0.1.0
+  updated_at: 2026-12-07 13:50:04+00:00
+  description: "Hands-on Review: turn a recording of you really using a product into an honest short, good and bad. Get a one-page test sheet before you record; before review, every result, duration, cost and price in the film is checked against a ledger of where it appears in your recording. If no task was finished, the film is called a first look, not a test."
+  tagline_en: Turn a recording of you really using a product into an honest review short, with a test sheet before you record and every result, time and price checked before review.
+  tagline_zh: 把真用过一款产品的录屏剪成有好有坏的短片：录之前给你一页实测单，交审前逐句核对片里的结果、用时、花费和价格。
+  pricing:
+    model: vip_membership
+    visibility: public
+    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含七步做法、实测单、账本模板、交审前检查脚本和真实案例
+    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with a seven-step method, a test sheet, a ledger template, the pre-review check and a real case
+    value_zh: 片里每个结果、用时、花费和价格，都能在录屏里找到出处；没测过的，不说测过。
+    value_en: Every result, duration, cost and price in the film traces back to your recording, and nothing untested is called tested.
+    anchor_zh: 做测评最怕话说错：型号、价格、用时差一个数，观众就不信了。自己核对要一句一句回看录屏，这里交审前一次查完，还会在录之前告诉你该录什么。
+    anchor_en: "In a review, one wrong model, price or duration costs the viewer's trust. Checking by hand means rewatching the recording line by line; here one check runs before review, and you know what to record beforehand."
+    basis_zh: 会员专享，不单独定价、不兑换 Credits；剪片要用的天才剪辑师也在会员内。会员价格以当前会员方案为准。
+    basis_en: Members only; not sold separately or redeemable with Credits. Video Studio, which does the editing, is included in the same membership. Membership pricing follows the current plan.
+    boundary_zh: 覆盖定立场、实测单、结论与数字登记、录屏脱敏、交审前检查和发布当天复查；剪辑渲染由天才剪辑师完成。被测产品的费用、录制、人工代剪和代发布不在内。
+    boundary_en: Covers your stance, the test sheet, the claims ledger, hiding private details, the pre-review check and a recheck on publishing day. Video Studio does the editing and rendering; the product's own cost, recording, manual editing and publishing are not included.
+    maintenance_zh: 真实使用中发现新的错就补成规则，并随天才剪辑师的版本适配。
+    maintenance_en: New rules are added as real use turns up new mistakes, and it is kept in step with Video Studio releases.
+    confidence: low
+    review_trigger_zh: 会员权益范围调整、用它从头做完第一条跑完任务的实测片、10 次真实使用或版本大改时复评。
+    review_trigger_en: Review when membership scope changes, once the first completed-task review has been made with it from scratch, after 10 real uses, or on a major version change.
+    card_path: pricing-cards/review-media-creator.md
 - name: media-creator
   runtime_name: lov-media-creator
   depends_on:
@@ -3071,13 +3114,14 @@ skills:
   - 3d-motion-media-creator
   - motivational-media-creator-claude-version
   - visit-media-creator
-  updated_at: 2026-12-07 13:18:53+00:00
+  - review-media-creator
+  updated_at: 2026-12-07 13:54:04+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
   name_zh: 天才剪辑师
   paid: true
   category: Video Creation
-  version: 0.42.0
+  version: 0.43.0
   description: 'One entry for seven kinds of video: talking-head shorts, interviews,
     footage edits, motion design, motivational films, product promos and style clones.
     Setup and delivery are shared, each style loads on demand pinned by version and
@@ -3134,6 +3178,7 @@ skills:
   - motivational-media-creator
   - promo-media-creator
   - visit-media-creator
+  - review-media-creator
   version: 0.24.1
   description: Publish videos to WeChat Channels, Bilibili, Xiaohongshu, or Douyin
     with preflight, frozen user-edited copy, cover gates, final confirmation, and
