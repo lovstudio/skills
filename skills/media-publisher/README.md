@@ -2,7 +2,7 @@
 
 微信视频号 / Bilibili / 小红书 / 抖音
 
-![Version](https://img.shields.io/badge/version-0.24.0-CC785C)
+![Version](https://img.shields.io/badge/version-0.24.1-CC785C)
 
 通过已登录的创作者后台网页预检、上传并发布本地视频，支持离线文案预检、上传与表单并行、完整元数据门禁、
 封面安全区验收、**提交前由用户确认终稿**（可按平台在 Profile 设为自动）、保存草稿、定时发布和发布状态回读。
@@ -111,7 +111,7 @@ B 站「创作声明」、小红书「内容类型声明」、抖音「自主声
 
 提交后重新加载内容列表；显示「审核中」「转码中」等处理中状态时保留平台原文并报告
 `platform_pending`，只有列表明确显示已发布才报告 `published`。B 站还要从公开 `view` 接口逐字
-回读 `title / desc`、目视核对 `pic`，tags 另查 `/x/tag/archive/tags` 并按名称集合验收。抖音的列表卡片
+回读 `title / desc`、目视核对 `pic`，tags 另查 `/x/tag/archive/tags` 并按名称集合验收。抖音已发布的卡片
 不带状态字（2026-12-02），状态按「审核状态」筛选读。
 
 ## 许可证

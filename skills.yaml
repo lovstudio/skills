@@ -3024,13 +3024,13 @@ skills:
   - media-cloner
   - 3d-motion-media-creator
   - motivational-media-creator-claude-version
-  updated_at: 2026-11-16 15:55:49+00:00
+  updated_at: 2026-12-07 13:18:53+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
   name_zh: 天才剪辑师
   paid: true
   category: Video Creation
-  version: 0.41.1
+  version: 0.42.0
   description: 'One entry for seven kinds of video: talking-head shorts, interviews,
     footage edits, motion design, motivational films, product promos and style clones.
     Setup and delivery are shared, each style loads on demand pinned by version and
@@ -3070,7 +3070,7 @@ skills:
     card_path: pricing-cards/media-creator.md
 - name: media-publisher
   runtime_name: lov-media-publisher
-  updated_at: 2026-12-04 00:20:09+00:00
+  updated_at: 2026-12-07 13:18:27+00:00
   display_name: Video Publisher
   repo: lovstudio/media-publisher-skill
   name_zh: 视频分发助手
@@ -3086,7 +3086,7 @@ skills:
   - motion-media-creator
   - motivational-media-creator
   - promo-media-creator
-  version: 0.24.0
+  version: 0.24.1
   description: Publish videos to WeChat Channels, Bilibili, Xiaohongshu, or Douyin
     with preflight, frozen user-edited copy, cover gates, final confirmation, and
     status readback.

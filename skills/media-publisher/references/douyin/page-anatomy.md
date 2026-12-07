@@ -1,6 +1,6 @@
 « 2026-11-21 一次真实视频发布的记录（个人创作者账号，ego-browser 2.2.1 的 Page API，视口 1500×741、DPR 2）。
 平台前端会改版，这里的每条都要能被当场的快照推翻——以页面为准，本文只用来省掉从零摸索的那几轮。
-写明「本次读到 / 本次点过」的指 2026-11-21 这次运行；2026-12-02 第二次发布（一条横版成片）补读的项单独标日期；
+写明「本次读到 / 本次点过」的指 2026-11-21 这次运行；2026-12-02（一条横版成片）和 2026-12-07（一条竖版成片）补读的项单独标日期；
 标 **未实测** 的没有走通或没有走到。
 class 名带构建哈希后缀（如 `container-sGoJ9f`），下一次构建就会变，片段里一律按前缀 `[class*=...]` 或可见文字定位。 »
 
@@ -112,7 +112,8 @@ input.semi-input[placeholder="填写作品标题，为作品获得更多流量"]
 
 ## 话题：「#添加话题」+ 联想项**按名称全等**点选，最多 5 个
 
-1. 光标放到简介末尾：点编辑区 → `keyboard.press('ControlOrMeta+End')`；需要另起一行就再按一次 `Enter`。
+1. 光标要在简介末尾。写完简介接着加话题，**中间不要再点编辑区**：`insertText` 写完光标就在末尾，要另起一行按一次 `Enter`；
+   点选联想之后光标也还在末尾，5 个话题可以连着加（2026-12-07 走通）。每加一个之前先跑下面的光标检查，不在末尾就不加。
 2. 点工具栏 `[class*=toolbar-button]` 里文字为「#添加话题」的按钮：在光标处插入一个 `#`，焦点留在编辑区。
 3. `keyboard.insertText(话题名)`，联想列表挂在 `.mention-suggest-mount-dom` 里。
 4. 每一项是 `div.tag-hash-*`，名称在 `span[class*=tag-hash-view-name]`，热度在 `span[class*=tag-hash-view-count]`
@@ -120,9 +121,29 @@ input.semi-input[placeholder="填写作品标题，为作品获得更多流量"]
 5. 等列表稳定：连续两次（间隔约 0.5 秒）读到的名称序列相同、且含目标名，再取 rect；断言 `elementFromPoint` 落在这一行、
    且命中处所在行的名称就是目标名，真鼠标点一次。
 6. 下一轮读 `[data-mention="#"]` 节点：新增一个、文本为 `#名称`（两侧各有一个 NBSP），节点本身 `contenteditable=false`。
+   再逐行读一遍正文：话题插错了地方时，光看节点看不出来。
 
-本次踩过的两个坑：
+```js
+// 光标检查：在最后一行，且后面没有字，才算在末尾
+const caret = await page.evaluate(() => {
+  const ed = document.querySelector('.editor-kit-container[contenteditable=true]')
+  const s = getSelection()
+  if (!ed || !s || !s.rangeCount || !s.isCollapsed) return { ok: false, why: 'no caret' }
+  const last = [...ed.querySelectorAll(':scope > .ace-line')].pop()
+  if (!last || !last.contains(s.anchorNode)) return { ok: false, why: 'not in the last line' }
+  const r = document.createRange()
+  r.setStart(s.anchorNode, s.anchorOffset)
+  r.setEndAfter(last.lastChild || last)
+  const rest = r.toString().replace(/[\u200b\u00a0\s]/g, '')
+  return { ok: rest === '', rest }
+})
+```
 
+踩过的三个坑，前一个是 2026-12-07，后两个是本次：
+
+- **`ControlOrMeta+End` 移不动光标**：在 macOS 上点一下编辑区再按它，光标仍停在点中的地方，`Enter` 和话题都插进了简介中间。
+  那次要写「参观软装设计公司……」，结果成了「参观软装 #室内设计」「 #软装设计 设计公司……」两行，而第一个话题的节点检查是过的。
+  修法：点编辑区 → `ControlOrMeta+a` → `insertText(整段简介)`，话题节点会一起清掉，再从头加。
 - **按容器直接子元素找候选会点错**：`.mention-suggest-item-container-*` 下面只有一个包住整张列表的 `div`，它的第一行文字
   恰好是第一项的名字。拿它的中心点去点，落在列表中部，生成的是「#傅里叶级数计算」而不是「#傅里叶级数」，而断言
   `wrapper.contains(hit)` 照样为真。必须按名称 span 定位到行。
@@ -152,8 +173,10 @@ const log = await page.evaluate(() => window.__dyLog.map((x) => x.t))
 
 ### 删掉选错的话题或残留的纯文本
 
+按 `Backspace` 之前先过上面的光标检查，光标不在末尾会删到别的字；过不了就整段重写（`ControlOrMeta+a` → `insertText`）。
+
 - 话题节点是原子节点：光标在末尾时第一下 `Backspace` 删掉节点后的空格，第二下删掉整个节点（本次读到节点数 1 → 0）。
-- 没生成节点的 `#Agent` 是 6 个普通字符：先 `Escape` 关掉联想，点编辑区 → `ControlOrMeta+End` → `Backspace` × 6。
+- 没生成节点的 `#Agent` 是 6 个普通字符：先 `Escape` 关掉联想，确认光标在末尾，再 `Backspace` × 6。
 - 删完读一次节点集合、逐行正文和计数器（本次：5 个节点、`50 / 1000`）。
 
 计数器把话题连同 `#` 一起算进去：17 字正文 + 换行 + 5 个话题读到 `50 / 1000`。
@@ -356,7 +379,7 @@ const form = await page.evaluate(() => {
 
 ## 作品管理：回读与查重
 
-`https://creator.douyin.com/creator-micro/content/manage`，直链和重载都可用。**2026-12-02 读到列表已经改版**：卡片上不再有
+`https://creator.douyin.com/creator-micro/content/manage`，直链和重载都可用。**2026-12-02 读到列表已经改版**：已发布的卡片上不再有
 状态文字，状态要靠顶部「审核状态」筛选来读。11-21 的旧结构留在本节末尾备查。
 
 ### 卡片（2026-12-02）
@@ -365,7 +388,8 @@ const form = await page.evaluate(() => {
   卡片里面还有同前缀的子节点，**只取最外层**。部件是 `creator-work-card__cover / __title / __labels / __publish / __metrics / __summary`。
 - 一张卡片的文字依次是：时长 → 标题那一段（11-21 读到的是「标题 + 空格 + 简介 + 话题」）→ 编辑作品 / 设置权限 / 作品置顶 /
   分享 / 删除作品 → 发布时间（如 `2026年12月02日 20:37`）→ 播放 / 点赞 / 评论 / 分享 / 收藏，各带数字。卡片里没有作品链接。
-- **卡片上没有状态文字**：已发布的旧作品和刚发的新作品，`creator-work-card__labels` 都是空的。审核中、未通过的卡片带不带标签，没有读到。
+- **已发布的卡片上没有状态文字**，`creator-work-card__labels` 是空的。审核中的卡片在发布时间后面多一行「审核中」，过审后这行就没了
+  （2026-12-07）。未通过的卡片带不带，没有读到，所以没有字不等于已发布。
 - 旧选择器 `[class*=video-card-info]`、`[class*=info-status]` 现在都命中 0 个，查不到也不报错。
 - 列表一次只渲染 12 张。顶部「作品 (n)」是总数，**切到任何筛选它都不变**，不能拿它判断筛选有没有生效。
 - 任何列表的末尾都有一句「没有更多作品」，有卡片时也在。判空看卡片数是不是 0，不看这句话。
@@ -416,13 +440,14 @@ async function pick(page, label) {
 - 读回的 `trigger` 等于所选项的文字，才算筛选生效；之后在 `cards` 里按标题 + 发布时间 + 时长找本期条目。
 - 三个筛选都读一遍再下结论：只在「已发布」下找到 → `published`；在「审核中」下找到 → `platform_pending`；在「未通过」下找到 →
   `publish_failed`。读完选回「全部」。
-- 只读「全部」分不出状态：卡片上没有状态字，在「全部」里找到本期条目只说明它进了列表。
+- 只读「全部」判不了已发布：卡片带「审核中」能说明还在审，没带字只说明它进了列表。
 
-### 新作品进列表要等两三分钟
+### 新作品进列表：快的几十秒，慢的两三分钟
 
 2026-12-02：20:37:46 点「发布」→ 20:38 重载，「作品 (n)」没变、没有本期卡片 → 20:40 再重载，计数加 1，本期在第一张 →
 20:41 在「已发布」筛选下找到它，「审核中」筛选下 0 张（这次没有读到过「审核中」）。2026-12-04 凌晨复读，它仍在「已发布」下。
-11-21 那次是约 1 分钟后出现。提交后十几秒在列表里找不到不代表没发出去：隔一两分钟重载再读，**不要再点一次发布**。
+11-21 那次是约 1 分钟后出现。2026-12-07 最快：19:57 提交，半分钟内本期就在第一张、带「审核中」，「审核中」筛选下也有它；
+19:59 复读，那三个字没了，它在「已发布」下。提交后十几秒在列表里找不到不代表没发出去：隔一两分钟重载再读，**不要再点一次发布**。
 
 ### 2026-11-21 的旧结构（备查）
 
