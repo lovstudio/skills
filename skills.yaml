@@ -2740,6 +2740,7 @@ skills:
   - media-publisher
   - motion-media-creator
   - logo-sting
+  - visit-media-creator
   display_name: Interview Short
   repo: lovstudio/interview-media-creator-skill
   name_zh: 采访短片
@@ -2978,6 +2979,7 @@ skills:
   - logo-sting
   - media-publisher
   - media-creator
+  - visit-media-creator
   display_name: Product Promo
   repo: lovstudio/promo-media-creator-skill
   name_zh: 产品宣传片
@@ -3007,6 +3009,50 @@ skills:
     review_trigger_zh: 会员权益范围调整、10 次真实使用、16:9 发布会片经真实交付验证或版本大改时复评。
     review_trigger_en: Review when membership scope changes, after 10 real uses, once the 16:9 launch-film variant is proven in a real delivery, or on a major version change.
     card_path: pricing-cards/promo-media-creator.md
+- name: visit-media-creator
+  runtime_name: lov-visit-media-creator
+  depends_on:
+  - branding-consistency
+  related:
+  - interview-media-creator
+  - media-creator
+  - media-publisher
+  - promo-media-creator
+  - wdb-cowork
+  display_name: Company Visit Film
+  repo: lovstudio/visit-media-creator-skill
+  name_zh: 企业探访片
+  paid: false
+  category: Video Creation
+  version: 0.2.0
+  updated_at: 2026-12-07 13:50:30+00:00
+  description: "Company Visit Film: turn the photos, clips and guided-tour recording from a company visit into a vertical film that speaks for the host. Every name, motto and number on screen is traced to the host's own material and checked before review; notes on an earlier version are carried over to the new cut."
+  tagline_en: Turn a company visit into a vertical film that speaks for your host, with every name, motto and number checked against the company's own material before they see it.
+  tagline_zh: 参观完一家公司，把照片、录像和讲解录音剪成替对方说话的竖版短片；名字、理念和数字，交审前逐条核对出处。
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits:
+    - 0
+    - 0
+    delivery_unit_zh: 当前版本 Skill：八步做法、内容结构、出处表模板、交审前检查与时间换算两个脚本，39 项离线测试
+    delivery_unit_en: Current Skill with an eight-step method, a film structure, a source-ledger template, the pre-review check, a timecode converter and 39 offline tests
+    value_zh: 参观完一家公司，剪一条替对方说话的竖版短片，画面上的名字、理念和数字都有出处。
+    value_en: Turn a company visit into a vertical film that speaks for the host, with a source for every name, motto and number on screen.
+    anchor_zh: 替别人的公司说话，最怕把名字和话弄错。片名、画面、缩写和录音转写四类容易出的错，交审前一次查完。
+    anchor_en: "When a film speaks for another company, wrong names and wrong words cost the most. One check before review covers the four usual slips: title, footage, acronym and transcript."
+    basis_zh: 免费。六维加权 3.1/5，目前只有一条真片子，先让更多人用起来。
+    basis_en: "Free. Six-dimension score 3.1/5: there is one finished film so far, so it starts free to get more people using it."
+    boundary_zh: 覆盖定片名和主角、挑素材、登记出处、交审前检查和按对方意见改片；剪片用自己的剪辑软件，或接会员 Skill 天才剪辑师。素材、人工代剪、代发布和对方的公开授权不在内。
+    boundary_en: "Covers the title and subject, footage selection, the source ledger, the pre-review check and changes from the host's notes. Cut the film in your own editor, or with Video Studio if you are a member; footage, manual editing, publishing and the host's permission to publish are not included."
+    maintenance_zh: 真实使用中发现新的错就补成规则，无托管服务或更新时限承诺。
+    maintenance_en: New rules are added as real use turns up new mistakes; no hosted service or update SLA is included.
+    confidence: low
+    review_trigger_zh: 有人用它从头做完第二家公司的片子、10 次真实使用，或加入代剪、托管渲染时复评。
+    review_trigger_en: Review once a second company's film has been made with it from scratch, after 10 real uses, or when editing or hosted rendering is added.
+    card_path: pricing-cards/visit-media-creator.md
 - name: media-creator
   runtime_name: lov-media-creator
   depends_on:
@@ -3024,6 +3070,7 @@ skills:
   - media-cloner
   - 3d-motion-media-creator
   - motivational-media-creator-claude-version
+  - visit-media-creator
   updated_at: 2026-12-07 13:18:53+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
@@ -3086,6 +3133,7 @@ skills:
   - motion-media-creator
   - motivational-media-creator
   - promo-media-creator
+  - visit-media-creator
   version: 0.24.1
   description: Publish videos to WeChat Channels, Bilibili, Xiaohongshu, or Douyin
     with preflight, frozen user-edited copy, cover gates, final confirmation, and
@@ -9919,6 +9967,7 @@ skills:
   - wdb-export
   - tencent-meeting-cowork
   - gmail-cowork
+  - visit-media-creator
   pricing:
     model: vip_membership
     visibility: public
