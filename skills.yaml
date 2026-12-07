@@ -9913,6 +9913,7 @@ skills:
   - wdb-cli
   - wdb-export
   - tencent-meeting-cowork
+  - gmail-cowork
   pricing:
     model: vip_membership
     visibility: public
@@ -10403,6 +10404,7 @@ skills:
   tagline_zh: 给一个腾讯会议元宝笔记链接，帮你列出会后要办的事、找回摘要漏掉的要求和数字、做出答应的材料并起草跟进；只起草，不发送。
   related:
   - wdb-cowork
+  - gmail-cowork
   pricing:
     model: free_entry
     visibility: public
@@ -10667,3 +10669,40 @@ skills:
     review_trigger_zh: 风格达到十种、100 次真实外部使用，或加入托管生成、批处理、专有风格包时复评。
     review_trigger_en: "Review at ten verified styles, after 100 verified external uses, or when hosted generation, batch processing or proprietary style packs are added."
     card_path: pricing-cards/image-style.md
+- name: gmail-cowork
+  runtime_name: lov-gmail-cowork
+  updated_at: 2026-12-07 12:43:13+00:00
+  display_name: Gmail Cowork
+  repo: lovstudio/gmail-cowork-skill
+  name_zh: Gmail 工作搭子
+  paid: true
+  category: General
+  skill_path: ''
+  version: 0.1.0
+  description: Read one Gmail message or thread via ego-browser to understand who is waiting on you and what they want, then draft a reply in your voice, catch up a thread, or produce the requested work; drafts only and confirms before sending.
+  tagline_en: Name a sender, subject or search and get the thread read for who is waiting and what they want, a reply drafted in your own voice, and the work they asked for — drafted, never sent without your go-ahead.
+  tagline_zh: 说出发件人、主题或搜索，读懂这封邮件或整条线程里谁在等你回、对方要什么，按你的语气起草回复、把要的活做出来；只起草，发送前先确认。
+  related:
+  - wdb-cowork
+  - tencent-meeting-cowork
+  pricing:
+    model: vip_membership
+    visibility: public
+    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：Gmail 读懂—起草—（经同意）发送流程、四种协作模式（回复、补进度、干活、待回清单）、ego-browser 操作做法与作者性约束
+    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the Gmail read-draft-(on approval) send flow, four cowork modes (reply, catch-up, work, inbox), ego-browser operating recipes, and an authorship-integrity contract
+    value_zh: 不用再逐封翻邮件、找附件、查证、斟酌措辞：谁在等你回、对方要什么一次理清，再按你在这条线程里的语气起草回复，或把对方要的成果直接做出来。
+    value_en: Stop scrolling, hunting attachments, verifying and wording each email. See who is waiting and what they want, then get a reply in the way you write in that thread, or the finished work itself.
+    anchor_zh: 替代每次手动读懂邮件、翻附件、查证、斟酌措辞的 10-30 分钟；节省时间因邮件量而异，尚无用户统计。
+    anchor_en: Replaces the 10-30 minutes of reading a thread, hunting attachments, verifying and wording each time; savings vary with email volume and user measurements are not yet available.
+    basis_zh: 会员专享，不单独定价、不兑换 Credits。在一封发到产品 support 邮箱的真实 bug 反馈线程上端到端验证：ego-browser 定位读取、对照产品源码逐条查证、起草并经同意后发出。会员价格以当前会员方案为准。
+    basis_en: 'Members only; not sold separately or redeemable with Credits. Verified end to end on a real product-support bug thread: located and read via ego-browser, answered point by point against the product''s own source, drafted and sent on approval. Membership pricing follows the current plan.'
+    boundary_zh: 需 macOS/桌面宿主、已登录用户 Gmail 的 ego-browser(ego lite) 与 Python 3.9+（仅 Profile 读写用标准库）；Gmail 登录与凭据由用户完成；只起草不发送，发送与存草稿前需用户同意；不含自动收发、定时群发与附件 OCR。
+    boundary_en: Requires a macOS/desktop host, ego-browser (ego lite) signed in to the user's Gmail, and Python 3.9+ (standard library only, for the profile); Gmail sign-in and credentials are the user's; drafts only and asks before sending or saving a draft; no auto send/receive, scheduled blasts, or attachment OCR.
+    maintenance_zh: 随 Gmail 界面结构、ego-browser 接口与真实支持成本变化复评。
+    maintenance_en: Review when Gmail's interface, the ego-browser interface, or observed support costs change.
+    confidence: medium-low
+    review_trigger_zh: 首批 20 位会员用户或 2026-12-31；Gmail 界面结构或 ego-browser 接口变化导致定位/发送做法失效时复评。
+    review_trigger_en: Review at the first 20 members or 2026-12-31, or when Gmail's interface or the ego-browser interface breaks the locate/send recipes.
+    card_path: pricing-cards/gmail-cowork.md
+  depends_on:
+  - branding-consistency
