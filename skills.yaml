@@ -169,7 +169,8 @@ skills:
   tagline_en: Create an image, designed graphic, or image prompt
   tagline_zh: 按用途生成图像、制作可编辑图文布局或整理图像提示词
   skillpay_product_id: P0806000200844929
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqXdR
+  distribution:
+    skillpay: planned
   related:
   - professional-infographic
   - professional-portrait
@@ -363,7 +364,8 @@ skills:
     4 locales in one shot.
   tagline_zh: 一键抓取品牌 logo、标准化处理并接入官网 partners 区块，多语言全覆盖。
   skillpay_product_id: P0806000200846059
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQG
+  distribution:
+    skillpay: planned
   version: 0.10.2
   depends_on:
   - find-logo
@@ -411,7 +413,8 @@ skills:
   tagline_en: Fill Word (.docx) form templates automatically, with clean CJK typography.
   tagline_zh: 自动填写 Word 表单模板，字段识别 + 中英文排版一气呵成。
   skillpay_product_id: P0806000200847227
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQk
+  distribution:
+    skillpay: planned
   version: 1.2.2
   pricing:
     model: free_entry
@@ -455,7 +458,8 @@ skills:
   tagline_en: Answer online forms using your own knowledge base as the source of truth.
   tagline_zh: 用你本地的知识库来应答网页表单，一轮检索一轮生成，草稿即交付。
   skillpay_product_id: P0806000200843458
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQsd
+  distribution:
+    skillpay: planned
   version: 1.2.3
   pricing:
     model: free_entry
@@ -507,7 +511,8 @@ skills:
   - any2docx
   - any2deck
   skillpay_product_id: P0806000200843457
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-y
+  distribution:
+    skillpay: live
   pricing:
     model: free_entry
     visibility: public
@@ -558,7 +563,8 @@ skills:
   - any2pdf
   - any2deck
   skillpay_product_id: P0806000200846066
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQm
+  distribution:
+    skillpay: planned
   pricing:
     model: free_entry
     visibility: public
@@ -608,7 +614,8 @@ skills:
   - any2pdf
   - any2docx
   skillpay_product_id: P0806000200844930
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-u
+  distribution:
+    skillpay: live
   version: 1.2.1
   pricing:
     model: free_entry
@@ -654,7 +661,8 @@ skills:
     macOS.
   tagline_zh: 把 PDF 拼成一张长图 PNG，在 macOS 上快到几乎瞬间出图。
   skillpay_product_id: P0806000200843459
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqXdP
+  distribution:
+    skillpay: planned
   version: 0.2.2
   pricing:
     model: free_entry
@@ -699,7 +707,8 @@ skills:
   tagline_en: Convert a PNG to a crisp SVG, with background removed and curves smoothed.
   tagline_zh: 把 PNG 矢量化为高质量 SVG，自动抠背景、曲线平滑。
   skillpay_product_id: P0806000200853494
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-0
+  distribution:
+    skillpay: planned
   version: 1.1.2
   pricing:
     model: free_entry
@@ -751,7 +760,8 @@ skills:
   - bp-polish
   - branding-consistency
   skillpay_product_id: P0806000200846053
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQi
+  distribution:
+    skillpay: planned
   pricing:
     model: free_entry
     visibility: public
@@ -800,7 +810,8 @@ skills:
   depends_on:
   - branding-consistency
   skillpay_product_id: P0806000200846054
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQg
+  distribution:
+    skillpay: planned
   pricing:
     model: free_entry
     visibility: public
@@ -851,7 +862,8 @@ skills:
   - branding-consistency
   - rich-export
   skillpay_product_id: P0806000200847214
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-R
+  distribution:
+    skillpay: live
   pricing:
     model: free_entry
     visibility: public
@@ -900,7 +912,8 @@ skills:
   depends_on:
   - branding-consistency
   skillpay_product_id: P0806000200846055
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQsM
+  distribution:
+    skillpay: planned
   pricing:
     model: free_entry
     visibility: public
@@ -945,7 +958,8 @@ skills:
   tagline_zh: 把项目简述一键变成可交付的商业提案，方案、报价、排版全配齐。
   version: 1.1.1
   skillpay_product_id: P0806000200844922
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-Z
+  distribution:
+    skillpay: planned
   pricing:
     model: vip_membership
     visibility: public
@@ -1039,7 +1053,8 @@ skills:
   - branding-consistency
   version: 1.1.2
   skillpay_product_id: P0806000200854533
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQY
+  distribution:
+    skillpay: planned
   pricing:
     model: free_entry
     visibility: public
@@ -1087,7 +1102,8 @@ skills:
   tagline_zh: 专业级合同审阅 — 四层方法论（主体核验 + 基础 + 业务 + 法务），结构化批注含风险等级，附合同摘要、综合意见与业务流程图。
   version: 0.2.0
   skillpay_product_id: P0806000200854532
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQe
+  distribution:
+    skillpay: planned
   pricing:
     model: free_entry
     visibility: public
@@ -1132,7 +1148,8 @@ skills:
   depends_on:
   - branding-consistency
   skillpay_product_id: P0806000200843448
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQa
+  distribution:
+    skillpay: planned
   version: 0.2.1
   pricing:
     model: free_entry
@@ -1180,7 +1197,8 @@ skills:
   related:
   - publish-event-onto-hdx
   skillpay_product_id: P0806000200844925
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQK
+  distribution:
+    skillpay: live
   pricing:
     model: vip_membership
     visibility: public
@@ -1223,7 +1241,8 @@ skills:
     look.
   tagline_zh: 从参考图中提取设计要素，生成可复刻同款风格的指令。
   skillpay_product_id: P0806000200847220
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQA
+  distribution:
+    skillpay: planned
   pricing:
     model: vip_membership
     visibility: public
@@ -1268,7 +1287,8 @@ skills:
     archived for website/PPT/poster lineups.
   tagline_zh: 按品牌名或网址抓取 logo，自动评分择优（偏好长条形 + 透明底），统一归档到本地，方便网站/PPT/海报罗列。
   skillpay_product_id: P0806000200847219
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQI
+  distribution:
+    skillpay: planned
   pricing:
     model: free_entry
     visibility: public
@@ -1566,7 +1586,8 @@ skills:
   - image-creator
   - branding-consistency
   skillpay_product_id: P0806000200847216
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQU
+  distribution:
+    skillpay: planned
   version: 0.3.2
   pricing:
     model: free_entry
@@ -1669,7 +1690,8 @@ skills:
   tagline_zh: 从大纲开始，逐章写出一本完整的书，技术、教程、专著多种风格。
   version: 0.6.0
   skillpay_product_id: P0806000200846058
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQQ
+  distribution:
+    skillpay: live
   pricing:
     model: vip_membership
     visibility: public
@@ -1712,7 +1734,8 @@ skills:
   tagline_en: Archive WeChat Official Account articles into clean, reusable text.
   tagline_zh: 把微信公众号的文章批量归档成可再利用的整洁文本。
   skillpay_product_id: P0806000200847217
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQO
+  distribution:
+    skillpay: live
   pricing:
     model: vip_membership
     visibility: public
@@ -1763,7 +1786,8 @@ skills:
   related:
   - publish-event-onto-hdx
   skillpay_product_id: P0806000200846056
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQc
+  distribution:
+    skillpay: planned
   pricing:
     model: vip_membership
     visibility: public
@@ -1805,7 +1829,8 @@ skills:
   depends_on:
   - branding-consistency
   skillpay_product_id: P0806000200853493
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-T
+  distribution:
+    skillpay: planned
   version: 1.1.2
   pricing:
     model: free_entry
@@ -1852,7 +1877,8 @@ skills:
   depends_on:
   - branding-consistency
   skillpay_product_id: P0806000200844921
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQsK
+  distribution:
+    skillpay: planned
   version: 1.1.2
   related:
   - image-translation-errata
@@ -1906,7 +1932,8 @@ skills:
   depends_on:
   - branding-consistency
   skillpay_product_id: P0806000200843449
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQS
+  distribution:
+    skillpay: planned
   related:
   - blogger-cloner
   pricing:
@@ -1944,7 +1971,8 @@ skills:
   runtime_name: lov-hanzi-lens
   updated_at: 2026-10-31 13:46:14+00:00
   skillpay_product_id: P0806000200847226
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQo
+  distribution:
+    skillpay: live
   display_name: Hanzi Lens
   repo: lovstudio/hanzi-lens-skill
   name_zh: 汉字镜
@@ -1994,7 +2022,8 @@ skills:
   runtime_name: lov-fact-check
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200844928
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-s
+  distribution:
+    skillpay: planned
   display_name: Fact Checker
   repo: lovstudio/fact-check-skill
   name_zh: 事实核查员
@@ -2045,7 +2074,8 @@ skills:
   runtime_name: lov-professional-portrait
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200846060
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQC
+  distribution:
+    skillpay: planned
   display_name: Professional Portrait
   repo: lovstudio/professional-portrait-skill
   name_zh: 职业形象照
@@ -2242,7 +2272,8 @@ skills:
   runtime_name: lov-professional-infographic
   updated_at: 2026-11-16 15:55:49+00:00
   skillpay_product_id: P0806000200843450
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQE
+  distribution:
+    skillpay: live
   display_name: Professional Infographic
   repo: lovstudio/professional-infographic-skill
   name_zh: 专业信息图
@@ -2329,7 +2360,6 @@ skills:
   runtime_name: lov-oh-my-landingpage
   updated_at: 2026-11-16 15:55:49+00:00
   skillpay_product_id: P0806000200858608
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqYNF
   display_name: Website Whiz
   repo: lovstudio/oh-my-landingpage-skill
   name_zh: 官网小能手
@@ -2379,7 +2409,8 @@ skills:
   runtime_name: lov-business-card
   updated_at: 2026-09-25 16:54:46+00:00
   skillpay_product_id: P0806000200847218
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVQM
+  distribution:
+    skillpay: planned
   display_name: Business Card Studio
   repo: lovstudio/business-card-skill
   name_zh: 名片工坊
@@ -2541,7 +2572,8 @@ skills:
   runtime_name: lov-academic-translator
   updated_at: 2026-11-16 15:55:49+00:00
   skillpay_product_id: P0806000200858607
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqYND
+  distribution:
+    skillpay: planned
   display_name: Academic Translator
   repo: lovstudio/academic-translator-skill
   name_zh: 学术译者
@@ -2627,7 +2659,8 @@ skills:
   runtime_name: lov-video-chapter
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200843460
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQsf
+  distribution:
+    skillpay: planned
   display_name: Video Chapters
   repo: lovstudio/video-chapter-skill
   name_zh: 视频章节师
@@ -3266,7 +3299,8 @@ skills:
   runtime_name: lov-mobile-adapt
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200843454
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-k
+  distribution:
+    skillpay: planned
   display_name: Mobile Fit
   repo: lovstudio/mobile-adapt-skill
   name_zh: 移动适配师
@@ -3317,7 +3351,8 @@ skills:
   runtime_name: lov-repo2docs
   updated_at: 2026-09-25 16:54:46+00:00
   skillpay_product_id: P0806000200843456
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQsZ
+  distribution:
+    skillpay: planned
   display_name: Docs Site Builder
   repo: lovstudio/repo2docs-skill
   name_zh: 文档站工坊
@@ -3370,9 +3405,7 @@ skills:
 - name: wdb-cli
   runtime_name: lov-wdb-cli
   updated_at: 2026-11-16 15:55:49+00:00
-  skillpay_product_id: P0806000201803813
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2Lt_Qi
-  skillpay_review_product_id: P0806000201871143
+  skillpay_product_id: P0806000201871143
   display_name: Universal WeChat Key
   repo: lovstudio/wdb-cli-skill
   name_zh: 万能微信秘钥
@@ -3393,7 +3426,7 @@ skills:
   - wdb-avatar-history
   distribution:
     workbuddy: review
-    skillpay: review
+    skillpay: live
   pricing:
     model: vip_membership
     visibility: public
@@ -3432,7 +3465,8 @@ skills:
   display_name: Skill Studio
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200846064
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-w
+  distribution:
+    skillpay: planned
   repo: lovstudio/skill-creator-skill
   name_zh: Skill 工坊
   paid: false
@@ -3517,7 +3551,8 @@ skills:
   display_name: Skill Refiner
   updated_at: 2026-12-04 01:55:14+00:00
   skillpay_product_id: P0806000200846065
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQsb
+  distribution:
+    skillpay: planned
   repo: lovstudio/skill-optimizer-skill
   name_zh: Skill 精修师
   paid: false
@@ -3565,7 +3600,8 @@ skills:
   display_name: Context Sentinel
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200846061
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVP8
+  distribution:
+    skillpay: planned
   repo: lovstudio/auto-context-skill
   name_zh: 上下文哨兵
   paid: false
@@ -3612,7 +3648,8 @@ skills:
   display_name: Session Mover
   updated_at: 2026-08-23 17:04:16+00:00
   skillpay_product_id: P0806000200847221
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVP6
+  distribution:
+    skillpay: planned
   repo: lovstudio/cc-migrate-session
   name_zh: 会话搬家
   paid: false
@@ -3658,7 +3695,8 @@ skills:
   display_name: Vercel Deployer
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200847222
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVP2
+  distribution:
+    skillpay: planned
   repo: lovstudio/deploy-to-vercel-skill
   name_zh: Vercel 部署助手
   paid: false
@@ -3704,7 +3742,8 @@ skills:
   display_name: Finder Actions
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200847223
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVP0
+  distribution:
+    skillpay: planned
   repo: lovstudio/finder-action-skill
   name_zh: Finder 快捷动作
   paid: false
@@ -3742,7 +3781,8 @@ skills:
   display_name: GitHub Collaborator Manager
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200844926
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQsh
+  distribution:
+    skillpay: planned
   repo: lovstudio/gh-access-skill
   name_zh: GitHub 协作管家
   paid: false
@@ -3788,7 +3828,8 @@ skills:
   display_name: Open Source Contributor
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200843453
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-m
+  distribution:
+    skillpay: planned
   repo: lovstudio/gh-contribute-skill
   name_zh: 开源贡献助手
   paid: false
@@ -3834,7 +3875,8 @@ skills:
   display_name: GitHub Organizer
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200846062
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-2
+  distribution:
+    skillpay: planned
   repo: lovstudio/gh-tidy-skill
   name_zh: GitHub 整理师
   paid: false
@@ -3879,7 +3921,8 @@ skills:
   display_name: TanStack Query Setup
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200846063
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQsV
+  distribution:
+    skillpay: planned
   repo: lovstudio/install-tanstack-query-skill
   name_zh: TanStack Query 接入
   paid: false
@@ -3925,7 +3968,8 @@ skills:
   display_name: Release Pilot
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200847225
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-4
+  distribution:
+    skillpay: planned
   repo: lovstudio/release-via-cicd-skill
   name_zh: 自动发版
   paid: false
@@ -3963,7 +4007,8 @@ skills:
   display_name: Tauri Backend Tuner
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200847224
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQsX
+  distribution:
+    skillpay: planned
   repo: lovstudio/optimize-tauri-backend-skill
   name_zh: Tauri 后端调优
   paid: false
@@ -4009,7 +4054,8 @@ skills:
   display_name: App Studio
   updated_at: 2026-11-20 12:35:41+00:00
   skillpay_product_id: P0806000200843451
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVP-
+  distribution:
+    skillpay: planned
   repo: lovstudio/app-generator-skill
   name_zh: 应用工坊
   paid: false
@@ -4063,7 +4109,8 @@ skills:
   display_name: Electron Delta Updates
   updated_at: 2026-09-25 16:54:46+00:00
   skillpay_product_id: P0806000200846070
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQsq
+  distribution:
+    skillpay: planned
   repo: lovstudio/electron-delta-updater-skill
   name_zh: Electron 增量更新
   paid: false
@@ -4109,7 +4156,8 @@ skills:
   display_name: Desktop App Relaunch
   updated_at: 2026-09-25 16:54:46+00:00
   skillpay_product_id: P0806000200847229
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqWfZ
+  distribution:
+    skillpay: planned
   repo: lovstudio/electron-app-relaunch-skill
   name_zh: 桌面应用重启
   paid: false
@@ -4155,7 +4203,8 @@ skills:
   display_name: AI Integrator
   updated_at: 2026-09-25 16:54:46+00:00
   skillpay_product_id: P0806000200843464
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqWfb
+  distribution:
+    skillpay: planned
   repo: lovstudio/install-ai-skill
   name_zh: AI 接入助手
   paid: false
@@ -4203,7 +4252,8 @@ skills:
   display_name: Skill Alchemist
   updated_at: 2026-09-25 16:54:46+00:00
   skillpay_product_id: P0806000200866866
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqZJs
+  distribution:
+    skillpay: planned
   repo: lovstudio/skill-distiller-skill
   name_zh: Skill 炼金师
   paid: false
@@ -4347,7 +4397,8 @@ skills:
   display_name: Skill Publisher
   updated_at: 2026-11-20 12:32:23+00:00
   skillpay_product_id: P0806000200863857
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqavG
+  distribution:
+    skillpay: planned
   repo: lovstudio/skill-publisher-skill
   name_zh: Skill 发布助手
   paid: false
@@ -4397,7 +4448,8 @@ skills:
   display_name: Obsidian Cache Reset
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200843455
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-q
+  distribution:
+    skillpay: planned
   repo: lovstudio/obsidian-reset-cache-skill
   name_zh: Obsidian 缓存清理
   paid: false
@@ -4440,7 +4492,8 @@ skills:
   display_name: Port Keeper
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200844927
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqQ-o
+  distribution:
+    skillpay: planned
   repo: lovstudio/project-port-skill
   name_zh: 端口管家
   paid: false
@@ -4483,7 +4536,8 @@ skills:
   display_name: Clash Network Doctor
   updated_at: 2026-11-20 12:49:26+00:00
   skillpay_product_id: P0806000200843452
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LqVP4
+  distribution:
+    skillpay: planned
   repo: lovstudio/clash-tun-doctor-skill
   name_zh: Clash 网络医生
   paid: false
@@ -4577,7 +4631,6 @@ skills:
 - name: subtitle-freedom
   runtime_name: lov-subtitle-freedom
   skillpay_product_id: P0806000201813011
-  skillpay_purchase_url: https://aipayapi.alipay.com/skillpay/ct?c=BHayB9Om2xSC3Q2LuB_1
   display_name: Subtitle Freedom
   repo: lovstudio/subtitle-freedom-skill
   name_zh: 人人字幕
@@ -4594,7 +4647,7 @@ skills:
   tagline_zh: 以用户选定级别为最低难度线生成英语学习字幕，覆盖更高难度表达，并可选生成不剧透人物卡片与不烧录视频的 ASS/PGS 水印外置字幕。
   distribution:
     workbuddy: review
-    skillpay: review
+    skillpay: live
   skill_path: ''
   pricing:
     model: vip_membership
