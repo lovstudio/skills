@@ -13,7 +13,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.24.0"
+  version: "0.24.1"
   tags:
     - wechat-channels
     - bilibili
@@ -589,7 +589,7 @@ Profile 可以按平台改成不标：`skills.lov-media-publisher.records.genera
     唯一条目：「审核中」→ `platform_pending`，「未通过」→ `publish_failed`，只有在「已发布」
     分页里出现才算 `published`。
     抖音在 `https://creator.douyin.com/creator-micro/content/manage`（直链可用）重载后按标题、发布时间、时长找唯一条目。
-    2026-12-02 起卡片上没有状态文字，状态按顶部「审核状态」筛选读：在「审核中」下找到 → `platform_pending`，在「未通过」下找到 →
+    2026-12-02 起已发布的卡片上没有状态文字，状态按顶部「审核状态」筛选读：在「审核中」下找到 → `platform_pending`，在「未通过」下找到 →
     `publish_failed`，只在「已发布」下找到 → `published`；只在「全部」里找到不下结论。新作品可能两三分钟后才进列表，
     期间重载再读、不重复提交。写法见 [抖音发布页结构](references/douyin/page-anatomy.md)「作品管理：回读与查重」。
     视频号已发表的条目卡片上没有「已发表」字样，判据见视频号 page-anatomy「列表状态原文」。

@@ -1,6 +1,6 @@
 # 天才剪辑师 · Pricing Card
 
-版本：0.41.1（目录 ID `media-creator`、调用 ID `lov-media-creator`）。包含在 Lovstudio.AI VIP 会员全套权益中，不单独定价、不兑换 Credits；会员价格以当前会员方案为准。源码私有，会员账号按版本下载完整文件。
+版本：0.42.0（目录 ID `media-creator`、调用 ID `lov-media-creator`）。包含在 Lovstudio.AI VIP 会员全套权益中，不单独定价、不兑换 Credits；会员价格以当前会员方案为准。源码私有，会员账号按版本下载完整文件。
 
 一个入口做口播、采访、实录精剪、动态设计、励志、产品宣传片与风格复刻七类视频，片型模块按需加载并校验，共用质检与交付。
 
