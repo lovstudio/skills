@@ -10990,14 +10990,14 @@ skills:
   - branding-consistency
 - name: promo-poster
   runtime_name: lov-promo-poster
-  updated_at: 2026-12-08 03:16:33+00:00
+  updated_at: 2026-12-08 03:32:24+00:00
   display_name: Promo Poster Master
   repo: lovstudio/promo-poster-skill
   name_zh: 宣传图大师
   paid: true
   category: Design
   skill_path: ''
-  version: 0.1.0
+  version: 0.1.1
   description: "Make a set of promo images for WeChat Moments and group chats: study the real product or event, make one point per image, and export high-resolution images with tested QR codes."
   tagline_en: "Promo images you can post to WeChat right away: one point each, visuals that belong to your product, and QR codes that scan."
   tagline_zh: 给一个链接或一堆素材，做一组能直接发朋友圈的图：一张讲一个点，画面是你自己的，码扫得出。
