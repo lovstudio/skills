@@ -1,0 +1,63 @@
+{
+  "schema": "documentary-timeline-check/v1",
+  "valid": false,
+  "status": "review",
+  "archetype": "portrait",
+  "voice_mode": "narration-led",
+  "errors": [
+    {
+      "code": "hook.title-first",
+      "message": "片名卡排在钩子之前，开头 7.0 秒观众只看到片名。把片名放到钩子之后或片尾；作者要片名开场时写 `title_position: opening`"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "title.length",
+      "message": "片名卡 7.0 秒，超过 6 秒"
+    },
+    {
+      "code": "hook.length",
+      "message": "钩子 23.9 秒，超过 20 秒就不再是钩子，是第一场戏"
+    },
+    {
+      "code": "hook.own-words",
+      "message": "钩子里没有当事人的原声。手里有名场面时，把最强的一句放在这里"
+    },
+    {
+      "code": "footage.share",
+      "message": "真实影像占 66%，低于 70%。图表和字卡只留给那一个核心数字和没有影像的文字出处"
+    },
+    {
+      "code": "ending.own-words",
+      "message": "结尾没有当事人的原声。有的话，最后一句留给他自己"
+    },
+    {
+      "code": "rights.review-only",
+      "message": "8 个素材没有清权（A1, A2, A3, A4, A5, A6, A7, B1）：最高到审片版，发布要作者本人明确授权"
+    }
+  ],
+  "metrics": {
+    "beats.story": 10,
+    "beats.per_minute": 2.13,
+    "arc.peak_position": 0.734,
+    "arc.pre_peak_dip": 3.0,
+    "hook.start_s": 7.0,
+    "hook.length_s": 23.93,
+    "hook.first_voice_s": 7.0,
+    "footage.real_share": 0.658,
+    "footage.made_s": 91.8,
+    "shots.count": 85,
+    "shots.median_s": 3.0,
+    "shots.longest_s": 7.75,
+    "shots.q4_over_q1": 0.94,
+    "music.segments": 1,
+    "voice.narration_s": 181.9,
+    "voice.recorded_s": 47.8,
+    "voice.coverage": 0.814,
+    "voice.narration_share": 0.792,
+    "iconic.count": 4,
+    "gate.passed": 5,
+    "duration_s": 282.03
+  },
+  "note": "体检通过只说明时间线没有违反规则，不等于片子好看；没人从头到尾看过、听过，就写“未经人审”。"
+}
