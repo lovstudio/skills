@@ -1,0 +1,66 @@
+{
+  "schema": "documentary-timeline/v1",
+  "title": "片名",
+  "archetype": "chronicle",
+  "voice_mode": "own-words-led",
+  "status": "draft",
+  "duration_s": 180.0,
+  "title_position": "after-hook",
+  "premise": "一句话：这条片子回答观众的哪个问题，答案落在哪段影像里",
+  "topic_gate": {
+    "recognition": "观众看到片名就知道在说谁、说哪件事",
+    "why_now": "现在看它的理由",
+    "audience_question": "观众本来就想问的那个问题",
+    "iconic_moments": 3,
+    "new_fact": "一件观众不知道、查得到出处的事"
+  },
+  "beats": [
+    {"id": "b1", "role": "hook", "start": 0.0, "end": 9.0, "note": "最强的一个名场面，一句原声", "intensity": 7, "direction": "flat"},
+    {"id": "b2", "role": "title", "start": 9.0, "end": 13.0, "note": "片名卡"},
+    {"id": "b3", "role": "question", "start": 13.0, "end": 22.0, "note": "把观众的问题说出来", "intensity": 3},
+    {"id": "b4", "role": "round", "start": 22.0, "end": 52.0, "date": "2001-01-01", "note": "第一回合：时间、地点、一段原声", "intensity": 4, "direction": "down"},
+    {"id": "b5", "role": "round", "start": 52.0, "end": 82.0, "date": "2008-01-01", "note": "第二回合：比上一次更进一步", "intensity": 5, "direction": "down"},
+    {"id": "b6", "role": "round", "start": 82.0, "end": 108.0, "date": "2015-01-01", "note": "第三回合：停得最久的那一段", "intensity": 3, "direction": "down"},
+    {"id": "b7", "role": "turn", "start": 108.0, "end": 116.0, "note": "规律被打破的那一刻；换歌", "intensity": 5},
+    {"id": "b8", "role": "montage", "start": 116.0, "end": 140.0, "note": "之后的事，快切，少字", "intensity": 8, "direction": "up"},
+    {"id": "b9", "role": "payoff", "start": 140.0, "end": 160.0, "note": "那个可以复算的数字，或对问题的回答", "intensity": 9, "direction": "up"},
+    {"id": "b10", "role": "coda", "start": 160.0, "end": 174.0, "note": "最后一句原声，一个真实的画面", "intensity": 4},
+    {"id": "b11", "role": "end-card", "start": 174.0, "end": 180.0, "note": "落款、素材与音乐署名"}
+  ],
+  "voice": [
+    {"id": "q01", "kind": "own-words", "start": 0.4, "end": 7.8, "source": "S01", "lang": "en", "text": "The exact words on the recording.", "subtitle": "中文字幕", "iconic": true},
+    {"id": "n01", "kind": "narration", "start": 13.6, "end": 17.4, "text": "2001年1月1日，这件事第一次发生。", "claims": ["C01"]},
+    {"id": "q02", "kind": "own-words", "start": 30.0, "end": 41.0, "source": "S01", "lang": "en", "text": "A second complete sentence.", "subtitle": "中文字幕", "iconic": true},
+    {"id": "q03", "kind": "dialogue", "start": 88.0, "end": 104.0, "source": "S02", "lang": "en", "text": "A third complete sentence.", "subtitle": "中文字幕", "iconic": true},
+    {"id": "q04", "kind": "own-words", "start": 162.0, "end": 170.0, "source": "S02", "lang": "en", "text": "The last word goes to a person.", "subtitle": "中文字幕"}
+  ],
+  "music": [
+    {"id": "m1", "source": "M01", "start": 13.0, "end": 110.0, "in_s": 0.0, "polarity": "down", "note": "一条连续的音乐床"},
+    {"id": "m2", "source": "M02", "start": 108.0, "end": 180.0, "in_s": 0.0, "polarity": "up", "note": "转折处换歌，放到片尾"}
+  ],
+  "shots": [
+    {"id": "c01", "source": "S01", "start": 0.0, "end": 9.0, "in_s": 120.0, "kind": "footage"},
+    {"id": "c02", "source": "G01", "start": 9.0, "end": 13.0, "kind": "card"},
+    {"id": "c03", "source": "S01", "start": 13.0, "end": 82.0, "in_s": 300.0, "kind": "footage"},
+    {"id": "c04", "source": "S02", "start": 82.0, "end": 140.0, "in_s": 40.0, "kind": "footage"},
+    {"id": "c05", "source": "G01", "start": 140.0, "end": 156.0, "kind": "graphic"},
+    {"id": "c06", "source": "S02", "start": 156.0, "end": 174.0, "in_s": 400.0, "kind": "footage"},
+    {"id": "c07", "source": "G01", "start": 174.0, "end": 180.0, "kind": "card"}
+  ],
+  "titles": [
+    {"id": "t01", "kind": "caption", "start": 0.2, "end": 4.0, "text": "2001 年 1 月 1 日", "over": "picture"},
+    {"id": "t02", "kind": "title", "start": 9.0, "end": 13.0, "text": "片名", "over": "picture"},
+    {"id": "t03", "kind": "end-card", "start": 174.0, "end": 180.0, "text": "落款与署名", "over": "black"}
+  ],
+  "sources": [
+    {"id": "S01", "kind": "third-party-footage", "rights": "public-domain", "origin": "来源名称与片段范围", "verified": true},
+    {"id": "S02", "kind": "third-party-footage", "rights": "public-domain", "origin": "来源名称与片段范围", "verified": true},
+    {"id": "G01", "kind": "generated", "rights": "owned", "origin": "自制片名卡、图表与片尾卡"},
+    {"id": "M01", "kind": "music", "rights": "licensed", "origin": "曲名、作者、许可"},
+    {"id": "M02", "kind": "music", "rights": "licensed", "origin": "曲名、作者、许可"}
+  ],
+  "claims": [
+    {"id": "C01", "text": "2001-01-01 这件事第一次发生", "source": "一手出处", "status": "verified"}
+  ],
+  "sensitive": {"suicide_or_self_harm": false, "recent_death": false}
+}

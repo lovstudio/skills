@@ -1,0 +1,47 @@
+[
+  {
+    "type": "case",
+    "title": "用新规矩复查一部已发布的人物片",
+    "description": "2026-12-08 创建本 Skill 时的真实任务。对象是作者 2026-12-02 发布的一部 4 分 42 秒人物片。把它的时间线转成本 Skill 的格式跑检查，再对审片文件做成片检查。只读，没有改动那个项目。随包的时间线保留全部结构、时间和权利状态，文字换成了等长占位符，检查报告与用原文跑出来的逐字节相同。结论：结构、音乐、响度和账本都过关；问题集中在开头和画面，片名排在钩子之前，钩子和结尾没有主人公的原声，真实影像占 66%。",
+    "input": {
+      "items": [
+        "手工川内容创作仓库 projects/why-buffett/work/timeline/timeline.json（motivational-timeline/v1）",
+        "成片 手工川-何以巴菲特-横版16x9-720p审片-2026-12-02-v0.6.mp4（4:42）",
+        "作者的要求：把之前何以巴菲特、何以梅西等纪录片题材做成一个容易做成爆款纪录片的 skill（好的特征要保留，不好的可以扬弃）"
+      ]
+    },
+    "prompt": "把之前何以巴菲特、何以梅西等纪录片题材做成一个容易做成爆款纪录片的 skill（好的特征要保留，不好的可以扬弃）",
+    "output": {
+      "items": [
+        "cases/why-buffett-recheck/timeline.json",
+        "cases/why-buffett-recheck/annotations.json",
+        "cases/why-buffett-recheck/check-report.json",
+        "cases/why-buffett-recheck/final-check.json",
+        "cases/why-buffett-recheck/README.md"
+      ]
+    },
+    "status": "时间线检查不通过：1 项判错（片名先于钩子），6 项提示；成片检查 1 项提示（开头 0.3 秒黑场）。选题五问的回答和名场面的标注是复查者的判断。没有人为这次复查重新看片。"
+  },
+  {
+    "type": "case",
+    "title": "用同一部片的一退一批两稿校准旁白检查",
+    "description": "同一部人物片的旁白，第一稿被作者退回，理由是读起来像机器写的；重写的第二稿获批准并进了成片。把两稿都交给旁白写法检查，调到第一稿的问题句全部命中、第二稿没有误报为止。两稿原文留在作者的项目里；随包的回归样例是按两稿的句式另写的虚构稿，人物、地点和数字都是编的。",
+    "input": {
+      "items": [
+        "手工川内容创作仓库 projects/why-buffett/work/script/script.v0.1.json（被退回的一稿）",
+        "手工川内容创作仓库 projects/why-buffett/work/script/script.json（v0.2，获批准）",
+        "作者退稿的理由（概括，不是原话）：这一稿读起来像机器写的"
+      ]
+    },
+    "prompt": "把被退回和被批准的两稿旁白都跑一遍写法检查，调到第一稿命中、第二稿不误报。",
+    "output": {
+      "items": [
+        "scripts/script_lint.py",
+        "tests/fixtures/rejected-lines.txt（按第一稿 10 句的句式另写的虚构样例）",
+        "tests/fixtures/approved-narration.txt（按第二稿 30 句的句式另写的虚构样例）",
+        "tests/test_script_lint.py"
+      ]
+    },
+    "status": "真实的两稿：第一稿 19 处命中，分布在 14 句里：冒号揭晓 7、口号短句 6、反转 2、对仗 2、套话 1、对观众喊话 1；第二稿 0 处。随包的虚构样例：退稿样例 10 句全部命中，共 14 处；批准样例 30 句 0 处。只在这一对稿子上校准过，换一位作者的稿子可能需要调整规则。"
+  }
+]

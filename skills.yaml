@@ -3148,6 +3148,7 @@ skills:
   - motivational-media-creator-claude-version
   - visit-media-creator
   - review-media-creator
+  - documentary-media-creator
   updated_at: 2026-12-07 14:02:25+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
@@ -10327,6 +10328,7 @@ skills:
   runtime_name: lov-motivational-media-creator-claude-version
   related:
   - media-creator
+  - documentary-media-creator
   display_name: Motivational Film (Claude edition)
   name_zh: 励志短片 · Claude 版
   repo: lovstudio/motivational-media-creator-claude-version-skill
@@ -10376,6 +10378,47 @@ skills:
     review_trigger_en: Review when one of the two versions is chosen, after five completed
       external uses or the first human-reviewed film, or when the delivery scope changes.
     card_path: pricing-cards/motivational-media-creator-claude-version.md
+- name: documentary-media-creator
+  runtime_name: lov-documentary-media-creator
+  depends_on:
+  - branding-consistency
+  related:
+  - media-creator
+  - motivational-media-creator-claude-version
+  display_name: Documentary Short
+  repo: lovstudio/documentary-media-creator-skill
+  name_zh: 纪录短片
+  paid: false
+  category: Video Creation
+  version: 0.1.1
+  updated_at: 2026-12-08 02:29:40+00:00
+  description: "Documentary Short: make a 1.5–5 minute documentary about a real person or a recurring piece of history from real footage and the subject's own words. Five topic questions and an evidence ledger come first; narration, timeline and the encoded cut each get a repeatable check, and published numbers go into a ledger."
+  tagline_en: Turn a real person or a recurring piece of history into a 1.5–5 minute documentary short built on real footage and their own words, with every number and quote sourced and checked.
+  tagline_zh: 用真实影像和当事人自己的话，把一个人或一段反复发生的历史做成 1.5–5 分钟的纪录短片；数字和引语都有出处，出片前后各查一遍。
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits:
+    - 0
+    - 0
+    delivery_unit_zh: 当前版本 Skill：两种片型的节拍表、七份规则文档、方案与证据账本模板、时间线模板、四个检查与台账脚本、两个真实案例
+    delivery_unit_en: Current Skill with beat sheets for two film types, seven rule documents, plan, evidence-ledger and timeline templates, four check and ledger scripts, and two real cases
+    value_zh: 开工前先问清观众为什么要看这条片子；交稿前查出旁白里像机器写的句子，渲染前拦下片名先于钩子、动画多于影像和未清权素材，出片后量开头三秒和响度。
+    value_en: Ask why anyone would watch before you start; catch machine-sounding narration before sign-off, block a title before the hook, more animation than footage and uncleared media before rendering, then measure the first three seconds and the loudness of the cut.
+    anchor_zh: 用这些规矩复查一部已发布的人物片，查出 1 项判错和 6 项提示，其中四处可以直接改；旁白检查把被退回的一稿和获批准的一稿分开。尚无独立用户的省时对照。
+    anchor_en: Re-checking one published portrait film under these rules found one error and six warnings, four of them directly fixable, and the narration check separated a rejected draft from an approved one; independent user time savings remain unmeasured.
+    basis_zh: 免费。六维加权 2.75/5，还没有一条按它从头做完并发布的片子，传播设计里的关键条目是推断，先积累读数。
+    basis_en: "Free. Six-dimension score 2.75/5: no film has yet been made and published with it from scratch, and the key spread rules are inferences, so it starts free while the numbers come in."
+    boundary_zh: 覆盖选题、证据账本、方案、旁白与时间线检查、成片检查和发布后记数；渲染用自己的剪辑工具，或接会员 Skill 天才剪辑师。素材与音乐授权、语音合成、封面生成和代发布不在内；不承诺播放量。
+    boundary_en: "Covers the topic gate, evidence ledger, plan, narration and timeline checks, the final-cut check and the post-publish ledger. Render in your own editor, or with Video Studio if you are a member; footage and music rights, voice synthesis, covers and publishing are not included, and no view count is promised."
+    maintenance_zh: 每条片子的复盘读数回来后修订规则；随 FFmpeg 与宿主变化适配，无托管服务或更新时限承诺。
+    maintenance_en: Rules are revised as each film's numbers come back and kept in step with FFmpeg and host changes; no hosted service or update SLA is included.
+    confidence: low
+    review_trigger_zh: 第一条按它做完的片子发布满 7 天并有复盘读数、累计 5 次外部完整使用，或交付范围变化时复评。
+    review_trigger_en: Review once the first film made with it has been out for seven days with its numbers logged, after five completed external uses, or when the delivery scope changes.
+    card_path: pricing-cards/documentary-media-creator.md
 - name: xiaonuan-style-media-creator
   runtime_name: lov-xiaonuan-style-media-creator
   display_name: Xiaonuan Matchmaker Style Video

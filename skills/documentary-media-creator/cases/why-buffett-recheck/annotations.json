@@ -1,0 +1,14 @@
+{
+  "voice_mode": "narration-led",
+  "premise": "某某某某某“某某”某某某某某 00 某；某 00 某某某某某某 000，某某某某某 0。",
+  "topic_gate": {
+    "recognition": "某某某某某某某某某某",
+    "why_now": "0000-00-00 某某，某某某某",
+    "audience_question": "某某某某",
+    "iconic_moments": 4,
+    "new_fact": "某 0000 某某某某某某某某 000：00 某某 0，00 某某 0，00 某某 00（某某某某某某某某某某，某某某）"
+  },
+  "iconic": ["ow3", "ow4a", "ow4b", "ow5"],
+  "shot_kinds": {"B1": "card", "C1": "graphic"},
+  "sensitive": {"recent_death": true, "official_wording_only": true}
+}

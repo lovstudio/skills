@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.1"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: 把两部人物片里作者认可和否定的做法变成可复跑的检查，并在开工前先问清观众为什么要看这条片子。
+basis: 还没有一条按它从头做完并发布的片子，传播设计里的关键条目是推断，效果未经数据验证，先免费使用。公开分发前复评过一次，结论不变。
+boundary: 不含素材与音乐授权、语音合成费用、渲染、封面生成与平台发布；不承诺播放量。
+review_trigger: 第一条按本 Skill 做完的片子发布满 7 天并有复盘读数之后，或累计 5 次外部完整使用，或交付范围变化时重新评估。
+confidence: low

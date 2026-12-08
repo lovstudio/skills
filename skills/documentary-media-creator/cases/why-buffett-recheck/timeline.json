@@ -1,0 +1,1732 @@
+{
+ "schema": "documentary-timeline/v1",
+ "title": "何以巴菲特",
+ "archetype": "portrait",
+ "voice_mode": "narration-led",
+ "status": "review",
+ "duration_s": 282.03,
+ "premise": "某某某某某“某某”某某某某某 00 某；某 00 某某某某某某 000，某某某某某 0。",
+ "topic_gate": {
+  "recognition": "某某某某某某某某某某",
+  "why_now": "0000-00-00 某某，某某某某",
+  "audience_question": "某某某某",
+  "iconic_moments": 4,
+  "new_fact": "某 0000 某某某某某某某某 000：00 某某 0，00 某某 0，00 某某 00（某某某某某某某某某某，某某某）"
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "role": "title",
+   "start": 0.0,
+   "end": 7.0,
+   "note": "某某《某某某某某》，某某某，某某某某某某某某",
+   "intensity": 4
+  },
+  {
+   "id": "b1",
+   "role": "hook",
+   "start": 7.0,
+   "end": 30.93,
+   "note": "某某；某某某某某某某某某某某某某某某某",
+   "intensity": 2
+  },
+  {
+   "id": "b2",
+   "role": "setup",
+   "start": 30.93,
+   "end": 65.02,
+   "note": "0000 某：00 某某某某某，某 0 某某某某",
+   "intensity": 3
+  },
+  {
+   "id": "b3",
+   "role": "wound",
+   "start": 65.02,
+   "end": 102.38,
+   "note": "0000 某某某；某某某某；0000 某某某某某某，某某 x",
+   "intensity": 6
+  },
+  {
+   "id": "b4",
+   "role": "abyss",
+   "start": 102.38,
+   "end": 121.22,
+   "note": "0000 某某某：某某某某某；某某某某某某",
+   "intensity": 3
+  },
+  {
+   "id": "b5",
+   "role": "turn",
+   "start": 121.22,
+   "end": 145.6,
+   "note": "某某某；0000—0000；0000",
+   "intensity": 5
+  },
+  {
+   "id": "b6",
+   "role": "climb",
+   "start": 145.6,
+   "end": 188.16,
+   "note": "某 0000 某某某某 000：0、0、00、00；00 某某某 00 某某 00 某；某某某",
+   "intensity": 8
+  },
+  {
+   "id": "b7",
+   "role": "peak",
+   "start": 188.16,
+   "end": 226.08,
+   "note": "0000 某 0 某 0 某：某某某某，某某某某某；某某某某",
+   "intensity": 10
+  },
+  {
+   "id": "b8",
+   "role": "echo",
+   "start": 226.08,
+   "end": 242.45,
+   "note": "00 某某某；某某某某某某；00 某某某某",
+   "intensity": 6
+  },
+  {
+   "id": "b9",
+   "role": "address",
+   "start": 242.45,
+   "end": 254.96,
+   "note": "某某 00 某某某某某某某；某某某某某",
+   "intensity": 4
+  },
+  {
+   "id": "b10",
+   "role": "coda",
+   "start": 254.96,
+   "end": 275.63,
+   "note": "某某；某某某某某某某某某",
+   "intensity": 2
+  },
+  {
+   "id": "b11",
+   "role": "end-card",
+   "start": 275.63,
+   "end": 282.03,
+   "note": "某某·某某某 0000—0000；某某",
+   "intensity": 1
+  }
+ ],
+ "voice": [
+  {
+   "id": "n01",
+   "kind": "narration",
+   "start": 7.0,
+   "end": 12.42,
+   "text": "0000某00某0某，某某·某某某某某，某某00某。",
+   "claims": [
+    "C01"
+   ]
+  },
+  {
+   "id": "n02",
+   "kind": "narration",
+   "start": 12.87,
+   "end": 16.47,
+   "text": "某某某某，某某某某某某某某某某某某。",
+   "claims": [
+    "C02"
+   ]
+  },
+  {
+   "id": "n03",
+   "kind": "narration",
+   "start": 16.87,
+   "end": 29.63,
+   "text": "某某某某：某某某某某，某某某某某，某某某某。某某某某某某某，某某某某某某，某某某某某某某某某某某某某某某某。",
+   "claims": [
+    "D1"
+   ]
+  },
+  {
+   "id": "n04",
+   "kind": "narration",
+   "start": 30.93,
+   "end": 38.89,
+   "text": "0000某0某，某00某，某某某某某某某000.00某某，某某某某某某。",
+   "claims": [
+    "C03"
+   ]
+  },
+  {
+   "id": "n05",
+   "kind": "narration",
+   "start": 39.29,
+   "end": 46.96,
+   "text": "某某某某某某某某某某，某某00.00某某。某某，某某某某某某00。",
+   "claims": [
+    "C04",
+    "C20"
+   ]
+  },
+  {
+   "id": "n06",
+   "kind": "narration",
+   "start": 47.36,
+   "end": 49.89,
+   "text": "某某某某00某某，某某某。",
+   "claims": [
+    "C04"
+   ]
+  },
+  {
+   "id": "ow1a",
+   "kind": "own-words",
+   "start": 50.19,
+   "end": 52.07,
+   "text": "xx x xxxx — x xxxx $0 xx xx.",
+   "claims": [
+    "C04"
+   ],
+   "source": "A2",
+   "subtitle": "某某某某某，某某 0 某某。"
+  },
+  {
+   "id": "ow1b",
+   "kind": "own-words",
+   "start": 52.37,
+   "end": 58.9,
+   "text": "xxx xxxx xxx xxxxx xx xx xxxx xx 00, xxx xxxx, xx xxxxxx xxxxxx xxxx xx xxx xxxx xxxxxx.",
+   "claims": [
+    "C04"
+   ],
+   "source": "A2",
+   "subtitle": "某某某某某某某某某 00，某某某某某某，某某某某某某某。"
+  },
+  {
+   "id": "n07",
+   "kind": "narration",
+   "start": 59.35,
+   "end": 63.72,
+   "text": "某某，某某某某某某某某某某000某某某某某。",
+   "claims": [
+    "C04"
+   ]
+  },
+  {
+   "id": "n08",
+   "kind": "narration",
+   "start": 65.02,
+   "end": 68.5,
+   "text": "0000某，某某某某某某某某·某某某。",
+   "claims": [
+    "C24"
+   ]
+  },
+  {
+   "id": "n09",
+   "kind": "narration",
+   "start": 68.8,
+   "end": 74.44,
+   "text": "某某某某，某某某某某某某某，某某某某某某某某某某。",
+   "claims": [
+    "C05"
+   ]
+  },
+  {
+   "id": "n10",
+   "kind": "narration",
+   "start": 74.84,
+   "end": 83.34,
+   "text": "某某某某某某某某某某。0000某，某某某某00%，某某某某某某某某某。",
+   "claims": [
+    "C05",
+    "C06"
+   ]
+  },
+  {
+   "id": "n11",
+   "kind": "narration",
+   "start": 83.74,
+   "end": 90.9,
+   "text": "某某某00某。《某某某某》某某某某某某，某某某《某某，某某某某？》。",
+   "claims": [
+    "C07"
+   ]
+  },
+  {
+   "id": "n12",
+   "kind": "narration",
+   "start": 91.3,
+   "end": 94.15,
+   "text": "某某某某某某某，某某某某某某x。",
+   "claims": [
+    "C06"
+   ]
+  },
+  {
+   "id": "ow2a",
+   "kind": "own-words",
+   "start": 95.0,
+   "end": 99.84,
+   "text": "xxx, xx xxx xxx, xxxxxxxxx xxxx xxxxx.",
+   "claims": [],
+   "source": "A3",
+   "subtitle": "某某某，某某某某某某。"
+  },
+  {
+   "id": "ow2b",
+   "kind": "own-words",
+   "start": 99.96,
+   "end": 101.38,
+   "text": "xx xxxxx'x xx xx xxxxxxx.",
+   "claims": [],
+   "source": "A3",
+   "subtitle": "某某某某某某某某某。"
+  },
+  {
+   "id": "n13",
+   "kind": "narration",
+   "start": 102.38,
+   "end": 109.58,
+   "text": "某某某某某某某某某某某某。某某某某某，某某某某某某某某某某，某某某某某。",
+   "claims": [
+    "C21"
+   ]
+  },
+  {
+   "id": "n14",
+   "kind": "narration",
+   "start": 110.08,
+   "end": 119.72,
+   "text": "某某某某某某某某某：某某某某某某某某某某某某某某。某某某某某某某某某某，某某某某某某某某某。",
+   "claims": [
+    "C22"
+   ]
+  },
+  {
+   "id": "ow3",
+   "kind": "own-words",
+   "start": 121.22,
+   "end": 126.41,
+   "text": "xxx xxxxxx xxx xxxxx xxxx xx xxxx xxxx xx xxx xxxxx xxx xx'x x xxxxxx xxxxxxx, xxx xxx xxxx xxx xx'x x xxxxxxxx xxxxxxx.",
+   "claims": [],
+   "source": "A3",
+   "subtitle": "某·某某某某某某某：某某某，某某某某某某；某某某，某某某某某。",
+   "iconic": true
+  },
+  {
+   "id": "n15",
+   "kind": "narration",
+   "start": 126.96,
+   "end": 133.49,
+   "text": "某某某某某，某某某某某00%，某某某某某某某00%。",
+   "claims": [
+    "C08"
+   ]
+  },
+  {
+   "id": "n16",
+   "kind": "narration",
+   "start": 134.94,
+   "end": 143.94,
+   "text": "0000某，某某某某某某某。某某《某某某某》某某某某某某，某某某《某某某某，某某某某》。",
+   "claims": [
+    "C05",
+    "C18"
+   ]
+  },
+  {
+   "id": "n17",
+   "kind": "narration",
+   "start": 145.6,
+   "end": 149.35,
+   "text": "某某某某某0000某某某某某某某000。",
+   "claims": [
+    "C10"
+   ]
+  },
+  {
+   "id": "n18",
+   "kind": "narration",
+   "start": 149.85,
+   "end": 153.2,
+   "text": "0000某，某00某，某某0。",
+   "claims": [
+    "C10"
+   ]
+  },
+  {
+   "id": "n19",
+   "kind": "narration",
+   "start": 153.8,
+   "end": 157.9,
+   "text": "0000某，某某“某某某某”某某某某，某0。",
+   "claims": [
+    "C10"
+   ]
+  },
+  {
+   "id": "n20",
+   "kind": "narration",
+   "start": 158.5,
+   "end": 161.71,
+   "text": "0000某，某00某，某00。",
+   "claims": [
+    "C10"
+   ]
+  },
+  {
+   "id": "n21",
+   "kind": "narration",
+   "start": 162.31,
+   "end": 165.52,
+   "text": "某某某00，某某00某某某某某。",
+   "claims": [
+    "C10"
+   ]
+  },
+  {
+   "id": "n22",
+   "kind": "narration",
+   "start": 166.22,
+   "end": 171.7,
+   "text": "某00某某，某00某某某某某，00某某某某某。",
+   "claims": [
+    "C11"
+   ]
+  },
+  {
+   "id": "n23",
+   "kind": "narration",
+   "start": 172.3,
+   "end": 179.8,
+   "text": "某某某某某某某某，某某某某0000某某某某某某某，某某某00某某某某。",
+   "claims": [
+    "C12"
+   ]
+  },
+  {
+   "id": "n24",
+   "kind": "narration",
+   "start": 180.4,
+   "end": 186.71,
+   "text": "0000某0某0某，某某某某某某某，00某某某某某某某某某某。",
+   "claims": [
+    "C13"
+   ]
+  },
+  {
+   "id": "ow4a",
+   "kind": "own-words",
+   "start": 188.16,
+   "end": 199.43,
+   "text": "xxx xxxx xxx xxxxxxx, xxxxx xxxx xxxxxx xxxxxx xxx xxxxx xxxxxxxxx xxxxxxx xx xxx xxxxxxx xx xxxx-xxx.",
+   "claims": [
+    "C13"
+   ],
+   "source": "A1",
+   "subtitle": "某某某某。某某某，某某某某某某某某某某某某某某某。",
+   "iconic": true
+  },
+  {
+   "id": "ow4b",
+   "kind": "own-words",
+   "start": 200.63,
+   "end": 210.63,
+   "text": "x xxxx xx xxxxxxxxx — xxxx — xx xxxxxxx xxx xxxxx xx xxxxxxxxx xxxxxxxx. xx'xx xxx xxxxx xxxx xxxxxxxxx.",
+   "claims": [
+    "C13",
+    "C16"
+   ],
+   "source": "A1",
+   "subtitle": "某某某某某某某，某，某某某某某某某某某某。某某某某某某某某某某。",
+   "iconic": true
+  },
+  {
+   "id": "ow4c",
+   "kind": "own-words",
+   "start": 222.63,
+   "end": 225.38,
+   "text": "xx, xxxxx xxxx xxxx xxx xxxx xxxx.",
+   "claims": [
+    "C13"
+   ],
+   "source": "A1",
+   "subtitle": "某某，某某某某，某某某某。"
+  },
+  {
+   "id": "n25",
+   "kind": "narration",
+   "start": 226.08,
+   "end": 229.07,
+   "text": "00某某某，某某某0某某某某某。",
+   "claims": [
+    "C04"
+   ]
+  },
+  {
+   "id": "n26",
+   "kind": "narration",
+   "start": 229.52,
+   "end": 234.44,
+   "text": "某某某某某某某某某某，某某某某某某某某某某某某。",
+   "claims": [
+    "C16"
+   ]
+  },
+  {
+   "id": "n27",
+   "kind": "narration",
+   "start": 234.89,
+   "end": 241.75,
+   "text": "0000某0某某某某某某，某某某某“某某某 00”某某，某某某某某某某。",
+   "claims": [
+    "C15"
+   ]
+  },
+  {
+   "id": "n28",
+   "kind": "narration",
+   "start": 242.45,
+   "end": 249.56,
+   "text": "0000某，某某00某某某某某某某，某某某某某某，某某某某某某某。",
+   "claims": [
+    "C23"
+   ]
+  },
+  {
+   "id": "ow5",
+   "kind": "own-words",
+   "start": 249.96,
+   "end": 253.86,
+   "text": "xxx xxxxxx xxxxx xxxx xxxxxxxx xxx xxxx xxx xxx xxxxxx xxx xxx xx xxxx xx xx xx.",
+   "claims": [
+    "C23"
+   ],
+   "source": "A4",
+   "subtitle": "某某某某某某某某某某某，某某某某某某某某。",
+   "iconic": true
+  },
+  {
+   "id": "n29",
+   "kind": "narration",
+   "start": 254.96,
+   "end": 263.51,
+   "text": "某某某某某某·某某某某某某某某，某某某某某某某某某某某某。某某某某某“某某”。",
+   "claims": [
+    "C17"
+   ]
+  },
+  {
+   "id": "n30",
+   "kind": "narration",
+   "start": 264.11,
+   "end": 274.33,
+   "text": "某某某某某某某某某某某某：某某某某某，某某某某某某某某某某某某某某。某某某某，某某某某某某某某。",
+   "claims": [
+    "D1c"
+   ]
+  }
+ ],
+ "music": [
+  {
+   "id": "m1",
+   "source": "M1",
+   "start": 28.78,
+   "end": 282.03,
+   "in_s": 0.0,
+   "note": "某某某某某某某；某某某某某某某“x xxxx xx xxxxxxxxx”某，某某某某某某 0000—0000 某某某某某"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s001",
+   "source": "A5",
+   "start": 0.0,
+   "end": 7.0,
+   "in_s": 3.0
+  },
+  {
+   "id": "s002",
+   "source": "A7",
+   "start": 7.0,
+   "end": 9.18,
+   "in_s": 8.3
+  },
+  {
+   "id": "s003",
+   "source": "A1",
+   "start": 9.18,
+   "end": 12.87,
+   "in_s": 338.2
+  },
+  {
+   "id": "s004",
+   "source": "A6",
+   "start": 12.87,
+   "end": 18.24,
+   "in_s": 3.4
+  },
+  {
+   "id": "s005",
+   "source": "A6",
+   "start": 18.24,
+   "end": 22.76,
+   "in_s": 3.4
+  },
+  {
+   "id": "s006",
+   "source": "A6",
+   "start": 22.76,
+   "end": 26.22,
+   "in_s": 3.4
+  },
+  {
+   "id": "s007",
+   "source": "A6",
+   "start": 26.22,
+   "end": 30.63,
+   "in_s": 3.4
+  },
+  {
+   "id": "s008",
+   "source": "A2",
+   "start": 30.63,
+   "end": 32.6,
+   "in_s": 230.0
+  },
+  {
+   "id": "s009",
+   "source": "A6",
+   "start": 32.6,
+   "end": 34.53,
+   "in_s": 1.8
+  },
+  {
+   "id": "s010",
+   "source": "A2",
+   "start": 34.53,
+   "end": 39.29,
+   "in_s": 360.0
+  },
+  {
+   "id": "s011",
+   "source": "A2",
+   "start": 39.29,
+   "end": 43.97,
+   "in_s": 360.0
+  },
+  {
+   "id": "s012",
+   "source": "C1",
+   "start": 43.97,
+   "end": 47.36,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s013",
+   "source": "C1",
+   "start": 47.36,
+   "end": 50.19,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s014",
+   "source": "A2",
+   "start": 50.19,
+   "end": 52.37,
+   "in_s": 432.62
+  },
+  {
+   "id": "s015",
+   "source": "A6",
+   "start": 52.37,
+   "end": 55.82,
+   "in_s": 3.4
+  },
+  {
+   "id": "s016",
+   "source": "A6",
+   "start": 55.82,
+   "end": 59.35,
+   "in_s": 24.9
+  },
+  {
+   "id": "s017",
+   "source": "C1",
+   "start": 59.35,
+   "end": 65.02,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s018",
+   "source": "A6",
+   "start": 65.02,
+   "end": 68.8,
+   "in_s": 7.0
+  },
+  {
+   "id": "s019",
+   "source": "C1",
+   "start": 68.8,
+   "end": 70.0,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s020",
+   "source": "C1",
+   "start": 70.0,
+   "end": 70.55,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s021",
+   "source": "C1",
+   "start": 70.55,
+   "end": 71.1,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s022",
+   "source": "C1",
+   "start": 71.1,
+   "end": 71.65,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s023",
+   "source": "C1",
+   "start": 71.65,
+   "end": 72.1,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s024",
+   "source": "C1",
+   "start": 72.1,
+   "end": 74.84,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s025",
+   "source": "C1",
+   "start": 74.84,
+   "end": 77.6,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s026",
+   "source": "C1",
+   "start": 77.6,
+   "end": 79.01,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s027",
+   "source": "C1",
+   "start": 79.01,
+   "end": 81.13,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s028",
+   "source": "C1",
+   "start": 81.13,
+   "end": 83.74,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s029",
+   "source": "A3",
+   "start": 83.74,
+   "end": 85.353,
+   "in_s": 18.4
+  },
+  {
+   "id": "s030",
+   "source": "A3",
+   "start": 85.353,
+   "end": 88.13,
+   "in_s": 27.0
+  },
+  {
+   "id": "s031",
+   "source": "B1",
+   "start": 88.13,
+   "end": 91.3,
+   "in_s": 0.0,
+   "kind": "card"
+  },
+  {
+   "id": "s032",
+   "source": "A3",
+   "start": 91.3,
+   "end": 95.0,
+   "in_s": 20.0
+  },
+  {
+   "id": "s033",
+   "source": "A3",
+   "start": 95.0,
+   "end": 97.33,
+   "in_s": 254.62
+  },
+  {
+   "id": "s034",
+   "source": "A3",
+   "start": 97.33,
+   "end": 99.96,
+   "in_s": 258.9
+  },
+  {
+   "id": "s035",
+   "source": "A3",
+   "start": 99.96,
+   "end": 102.38,
+   "in_s": 279.05
+  },
+  {
+   "id": "s036",
+   "source": "A3",
+   "start": 102.38,
+   "end": 105.05,
+   "in_s": 144.5
+  },
+  {
+   "id": "s037",
+   "source": "A3",
+   "start": 105.05,
+   "end": 110.08,
+   "in_s": 20.0
+  },
+  {
+   "id": "s038",
+   "source": "A3",
+   "start": 110.08,
+   "end": 115.92,
+   "in_s": 20.0
+  },
+  {
+   "id": "s039",
+   "source": "A3",
+   "start": 115.92,
+   "end": 121.22,
+   "in_s": 20.0
+  },
+  {
+   "id": "s040",
+   "source": "A3",
+   "start": 121.22,
+   "end": 125.05,
+   "in_s": 107.55
+  },
+  {
+   "id": "s041",
+   "source": "A3",
+   "start": 125.05,
+   "end": 126.96,
+   "in_s": 111.38
+  },
+  {
+   "id": "s042",
+   "source": "C1",
+   "start": 126.96,
+   "end": 128.35,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s043",
+   "source": "C1",
+   "start": 128.35,
+   "end": 130.54,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s044",
+   "source": "C1",
+   "start": 130.54,
+   "end": 134.94,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s045",
+   "source": "C1",
+   "start": 134.94,
+   "end": 138.03,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s046",
+   "source": "B1",
+   "start": 138.03,
+   "end": 144.6,
+   "in_s": 0.0,
+   "kind": "card"
+  },
+  {
+   "id": "s047",
+   "source": "C1",
+   "start": 144.6,
+   "end": 152.35,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s048",
+   "source": "C1",
+   "start": 152.35,
+   "end": 156.78,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s049",
+   "source": "C1",
+   "start": 156.78,
+   "end": 160.46,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s050",
+   "source": "C1",
+   "start": 160.46,
+   "end": 162.31,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s051",
+   "source": "C1",
+   "start": 162.31,
+   "end": 166.22,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s052",
+   "source": "C1",
+   "start": 166.22,
+   "end": 169.95,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s053",
+   "source": "C1",
+   "start": 169.95,
+   "end": 172.3,
+   "in_s": 0.0,
+   "kind": "graphic"
+  },
+  {
+   "id": "s054",
+   "source": "A6",
+   "start": 172.3,
+   "end": 173.96,
+   "in_s": 5.4
+  },
+  {
+   "id": "s055",
+   "source": "A6",
+   "start": 173.96,
+   "end": 177.4,
+   "in_s": 3.4
+  },
+  {
+   "id": "s056",
+   "source": "A6",
+   "start": 177.4,
+   "end": 180.4,
+   "in_s": 7.2
+  },
+  {
+   "id": "s057",
+   "source": "A7",
+   "start": 180.4,
+   "end": 182.29,
+   "in_s": 0.2
+  },
+  {
+   "id": "s058",
+   "source": "A7",
+   "start": 182.29,
+   "end": 184.14,
+   "in_s": 30.0
+  },
+  {
+   "id": "s059",
+   "source": "A1",
+   "start": 184.14,
+   "end": 188.16,
+   "in_s": 30.0
+  },
+  {
+   "id": "s060",
+   "source": "A1",
+   "start": 188.16,
+   "end": 192.11,
+   "in_s": 52.28
+  },
+  {
+   "id": "s061",
+   "source": "A1",
+   "start": 192.11,
+   "end": 195.66,
+   "in_s": 56.23
+  },
+  {
+   "id": "s062",
+   "source": "A1",
+   "start": 195.66,
+   "end": 199.43,
+   "in_s": 59.78
+  },
+  {
+   "id": "s063",
+   "source": "A1",
+   "start": 199.43,
+   "end": 203.43,
+   "in_s": 280.35
+  },
+  {
+   "id": "s064",
+   "source": "A1",
+   "start": 203.43,
+   "end": 207.78,
+   "in_s": 284.35
+  },
+  {
+   "id": "s065",
+   "source": "A1",
+   "start": 207.78,
+   "end": 210.63,
+   "in_s": 288.7
+  },
+  {
+   "id": "s066",
+   "source": "A1",
+   "start": 210.63,
+   "end": 212.73,
+   "in_s": 297.4
+  },
+  {
+   "id": "s067",
+   "source": "A1",
+   "start": 212.73,
+   "end": 214.68,
+   "in_s": 378.5
+  },
+  {
+   "id": "s068",
+   "source": "A1",
+   "start": 214.68,
+   "end": 217.63,
+   "in_s": 332.0
+  },
+  {
+   "id": "s069",
+   "source": "A1",
+   "start": 217.63,
+   "end": 219.93,
+   "in_s": 354.8
+  },
+  {
+   "id": "s070",
+   "source": "A1",
+   "start": 219.93,
+   "end": 222.63,
+   "in_s": 338.4
+  },
+  {
+   "id": "s071",
+   "source": "A1",
+   "start": 222.63,
+   "end": 226.08,
+   "in_s": 396.95
+  },
+  {
+   "id": "s072",
+   "source": "A6",
+   "start": 226.08,
+   "end": 229.52,
+   "in_s": 1.8
+  },
+  {
+   "id": "s073",
+   "source": "A1",
+   "start": 229.52,
+   "end": 231.16,
+   "in_s": 402.7
+  },
+  {
+   "id": "s074",
+   "source": "B1",
+   "start": 231.16,
+   "end": 234.89,
+   "in_s": 0.0,
+   "kind": "card"
+  },
+  {
+   "id": "s075",
+   "source": "A5",
+   "start": 234.89,
+   "end": 237.33,
+   "in_s": 28.1
+  },
+  {
+   "id": "s076",
+   "source": "A5",
+   "start": 237.33,
+   "end": 239.75,
+   "in_s": 43.0
+  },
+  {
+   "id": "s077",
+   "source": "A5",
+   "start": 239.75,
+   "end": 242.45,
+   "in_s": 51.0
+  },
+  {
+   "id": "s078",
+   "source": "A4",
+   "start": 242.45,
+   "end": 246.22,
+   "in_s": 2.0
+  },
+  {
+   "id": "s079",
+   "source": "A4",
+   "start": 246.22,
+   "end": 249.96,
+   "in_s": 74.2
+  },
+  {
+   "id": "s080",
+   "source": "A4",
+   "start": 249.96,
+   "end": 254.96,
+   "in_s": 90.15
+  },
+  {
+   "id": "s081",
+   "source": "A7",
+   "start": 254.96,
+   "end": 258.1,
+   "in_s": 14.0
+  },
+  {
+   "id": "s082",
+   "source": "B1",
+   "start": 258.1,
+   "end": 264.11,
+   "in_s": 0.0,
+   "kind": "card"
+  },
+  {
+   "id": "s083",
+   "source": "A6",
+   "start": 264.11,
+   "end": 266.98,
+   "in_s": 3.4
+  },
+  {
+   "id": "s084",
+   "source": "B1",
+   "start": 266.98,
+   "end": 271.59,
+   "in_s": 0.0,
+   "kind": "card"
+  },
+  {
+   "id": "s085",
+   "source": "B1",
+   "start": 271.59,
+   "end": 273.73,
+   "in_s": 0.0,
+   "kind": "card"
+  },
+  {
+   "id": "s086",
+   "source": "A1",
+   "start": 273.73,
+   "end": 275.63,
+   "in_s": 340.6
+  },
+  {
+   "id": "s087",
+   "source": "C1",
+   "start": 275.63,
+   "end": 282.03,
+   "in_s": 0.0,
+   "kind": "graphic"
+  }
+ ],
+ "titles": [
+  {
+   "id": "t-s001",
+   "kind": "title",
+   "start": 0.0,
+   "end": 7.0,
+   "text": "某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "t-s002",
+   "kind": "caption",
+   "start": 7.0,
+   "end": 9.18,
+   "text": "0000 某 00 某 0 某",
+   "over": "picture"
+  },
+  {
+   "id": "t-s003",
+   "kind": "caption",
+   "start": 9.18,
+   "end": 12.87,
+   "text": "某某·某某某",
+   "over": "picture"
+  },
+  {
+   "id": "t-s004",
+   "kind": "caption",
+   "start": 12.87,
+   "end": 18.24,
+   "text": "0000 某 00 某 00 某",
+   "over": "picture"
+  },
+  {
+   "id": "t-s005",
+   "kind": "caption",
+   "start": 18.24,
+   "end": 22.76,
+   "text": "xxxx xxxxxxxxxxxx x xxxxx xxxx xxxxxxxx xx xxxxxxxx xxx xxxx xxxxxxxxx.",
+   "over": "picture"
+  },
+  {
+   "id": "t-s006",
+   "kind": "caption",
+   "start": 22.76,
+   "end": 26.22,
+   "text": "x xxxx xxxxx, x xxxxx xxxx xxx xxxx xx xxxxxxxxx,",
+   "over": "picture"
+  },
+  {
+   "id": "t-s007",
+   "kind": "caption",
+   "start": 26.22,
+   "end": 30.63,
+   "text": "xxx xx x xxxxxx xxxx xxxx xxxxxxxx xxxxxxx xxx x xxxx xxxxxx.",
+   "over": "picture"
+  },
+  {
+   "id": "t-s010",
+   "kind": "caption",
+   "start": 34.53,
+   "end": 39.29,
+   "text": "$000.00",
+   "over": "picture"
+  },
+  {
+   "id": "l-s014",
+   "kind": "lower-third",
+   "start": 50.19,
+   "end": 52.37,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "l-s015",
+   "kind": "lower-third",
+   "start": 52.37,
+   "end": 55.82,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "l-s016",
+   "kind": "lower-third",
+   "start": 55.82,
+   "end": 59.35,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "t-s018",
+   "kind": "caption",
+   "start": 65.02,
+   "end": 68.8,
+   "text": "0000 某",
+   "over": "picture"
+  },
+  {
+   "id": "t-s031",
+   "kind": "caption",
+   "start": 88.13,
+   "end": 91.3,
+   "text": "xxxx’x xxxxx, xxxxxx?",
+   "over": "graphic"
+  },
+  {
+   "id": "t-s032",
+   "kind": "caption",
+   "start": 91.3,
+   "end": 95.0,
+   "text": "xx “xxx xxxxxxx” xx xxxxxxx xxxxxxxxxx, xxx xx xxxxx xxx 0000 xxxx xxxxxxxxx xx x x.",
+   "over": "picture"
+  },
+  {
+   "id": "l-s033",
+   "kind": "lower-third",
+   "start": 95.0,
+   "end": 97.33,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "l-s034",
+   "kind": "lower-third",
+   "start": 97.33,
+   "end": 99.96,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "l-s035",
+   "kind": "lower-third",
+   "start": 99.96,
+   "end": 102.38,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "t-s037",
+   "kind": "caption",
+   "start": 105.05,
+   "end": 110.08,
+   "text": "…xx xxxx xx xxxxxxxx xxxx xxxxx xxxxxxxxxxxx xx xxx xxxx xxxxx xxxxxxx x xxxxx xxxxxxx xxxxxxxxxxx xxxxxxxxx.",
+   "over": "picture"
+  },
+  {
+   "id": "t-s038",
+   "kind": "caption",
+   "start": 110.08,
+   "end": 115.92,
+   "text": "xxxxxxx xx xxxx xxx x xxxx xxxx xxxx x xxxxx xx xxxxxxxxx",
+   "over": "picture"
+  },
+  {
+   "id": "t-s039",
+   "kind": "caption",
+   "start": 115.92,
+   "end": 121.22,
+   "text": "xxx — xxxxxx xxx xxxxxx xxxx xxxxxxxx — xx xxxx xx xxxxxxxxx xx xxxxx xx.",
+   "over": "picture"
+  },
+  {
+   "id": "l-s040",
+   "kind": "lower-third",
+   "start": 121.22,
+   "end": 125.05,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "l-s041",
+   "kind": "lower-third",
+   "start": 125.05,
+   "end": 126.96,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "t-s046",
+   "kind": "caption",
+   "start": 138.03,
+   "end": 144.6,
+   "text": "xxx xxxxxxxx. x xx.",
+   "over": "graphic"
+  },
+  {
+   "id": "t-s054",
+   "kind": "caption",
+   "start": 172.3,
+   "end": 173.96,
+   "text": "某某某",
+   "over": "picture"
+  },
+  {
+   "id": "t-s055",
+   "kind": "caption",
+   "start": 173.96,
+   "end": 177.4,
+   "text": "0000",
+   "over": "picture"
+  },
+  {
+   "id": "t-s056",
+   "kind": "caption",
+   "start": 177.4,
+   "end": 180.4,
+   "text": "00 某",
+   "over": "picture"
+  },
+  {
+   "id": "t-s057",
+   "kind": "caption",
+   "start": 180.4,
+   "end": 182.29,
+   "text": "0000 某 0 某 0 某",
+   "over": "picture"
+  },
+  {
+   "id": "l-s060",
+   "kind": "lower-third",
+   "start": 188.16,
+   "end": 192.11,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "l-s061",
+   "kind": "lower-third",
+   "start": 192.11,
+   "end": 195.66,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "l-s062",
+   "kind": "lower-third",
+   "start": 195.66,
+   "end": 199.43,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "l-s063",
+   "kind": "lower-third",
+   "start": 199.43,
+   "end": 203.43,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "l-s064",
+   "kind": "lower-third",
+   "start": 203.43,
+   "end": 207.78,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "l-s065",
+   "kind": "lower-third",
+   "start": 207.78,
+   "end": 210.63,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "l-s071",
+   "kind": "lower-third",
+   "start": 222.63,
+   "end": 226.08,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "t-s074",
+   "kind": "caption",
+   "start": 231.16,
+   "end": 234.89,
+   "text": "xxx xx xxxxxxxxx xxxxxx xxxx xx xxxxxxx xx xxx xxxx xxxxxxxxxxx…",
+   "over": "graphic"
+  },
+  {
+   "id": "t-s079",
+   "kind": "caption",
+   "start": 246.22,
+   "end": 249.96,
+   "text": "“…xxxx xxxxx xxxxxxxx xx xxxxxx xxxxx xx xxxx xxxxxxxxx xxx xx xxxx?”",
+   "over": "picture"
+  },
+  {
+   "id": "l-s080",
+   "kind": "lower-third",
+   "start": 249.96,
+   "end": 254.96,
+   "text": "某某·某某某 · 0000 某某某某某某",
+   "over": "picture"
+  },
+  {
+   "id": "t-s082",
+   "kind": "caption",
+   "start": 258.1,
+   "end": 264.11,
+   "text": "xxxxx xxxx xxx xx xxxxxx xx xx xxxxxxxxxx, xxxxxx xxxxx xxx xxxx xxxx xx xxxx xxx xxx xxxxxx: xxxxxxx.",
+   "over": "graphic"
+  },
+  {
+   "id": "t-s084",
+   "kind": "caption",
+   "start": 266.98,
+   "end": 271.59,
+   "text": "xxxx xxxxxxxxxxxx, xxxxx xxx xx xxxxx xxxxxxxx xxxxxx xx xxxx xxx xxxx.",
+   "over": "graphic"
+  },
+  {
+   "id": "t-s085",
+   "kind": "caption",
+   "start": 271.59,
+   "end": 273.73,
+   "text": "xxxxxx xxx, xx x xxxxxxxxxx xxx xxxxxxx xxxx.",
+   "over": "graphic"
+  },
+  {
+   "id": "t-s087",
+   "kind": "end-card",
+   "start": 275.63,
+   "end": 282.03,
+   "text": "某某·某某某 0000—0000",
+   "over": "black"
+  }
+ ],
+ "sources": [
+  {
+   "id": "A1",
+   "kind": "third-party-footage",
+   "rights": "risk-accepted",
+   "origin": "xxxx xxxxxx xxxxxxx xxxxxxx (xxxxxxx.xxxx.xxx) 0000 某某某某某某 x xxxxx xxx xxxx xxx xxxxxxx",
+   "verified": true
+  },
+  {
+   "id": "A2",
+   "kind": "third-party-footage",
+   "rights": "risk-accepted",
+   "origin": "xxxx xxxxxx xxxxxxx xxxxxxx (xxxxxxx.xxxx.xxx) 0000 某某某某某某某 0:00–00:00",
+   "verified": true
+  },
+  {
+   "id": "A3",
+   "kind": "third-party-footage",
+   "rights": "risk-accepted",
+   "origin": "xxxx xxxxxx xxxxxxx xxxxxxx (xxxxxxx.xxxx.xxx) 0000 某某某某某某某 0:00–0:00、00:00–00:00",
+   "verified": true
+  },
+  {
+   "id": "A4",
+   "kind": "third-party-footage",
+   "rights": "risk-accepted",
+   "origin": "xxxx xxxxxx xxxxxxx xxxxxxx (xxxxxxx.xxxx.xxx) 0000 某某某某某某某 00:00–00:00",
+   "verified": true
+  },
+  {
+   "id": "A5",
+   "kind": "third-party-footage",
+   "rights": "risk-accepted",
+   "origin": "xxxx xxxxxx xxxxxxx xxxxxxx (xxxxxxx.xxxx.xxx) 0000 某某某某某某 xxxxxxx'x 'xxxxxx' xx xxxxxxx",
+   "verified": true
+  },
+  {
+   "id": "A6",
+   "kind": "third-party-footage",
+   "rights": "risk-accepted",
+   "origin": "xxxx xxxxxx xxxxxxx xxxxxxx (xxxxxxx.xxxx.xxx) 某某某 xxxxxx xxxxxxx: xxxxxxxx. xxxxxxx. xxxx.（0000）某某某某 00 某",
+   "verified": true
+  },
+  {
+   "id": "A7",
+   "kind": "third-party-footage",
+   "rights": "risk-accepted",
+   "origin": "xxxx xxxxxx xxxxxxx xxxxxxx (xxxxxxx.xxxx.xxx) 0000 某某某某某某某 0:00–0:00",
+   "verified": true
+  },
+  {
+   "id": "B1",
+   "kind": "archival",
+   "rights": "unclear",
+   "origin": "某某某某某某某某某某某某某、xxxx 某某某某某某某，某某某某某某某某某",
+   "verified": true
+  },
+  {
+   "id": "C1",
+   "kind": "generated",
+   "rights": "owned",
+   "origin": "某某某某某某某某某某某某某某某某某某某",
+   "verified": true
+  },
+  {
+   "id": "M1",
+   "kind": "music",
+   "rights": "licensed",
+   "origin": "'xxxx xxx xxxxx xxxx' xx xxxxx xxxxxxx, xx xx 0.0, xxx.xxxxxxxxxxxx.xxx.xx",
+   "verified": true
+  },
+  {
+   "id": "V1",
+   "kind": "generated",
+   "rights": "licensed",
+   "origin": "某某某某 xxxx-xxx 0.0 某某某某，某某某某；某某某某某某，某某某某某某某某某",
+   "verified": true
+  }
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "text": "0000-00-00 某某某某，某某 00 某",
+   "source": "某某某某某某某 xxx0000.xxx",
+   "status": "verified"
+  },
+  {
+   "id": "C02",
+   "text": "0000-00-00 某某某某某某某某某某",
+   "source": "某某某某某某某 xxx0000.xxx",
+   "status": "verified"
+  },
+  {
+   "id": "C03",
+   "text": "0000-00-00，00 某，某某某某某某某 000.00 某某某某某某 xxxxxx xxxxxxx 某某某",
+   "source": "0000 某某某某；0000 某某某某某某",
+   "status": "verified"
+  },
+  {
+   "id": "C04",
+   "text": "某某某 00.00，某某某 00，0000 某 0 某某 00 某某某某，某某 0 某某；某某某某某某某 000 某某某某某",
+   "source": "0000 某某某某某某某某某某某；xxx0000.xxx",
+   "status": "verified"
+  },
+  {
+   "id": "C05",
+   "text": "某某某某某某某某某某 −00.0% / −00.0% / −00.0% / −00.0%",
+   "source": "0000 某某某某某某",
+   "status": "verified"
+  },
+  {
+   "id": "C06",
+   "text": "0000 某某某某某 −00.0%、某某 000 +00.0%；某某某某某某某 x",
+   "source": "0000 某某某某某；0000 某某某某",
+   "status": "verified"
+  },
+  {
+   "id": "C07",
+   "text": "0000-00-00《某某某某》某某某某 xxxx'x xxxxx, xxxxxx?",
+   "source": "某某某某某某某某某某某（某某某某）",
+   "status": "verified"
+  },
+  {
+   "id": "C08",
+   "text": "0000—0000 某某：某某 000 某某 −00.0%，某某某某 +00.0%",
+   "source": "0000 某某某某某某某某某",
+   "status": "verified"
+  },
+  {
+   "id": "C10",
+   "text": "某 0000 某某某 000：0000 某某 0.00，0000 某某 0.00，0000 某某 00.0",
+   "source": "xxxx/xxxx/xxxx-0000-0000.xxxx（某某某某某某某）",
+   "status": "verified"
+  },
+  {
+   "id": "C11",
+   "text": "00 某某某某 00 某某某某某 000，00 某某某",
+   "source": "某某",
+   "status": "verified"
+  },
+  {
+   "id": "C12",
+   "text": "0000 某某某某某某某某某某某某某某；某某某某某某某某某某 00 某",
+   "source": "0000-00-00 某某某某",
+   "status": "verified"
+  },
+  {
+   "id": "C13",
+   "text": "0000-00-00 某某某某某某某某某某 xxxx xxxx 某某 xxx，某某某某某某某；某某某某某某；某某 00 某",
+   "source": "xxxx 某某某某某某某某",
+   "status": "verified"
+  },
+  {
+   "id": "C15",
+   "text": "0000-00-00 某某某某某，某某 xxxxxxx 00 0000–0000 某某某某某某某某",
+   "source": "xxxx 某某某某（某某某某某某某某）",
+   "status": "verified"
+  },
+  {
+   "id": "C16",
+   "text": "某某某某某某某某某某某某某某某某某某某某某某",
+   "source": "xxx0000.xxx",
+   "status": "verified"
+  },
+  {
+   "id": "C17",
+   "text": "某某某某某某某某某某，某某某某某某某某某某某某：某某",
+   "source": "xxx0000.xxx xxxx 某某",
+   "status": "verified"
+  },
+  {
+   "id": "C18",
+   "text": "0000 某某某某某某某某某某某某某某某某某某某某",
+   "source": "xxx0000.xxx；《某某某某》0000 某 00 某某某某某 xxx xxxxxxxx. x xx.",
+   "status": "verified"
+  },
+  {
+   "id": "C20",
+   "text": "某某某某某某某某某某 00x，某某 00",
+   "source": "0000 某某某某某某某某某某某某某",
+   "status": "verified"
+  },
+  {
+   "id": "C21",
+   "text": "0000 某某：某某某某某某某某某某某某某某某；某某某某某某某某某某某某某某某某某某某某",
+   "source": "0000 某某某某某某",
+   "status": "verified"
+  },
+  {
+   "id": "C22",
+   "text": "0000 某某：某某某某某某某某某某某某某某，某某某某某",
+   "source": "0000 某某某某某某",
+   "status": "verified"
+  },
+  {
+   "id": "C23",
+   "text": "0000 某某某某某某某 00 某某某某某某某某某某某某；某某某某某某某",
+   "source": "xxxx 某某 0000 某某某某某某某某某",
+   "status": "verified"
+  },
+  {
+   "id": "C24",
+   "text": "0000 某某某某某某某·某某某",
+   "source": "xxx0000.xxx xxxx 某某",
+   "status": "verified"
+  },
+  {
+   "id": "D1",
+   "text": "某某某某某某某某：某某某某某，某某某某某某某某某某某某某某某某",
+   "source": "xxx0000.xxx",
+   "status": "verified"
+  },
+  {
+   "id": "D1c",
+   "text": "某某某某某某某某某某某某某：某某某某某某某某某；某某某某某某某某某某某",
+   "source": "xxx0000.xxx",
+   "status": "verified"
+  }
+ ],
+ "sensitive": {
+  "suicide_or_self_harm": false,
+  "recent_death": true,
+  "official_wording_only": true
+ }
+}

@@ -1,0 +1,147 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.1"
+display_name: 纪录短片
+display_name_en: Documentary Short
+description: >-
+  把一个真实的人或一段反复发生的历史做成 1.5 到 5 分钟的纪录短片：选题先过传播五问，建证据账本，
+  节拍表、旁白稿和素材清单合成一份方案送审，文字与整段试听确认后才进画面；时间线、旁白写法和编码后的成片
+  各有一个可复跑的检查，发布后记数复盘。渲染交给用户自己的剪辑执行器。
+owner:
+  team: 本地 Skill 维护者
+  contact: 通过源目录的维护记录反馈
+license:
+  name: MIT
+  terms: 只涵盖本 Skill 的指令、脚本、模板和测试；不授予任何影像、录音、音乐、Logo 或第三方素材的使用权。
+  url: LICENSE
+use_case:
+  audience: 做人物片、历史回顾片的内容创作者与剪辑协作者
+  scenario: 有一个观众叫得出名字的人或一类反复发生的事，有公开的影像和当事人的原话，想做成有出处、看得下去的短片；或想知道一条已经做好的片子按这些规矩哪里可以改。
+  tasks:
+    - 选题五问、命题、片型与声音来源
+    - 证据账本：事实、原话、素材权利、不进旁白的说法
+    - 一份方案：节拍表、旁白全文、素材清单、花费与待决定事项
+    - 旁白写法检查与时间线检查
+    - 整段试听、审片版、成片检查与状态报告
+    - 发布后的读数台账与对比
+deployment:
+  geography: global
+  environments:
+    - 本地 Agent Skills 宿主
+    - Python 3.8+ 标准库 CLI 与 FFmpeg
+requirements:
+  credentials: none；语音合成、素材下载等服务的凭据由用户自己的环境提供，本 Skill 不读取、不保存、不展示
+  dependencies:
+    - lov-branding-consistency
+  runtime:
+    - Python 3.8+
+    - FFmpeg 与 ffprobe（成片检查）
+    - PyYAML（只用于 Skill 校验）
+risks:
+  - risk: 把“容易做出爆款”理解成保证播放量
+    mitigation: 说明里写明不承诺爆款；传播设计里每一条标注实测、作者意见或推断；要求发布后记数复盘。
+  - risk: 引用了没有出处的话或数字
+    mitigation: 证据账本先于节拍表；原话只认录音并逐句核；有争议的事实进旁白时检查脚本判错。
+  - risk: 使用未清权的影像或音乐
+    mitigation: 素材逐条记权利状态；有未清权素材的时间线最高到审片版；是否使用与发布只听作者本人在对话里的表态。
+  - risk: 剪辑造成误导，例如拼接不同场合的话、借用别处的反应镜头
+    mitigation: 一段原声只取一句完整的话；拼接要标记并提示；作者性约定里写明剪辑也是陈述。
+  - risk: 对公众人物不公平
+    mitigation: 指控与结论分开；给被质问一方的回应留位置；不拿外貌、口音、表情做文章。
+  - risk: 敏感题材处理不当
+    mitigation: 自杀自伤、主人公近期去世、未成年人、未结诉讼各有标记，缺少要求的处理时判错或提示。
+  - risk: 把机器检查当作看过片
+    mitigation: 状态分开报告；没有人从头到尾看过就写“未经人审”。
+  - risk: 制作成本失控
+    mitigation: 默认不开子 Agent；三道确认各自一次送齐；花钱的调用先报价；成本台账。
+references:
+  - title: 主指令
+    path: SKILL.md
+  - title: 保留与扬弃
+    path: references/keep-and-drop.md
+  - title: 传播设计
+    path: references/spread-design.md
+  - title: 时间线格式
+    path: references/timeline-format.md
+  - title: 案例：复查一部已发布的人物片
+    path: cases/why-buffett-recheck/README.md
+output:
+  types:
+    - 方案（选题、节拍表、旁白稿、素材清单、花费）
+    - 证据账本
+    - 时间线与检查报告
+    - 旁白写法检查报告
+    - 成片检查报告与状态报告
+    - 发布读数台账
+  formats:
+    - Markdown
+    - JSON
+    - JSON Lines
+  parameters:
+    - 片型 portrait 或 chronicle
+    - 声音来源 own-words-led、narration-led 或 no-narration
+    - Profile 记录：画幅、片名位置、黑底字卡、片尾方式、交付响度、旁白音色
+  validation:
+    - check_timeline.py 的 51 个单元测试，含一部已发布成片的回归
+    - script_lint.py 的 15 个单元测试，回归样例是按一退一批两稿的句式另写的虚构稿
+    - final_check.py 与 retro.py 的 8 个单元测试
+    - scripts/validate_skill.py 源校验
+  description: 交付的是可以直接交给剪辑执行器的时间线、批过的文字与音频，以及可复跑的检查报告；不含渲染好的视频。
+ethical_considerations: >-
+  不编造引语、内心活动和因果；外语原声的字幕是翻译而不是改写；不模仿真人声音；引用他人影像只取讲清事情所需的长度并写明来源，
+  能不能用由作者决定；对公众人物把质问与认定分开并保留其回应；涉及自杀自伤、近期去世、未成年人和未结诉讼时按标记处理；
+  来源要求登录、验证或付费时不绕过。
+dimensions:
+  - id: evidence
+    label: 证据来源
+    description: 每条规矩是否追得到作者的意见、对成片的测量或对参考片的拆解，推断是否单独标明。
+    evidence: references/keep-and-drop.md（26 条反馈记录归并出的 14 条扬弃与 18 条保留）；references/spread-design.md 逐条标注实测、作者、推断
+    score: null
+    score_status: 无用户评分
+  - id: gating
+    label: 门禁有效
+    description: 时间线检查能否拦下片名先于钩子、动画多于影像、旁白压原声、重复挂歌、争议事实、未清权却标可发布、结尾只有字卡。
+    evidence: tests/test_check_timeline.py 51 个测试全部通过；cases/why-buffett-recheck/check-report.json 在已发布成片上给出 1 项判错与 6 项提示
+    score: null
+    score_status: 创建时自测
+  - id: script
+    label: 旁白写法检查
+    description: 能否分开作者退回的写法和作者批准的写法。
+    evidence: 真实的两稿上，被退回的一稿 19 处命中，获批准的 30 句 0 处；随包的同句式虚构样例上，退稿样例 10 句全部命中，批准样例 30 句 0 处；tests/test_script_lint.py 15 个测试通过
+    score: null
+    score_status: 只在一对稿子上校准过
+  - id: diagnosis
+    label: 成片诊断
+    description: 对编码后的文件给出可解释的测量。
+    evidence: cases/why-buffett-recheck/final-check.json（负 16.1 LUFS，响度范围 11.4 LU，最响的十分之一在第 8 段，开头 0.3 秒黑场）
+    score: null
+    score_status: 机器测量，未经真人听感确认
+  - id: spread
+    label: 传播效果
+    description: 按本 Skill 做的片子是否比之前走得更远。
+    evidence: 尚无。之前两部片的公开播放读数留在作者的项目里，作为对照基线
+    score: null
+    score_status: 没有一条按本 Skill 做完并发布的片子
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: 还没有一条按它从头做完并发布的片子，传播设计里的关键条目是推断，效果未经数据验证，先免费使用。公开分发前复评过一次，结论不变。
+  boundary: 不含素材与音乐授权、语音合成费用、渲染、封面生成与平台发布；不承诺播放量。
+  review_trigger: 第一条按本 Skill 做完的片子发布满 7 天并有复盘读数之后，或累计 5 次外部完整使用，或交付范围变化时重新评估。
+  confidence: low
+distribution:
+  local:
+    status: installed
+    evidence: "2026-12-08：宿主的 Skill 入口经共享入口链接到本源码目录，真实路径解析到源码。"
+  paid:
+    - channel: workbuddy
+      status: not-published
+    - channel: skillpay
+      status: not-published
+  free:
+    - channel: github
+      status: private-source
+      evidence: "2026-12-08：源码是私有仓库 lovstudio/documentary-media-creator-skill，只推送了公开前整理过的提交；免费 Skill 的公开副本由 lovstudio/skills 目录镜像提供。"
+    - channel: lovstudio
+      status: pending
+      evidence: "2026-12-08：0.1.1 的目录条目正在提交；目录合并、详情页和隔离目录安装都还没有核验。"

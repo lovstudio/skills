@@ -1,0 +1,88 @@
+schema: skill-manifest/v1
+id: lov-documentary-media-creator
+version: "0.1.1"
+runtime: skill-runtime/v1
+context:
+  profile:
+    schema: user-profile/v1
+    source: shared-profile
+    read:
+      - user
+      - brand
+      - workspace
+      - preferences
+      - skills.lov-documentary-media-creator
+    persist:
+      enabled: true
+      namespace: skills.lov-documentary-media-creator
+      records_path: skills.lov-documentary-media-creator.records
+      write_policy: direct-user-statement
+      atomic: true
+    fields:
+      - path: user.name
+        aliases:
+          - identity.name
+        required: false
+        question: 如果本次输出需要用户身份，请提供名称。
+      - path: user.language
+        required: false
+        question: 希望使用哪种语言输出？
+      - path: user.timezone
+        required: false
+        question: 需要使用哪个时区处理日期和时间？
+      - path: brand.name
+        aliases:
+          - identity.name
+        required: false
+        question: 如果本次输出需要品牌身份，请提供品牌名称。
+      - path: brand.site
+        required: false
+        question: 如果需要品牌官网，请提供地址。
+      - path: brand.tone
+        required: false
+        question: 如果已有品牌语气或审美关键词，请提供它们。
+      - path: brand.logo
+        required: false
+        question: 片尾落款要用品牌标记时，请提供批准使用的文件。
+      - path: skills.lov-documentary-media-creator.records.aspect
+        required: false
+        question: 默认画幅是 16:9 还是 9:16？
+      - path: skills.lov-documentary-media-creator.records.default_archetype
+        required: false
+        question: 没有特别说明时，默认做人物片（portrait）还是编年回顾（chronicle）？
+      - path: skills.lov-documentary-media-creator.records.voice_mode
+        required: false
+        question: 默认的声音来源：原声为主（own-words-led）、旁白为主（narration-led）还是零旁白（no-narration）？
+      - path: skills.lov-documentary-media-creator.records.title_position
+        required: false
+        question: 片名放在钩子之后（after-hook）、开场（opening）还是只在片尾（end）？
+      - path: skills.lov-documentary-media-creator.records.black_title_cards
+        required: false
+        question: 片中的文字可以放在黑底卡片上（allow），还是除转折卡外一律压在画面上（avoid）？
+      - path: skills.lov-documentary-media-creator.records.outro_style
+        required: false
+        question: 片尾用安静的落款（signoff），还是接品牌片尾动画（logo-sting）？
+      - path: skills.lov-documentary-media-creator.records.delivery_lufs
+        required: false
+        question: 成片交付的整体响度目标是多少 LUFS？
+      - path: skills.lov-documentary-media-creator.records.narration_voice
+        required: false
+        question: 上一部片确认过的旁白音色是哪个？（只作试听对照）
+      - path: skills.lov-documentary-media-creator.records.tts_service
+        required: false
+        question: 旁白合成用哪家服务？
+      - path: skills.lov-documentary-media-creator.records.previous_project
+        required: false
+        question: 同系列上一部片的项目在哪里？
+  preferences:
+    namespace: lov_documentary_media_creator
+    fields:
+      - path: user.language
+        required: false
+        question: 希望使用哪种语言输出？
+      - path: user.timezone
+        required: false
+        question: 需要使用哪个时区处理日期和时间？
+  interaction:
+    ask_missing: true
+    max_questions: 1
