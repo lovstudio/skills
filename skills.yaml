@@ -1182,14 +1182,14 @@ skills:
     card_path: pricing-cards/expense-report.md
 - name: event-poster
   runtime_name: lov-event-poster
-  updated_at: 2026-11-16 15:55:49+00:00
+  updated_at: 2026-12-08 03:24:58+00:00
   display_name: Professional Poster
   repo: lovstudio/event-poster-skill
   skill_path: src
   name_zh: 专业海报
   paid: true
   category: Design
-  version: 0.6.4
+  version: 0.6.5
   description: Generate event and exhibition posters via HTML + Playwright / 活动与展览海报生成
   tagline_en: Turn an event brief into a polished poster, ready to share or print
     for exhibitions.
