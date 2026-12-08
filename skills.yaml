@@ -1196,6 +1196,7 @@ skills:
   tagline_zh: 把活动信息一键变成高质感海报，可直接分享或用于线下展览。
   related:
   - publish-event-onto-hdx
+  - promo-poster
   skillpay_product_id: P0806000200844925
   distribution:
     skillpay: live
@@ -2330,6 +2331,7 @@ skills:
   tagline_zh: 把已有结论重排成手机上真能读完的竖版信息图，自带字号下限、安全区与可复核审计报告。
   related:
   - professional-infographic
+  - promo-poster
   depends_on:
   - branding-consistency
   pricing:
@@ -3015,6 +3017,7 @@ skills:
   - media-creator
   - visit-media-creator
   - review-media-creator
+  - promo-poster
   display_name: Product Promo
   repo: lovstudio/promo-media-creator-skill
   name_zh: 产品宣传片
@@ -10983,5 +10986,43 @@ skills:
     review_trigger_zh: 会员权益范围或商业模式调整、出现第 3 个真实案例，或微信改动群头像时复评。
     review_trigger_en: "Review when membership scope or the business model changes, at the third real case, or when WeChat changes group icons."
     card_path: pricing-cards/wdb-avatar-history.md
+  depends_on:
+  - branding-consistency
+- name: promo-poster
+  runtime_name: lov-promo-poster
+  updated_at: 2026-12-08 03:16:33+00:00
+  display_name: Promo Poster Master
+  repo: lovstudio/promo-poster-skill
+  name_zh: 宣传图大师
+  paid: true
+  category: Design
+  skill_path: ''
+  version: 0.1.0
+  description: "Make a set of promo images for WeChat Moments and group chats: study the real product or event, make one point per image, and export high-resolution images with tested QR codes."
+  tagline_en: "Promo images you can post to WeChat right away: one point each, visuals that belong to your product, and QR codes that scan."
+  tagline_zh: 给一个链接或一堆素材，做一组能直接发朋友圈的图：一张讲一个点，画面是你自己的，码扫得出。
+  related:
+  - event-poster
+  - mobile-infographic
+  - promo-media-creator
+  pricing:
+    model: vip_membership
+    visibility: public
+    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：选题、画面和发送的方法，排版起始文件，查版面、生成物件、出成图和核对扫码的脚本，25 项自测
+    delivery_unit_en: "Included in the full Lovstudio.AI VIP Membership, with methods for choosing points, finding visuals and posting, starter files, scripts that check layout, generate objects, export images and test QR codes, and 25 self-tests"
+    value_zh: 给一个链接或一堆素材，拿到一组能直接发的图：每张讲一个点，画面取自产品自己的东西，二维码扫得出。
+    value_en: "Give it a link or a pile of material and get images you can post right away: one point each, visuals taken from the product itself, and QR codes that scan."
+    anchor_zh: 套模板的图换个名字谁都能用；自己想画面、排版、出图、试扫码，估计要大半天；尚无用户统计。
+    anchor_en: "A template image would suit anyone after a change of name. Finding the visual, laying it out, exporting it and testing the QR code yourself takes an estimated half a day or more. User measurements are not yet available."
+    basis_zh: 会员专享，不单独定价、不兑换 Credits。做过两组：六张约 30 分钟、生图约 1 美元，用户采用；另外三张是作者自测。会员价格以当前会员方案为准。
+    basis_en: "Members only; not sold separately or redeemable with Credits. Used twice so far: six images in about 30 minutes with about one US dollar of image generation, accepted by the user, and three images as the author's own test. Membership pricing follows the current plan."
+    boundary_zh: 需 Python 3.9+、Playwright、Pillow、NumPy 和 qrcode，Agent 要能看图；在 macOS 上做过，其他系统没有试；不含生图费用、代发、印刷海报和视频，也不保证转发量。
+    boundary_en: "Requires Python 3.9+, Playwright, Pillow, NumPy and qrcode, and an agent that can view images. Used on macOS; other systems are untested. Excludes image generation fees, posting for you, print posters and video, and does not promise reach."
+    maintenance_zh: 随默认的生图模型和朋友圈的图片显示方式复评。
+    maintenance_en: "Review when the default image model or the way WeChat Moments shows images changes."
+    confidence: medium-low
+    review_trigger_zh: 会员权益范围或商业模式调整、出现第 5 个真实案例，或生图模型、朋友圈显示方式改变时复评。
+    review_trigger_en: "Review when membership scope or the business model changes, at the fifth real case, or when the image model or Moments display changes."
+    card_path: pricing-cards/promo-poster.md
   depends_on:
   - branding-consistency
