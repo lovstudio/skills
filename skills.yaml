@@ -3149,13 +3149,13 @@ skills:
   - visit-media-creator
   - review-media-creator
   - documentary-media-creator
-  updated_at: 2026-12-07 14:02:25+00:00
+  updated_at: 2026-12-08 02:44:45+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
   name_zh: 天才剪辑师
   paid: true
   category: Video Creation
-  version: 0.43.1
+  version: 0.44.0
   description: 'One entry for seven kinds of video: talking-head shorts, interviews,
     footage edits, motion design, motivational films, product promos and style clones.
     Setup and delivery are shared, each style loads on demand pinned by version and
