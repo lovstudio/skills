@@ -1,6 +1,6 @@
 # 宣传图大师 · Pricing Card
 
-版本：0.1.0（目录 ID `promo-poster`、调用 ID `lov-promo-poster`）。包含在 Lovstudio.AI VIP 会员全套权益中，不单独定价、不兑换 Credits；会员价格以当前会员方案为准。源码私有，会员账号按版本下载完整文件。
+版本：0.1.1（目录 ID `promo-poster`、调用 ID `lov-promo-poster`）。包含在 Lovstudio.AI VIP 会员全套权益中，不单独定价、不兑换 Credits；会员价格以当前会员方案为准。源码私有，会员账号按版本下载完整文件。
 
 给一个链接或一堆素材，拿到一组能直接发朋友圈、微信群的图：每张讲一个点，画面取自产品自己的东西，二维码扫得出。
 
