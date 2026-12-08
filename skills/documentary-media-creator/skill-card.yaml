@@ -143,5 +143,5 @@ distribution:
       status: private-source
       evidence: "2026-12-08：源码是私有仓库 lovstudio/documentary-media-creator-skill，只推送了公开前整理过的提交；免费 Skill 的公开副本由 lovstudio/skills 目录镜像提供。"
     - channel: lovstudio
-      status: pending
-      evidence: "2026-12-08：0.1.1 的目录条目正在提交；目录合并、详情页和隔离目录安装都还没有核验。"
+      status: live
+      evidence: "2026-12-08：0.1.1 的目录条目已合并（lovstudio/skills#162，1c853cd），站点读到该提交；lovstudio.ai 详情页返回 200 并显示 v0.1.1；在隔离目录按目录的安装命令做项目级安装，装到的是 0.1.1（含依赖 lov-branding-consistency），41 个文件与源码提交 79ed3c2 逐文件一致，装好的副本源码校验通过、74 个测试通过。lovstudio.cn 读的副本同日更新到同一次目录提交，详情页显示 v0.1.1。"
