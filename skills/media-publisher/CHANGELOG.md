@@ -3,6 +3,28 @@
 All notable changes to this skill are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/)
 
+## [0.24.2] - 2026-12-09
+
+补上小红书点「发布」后要求扫码验证身份时怎么处理。来源是 2026-12-09 发 4 条竖版切片的一次真实发布。
+
+### Added
+
+- 小红书 `page-anatomy.md` 新增「点了「发布」要求扫码验证」。发布请求返回 HTTP 461、提示「为保护账号安全，请使用已登录该账号的
+  「小红书APP」 扫码验证身份」时，没有生成笔记。处理方法：
+  - 表单页原样交给用户扫码。二维码 1 分钟失效，过期由用户点二维码刷新。
+  - 验证通过后页面不会自动重发。接手后先读记录器，再在另开的页面查笔记管理的四个页签，然后整表重读，三样都对上才按新截图再点一次。
+  - 这一次的状态保留 `prepared`，错误另列，不记 `platform_pending` 或 `publish_failed`。
+- SKILL.md「收口错误」加一条同样的处理，指向上面这一节。
+
+### Fixed
+
+- 判断小红书提交成功要看 HTTP 200 和 `data.id`，不能只看返回体里的 `success: true`。被扫码验证拦下那次，返回体照样是
+  `success: true`，`data` 却是空的。改了 `page-anatomy.md`「点了「发布」没反应」的判读，以及 `platform-constraints.md`「回读」节。
+
+### Changed
+
+- 「按 Profile 偏好免终稿确认」：只为平台扫码验证交接、归还后没动过表单的，和登录、浏览器权限弹窗一样，不算用户改过表单，`auto` 照常有效。
+
 ## [0.24.1] - 2026-12-07
 
 更正抖音两处和页面对不上的说明，来自 2026-12-07 的一次真实发布。

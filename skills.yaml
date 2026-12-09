@@ -3198,7 +3198,7 @@ skills:
     card_path: pricing-cards/media-creator.md
 - name: media-publisher
   runtime_name: lov-media-publisher
-  updated_at: 2026-12-07 13:18:27+00:00
+  updated_at: 2026-12-09 13:45:59+00:00
   display_name: Video Publisher
   repo: lovstudio/media-publisher-skill
   name_zh: 视频分发助手
@@ -3216,7 +3216,7 @@ skills:
   - promo-media-creator
   - visit-media-creator
   - review-media-creator
-  version: 0.24.1
+  version: 0.24.2
   description: Publish videos to WeChat Channels, Bilibili, Xiaohongshu, or Douyin
     with preflight, frozen user-edited copy, cover gates, final confirmation, and
     status readback.
