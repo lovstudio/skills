@@ -5,12 +5,12 @@ description: >
   文字与声音先批再进画面，成片和发布数据都要量。Use when asked to make a documentary short，
   如“做一条何以X”“历史回顾短片”。
 license: MIT
-compatibility: "Portable Agent Skills format. Python 3.8+ standard library; FFmpeg and ffprobe for final_check.py; PyYAML only for validate_skill.py. Rendering is done by the user's own editing executor."
+compatibility: "Portable Agent Skills format. Python 3.8+ standard library; FFmpeg and ffprobe for final_check.py; numpy only for voice_liveliness.py; PyYAML only for validate_skill.py. Rendering is done by the user's own editing executor."
 depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.1.1"
+  version: "0.1.7"
   card_standard: lovstudio/skill-card/v1
   content_class: authored-prose
   tags:
@@ -23,7 +23,7 @@ metadata:
 
 # 纪录短片 · Documentary Short
 
-把一个真实的人，或者一段反复发生的历史，做成 1.5 到 5 分钟的纪录短片：画面以真实影像为主，关键的话由当事人自己说，旁白只陈述事实，每个数字和每句引语都有出处。
+把一个真实的人，或者一段反复发生的历史，做成 1.5 到 5 分钟的纪录短片：画面以真实影像为主，关键的话由当事人自己说，旁白听得出是一个人在讲，每个数字和每句引语都有出处。
 
 这个 Skill 是从两部已发布的人物片和一条播放 10 万以上的参考片里整理出来的。那两部片制作过关，播放没有走远，所以这里在作者认可的做法之外加了一层传播设计，并要求发布后记数。它去掉已知的拖累，不承诺爆款。
 
@@ -79,7 +79,7 @@ metadata:
 ### Step 0: 环境与上下文
 
 - 用环境里的 `SKILL_DIR`；没有就从当前 Skill 的位置推断。手工运行时 `export SKILL_DIR="/path/to/lov-documentary-media-creator"`。
-- 确认 `scripts/script_lint.py`、`scripts/check_timeline.py`、`scripts/final_check.py`、`scripts/retro.py` 都在；缺哪个就报出相对路径并停下。成片检查需要 `ffmpeg` 和 `ffprobe`。
+- 确认 `scripts/script_lint.py`、`scripts/voice_liveliness.py`、`scripts/check_timeline.py`、`scripts/final_check.py`、`scripts/retro.py` 都在；缺哪个就报出相对路径并停下。成片检查需要 `ffmpeg` 和 `ffprobe`。
 - 读 Profile。读 `references/keep-and-drop.md` 和 `references/spread-design.md`，这两份决定后面每一步的取舍。
 - 是系列里的一条时，先看上一部的成片、时间线和证据账本，沿用版式、字体、落款和工程骨架。
 - 在项目里开一份成本台账：每一次下载、合成、渲染记一笔。
@@ -87,10 +87,11 @@ metadata:
 
 ### Step 1: 选题过关
 
-按 `references/spread-design.md` 第一节回答选题五问，可以做只读的检索。同时定三样：
+按 `references/spread-design.md` 第一节回答选题五问，可以做只读的检索。同时定四样：
 
 - 片型：`portrait` 还是 `chronicle`，见 `references/archetypes-and-beats.md`。
 - 声音来源：`own-words-led`、`narration-led` 还是 `no-narration`，见 `references/script-and-voice.md`。
+- 谁在讲：`blogger` 还是 `record`。时事和事件回顾默认 `blogger`，致敬一个人的片子默认 `record`，同见上一份。
 - 命题：一句话，这条片子回答观众的哪个问题。
 
 五问过不了四项，把缺的告诉作者，给一个相邻的、过得了关的题目，不开工。
@@ -117,7 +118,7 @@ metadata:
 5. 素材清单：文件或片段、来源、大小、权利状态。配乐候选与授权。
 6. 音色路线：候选音色、合成服务、计费。
 7. 花费：下载量、合成字数与费用、其他要花钱的调用。
-8. 需要作者决定的事：同意哪些下载和花费；未清权的素材用不用。
+8. 需要作者决定的事：同意哪些下载和花费；未清权的素材用不用；旁白里替作者写的判断，逐条认或改。
 
 送出之前跑两个检查，结果写进方案：
 
@@ -134,11 +135,11 @@ python3 "$SKILL_DIR/scripts/check_timeline.py" work/timeline/timeline.json --out
 
 1. 按作者同意的清单取回素材。来源要求登录、验证或付费时不绕过，告诉作者卡在哪里。
 2. 对着录音逐句核原话，更新账本。和文字记录不一致的以录音为准；核不上的那一句撤下，节拍表相应调整并告诉作者。
-3. 用推荐音色整段合成旁白，另给两个候选音色和上一部音色的短样，念同样的三句。
-4. 在句间停顿的中点切句，用语音识别回读，和稿子逐句比。
+3. 用推荐音色把全部旁白放进一次请求合成，一条语气指令管到底，不放慢语速；先量起伏，平的声音不用。另给两个候选音色，放进片子的同一段里比，前后连着真人原声。见 `references/script-and-voice.md`。
+4. 在句间停顿的中点切句，用语音识别回读，和稿子逐句比；再用 `voice_liveliness.py --same-voice` 量各句，有一句像换了人就整段重合成。
 5. 旁白、原声、音乐床合成一条纯音频，按时间线摆好。
 
-送给作者的是这条音频、三段短样、更新后的账本。确认的是文字、音色、节奏、音乐四样。被退回时先分清退的是哪一样，只重做那一样。
+送给作者的是这条音频、候选音色的对比、更新后的账本。确认的是文字、音色、节奏、音乐四样。被退回时先分清退的是哪一样，只重做那一样。
 
 **停在这里，等作者确认。** 确认之前不进画面。
 
@@ -192,7 +193,7 @@ python3 "$SKILL_DIR/scripts/retro.py" report --file output/metrics.jsonl
 2. 没有出处的数字和没有录音的引语，不进片子。有争议的说法不进旁白。
 3. 画面以真实影像为主。图表只留给那个核心数字和没有影像的文字出处。
 4. 钩子在前，片名在后。前三秒是真实影像加一句人声或一行字。
-5. 旁白只陈述事实，不压原声。一段原声只取一句完整的话。
+5. 旁白听得出是一个人在讲，说出口的事实都有出处，不压原声。一段原声只取一句完整的话。
 6. 音乐一条床到底，最多换一次，换在转折处。
 7. 文字和整段试听确认之后才进画面。
 8. 结尾落在一个人说的话或一个真实画面上。
@@ -212,7 +213,7 @@ python3 "$SKILL_DIR/scripts/retro.py" report --file output/metrics.jsonl
 
 ```bash
 python3 "$SKILL_DIR/scripts/validate_skill.py" "$SKILL_DIR"
-for s in script_lint check_timeline final_check retro; do python3 "$SKILL_DIR/scripts/$s.py" --help >/dev/null; done
+for s in script_lint voice_liveliness check_timeline final_check retro; do python3 "$SKILL_DIR/scripts/$s.py" --help >/dev/null; done
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s "$SKILL_DIR/tests"
 python3 "$SKILL_DIR/scripts/check_timeline.py" "$SKILL_DIR/assets/timeline.template.json" >/dev/null
 ```
@@ -221,6 +222,7 @@ python3 "$SKILL_DIR/scripts/check_timeline.py" "$SKILL_DIR/assets/timeline.templ
 
 - Python 3.8+ 标准库。
 - FFmpeg 与 ffprobe，用于 `final_check.py`。
+- numpy，只用于 `voice_liveliness.py`。
 - PyYAML，只用于 `validate_skill.py`。
 - `lov-branding-consistency`：读者看得到的文字过品牌门禁。
 - 渲染执行器、语音合成服务、素材与音乐由作者提供。本 Skill 不带凭据，不绑定任何一家服务。

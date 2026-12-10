@@ -60,11 +60,11 @@ Global；本地 Agent Skills 宿主。
 
 方案、证据账本、时间线与检查报告、旁白写法检查报告、成片检查报告与状态报告、发布读数台账；Markdown、JSON 与 JSON Lines。不含渲染好的视频。
 
-校验：`check_timeline.py` 的 51 个单元测试（含一部已发布成片的回归）；`script_lint.py` 的 15 个单元测试（回归样例是按一退一批两稿的句式另写的虚构稿）；`final_check.py` 与 `retro.py` 的 8 个单元测试；`scripts/validate_skill.py`。
+校验：`check_timeline.py` 的 52 个单元测试（含一部已发布成片的回归）；`script_lint.py` 的 21 个单元测试（回归样例是按一退一批两稿的句式另写的虚构稿）；`final_check.py` 与 `retro.py` 的 8 个单元测试，`voice_liveliness.py` 的 6 个单元测试；`scripts/validate_skill.py`。
 
 ## Skill Version
 
-0.1.1
+0.1.7
 
 ## Ethical Considerations
 
@@ -84,11 +84,11 @@ Global；本地 Agent Skills 宿主。
 | 门禁有效 | 51 个测试；已发布成片上 1 项判错、6 项提示 | 创建时自测 |
 | 旁白写法检查 | 真实两稿：被退回的一稿 19 处命中，获批准的一稿 0 处；随包样例是同句式的虚构稿 | 只在一对稿子上校准过 |
 | 成片诊断 | 对已发布成片的响度、走势与开头的测量 | 机器测量，未经真人听感确认 |
-| 传播效果 | 尚无；之前两部片的公开播放读数留在作者的项目里，作为基线 | 没有按本 Skill 做完并发布的片子 |
+| 传播效果 | 尚无；之前两部片的公开播放读数留在作者的项目里，作为基线 | 第一条按本 Skill 做完的片子 2026-12-10 才发布，读数未满 7 天 |
 
 ### Pricing Basis
 
-免费。见 [`pricing-card.yaml`](pricing-card.yaml)：还没有一条按它从头做完并发布的片子，效果未经数据验证；不含素材与音乐授权、语音合成、渲染、封面与发布；第一条片子发布满 7 天有复盘读数、累计 5 次外部完整使用或交付范围变化时重新评估。
+免费。见 [`pricing-card.yaml`](pricing-card.yaml)：第一条按它从头做完的片子 2026-12-10 才发布，还没有复盘读数，效果未经数据验证；不含素材与音乐授权、语音合成、渲染、封面与发布；第一条片子发布满 7 天有复盘读数、累计 5 次外部完整使用或交付范围变化时重新评估。
 
 ### Distribution
 
@@ -96,5 +96,5 @@ Global；本地 Agent Skills 宿主。
 |---|---|
 | 本地 | 已安装（2026-12-08） |
 | github | 私有源码仓库 `lovstudio/documentary-media-creator-skill`（2026-12-08 推送）；公开副本由 `lovstudio/skills` 目录镜像提供 |
-| lovstudio | 已上线（live，免费，2026-12-08）：0.1.1 的目录条目已合并（`lovstudio/skills` 1c853cd）；lovstudio.ai 详情页显示 v0.1.1；隔离目录项目级安装得到 0.1.1，与源码提交 79ed3c2 逐文件一致。lovstudio.cn 的副本同日更新到同一次目录提交，详情页显示 v0.1.1 |
+| lovstudio | 待上线（pending，免费，2026-12-10）：0.1.7 的目录条目待合并，详情页版本、隔离目录安装与 lovstudio.cn 副本还没有核实。上一版已上线（2026-12-08）：0.1.1 的目录条目已合并（`lovstudio/skills` 1c853cd）；lovstudio.ai 详情页显示 v0.1.1；隔离目录项目级安装得到 0.1.1，与源码提交 79ed3c2 逐文件一致。lovstudio.cn 的副本同日更新到同一次目录提交，详情页显示 v0.1.1 |
 | workbuddy、skillpay | 未发布 |

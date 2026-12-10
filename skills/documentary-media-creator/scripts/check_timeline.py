@@ -37,6 +37,7 @@ ARCHETYPES: Dict[str, Dict[str, Any]] = {
     },
 }
 VOICE_MODES = {"own-words-led", "narration-led", "no-narration"}
+TELLERS = {"blogger", "record"}
 VOICE_KINDS = {"narration", "own-words", "commentary", "dialogue"}
 RECORDED_KINDS = {"own-words", "commentary", "dialogue"}
 REAL_SHOT_KINDS = {"footage", "photo", "document"}
@@ -132,6 +133,8 @@ def check_structure(tl: Dict[str, Any], report: Report) -> Optional[float]:
     mode = tl.get("voice_mode", "narration-led")
     if mode not in VOICE_MODES:
         report.error("structure.voice-mode", "`voice_mode` 应为 own-words-led、narration-led 或 no-narration")
+    if tl.get("teller") is not None and tl.get("teller") not in TELLERS:
+        report.error("structure.teller", "`teller` 应为 blogger（博主讲述）或 record（只陈述事实）")
     status = tl.get("status", "draft")
     if status not in STATUS_ORDER:
         report.error("structure.status", "`status` 应为 draft、review 或 publishable")

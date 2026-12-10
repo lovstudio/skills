@@ -1,5 +1,5 @@
 schema: lovstudio/skill-card/v1
-version: "0.1.1"
+version: "0.1.7"
 display_name: 纪录短片
 display_name_en: Documentary Short
 description: >-
@@ -84,6 +84,7 @@ output:
     - check_timeline.py 的 51 个单元测试，含一部已发布成片的回归
     - script_lint.py 的 15 个单元测试，回归样例是按一退一批两稿的句式另写的虚构稿
     - final_check.py 与 retro.py 的 8 个单元测试
+    - voice_liveliness.py 的 6 个单元测试，没装 numpy 时跳过
     - scripts/validate_skill.py 源校验
   description: 交付的是可以直接交给剪辑执行器的时间线、批过的文字与音频，以及可复跑的检查报告；不含渲染好的视频。
 ethical_considerations: >-
@@ -120,14 +121,14 @@ dimensions:
     description: 按本 Skill 做的片子是否比之前走得更远。
     evidence: 尚无。之前两部片的公开播放读数留在作者的项目里，作为对照基线
     score: null
-    score_status: 没有一条按本 Skill 做完并发布的片子
+    score_status: 第一条按本 Skill 做完的片子 2026-12-10 才发布，读数未满 7 天
 pricing:
   model: free
   currency: CNY
   list_price_cny: 0
-  basis: 还没有一条按它从头做完并发布的片子，传播设计里的关键条目是推断，效果未经数据验证，先免费使用。公开分发前复评过一次，结论不变。
+  basis: 第一条按它从头做完的片子 2026-12-10 才发布，还没有复盘读数；传播设计里的关键条目是推断，效果未经数据验证，先免费使用。公开分发前和 0.1.7 版本变化时各复评过一次，结论不变。
   boundary: 不含素材与音乐授权、语音合成费用、渲染、封面生成与平台发布；不承诺播放量。
-  review_trigger: 第一条按本 Skill 做完的片子发布满 7 天并有复盘读数之后，或累计 5 次外部完整使用，或交付范围变化时重新评估。
+  review_trigger: 第一条按本 Skill 做完的片子（2026-12-10 发布）发布满 7 天并有复盘读数之后，或累计 5 次外部完整使用，或交付范围变化时重新评估。
   confidence: low
 distribution:
   local:
@@ -143,5 +144,5 @@ distribution:
       status: private-source
       evidence: "2026-12-08：源码是私有仓库 lovstudio/documentary-media-creator-skill，只推送了公开前整理过的提交；免费 Skill 的公开副本由 lovstudio/skills 目录镜像提供。"
     - channel: lovstudio
-      status: live
-      evidence: "2026-12-08：0.1.1 的目录条目已合并（lovstudio/skills#162，1c853cd），站点读到该提交；lovstudio.ai 详情页返回 200 并显示 v0.1.1；在隔离目录按目录的安装命令做项目级安装，装到的是 0.1.1（含依赖 lov-branding-consistency），41 个文件与源码提交 79ed3c2 逐文件一致，装好的副本源码校验通过、74 个测试通过。lovstudio.cn 读的副本同日更新到同一次目录提交，详情页显示 v0.1.1。"
+      status: pending
+      evidence: "2026-12-10：0.1.7 的目录条目待合并；lovstudio.ai 详情页的版本、隔离目录的安装和 lovstudio.cn 的副本都还没有核实。上一版 0.1.1 自 2026-12-08 起在线：0.1.1 的目录条目已合并（lovstudio/skills#162，1c853cd），站点读到该提交；lovstudio.ai 详情页返回 200 并显示 v0.1.1；在隔离目录按目录的安装命令做项目级安装，装到的是 0.1.1（含依赖 lov-branding-consistency），41 个文件与源码提交 79ed3c2 逐文件一致，装好的副本源码校验通过、74 个测试通过。lovstudio.cn 读的副本同日更新到同一次目录提交，详情页显示 v0.1.1。"

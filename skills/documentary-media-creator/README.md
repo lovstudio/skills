@@ -1,10 +1,10 @@
 # 纪录短片 · Documentary Short
 
-![Version](https://img.shields.io/badge/version-0.1.1-CC785C)
+![Version](https://img.shields.io/badge/version-0.1.7-CC785C)
 
 `lov-documentary-media-creator` · Documentary Short
 
-把一个真实的人，或者一段反复发生的历史，做成 1.5 到 5 分钟的纪录短片：画面以真实影像为主，关键的话由当事人自己说，旁白只陈述事实，每个数字和每句引语都有出处。
+把一个真实的人，或者一段反复发生的历史，做成 1.5 到 5 分钟的纪录短片：画面以真实影像为主，关键的话由当事人自己说，旁白听得出是一个人在讲，每个数字和每句引语都有出处。
 
 规矩来自两部已发布的人物片、作者在制作中留下的 26 条反馈，以及一条播放 10 万以上的参考片的拆解。那两部片制作过关，播放没有走远，所以这里多了一层传播设计和发布后的记数。它去掉已知的拖累，不承诺爆款。
 
@@ -38,6 +38,8 @@ Skill 先回答选题五问，建证据账本，然后把节拍表、旁白全�
 
 ```bash
 python3 scripts/script_lint.py script.json                 # 旁白写法
+python3 scripts/voice_liveliness.py narration.wav          # 旁白念得平不平
+python3 scripts/voice_liveliness.py --same-voice lines/*.wav  # 切好的各句像不像同一个人念的
 python3 scripts/check_timeline.py timeline.json            # 时间线
 python3 scripts/final_check.py review.mp4                  # 编码后的成片
 python3 scripts/retro.py report --file metrics.jsonl       # 发布读数
@@ -95,6 +97,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
 
 - Python 3.8+ 标准库
 - FFmpeg 与 ffprobe（`final_check.py` 和它的测试）
+- numpy（`voice_liveliness.py`；没装时它的测试跳过）
 - PyYAML（`validate_skill.py`）
 - `lov-branding-consistency`
 

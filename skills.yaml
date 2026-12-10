@@ -10401,8 +10401,8 @@ skills:
   name_zh: 纪录短片
   paid: false
   category: Video Creation
-  version: 0.1.1
-  updated_at: 2026-12-08 02:29:40+00:00
+  version: 0.1.7
+  updated_at: 2026-12-10 09:54:14+00:00
   description: "Documentary Short: make a 1.5–5 minute documentary about a real person or a recurring piece of history from real footage and the subject's own words. Five topic questions and an evidence ledger come first; narration, timeline and the encoded cut each get a repeatable check, and published numbers go into a ledger."
   tagline_en: Turn a real person or a recurring piece of history into a 1.5–5 minute documentary short built on real footage and their own words, with every number and quote sourced and checked.
   tagline_zh: 用真实影像和当事人自己的话，把一个人或一段反复发生的历史做成 1.5–5 分钟的纪录短片；数字和引语都有出处，出片前后各查一遍。

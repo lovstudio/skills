@@ -12,6 +12,7 @@
 | `title` | 否 | 片名 |
 | `archetype` | 是 | `portrait` 人物片，`chronicle` 编年回顾 |
 | `voice_mode` | 否 | `own-words-led`、`narration-led`（默认）、`no-narration` |
+| `teller` | 否 | 谁在讲：`blogger` 博主讲述，`record` 只陈述事实 |
 | `status` | 否 | `draft`（默认）、`review`、`publishable` |
 | `duration_s` | 是 | 片长 |
 | `title_position` | 否 | `after-hook`（默认）、`opening`、`end`。只有写了 `opening`，片名排在钩子之前才不判错 |
