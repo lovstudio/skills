@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.5] - 2026-12-10
+
+### Fixed
+
+- publishing.md: lovstudio.ai renders a member Skill's page (README, Skill Card and "Current version") from its private source repository at `main`, not from the `v{version}` tag the download prefers, and shows `metadata.version` from that `SKILL.md` with the catalog `version` only as a fallback. Merge a member release into `main` with a merge commit before reading the page back; when the user has asked to leave `main` alone, ask before updating the catalog. "Paid delivery contract" now points there.
+- Cause: on 2026-12-10 the catalog listed clean-mac at 0.6.0 while its page showed v0.6.2 from `main`, and after the source pull request was merged it showed v0.7.0. The guide described only which copy a free Skill's page shows, so a member release from an unmerged branch stopped halfway to ask whether to merge.
+
 ## [0.9.4] - 2026-12-07
 
 ### Added
