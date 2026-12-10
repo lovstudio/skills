@@ -8,12 +8,12 @@ license: MIT
 compatibility: >-
   只读预检需要 Python 3.8+ 与 ffprobe；全部网页交互走 ego-browser 的 task space
   共享用户已登录态，不调用私有发布 API，也不需要额外平台凭据。
-  交接语音可选使用 VOLC_APPID / VOLC_TOKEN 调用火山 TTS，未配置时降级到 macOS say。
+  交接语音走火山云端：有 VOICENGINE_API_KEY 时用豆包语音合成 2.0（默认音色小何），否则可用 VOLC_APPID / VOLC_TOKEN 的旧接口；云端不可用时按 Profile 的 records.notify_tts.fallback 降级到 macOS say（默认）或只发通知。
 depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.24.2"
+  version: "0.25.0"
   tags:
     - wechat-channels
     - bilibili

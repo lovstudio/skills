@@ -23,7 +23,8 @@
                reason   B 站报「当前tag为话题专用，不允许自定义添加」
 ```
 
-通知走 `scripts/notify_user.py`（系统通知 + 语音播报），因为用户可能不在终端前；
+通知走 `scripts/notify_user.py`（系统通知 + 语音播报），因为用户可能不在终端前；播报的音色和云端失败时
+退回系统语音还是只发通知，取 Profile 的 `records.notify_tts`（`voice`、`fallback`），没登记时用小何、退回系统语音。
 然后停下等他回话，不设超时、不默认同意。会话早先的「发吧」是启动授权，不是终稿确认。
 
 `draft` / `schedule` / `status` 不需要这一步：草稿可改，定时到点前可撤，`status` 只读。

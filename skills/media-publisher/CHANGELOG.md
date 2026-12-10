@@ -3,6 +3,25 @@
 All notable changes to this skill are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/)
 
+## [0.25.0] - 2026-12-10
+
+交接提醒的播报换成豆包语音合成 2.0，云端出错时也可以设成只发通知、不退回 macOS 系统语音。来源是作者 2026-12-10 的反馈：
+听了系统语音婷婷念的一条 B 站申诉交接提醒，说「系统自带的 tts 播报太难听了」；随后在 6 个云端音色念同一句提醒的试听里选了小何。
+
+### Added
+
+- `notify_user.py` 有 `VOICENGINE_API_KEY` 时调豆包语音合成 2.0（`seed-tts-2.0`，v3 单向流式接口），默认音色小何
+  （`zh_female_xiaohe_uranus_bigtts`），带一条「像同事当面提醒」的语气指令（指令不计费）。旧的 `VOLC_APPID` / `VOLC_TOKEN`
+  v1 接口保留，只在没有 `VOICENGINE_API_KEY` 时使用。
+- 新参数 `--tts-voice`（音色 ID）和 `--fallback system|none`（云端失败时用 macOS `say` 还是只发通知）。
+- 新 Profile 记录 `skills.lov-media-publisher.records.notify_tts`（`voice`、`fallback`）。取值顺序：命令行参数 > Profile >
+  默认值（小何、`system`）。
+- 测试补上：2.0 请求带的音色、资源 ID 与语气指令，分块音频的拼接，错误码报错，合成失败时不播放，Profile 与参数的优先级。
+
+### Changed
+
+- 2.0 请求的超时设为 30 秒（v1 仍是 15 秒）：试听时有一次 2.0 请求用了 17.8 秒。
+
 ## [0.24.2] - 2026-12-09
 
 补上小红书点「发布」后要求扫码验证身份时怎么处理。来源是 2026-12-09 发 4 条竖版切片的一次真实发布。

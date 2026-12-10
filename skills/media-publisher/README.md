@@ -2,7 +2,7 @@
 
 微信视频号 / Bilibili / 小红书 / 抖音
 
-![Version](https://img.shields.io/badge/version-0.24.2-CC785C)
+![Version](https://img.shields.io/badge/version-0.25.0-CC785C)
 
 通过已登录的创作者后台网页预检、上传并发布本地视频，支持离线文案预检、上传与表单并行、完整元数据门禁、
 封面安全区验收、**提交前由用户确认终稿**（可按平台在 Profile 设为自动）、保存草稿、定时发布和发布状态回读。
@@ -54,7 +54,9 @@ URL 的无导流版，没有这一版就交回重做，不发原片。
 - 运行时需要 `ego-browser`，并在同一账号登录态的 task space 中访问目标平台。
 - 发布或保存草稿时准备本地视频绝对路径。
 - 媒体预检只读调用 `ffprobe`，不转码、不覆盖源视频。
-- 交接语音默认优先火山 TTS：配置 `VOLC_APPID` / `VOLC_TOKEN`；未配置时自动降级为 macOS `say`。
+- 交接语音默认走火山云端：有 `VOICENGINE_API_KEY` 时用豆包语音合成 2.0，默认音色小何，可用 `--tts-voice` 或 Profile 的
+  `records.notify_tts.voice` 换；没有时可用 `VOLC_APPID` / `VOLC_TOKEN` 的旧接口。云端不可用时按 `records.notify_tts.fallback`
+  降级为 macOS `say`（`system`，默认）或只发通知（`none`）。
 
 ## 安装
 
