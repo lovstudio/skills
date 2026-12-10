@@ -465,5 +465,68 @@ class DouyinCopyTests(unittest.TestCase):
         self.assertEqual(codes(report), {"field_not_on_platform"})
 
 
+class TopicReviewTests(unittest.TestCase):
+    """时政与社会热点题材：B 站、抖音只提示不拦截（2026-12-10 一个样本）。"""
+
+    TITLE = "一场国会听证会上的五次交锋"
+    DESCRIPTION = "回顾参议院和众议院的公开录像，再看两份法案后来怎么样了。"
+
+    def topic_findings(self, report):
+        return [f for f in report["findings"] if f["code"] == "topic_review_risk"]
+
+    def test_bilibili_warns_without_blocking(self):
+        code, report = run("--platform", "bilibili", "--title", self.TITLE,
+                           "--description", self.DESCRIPTION, "--topic", "听证会")
+
+        self.assertEqual(code, 0)
+        self.assertEqual(report["status"], "pass")
+        found = self.topic_findings(report)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["level"], "warn")
+        self.assertEqual(found[0]["fields"], ["title", "description", "topics"])
+        self.assertIn("国会", found[0]["samples"])
+        self.assertIn("法案", found[0]["samples"])
+        self.assertIn("退回仅自见", found[0]["message"])
+        self.assertIn("topic-review-and-appeal.md", found[0]["message"])
+        self.assertIn("topic_review_note", report["limits"])
+
+    def test_douyin_warns_with_its_own_note(self):
+        code, report = run("--platform", "douyin", "--title", self.TITLE)
+
+        self.assertEqual(code, 0)
+        found = self.topic_findings(report)
+        self.assertEqual(len(found), 1)
+        self.assertIn("不适宜公开", found[0]["message"])
+
+    def test_platforms_that_passed_in_the_sample_do_not_warn(self):
+        for platform, extra in (("wechat-channels", ["--short-title", "国会听证会上的交锋"]),
+                                ("xiaohongshu", ["--title", self.TITLE])):
+            with self.subTest(platform=platform):
+                code, report = run("--platform", platform, *extra, "--description", self.DESCRIPTION)
+                self.assertEqual(self.topic_findings(report), [])
+                self.assertNotIn("topic_review_note", report["limits"])
+
+    def test_lookalike_phrases_do_not_warn(self):
+        code, report = run("--platform", "bilibili", "--title", "算法案例：一个大选题怎么拆",
+                           "--description", "方法案例、旅游行程和旅游行业的数据，都在这期。")
+
+        self.assertEqual(code, 0)
+        self.assertEqual(self.topic_findings(report), [])
+
+    def test_english_terms_are_caught_case_insensitively(self):
+        code, report = run("--platform", "bilibili", "--title", "What the Senate asked about Tariffs")
+
+        found = self.topic_findings(report)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["samples"], ["senate", "tariffs"])
+
+    def test_plain_tech_copy_does_not_warn(self):
+        code, report = run("--platform", "douyin", "--title", "一张照片，能只用旋转的圆画出来吗？",
+                           "--description", "想用你自己的照片，也做一条同款吗？", "--topic", "傅里叶级数")
+
+        self.assertEqual(code, 0)
+        self.assertEqual(self.topic_findings(report), [])
+
+
 if __name__ == "__main__":
     unittest.main()

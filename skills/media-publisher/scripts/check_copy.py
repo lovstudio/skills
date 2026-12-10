@@ -59,6 +59,11 @@ B 站的标签有一类拒绝无法在本地判定：部分名字被划给话题
 `offsite_cta`；只提到别的平台名报 warn `offsite_platform_mention`，要人逐条判断。这是关键词检查，换个说法的导流
 挡不住，画面、字幕、口播也查不了，那部分按 references/xiaohongshu/platform-constraints.md「禁止站外导流」人工查。
 
+B 站、抖音的时政与社会热点题材：2026-12-10 一个样本，一条美国国会听证题材的回顾短片，B 站以「涉及社会热点话题」
+退回仅自见、申诉后复审仍不通过，抖音判「不适宜公开」；同一天视频号、小红书、YouTube 都发出去了。标题、简介、话题里有
+时政或社会热点的词时，这两个平台报 warn `topic_review_risk`，列出命中的词。词表只是线索：命中了不一定是这类题材，
+没命中也可能是，画面和口播查不到。只提示，不拦截，做法见 references/topic-review-and-appeal.md。
+
 退出码 0 表示没有 error（warning 不阻断），1 表示存在 error，2 表示没给字段。
 """
 
@@ -104,6 +109,33 @@ CONFIRMED_REJECTED = {
 # B 站实测被拒的标签名（前三个 2026-08-18，vibecoding 2026-10-06，后者换 AI编程 被接受）。
 # 不是字符集问题也不是长度问题，是平台把这些名字划给了话题体系。名单必然不全，页面 toast 才是权威。
 BILIBILI_TOPIC_ONLY_TAGS = ("DeepSeekHarness", "独立开发者", "插件开发", "vibecoding", "Claude")
+
+# ---------------------------------------------------------------------------
+# 时政与社会热点题材（B 站、抖音）
+# ---------------------------------------------------------------------------
+
+# 2026-12-10 一个样本：美国国会听证题材，B 站退回仅自见，抖音判「不适宜公开」。词表只是线索，只报 warn。
+# 每项是（报出来的词, 匹配用的正则）。容易误中的几个加了排除：「算法案例」「方法案例」不是法案，
+# 「大选题」「大选择」不是大选，「旅游行程」「旅游行业」不是游行。
+TOPIC_REVIEW_TERMS: tuple[tuple[str, str], ...] = tuple(
+    (word, pattern or re.escape(word))
+    for word, pattern in (
+        # 机构与职位
+        ("国会", None), ("参议院", None), ("众议院", None), ("议员", None), ("议会", None), ("白宫", None),
+        ("国务院", None), ("外交部", None), ("司法部", None), ("联合国", None), ("北约", None),
+        ("总统", None), ("首相", None), ("总理", None), ("政府", None), ("政党", None), ("政治", None), ("时政", None),
+        # 程序与政策
+        ("听证", None), ("选举", None), ("大选", r"大选(?![题择手项])"), ("法案", r"(?<![算办方])法案"),
+        ("制裁", None), ("关税", None), ("出口管制", None), ("禁令", None), ("反垄断", None), ("贸易战", None),
+        # 冲突与社会事件
+        ("战争", None), ("军方", None), ("军队", None), ("抗议", None), ("游行", r"(?<!旅)游行(?!程)"),
+        ("示威", None), ("罢工", None), ("社会热点", None),
+    )
+)
+_TOPIC_REVIEW_RE = [(word, re.compile(pattern)) for word, pattern in TOPIC_REVIEW_TERMS]
+TOPIC_REVIEW_EN_RE = re.compile(
+    r"(?<![A-Za-z])(?:congress|senate|white house|elections?|sanctions?|tariffs?|antitrust)(?![A-Za-z])", re.I
+)
 
 # ---------------------------------------------------------------------------
 # 站外导流（小红书）
@@ -185,6 +217,9 @@ PLATFORMS: dict[str, dict[str, Any]] = {
         "topic_refused": BILIBILI_TOPIC_ONLY_TAGS,
         # 标签是独立字段，简介里的 # 只是普通文字，不需要提醒。
         "inline_hashtag_not_topic": False,
+        "topic_review_note": (
+            "B 站 2026-12-10 以「涉及社会热点话题」把这类题材退回仅自见（一个样本），申诉后复审仍不通过"
+        ),
         "source": "投稿页计数器与 maxLength 实测（2026-08-18 读取）",
     },
     "xiaohongshu": {
@@ -259,6 +294,7 @@ PLATFORMS: dict[str, dict[str, Any]] = {
             "简介里的 {samples} 不会自动成为话题；"
             "话题请用 --topic 并在页面点「#添加话题」从联想列表点选，简介去掉行内 #"
         ),
+        "topic_review_note": "抖音 2026-12-10 把这类题材判为「不适宜公开」（一个样本），没有理由",
         "source": "抖音创作者中心发布页计数器与提示原文（2026-11-21 读取）",
     },
 }
@@ -686,6 +722,40 @@ def check_offsite_diversion(text: str, spec: dict[str, Any]) -> list[dict]:
     return findings
 
 
+def check_topic_review(fields: list[tuple[str, str]], spec: dict[str, Any]) -> list[dict]:
+    """B 站、抖音：标题、简介、话题里的时政与社会热点词。一个平台只报一条，列出命中的词和所在字段。"""
+    note = spec.get("topic_review_note")
+    if not note:
+        return []
+
+    words: list[str] = []
+    where: list[str] = []
+    for field, text in fields:
+        if not text:
+            continue
+        found = [word for word, rx in _TOPIC_REVIEW_RE if rx.search(text)]
+        found += [m.group().lower() for m in TOPIC_REVIEW_EN_RE.finditer(text)]
+        if found:
+            where.append(field)
+            words += found
+    words = list(dict.fromkeys(words))
+    if not words:
+        return []
+
+    return [{
+        "level": "warn",
+        "code": "topic_review_risk",
+        "field": "+".join(where),
+        "message": (
+            f"文案里有时政或社会热点的词：{'、'.join(words[:6])}" + (" 等" if len(words) > 6 else "")
+            + f"。{note}。只是提示，不拦截：题材算不算按片子内容判断；算的话开始上传前跟作者说一句，"
+            "需要终稿确认的平台在字段表里列「题材风险」，auto 平台写进发布后的报告。见 references/topic-review-and-appeal.md"
+        ),
+        "samples": words[:8],
+        "fields": where,
+    }]
+
+
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
@@ -751,6 +821,16 @@ def main(argv: list[str] | None = None) -> int:
         if value is not None:
             findings += [{**f, "field": field} for f in check_offsite_diversion(value, spec)]
 
+    # 时政与社会热点题材：一个平台只报一条。
+    findings += check_topic_review(
+        [
+            ("title", args.title),
+            ("description", args.description),
+            ("topics", " ".join(args.topics) if args.topics else None),
+        ],
+        spec,
+    )
+
     if not checked:
         print("未传入任何字段；至少给一个 --short-title / --title / "
               "--description / --topic / --collection",
@@ -779,6 +859,8 @@ def main(argv: list[str] | None = None) -> int:
         limits["allowed_symbols"] = ALLOWED_SYMBOLS
     if spec.get("no_offsite_diversion"):
         limits["no_offsite_diversion"] = True
+    if spec.get("topic_review_note"):
+        limits["topic_review_note"] = spec["topic_review_note"]
 
     report = {
         "status": status,
