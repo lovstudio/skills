@@ -1,0 +1,144 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+display_name: 配音导演
+display_name_en: Voice Director
+description: >-
+  给旁白或提醒挑合成音色：同一段用几种音色念出来，接上前后的原声、响度对齐，交给作者听了选；选定后整段一次合成、
+  按静音切成一句一个文件，再用测量查出念得太平、或者前后不像同一个人念的地方。花钱的请求先报字数，每次都记账。
+owner:
+  team: 本地 Skill 维护者
+  contact: 通过源目录的维护记录反馈
+license:
+  name: MIT
+  terms: 只涵盖本 Skill 的指令、脚本、参考文档和测试；合成服务的使用条款和费用由用户与服务商之间约定，本 Skill 不授予任何声音、录音或第三方素材的使用权。
+  url: LICENSE
+use_case:
+  audience: 用合成声音做旁白、解说或提醒播报的内容创作者与剪辑协作者
+  scenario: 旁白稿已经定了，要选一个合成声音念出来；或者合成的旁白被说像机器人、前后不像一个人，要换声音或重新合成。
+  tasks:
+    - 给合成写念法：数字、年份、人名、引号，字幕仍用原文
+    - 同一段用几种音色念出来，接上原声、响度对齐，出试听包和对比表
+    - 选定后整段一次合成，按静音切成一句一个文件，逐句回听
+    - 查念得太平、前后漂移、念得太慢，和上一版比整体音高
+    - 记下每次请求的字数和结果，把作者认过和退过的声音写进 Profile
+deployment:
+  geography: global
+  environments:
+    - 本地 Agent Skills 宿主
+    - Python 3.9+ 命令行
+requirements:
+  credentials: 合成服务的密钥由用户自己的环境变量提供（豆包语音合成 2.0 用 VOICENGINE_API_KEY）；本 Skill 只在发请求时读取，不打印、不写进任何记录
+  dependencies: []
+  runtime:
+    - Python 3.9+ 与 numpy
+    - scipy（可选，BS.1770 响度）
+    - FFmpeg（可选，转换原声片段）
+    - mlx-whisper（可选，逐句回听，Apple 芯片）
+    - PyYAML（只用于 Skill 校验）
+risks:
+  - risk: 把测量当成好听
+    mitigation: 对比表只量不评；平的先拿掉，其余交给作者听了选，不替作者决定。
+  - risk: 分几次合成，前后不像同一个人
+    mitigation: 整段一次合成、一条指令管到底；改了稿整段重合成；漂移检查标出差得多的句子。同一条指令分开合成的 2 到 3 个半音抓不住，写在已知限制里。
+  - risk: 重复请求或花费失控
+    mitigation: 先 dry-run 报字数和估价；同样参数的结果走缓存；每次请求都记账，失败的也记，并注明可能已计费。
+  - risk: 密钥泄漏
+    mitigation: 只从环境变量读；缺了只报缺哪一项；日志、账本和报告里都没有密钥。
+  - risk: 念错数字、年份或人名
+    mitigation: 念法单独一份，字幕仍用原文；回听低于 0.9 的句子列出来先听。
+  - risk: 门槛在别的语言、方言或音色上不准
+    mitigation: 门槛的出处和适用范围写在 references/checks.md；只在普通话、少数几个音色上量过。
+references:
+  - title: 主指令
+    path: SKILL.md
+  - title: 选声与指令
+    path: references/casting-and-direction.md
+  - title: 检查与门槛
+    path: references/checks.md
+  - title: 服务商
+    path: references/providers.md
+  - title: 案例：试跑
+    path: cases/trial-2026-12-10/README.md
+  - title: 案例：复查已发布短片的旁白
+    path: cases/narration-recheck/README.md
+output:
+  types:
+    - 试听包与对比表
+    - 整段音频与一句一个的文件
+    - 切句与回听报告
+    - 一致性检查报告
+    - 请求账本
+  formats:
+    - WAV（48 kHz、16 位、单声道）
+    - JSON
+    - Markdown
+    - JSON Lines
+  parameters:
+    - 服务商、音色、语气指令、语速（缺省 0）
+    - 试听响度（缺省 −19 LUFS）
+    - 每万字符单价（不给时只报字数）
+    - Profile 记录：认过和退过的音色、默认服务商、单价、试听响度
+  validation:
+    - 49 个单元测试，全部离线：合成的测试信号和伪造的服务响应
+    - scripts/validate_skill.py 源校验
+    - 2026-12-10 真实服务试跑（cases/trial-2026-12-10）
+    - 对一部已发布短片三版旁白的复查（cases/narration-recheck）
+  description: 交付的是作者能直接听的试听包、整段和逐句音频，以及可复跑的测量报告；混音、响度交付和剪辑由下游负责。
+ethical_considerations: >-
+  不克隆、不模仿真人的声音；随包不收录任何人的录音，案例只留报告；作者认过和退过的声音只存在用户 Profile 里，不进源码；
+  密钥只从环境变量读取；试听时接的原声只用来对比，不随交付物分发；合成内容在平台上如何标注，由发布环节按平台规则处理。
+dimensions:
+  - id: gating
+    label: 检查分得开
+    description: 检查能不能把作者退回的旁白和认可的旁白分开。
+    evidence: cases/narration-recheck：退回的两条判平（8.5 个半音、8.6 dB；7.9、8.2），分段合成那版标出换了指令的 2 句漂移，发布的一版 29 句没有问题
+    score: null
+    score_status: 创建时自测，只在一部片子上校准过
+  - id: one_pass
+    label: 一次合成与切句
+    description: 整段一次合成以后能不能切准、念对。
+    evidence: cases/trial-2026-12-10：8 句的切点都在静音里，覆盖检查通过，回听最低 0.95；tests 里切句与回听的测试通过
+    score: null
+    score_status: 创建时自测
+  - id: drift
+    label: 漂移
+    description: 分开合成造成的声音变化能不能标出来。
+    evidence: 换了指令的句子标出（试跑 −5.3 个半音，复查 −7.9 和 −8.1）；同一条指令分开合成的 +2.4 个半音、分段之间的 2.3 个半音没标
+    score: null
+    score_status: 已知抓不住小差别
+  - id: audition
+    label: 试听
+    description: 候选是否念同一段、接着原声、响度对齐地比较。
+    evidence: cases/trial-2026-12-10/audition.md：三个音色、各 72 字、对齐到 −19 LUFS
+    score: null
+    score_status: 未经人听
+  - id: cost
+    label: 花费透明
+    description: 请求前是否报字数，请求后是否逐次记账，失败的也记。
+    evidence: cases/trial-2026-12-10/ledger.jsonl：8 次请求、487 字、没有失败；没有给单价时只报字数
+    score: null
+    score_status: 创建时自测
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: 刚创建，只有一次另编稿子的试跑和一次对已发布短片旁白的复查，还没有作者用它为一部新片完整选过一次声音；门槛只在一部片子上校准过，先免费使用。
+  boundary: 不含语音合成费用（用户自己的密钥，按服务商计费）、写稿改稿、混音与响度交付、作者本人录音的处理和声音克隆。
+  review_trigger: 作者用它为一部新片完整选定一次声音之后，或累计 5 次外部完整使用，或接入第二个服务商时重新评估。
+  confidence: low
+distribution:
+  local:
+    status: installed
+    evidence: "2026-12-10：宿主的 Skill 入口经共享入口链接到本源码目录，真实路径解析到源码。"
+  paid:
+    - channel: workbuddy
+      status: not-published
+    - channel: skillpay
+      status: not-published
+  free:
+    - channel: github
+      status: private-source
+      evidence: "2026-12-10：源码是私有仓库 lovstudio/voice-director-skill；免费 Skill 的公开副本由 lovstudio/skills 目录镜像提供。"
+    - channel: lovstudio
+      status: pending
+      evidence: "2026-12-10：0.1.0 的目录条目待提交到 lovstudio/skills。"

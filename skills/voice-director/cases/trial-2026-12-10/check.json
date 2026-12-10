@@ -1,0 +1,106 @@
+{
+ "passage": {
+  "file": "full.wav",
+  "pitch": 12.4,
+  "loudness": 14.3,
+  "median_hz": 120.3,
+  "seconds": 30.38,
+  "flat": false,
+  "marginal": false
+ },
+ "files": [
+  {
+   "file": "n01.wav",
+   "pitch": 12.9,
+   "loudness": 16.4,
+   "median_hz": 130.1,
+   "seconds": 3.4,
+   "flat": null,
+   "marginal": null,
+   "drift_st": 1.15,
+   "drift": false
+  },
+  {
+   "file": "n02.wav",
+   "pitch": 12.7,
+   "loudness": 15.8,
+   "median_hz": 133.3,
+   "seconds": 4.72,
+   "flat": null,
+   "marginal": null,
+   "drift_st": 1.57,
+   "drift": false
+  },
+  {
+   "file": "n03.wav",
+   "pitch": 9.9,
+   "loudness": 10.7,
+   "median_hz": 125.0,
+   "seconds": 2.44,
+   "flat": null,
+   "marginal": null,
+   "drift_st": 0.46,
+   "drift": false
+  },
+  {
+   "file": "n04.wav",
+   "pitch": 10.4,
+   "loudness": 14.0,
+   "median_hz": 114.3,
+   "seconds": 2.22,
+   "flat": null,
+   "marginal": null,
+   "drift_st": -1.09,
+   "drift": false
+  },
+  {
+   "file": "n05.wav",
+   "pitch": 11.2,
+   "loudness": 13.6,
+   "median_hz": 125.5,
+   "seconds": 4.28,
+   "flat": null,
+   "marginal": null,
+   "drift_st": 0.53,
+   "drift": false
+  },
+  {
+   "file": "n06.wav",
+   "pitch": 7.6,
+   "loudness": 13.4,
+   "median_hz": 118.5,
+   "seconds": 4.54,
+   "flat": null,
+   "marginal": null,
+   "drift_st": -0.47,
+   "drift": false
+  },
+  {
+   "file": "n07.wav",
+   "pitch": 14.8,
+   "loudness": 14.9,
+   "median_hz": 115.1,
+   "seconds": 3.7,
+   "flat": null,
+   "marginal": null,
+   "drift_st": -0.97,
+   "drift": false
+  },
+  {
+   "file": "n08.wav",
+   "pitch": 5.3,
+   "loudness": 10.8,
+   "median_hz": 103.9,
+   "seconds": 2.98,
+   "flat": null,
+   "marginal": null,
+   "drift_st": -2.74,
+   "drift": false
+  }
+ ],
+ "median_hz": 121.8,
+ "reference": null,
+ "findings": [],
+ "notes": [],
+ "ok": true
+}

@@ -1,0 +1,39 @@
+{
+ "passage": null,
+ "files": [
+  {
+   "file": "full-zhixingnv-r-10.wav",
+   "pitch": 8.5,
+   "loudness": 8.6,
+   "median_hz": 242.4,
+   "seconds": 98.11,
+   "flat": true,
+   "marginal": false
+  },
+  {
+   "file": "full-zhixingnv-r0.wav",
+   "pitch": 7.9,
+   "loudness": 8.2,
+   "median_hz": 246.2,
+   "seconds": 84.87,
+   "flat": true,
+   "marginal": false
+  }
+ ],
+ "median_hz": null,
+ "reference": null,
+ "findings": [
+  {
+   "code": "flat",
+   "file": "full-zhixingnv-r-10.wav",
+   "message": "音高起伏 8.5 半音、音量起伏 8.6 dB，平"
+  },
+  {
+   "code": "flat",
+   "file": "full-zhixingnv-r0.wav",
+   "message": "音高起伏 7.9 半音、音量起伏 8.2 dB，平"
+  }
+ ],
+ "notes": [],
+ "ok": false
+}

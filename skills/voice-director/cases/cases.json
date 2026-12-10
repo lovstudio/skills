@@ -1,0 +1,53 @@
+[
+  {
+    "type": "case",
+    "title": "用另编的八句旁白试跑全流程",
+    "description": "2026-12-10 创建本 Skill 时的真实运行，用豆包语音合成 2.0。稿子是另编的，讲一家修表铺；试听前后接了公开的英文会议录音各四秒多，不随包。三个音色念同一段出试听包，挑一个整段一次合成，按静音切成八句并回听，最后把两句单独重新合成，人为造出漂移，看检查能不能标出来。试跑暴露的问题当场改进了脚本：平的判法、逐句不判平、偏快不判、回听的同音字归一和识别模型的取法。",
+    "input": {
+      "items": [
+        "另编的八句旁白：cases/trial-2026-12-10/script.json",
+        "三个候选音色：小天、儒雅逸辰、东方浩然（豆包语音合成 2.0）",
+        "试听前后接的原声：公开的英文会议录音，各四秒多（不随包）"
+      ]
+    },
+    "prompt": "另编 8 句旁白，用三个音色出试听包；选一个整段合成，再切成逐句；把其中两句单独重新合成一次，人为造出漂移，检查漂移检测能不能标出来。",
+    "output": {
+      "items": [
+        "cases/trial-2026-12-10/script.tts.json",
+        "cases/trial-2026-12-10/audition.md",
+        "cases/trial-2026-12-10/audition.json",
+        "cases/trial-2026-12-10/full.json",
+        "cases/trial-2026-12-10/takes.json",
+        "cases/trial-2026-12-10/check.json",
+        "cases/trial-2026-12-10/drift-same-instruction.json",
+        "cases/trial-2026-12-10/drift-changed-instruction.json",
+        "cases/trial-2026-12-10/ledger.jsonl",
+        "cases/trial-2026-12-10/README.md"
+      ]
+    },
+    "status": "流程跑通：8 次请求、487 字、没有失败；切句覆盖通过，回听最低 0.95；整段不平、没有漂移。造漂移时标出了换了指令的一句（−5.3 个半音），同一条指令重新合成的一句（+2.4 个半音）没标。试听包和整段音频没有交给作者听，好不好听未经人审。"
+  },
+  {
+    "type": "case",
+    "title": "复查一部已发布短片的三版合成旁白",
+    "description": "本 Skill 的规矩来自一部纪录短片的旁白返工。2026-12-10 用随包的检查复查这部片子三个版本的合成旁白：作者说像机器人而退回的一版，作者听出不止一个音色的分段合成版，以及整段一次合成、认可并发布的一版。只读，没有重新合成；旁白文字和音频都不随包。",
+    "input": {
+      "items": [
+        "退回那版的两条整段旁白（女声，语速 −10 和 0）",
+        "分四段合成的一版，27 句",
+        "整段一次合成并发布的一版，29 句与整段"
+      ]
+    },
+    "prompt": "用随包的检查复查这部片子的三版旁白，看能不能把作者退回的和认可的分开。",
+    "output": {
+      "items": [
+        "cases/narration-recheck/rejected.json",
+        "cases/narration-recheck/multi-pass.json",
+        "cases/narration-recheck/multi-pass-parts.json",
+        "cases/narration-recheck/published.json",
+        "cases/narration-recheck/README.md"
+      ]
+    },
+    "status": "退回的两条都判平；分段合成那版标出换了指令的 2 句漂移（−7.9 和 −8.1 个半音）；发布的一版没有问题。分段之间 2.3 个半音的差没标。只在这一部片子上校准过。"
+  }
+]

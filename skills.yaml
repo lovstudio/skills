@@ -3152,6 +3152,7 @@ skills:
   - visit-media-creator
   - review-media-creator
   - documentary-media-creator
+  - voice-director
   updated_at: 2026-12-08 02:44:45+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
@@ -3216,6 +3217,7 @@ skills:
   - promo-media-creator
   - visit-media-creator
   - review-media-creator
+  - voice-director
   version: 0.26.0
   description: Publish videos to WeChat Channels, Bilibili, Xiaohongshu, or Douyin
     with preflight, frozen user-edited copy, cover gates, final confirmation, and
@@ -10396,6 +10398,7 @@ skills:
   related:
   - media-creator
   - motivational-media-creator-claude-version
+  - voice-director
   display_name: Documentary Short
   repo: lovstudio/documentary-media-creator-skill
   name_zh: 纪录短片
@@ -10430,6 +10433,46 @@ skills:
     review_trigger_zh: 第一条按它做完的片子发布满 7 天并有复盘读数、累计 5 次外部完整使用，或交付范围变化时复评。
     review_trigger_en: Review once the first film made with it has been out for seven days with its numbers logged, after five completed external uses, or when the delivery scope changes.
     card_path: pricing-cards/documentary-media-creator.md
+- name: voice-director
+  runtime_name: lov-voice-director
+  related:
+  - documentary-media-creator
+  - media-creator
+  - media-publisher
+  display_name: Voice Director
+  repo: lovstudio/voice-director-skill
+  name_zh: 配音导演
+  paid: false
+  category: Video Creation
+  version: 0.1.0
+  updated_at: 2026-12-10 11:06:49+00:00
+  description: "Voice Director: pick a synthetic voice for narration or reminders. Several voices read the same passage beside the real source audio at matched loudness; the chosen one reads the whole script in one pass, which is cut into one file per line and checked for flat delivery and voice drift. Every request is logged."
+  tagline_en: Hear several synthetic voices read the same passage beside the real audio, then synthesize the chosen one in a single pass, cut it line by line and catch flat or drifting lines.
+  tagline_zh: 几种合成声音念同一段、接着原声比；选定后整段一次合成、切成逐句，念得太平或中途像换了人的句子先查出来。
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits:
+    - 0
+    - 0
+    delivery_unit_zh: 当前版本 Skill：试听、整段合成、切句与回听、一致性检查、念法转换五个脚本，三份规则文档，豆包语音合成 2.0 适配器，两个真实案例
+    delivery_unit_en: Current Skill with five scripts (audition, one-pass synthesis, slicing with listen-back, consistency check, reading forms), three rule documents, a Doubao Seed-TTS 2.0 adapter and two real cases
+    value_zh: 同一段、接着原声、响度对齐地比较几个声音，选定后整段一次合成，切成一句一个文件；念得太平、前后像换了人的句子先被查出来，不等成片才听出来。
+    value_en: Compare voices on the same passage, beside the real source audio and at matched loudness; then synthesize the whole script in one pass and cut it into one file per line, so flat delivery and a voice that changes mid-script are caught before the cut rather than after it.
+    anchor_zh: 复查一部已发布短片的三版合成旁白：作者退回的一版判平，分段合成的一版标出换了指令的两句，发布的一版没有问题；另编的八句旁白在真实服务上跑通全流程。尚无独立用户的省时对照。
+    anchor_en: "Re-checking three synthetic narrations of one published short: the version the author rejected was flagged flat, the multi-pass version had its two re-instructed lines flagged as drift, and the published one passed; an invented eight-line narration ran end to end on the live service. Independent user time savings remain unmeasured."
+    basis_zh: 免费。六维加权 2.38/5：刚创建，还没有作者用它为一部新片完整选过一次声音，门槛只在一部片子上校准过。
+    basis_en: "Free. Six-dimension score 2.38/5: newly created, not yet used by an author to choose the voice for a new film, and its thresholds are calibrated on a single film."
+    boundary_zh: 覆盖念法、试听、整段合成、切句与回听、一致性检查和请求记账；合成用自己的服务商密钥，费用由服务商计。写稿改稿、混音与响度交付、真人录音的处理和声音克隆不在内；目前只接了豆包语音合成 2.0。
+    boundary_en: "Covers reading forms, auditions, one-pass synthesis, slicing with listen-back, consistency checks and a request ledger. Synthesis uses your own provider key and is billed by the provider; writing, mixing and loudness delivery, editing human recordings and voice cloning are not included. Only Doubao Seed-TTS 2.0 is wired up so far."
+    maintenance_zh: 服务商接口和音色变化时更新适配器；门槛随新的复查案例修订，无托管服务或更新时限承诺。
+    maintenance_en: The adapter follows provider API and voice changes, and thresholds are revised as new re-check cases come in; no hosted service or update SLA is included.
+    confidence: low
+    review_trigger_zh: 作者用它为一部新片完整选定一次声音之后、累计 5 次外部完整使用，或接入第二个服务商时复评。
+    review_trigger_en: Review after an author has used it to choose the voice for a new film, after five completed external uses, or when a second provider is added.
+    card_path: pricing-cards/voice-director.md
 - name: xiaonuan-style-media-creator
   runtime_name: lov-xiaonuan-style-media-creator
   display_name: Xiaonuan Matchmaker Style Video
