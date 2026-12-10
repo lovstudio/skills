@@ -462,6 +462,45 @@ const { list } = await js(`fetch('https://member.bilibili.com/x/web/archives?sta
 目视核对是否为批准的 16:9 封面。`/x/tag/archive/tags?bvid=` 审核期间已可回读。公开 title / desc /
 pic 过审后再补读。账号用 `api.bilibili.com/x/web-interface/nav`（带登录态）读 `uname` / `mid` 逐字核对。
 
+## 退回与申诉（2026-12-10 实测，一条稿件）
+
+以题材为由的退回怎么提示、申诉怎么起草、报告怎么写，见 [题材审核与申诉](../topic-review-and-appeal.md)。这里只记接口和页面。
+
+**稿件接口里的退回字段。** 还是上一节那个接口（`ps=20`），按 `Archive.bvid` 取本条：
+
+| 字段 | 退回后 | 申诉提交后 |
+| --- | --- | --- |
+| `Archive.state` / `state_desc` | `-2` /「退回仅自见」 | 不变 |
+| `Archive.reject_reason` | 「稿件中发现问题。」（笼统的一句，不是问题原文） | 不变 |
+| `Archive.modify_advise` | 修改建议原文 | 不变 |
+| `problem_detail[]` | `reject_reason`（问题原文）、`violation_position`（如「P1内容全程」）、`modify_advise`、`violation_time`（这次为空） | 不变 |
+| `open_appeal` / `appeal.open_apid` | `0` | 申诉编号 |
+| `Archive.appeal_state` | `0` | `0`，复审出了结论也还是 `0`，判断不了申诉进行到哪一步 |
+
+`Archive.is_only_self` 读到 `0`、`limit_state` 读到 `false`，和「退回仅自见」对不上，含义没有核对，不要拿来判断状态。
+
+**稿件卡片。** 稿件管理从侧边栏「内容管理」→「稿件管理」点进去（直链会跳回首页）。本条卡片的文字是
+「…转码完成 稿件退回 查看问题 编辑 申诉 …」。「申诉」按 `elementFromPoint` 命中断言后真鼠标点一次。
+
+**申诉表单。** 点开的是 `.appeal-modal.cc-modal`，标题「审核申诉」。页面上还挂着别的弹窗节点，按可见性过滤 `.appeal-modal`，
+断言只剩一个、里面只有一个 `textarea` 再写：
+
+- 申诉理由：一个 `textarea`，占位「必填项，请填写你的申诉理由」，没有 `maxLength`，页面也没写字数上限（这次 372 字填得进去）；
+- 图片：最多 5 张，每张小于 2 MB，jpg、png 等格式；
+- 联系方式：`input` 占位「手机号，必填」，另有「邮箱」，选填；
+- 按钮「提交申诉」「取消」；弹窗里还有「申诉材料提交指南」「申诉相关注意事项」两个链接。
+
+写理由用 `page.fill('.appeal-modal textarea', TEXT, { clearFirst: true })`，约 1 秒后读 `textarea.value` 逐字比对；这次 Vue 组件里的
+`content` 也等于原文。手机号那一栏不读、不填，交给作者。
+
+**申诉管理与详情。** 申诉管理页 `member.bilibili.com/platform/upload-manager/appeal` 有「进行中(n)」「已完成(n)」两个分页（`.split-item`，
+按文字全等点）；切到「已完成」后地址是 `…/appeal?pg=1&state=closed`。每张卡片是「稿件标题 / 稿件状态：… / 申诉时间：… / 申诉编号：… /
+受理状态：… / 申诉详情」，同一条稿件申诉过几次就有几张，按申诉编号找唯一一张。点「申诉详情」在同一个标签页打开
+`…/appeal/detail/<申诉编号>`，页面依次是：申诉时间、申诉编号、受理状态、稿件标题、稿件状态、申诉理由原文、「申诉工单已于 … 提交待审」、
+「继续申诉」按钮、受理结果、稿件问题、违规位置、修改建议，最后是一排满意度按钮（不要点）。
+
+这次的申诉管理页是作者提交后自己打开的。从侧边栏怎么进、直链能不能打开，都没有实测。
+
 ## `Input.insertText` 进得了 DOM，进不了 Vue 模型（2026-09-09 EP.01 实测）
 
 创建合集弹窗里用 CDP `Input.insertText` 打字，`input.value` 读回是对的（`川言川语`），

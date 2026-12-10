@@ -3,7 +3,7 @@ name: lov-media-publisher
 description: >-
   通过已登录的创作者后台发布本地视频到微信视频号、Bilibili、小红书或抖音，并以媒体预检、描述来源冻结、
   字段回读、封面安全区、终稿确认与列表回读为门禁。Use when users ask to publish, draft,
-  schedule, or check a video post, including 发视频号、发 B 站、发小红书、发抖音、投稿、上传成片。
+  schedule, or check a video post, including 发视频号、发 B 站、发小红书、发抖音、投稿、上传成片、退回申诉。
 license: MIT
 compatibility: >-
   只读预检需要 Python 3.8+ 与 ffprobe；全部网页交互走 ego-browser 的 task space
@@ -13,7 +13,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.25.0"
+  version: "0.26.0"
   tags:
     - wechat-channels
     - bilibili
@@ -134,6 +134,7 @@ python3 $SKILL_DIR/scripts/check_video.py PLATFORM_MP4 \
 - 用户要求把本地视频发布到微信视频号、B 站、小红书（视频笔记）或抖音，或保存成草稿。
 - 用户要求安排定时发布、核验发布状态，或 publish a video to Bilibili / video channels。
 - 用户要求基于本会话上一版内容重发同一个本地视频。
+- B 站、抖音以题材为由退回后，用户要起草申诉或查申诉结果（appeal a rejection / check the appeal status）。
 
 ### Do not activate when
 
@@ -141,6 +142,7 @@ python3 $SKILL_DIR/scripts/check_video.py PLATFORM_MP4 \
 - 用户只要求本地媒体预检或转码，不涉及平台页面发布。
 - 用户要求剪辑、渲染或生成视频素材本身（那是 `lov-media-creator` 的职责）。
 - 用户要做小红书图文笔记或图文卡片（卡片生成用 `baoyu-xhs-images`）。
+- 版权投诉或侵权申诉。
 
 ## 读取输入
 
@@ -457,7 +459,8 @@ Profile 可以按平台改成不标：`skills.lov-media-publisher.records.genera
    `status: fail` 时先改文案再开浏览器。它只覆盖能离线判定的部分，**通过不等于平台一定
    接受**，仍要在填入后读一次校验提示与 toast。两条要看清：视频号合集限 10 字且创建后
    不可修改，超长时停下来重新起名而不是截断照建；B 站的话题专用标签名单只覆盖已实测被
-   拒的名字，新名字仍会在页面上被拒。
+   拒的名字，新名字仍会在页面上被拒。B 站、抖音报 warn `topic_review_risk` 时，按
+   [题材审核与申诉](references/topic-review-and-appeal.md)「发布前」先跟作者说一句可能被退回，不拦、不改队列。
 
 3. 读 [浏览器工作流](references/browser-workflow.md)，按 `ego-browser` 任务空间流程打开该
    平台入口：
@@ -645,6 +648,8 @@ Profile 可以按平台改成不标：`skills.lov-media-publisher.records.genera
   小红书话题超过 10 个时，点「发布」只闪一下「最多支持添加10个话题」（2026-10-29）。
 - 列表若显示「原创审核中」「审核中」「转码中」等处理中原文，状态用 `platform_pending`，即使
   已出现成功提示或已跳转列表也不要写成 `published`。
+- 以题材为由的退回（B 站「退回仅自见」、抖音「不适宜公开」）记 `publish_failed` 并附平台原文。申诉理由交作者看过再填，
+  手机号、验证码和提交那一下交给作者；继续申诉、改了重投、留着仅自见由作者定。见 [题材审核与申诉](references/topic-review-and-appeal.md)。
 - 用户未答复终稿确认时，`awaiting_confirmation` 就是本次任务的最终状态，照实回报——这不是
   失败，也不要为了收尾而改走 `draft` 或自行放行。此时保留任务空间与页面。用户隔很久才答复、空间已被结束时，
   按[浏览器工作流](references/browser-workflow.md)「等待终稿确认时任务空间被结束」处理，不新建空间重填。
