@@ -1,0 +1,107 @@
+{
+ "text": "那年冬天，来修表的人少了一半。\n他没换招牌，也没降价，只是把营业时间往后挪了两个小时。\n来的人变了：有人拿着父亲留下的表，有人只想听它再走一次。",
+ "ids": [
+  "n04",
+  "n05",
+  "n06"
+ ],
+ "instruction": "你是一个讲老街故事的博主。像跟老朋友聊天那样，把这件事讲给我听：放松、自然，说到关键的地方停一下、咬清楚。别念稿，别用播音腔。",
+ "rate": 0,
+ "target_lufs": -19.0,
+ "context": {
+  "before": "公开的英文会议录音，4.5 秒（不随包）",
+  "after": "公开的英文会议录音，4.0 秒（不随包）"
+ },
+ "voices": [
+  {
+   "name": "小天",
+   "voice": "zh_male_taocheng_uranus_bigtts",
+   "cached": true,
+   "estimate": null,
+   "source": "tts",
+   "stats": {
+    "seconds": 12.98,
+    "chars": 72,
+    "spoken_chars": 62,
+    "pitch": 9.5,
+    "loudness": 11.3,
+    "median_hz": 99.4,
+    "flat": false,
+    "marginal": true,
+    "pauses": {
+     "count": 7,
+     "total": 3.57,
+     "longest": 0.64
+    },
+    "cps": 4.86,
+    "peak_db": -4.8
+   },
+   "start": 0.0,
+   "voice_start": 5.1,
+   "end": 22.68,
+   "gain_db": 4.62,
+   "loudness_method": "bs1770",
+   "file": "小天.wav"
+  },
+  {
+   "name": "儒雅逸辰",
+   "voice": "zh_male_ruyayichen_uranus_bigtts",
+   "cached": true,
+   "estimate": null,
+   "source": "tts",
+   "stats": {
+    "seconds": 15.97,
+    "chars": 72,
+    "spoken_chars": 62,
+    "pitch": 9.6,
+    "loudness": 15.8,
+    "median_hz": 105.3,
+    "flat": false,
+    "marginal": true,
+    "pauses": {
+     "count": 7,
+     "total": 4.29,
+     "longest": 0.92
+    },
+    "cps": 3.98,
+    "peak_db": -2.9
+   },
+   "start": 24.18,
+   "voice_start": 29.28,
+   "end": 49.86,
+   "gain_db": 2.22,
+   "loudness_method": "bs1770",
+   "file": "儒雅逸辰.wav"
+  },
+  {
+   "name": "东方浩然",
+   "voice": "zh_male_dongfanghaoran_uranus_bigtts",
+   "cached": true,
+   "estimate": null,
+   "source": "tts",
+   "stats": {
+    "seconds": 15.97,
+    "chars": 72,
+    "spoken_chars": 62,
+    "pitch": 15.6,
+    "loudness": 14.0,
+    "median_hz": 114.3,
+    "flat": false,
+    "marginal": false,
+    "pauses": {
+     "count": 8,
+     "total": 3.83,
+     "longest": 0.69
+    },
+    "cps": 4.01,
+    "peak_db": -4.9
+   },
+   "start": 51.36,
+   "voice_start": 56.46,
+   "end": 77.03,
+   "gain_db": 3.26,
+   "loudness_method": "bs1770",
+   "file": "东方浩然.wav"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{"ts": "2026-12-10T18:46:56", "provider": "doubao-seed-tts-2", "voice": "zh_male_taocheng_uranus_bigtts", "label": "audition:小天", "chars": 72, "rate": 0, "attempt": 1, "status": "ok"}
+{"ts": "2026-12-10T18:46:59", "provider": "doubao-seed-tts-2", "voice": "zh_male_ruyayichen_uranus_bigtts", "label": "audition:儒雅逸辰", "chars": 72, "rate": 0, "attempt": 1, "status": "ok"}
+{"ts": "2026-12-10T18:47:03", "provider": "doubao-seed-tts-2", "voice": "zh_male_dongfanghaoran_uranus_bigtts", "label": "audition:东方浩然", "chars": 72, "rate": 0, "attempt": 1, "status": "ok"}
+{"ts": "2026-12-10T18:48:27", "provider": "doubao-seed-tts-2", "voice": "zh_male_taocheng_uranus_bigtts", "label": "full", "chars": 181, "rate": 0, "attempt": 1, "status": "ok"}
+{"ts": "2026-12-10T18:51:47", "provider": "doubao-seed-tts-2", "voice": "zh_male_taocheng_uranus_bigtts", "label": "same-n03", "chars": 17, "rate": 0, "attempt": 1, "status": "ok"}
+{"ts": "2026-12-10T18:51:48", "provider": "doubao-seed-tts-2", "voice": "zh_male_taocheng_uranus_bigtts", "label": "low-n03", "chars": 17, "rate": 0, "attempt": 1, "status": "ok"}
+{"ts": "2026-12-10T18:51:50", "provider": "doubao-seed-tts-2", "voice": "zh_male_taocheng_uranus_bigtts", "label": "same-n06", "chars": 28, "rate": 0, "attempt": 1, "status": "ok"}
+{"ts": "2026-12-10T18:51:51", "provider": "doubao-seed-tts-2", "voice": "zh_male_taocheng_uranus_bigtts", "label": "low-n06", "chars": 28, "rate": 0, "attempt": 1, "status": "ok"}
