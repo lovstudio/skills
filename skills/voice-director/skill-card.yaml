@@ -140,5 +140,5 @@ distribution:
       status: private-source
       evidence: "2026-12-10：源码是私有仓库 lovstudio/voice-director-skill；免费 Skill 的公开副本由 lovstudio/skills 目录镜像提供。"
     - channel: lovstudio
-      status: pending
-      evidence: "2026-12-10：0.1.0 的目录条目待提交到 lovstudio/skills。"
+      status: live
+      evidence: "2026-12-10：0.1.0 的目录条目已合并（lovstudio/skills#175，f7ba16b），站点读到该提交；lovstudio.ai 详情页返回 200 并显示 v0.1.0；在隔离目录按目录的安装命令做项目级安装，装到的是 0.1.0，45 个文件与源码提交 af18d55 逐文件一致，装好的副本 49 个测试通过。lovstudio.cn 读的副本由目录的渲染任务另行上传，记录这一条时还没有核实。"
