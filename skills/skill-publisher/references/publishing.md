@@ -89,6 +89,9 @@ download a Skill:
   website download prefers that tag and serves the default branch only while
   the tag is missing (lovstudio/lovstudio-home#165; before it, a missing tag
   made the install fail with HTTP 404).
+- The detail page does not follow the tag: it reads `main`. Merge the release
+  into `main` before reading the page back; see "Know which copy the page
+  shows".
 - Set `skill_path` in the catalog when SKILL.md is not at the repository root.
 - Commit everything the Skill needs at runtime. The installed copy is the
   repository content at that ref; there is no build or packing step.
@@ -376,6 +379,21 @@ public, and from the catalog mirror only when it is private; lovstudio.cn reads
 the mirror's OSS copy. A change that exists only in the mirror, such as an
 install command the sync script rewrote, therefore never reaches the
 lovstudio.ai page of a public-source Skill: make it in the source.
+
+A member Skill has no mirror: lovstudio.ai renders its page from the private
+source repository at `main`, with no tag or other ref. The README, the Skill
+Card and the "Current version" all come from there, and the version shown is
+`metadata.version` in that `SKILL.md`; the catalog `version` is only a fallback
+(`fetchSkillDetail` in lovstudio/lovstudio-home `src/data/skills.ts`, checked
+2026-12-10). The download still prefers the `v{version}` tag. A release tagged
+on a branch that is not merged yet therefore installs the new version for
+members while the page keeps the previous README and version until the change
+reaches `main`. Before reading the page back, merge the release into `main`
+with a merge commit, so the tagged commit stays in `main`'s history. When the
+user has asked to leave `main` alone, ask before updating the catalog. On
+2026-12-10 the catalog listed clean-mac at 0.6.0 with the tag `v0.6.0`, yet the
+page showed v0.6.2 from `main`; once the source pull request was merged, it
+showed v0.7.0.
 
 ### Install verification must not touch the maintainer's install root
 

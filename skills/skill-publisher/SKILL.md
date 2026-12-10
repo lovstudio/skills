@@ -14,7 +14,7 @@ depends_on:
   - lov-skill-pricing
 metadata:
   author: contributors
-  version: "0.9.4"
+  version: "0.9.5"
   tags:
     - skill-publisher
     - release
