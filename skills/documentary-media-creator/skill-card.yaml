@@ -81,8 +81,8 @@ output:
     - 声音来源 own-words-led、narration-led 或 no-narration
     - Profile 记录：画幅、片名位置、黑底字卡、片尾方式、交付响度、旁白音色
   validation:
-    - check_timeline.py 的 51 个单元测试，含一部已发布成片的回归
-    - script_lint.py 的 15 个单元测试，回归样例是按一退一批两稿的句式另写的虚构稿
+    - check_timeline.py 的 52 个单元测试，含一部已发布成片的回归
+    - script_lint.py 的 25 个单元测试，回归样例是按被退回和获批准的稿子的句式另写的虚构稿
     - final_check.py 与 retro.py 的 8 个单元测试
     - voice_liveliness.py 的 6 个单元测试，没装 numpy 时跳过
     - scripts/validate_skill.py 源校验
@@ -144,5 +144,5 @@ distribution:
       status: private-source
       evidence: "2026-12-08：源码是私有仓库 lovstudio/documentary-media-creator-skill，只推送了公开前整理过的提交；免费 Skill 的公开副本由 lovstudio/skills 目录镜像提供。"
     - channel: lovstudio
-      status: pending
-      evidence: "2026-12-10：0.1.7 的目录条目待合并；lovstudio.ai 详情页的版本、隔离目录的安装和 lovstudio.cn 的副本都还没有核实。上一版 0.1.1 自 2026-12-08 起在线：0.1.1 的目录条目已合并（lovstudio/skills#162，1c853cd），站点读到该提交；lovstudio.ai 详情页返回 200 并显示 v0.1.1；在隔离目录按目录的安装命令做项目级安装，装到的是 0.1.1（含依赖 lov-branding-consistency），41 个文件与源码提交 79ed3c2 逐文件一致，装好的副本源码校验通过、74 个测试通过。lovstudio.cn 读的副本同日更新到同一次目录提交，详情页显示 v0.1.1。"
+      status: live
+      evidence: "2026-12-10：0.1.7 的目录条目已合并（lovstudio/skills#172，40430e4），站点读到该提交；lovstudio.ai 详情页返回 200 并显示 v0.1.7；在隔离目录按目录的安装命令做项目级安装，装到的是 0.1.7（含依赖 lov-branding-consistency），45 个文件与源码提交 63b0dd3 逐文件一致，装好的副本 91 个测试通过。lovstudio.cn 读的副本由目录的渲染任务另行上传，记录这一条时还没有核实。"
