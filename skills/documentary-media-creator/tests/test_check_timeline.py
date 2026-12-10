@@ -354,6 +354,13 @@ class Structure(unittest.TestCase):
         del tl["duration_s"]
         self.assertIn("structure.duration", codes(run(tl)["errors"]))
 
+    def test_teller_is_one_of_two(self):
+        tl = fresh()
+        tl["teller"] = "blogger"
+        self.assertNotIn("structure.teller", codes(run(tl)["errors"]))
+        tl["teller"] = "poet"
+        self.assertIn("structure.teller", codes(run(tl)["errors"]))
+
     def test_too_many_beats_per_minute(self):
         tl = fresh()
         extra = []

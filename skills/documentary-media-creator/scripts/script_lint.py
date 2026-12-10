@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Lint a documentary narration script before it is voiced.
 
-The rules come from one calibrated pair: a narration draft the author rejected
-as sounding machine-written, and the rewrite the author approved. They look for
-lines that conclude on the viewer's behalf (slogans, staged reveals, mirrored
-couplets, teasing colons) instead of stating what happened.
+The rules come from three drafts the author rejected as sounding machine-written.
+One concluded on the viewer's behalf (slogans, staged reveals, mirrored couplets,
+teasing colons). One was a string of file labels: a date, a place, who was
+there, and nobody telling it. The third had a teller and still read as machine
+copy: maxims, the viewer's thoughts supplied for them, a word set against its own
+negation, answers held back behind "……的，是……". --teller says which way the script is told:
+  record   facts only, for a film in tribute to a person
+  blogger  someone who knows the field talking to the people who follow them
 
 Findings are prompts to re-read a line, not verdicts. Standard library only.
 
@@ -15,7 +19,7 @@ Input
     ">", "#", "|" or "```" are skipped (recorded speech, headings, tables).
 
 Usage
-  script_lint.py script.json [--kinds narration,card] [--out report.json] [--strict]
+  script_lint.py script.json [--teller blogger] [--kinds narration,card] [--out report.json] [--strict]
 """
 from __future__ import annotations
 
@@ -59,6 +63,38 @@ INTERIORITY_PATTERNS = [
     "他相信", "她相信", "感到", "觉得", "他想", "她想",
 ]
 SECOND_PERSON_PATTERNS = ["你", "我们", "咱们"]
+# The third draft the author sent back ("AI 味还是太浓") was told by a blogger and passed
+# every rule above. What gave it away: a law of nature in place of an event, the
+# viewer's memories and thoughts supplied for them, one word set against its own
+# negation, and the answer held back behind "……的，是……".
+MAXIM_PATTERNS = ["早晚", "迟早", "总会", "一个都跑不了", "谁也跑不了", "谁都跑不了", "逃不过", "从来都是", "向来如此"]
+PRESUME_PATTERNS = [
+    "你肯定", "你一定", "你应该(?:刷到|见过|听过|看过)", "你可能(?:会)?(?:觉得|以为|想)", "你以为",
+    "看到这儿", "看到这里", "说到这儿", "说到这里", "没错，", "大家都(?:见过|知道|刷到)",
+]
+CLEFT_RES = [
+    re.compile(r"[一-鿿]的，(?:其实|也|正|就|还)?是"),
+    re.compile(r"的(?:其实|就|正)是"),
+    # "先动手的是法院": the doer withheld to the end. "他拿的是一张单子" names the doer first.
+    re.compile(r"(?:^|[，。！？])(?![他她它我你咱])[^，。！？]{1,4}的是"),
+]
+NEGATIONS = "没不别难无"
+# Characters that repeat in any sentence without being a figure of speech.
+ECHO_STOP = set(
+    "的了是在有不没别难无一这那他她它们就也都还又很说个家年天月日人上下来去到会能要得着过和与及把被让给对为以从向于之其"
+    "而但可再才只已所如若因么什怎哪谁我你您咱自己吗呢吧啊呀哦嗯〇零二三四五六七八九十百千万两半几多少出起开回进用法看"
+)
+
+TELLERS = ("record", "blogger")
+# Told by a blogger, a script may speak to the viewer, ask, and use a short sentence.
+BLOGGER_ALLOWS = {"short-abstract", "second-person", "rhetorical"}
+# Turns of ordinary speech. In a facts-only record they are staged reveals.
+SPOKEN_TURNS = {"其实", "原来", "没想到", "才是", "并不是", "偏偏"}
+TELLER_RE = re.compile(r"[你我咱]")
+OWN_OPINION_RE = re.compile(r"(?:我|你|你们|你可能|大家)(?:觉得|感到)")
+DATE_LED_RE = re.compile(
+    r"^(?:到了|到|在|从)?\s*(?:(?:[0-9０-９]{4}\s*年\s*)?[0-9０-９]{1,2}\s*月\s*[0-9０-９]{1,2}\s*[日号]|[0-9０-９]{4}\s*年\s*[0-9０-９]{1,2}\s*月)"
+)
 
 RULES: Dict[str, Dict[str, str]] = {
     "short-abstract": {
@@ -93,9 +129,33 @@ RULES: Dict[str, Dict[str, str]] = {
         "label": "旁白设问",
         "advice": "自问自答是在卖关子。把答案当成一件事直接说，或让画面和原声去回答。",
     },
+    "date-led": {
+        "label": "日期打头",
+        "advice": "日期、地点、头衔写到画面上。嘴里说“上周”“二十年前”，接着说发生了什么。",
+    },
+    "no-teller": {
+        "label": "全稿没有人在讲",
+        "advice": "没有一个“你”或“我”，听着像档案。找出该有判断的地方，把判断说出来。",
+    },
     "long-line": {
         "label": "一句话太长",
         "advice": "一句一个意思，写给耳朵听。拆开，或把一部分交给画面上的字。",
+    },
+    "maxim": {
+        "label": "格言式的断言",
+        "advice": "把“早晚”“一个都跑不了”这类规律换成这一回具体发生的事：谁、哪一年、结果是多少。",
+    },
+    "presume": {
+        "label": "替观众预设经历或想法",
+        "advice": "不替观众说他刷到过什么、心里怎么想，也不替他接话（“没错”）。直接说事，结论让观众自己得出。",
+    },
+    "echo": {
+        "label": "一个字前后一正一反",
+        "advice": "“笑完……笑不出来”“求……没求来”是金句腔。两件事各自说清楚，不靠字面对上。",
+    },
+    "cleft": {
+        "label": "“……的，是……”先藏后揭",
+        "advice": "按“谁做了什么”的顺序直接说，不先把答案藏到逗号后面。",
     },
 }
 
@@ -168,7 +228,46 @@ def find_patterns(text: str, patterns: List[str]) -> List[str]:
     return hits
 
 
-def lint_line(line_id: str, text: str, short_max: int, long_max: int) -> List[Dict[str, str]]:
+def negation_marks(clause: str) -> List[bool]:
+    """Which characters of a clause negate. The 不 of "快不快" asks a question; it negates nothing."""
+    marks = [c in NEGATIONS for c in clause]
+    for i in range(1, len(clause) - 1):
+        if clause[i] == "不" and clause[i - 1] == clause[i + 1]:
+            marks[i] = False
+    return marks
+
+
+def echoes(text: str) -> List[str]:
+    """A content character said plainly in one clause and negated in another."""
+    clauses = [c for c in re.split(r"[，。！？；、,;!?]", text) if c.strip()]
+    marks = [negation_marks(c) for c in clauses]
+    hits: List[str] = []
+    seen = set()
+    for clause in clauses:
+        for ch in clause:
+            if not CJK_RE.match(ch) or ch in ECHO_STOP or ch in seen:
+                continue
+            plain, negated = [], []
+            for k, other in enumerate(clauses):
+                for m, c2 in enumerate(other):
+                    if c2 == ch:
+                        # "笑不出来": the negation can also come right after the verb.
+                        after_bu = other[m + 1:m + 2] == "不" and marks[k][m + 1]
+                        before_neg = any(marks[k][max(0, m - 3):m])
+                        (negated if before_neg or after_bu else plain).append(k)
+            if negated and any(k not in negated for k in plain):
+                seen.add(ch)
+                p = next(k for k in plain if k not in negated)
+                hits.append(clauses[p].strip()[:12] + " / " + clauses[negated[0]].strip()[:12])
+    return hits
+
+
+def date_led(text: str) -> bool:
+    """Does any sentence of the line open on a date with a month in it?"""
+    return any(DATE_LED_RE.match(s.strip()) for s in SENT_SPLIT_RE.split(text))
+
+
+def lint_line(line_id: str, text: str, short_max: int, long_max: int, teller: str = "record") -> List[Dict[str, str]]:
     found: Dict[str, List[str]] = {}
 
     def add(rule: str, excerpt: str) -> None:
@@ -194,14 +293,27 @@ def lint_line(line_id: str, text: str, short_max: int, long_max: int) -> List[Di
         if sentence.rstrip().endswith(("？", "?")):
             add("rhetorical", sentence)
 
-    for hit in find_patterns(own, REVERSAL_PATTERNS):
+    blogger = teller == "blogger"
+    for hit in find_patterns(own, [p for p in REVERSAL_PATTERNS if not (blogger and p in SPOKEN_TURNS)]):
         add("reversal", hit)
     for hit in find_patterns(own, CLICHE_PATTERNS):
         add("cliche", hit)
-    for hit in find_patterns(own, INTERIORITY_PATTERNS):
+    for hit in find_patterns(OWN_OPINION_RE.sub("", own) if blogger else own, INTERIORITY_PATTERNS):
         add("interiority", hit)
     for hit in find_patterns(own, SECOND_PERSON_PATTERNS):
         add("second-person", hit)
+    if blogger and date_led(own):
+        add("date-led", own)
+    for hit in find_patterns(own, MAXIM_PATTERNS):
+        add("maxim", hit)
+    for hit in find_patterns(own, PRESUME_PATTERNS):
+        add("presume", hit)
+    for hit in echoes(own):
+        add("echo", hit)
+    for pattern in CLEFT_RES:
+        match = pattern.search(own)
+        if match:
+            add("cleft", match.group(0).lstrip("，。！？"))
 
     # Mirrored consecutive sentences: same opening once numerals are normalised.
     sigs = [signature(s) for s in sentences]
@@ -228,7 +340,32 @@ def lint_line(line_id: str, text: str, short_max: int, long_max: int) -> List[Di
             "advice": RULES[rule]["advice"],
         }
         for rule, excerpts in found.items()
+        if not (blogger and rule in BLOGGER_ALLOWS)
     ]
+
+
+def lint_whole(lines: List[Tuple[str, str]], teller: str) -> List[Dict[str, str]]:
+    """What only shows when the script is read through."""
+    def finding(line_id: str, rule: str, excerpt: str) -> Dict[str, str]:
+        return {"line": line_id, "rule": rule, "label": RULES[rule]["label"], "excerpt": excerpt[:80], "advice": RULES[rule]["advice"]}
+
+    out: List[Dict[str, str]] = []
+    if teller == "blogger":
+        if lines and not any(TELLER_RE.search(mask_paired(text)) for _, text in lines):
+            out.append(finding("全稿", "no-teller", lines[0][1][:40]))
+    else:
+        for (_, before), (line_id, text) in zip(lines, lines[1:]):
+            if DATE_LED_RE.match(before.strip()) and DATE_LED_RE.match(text.strip()):
+                out.append(finding(line_id, "date-led", text[:40]))
+    return out
+
+
+def script_teller(path: Path) -> str:
+    """The way of telling a JSON script names for itself; a plain text script names none."""
+    if path.suffix.lower() != ".json":
+        return ""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return str(data.get("teller") or "") if isinstance(data, dict) else ""
 
 
 def load_lines(path: Path, kinds: List[str]) -> List[Tuple[str, str]]:
@@ -263,16 +400,18 @@ def load_lines(path: Path, kinds: List[str]) -> List[Tuple[str, str]]:
     return lines
 
 
-def build_report(lines: List[Tuple[str, str]], short_max: int, long_max: int) -> Dict[str, object]:
+def build_report(lines: List[Tuple[str, str]], short_max: int, long_max: int, teller: str = "record") -> Dict[str, object]:
     findings: List[Dict[str, str]] = []
     for line_id, text in lines:
-        findings.extend(lint_line(line_id, text, short_max, long_max))
+        findings.extend(lint_line(line_id, text, short_max, long_max, teller))
+    findings.extend(lint_whole(lines, teller))
     by_rule: Dict[str, int] = {}
     for finding in findings:
         by_rule[finding["rule"]] = by_rule.get(finding["rule"], 0) + 1
     flagged_lines = sorted({f["line"] for f in findings}, key=lambda v: (len(v), v))
     return {
         "schema": "documentary-script-lint/v1",
+        "teller": teller,
         "lines": len(lines),
         "characters": sum(cjk_len(text) for _, text in lines),
         "findings": findings,
@@ -287,6 +426,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Lint a documentary narration script for conclusion-first writing.")
     parser.add_argument("script", help="Script JSON, Markdown or text file")
     parser.add_argument("--kinds", default="narration", help="Comma-separated kinds to lint in JSON input (default: narration)")
+    parser.add_argument("--teller", default="", choices=("",) + TELLERS, help="Who is telling it (default: the script's own `teller`, else record)")
     parser.add_argument("--short-max", type=int, default=11, help="CJK characters at or below which a factless sentence is flagged (default: 11)")
     parser.add_argument("--long-max", type=int, default=45, help="CJK characters above which a sentence is flagged (default: 45)")
     parser.add_argument("--out", default="", help="Write the JSON report here instead of stdout")
@@ -300,18 +440,22 @@ def main(argv: Optional[List[str]] = None) -> int:
     kinds = [k.strip() for k in args.kinds.split(",") if k.strip()]
     try:
         lines = load_lines(path, kinds)
+        teller = args.teller or script_teller(path) or "record"
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         print(f"error: cannot read script: {exc}", file=sys.stderr)
+        return 2
+    if teller not in TELLERS:
+        print(f"error: unknown teller in the script: {teller}", file=sys.stderr)
         return 2
     if not lines:
         print("error: no narration lines found (check --kinds or the file format)", file=sys.stderr)
         return 2
 
-    report = build_report(lines, args.short_max, args.long_max)
+    report = build_report(lines, args.short_max, args.long_max, teller)
     payload = json.dumps(report, ensure_ascii=False, indent=2)
     if args.out:
         Path(args.out).write_text(payload + "\n", encoding="utf-8")
-        print(f"lines={report['lines']} findings={len(report['findings'])} verdict={report['verdict']} out={args.out}")
+        print(f"teller={teller} lines={report['lines']} findings={len(report['findings'])} verdict={report['verdict']} out={args.out}")
     else:
         print(payload)
     return 1 if (args.strict and report["findings"]) else 0

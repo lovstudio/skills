@@ -14,7 +14,7 @@
 | `lov-motion-media-creator` | 没有实拍的动态设计短片 | 相邻。本 Skill 的图表只占正片的小部分；需要一段像样的数字动画时可以交给它做那一段 |
 | `lov-interview-media-creator` | 一场自己录的采访剪成竖版短片 | 相邻，不交接。它的素材是自己录的一场采访，这里是档案影像 |
 | `lov-fact-check` | 校验一个事实命题，给出证据链和置信度 | 上游，可选。结论写进证据账本的事实表 |
-| `lov-human-writing`、`lov-writing-style` | 中文稿件的作者性与文风 | 相邻，可选。旁白很短且只陈述事实，本 Skill 自带的旁白检查更窄也更严 |
+| `lov-human-writing`、`lov-writing-style` | 中文稿件的作者性与文风 | 相邻，可选。旁白很短，本 Skill 自带的旁白检查更窄也更严 |
 | `lov-branding-consistency` | 读者可见文字的品牌门禁 | 声明的依赖。片名、画面上的字、发布文案送审前过一遍 |
 | `lov-channels-cover` | 视频号双比例封面 | 下游，可选 |
 | `lov-media-publisher` | 把批准的成片发到各平台并回读 | 下游，作者要求发布时才交接 |
