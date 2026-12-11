@@ -96,5 +96,5 @@ Global；本地 Agent Skills 宿主。
 |---|---|
 | 本地 | 已安装（2026-12-08） |
 | github | 私有源码仓库 `lovstudio/documentary-media-creator-skill`（2026-12-08 推送）；公开副本由 `lovstudio/skills` 目录镜像提供 |
-| lovstudio | 待上线（pending，免费，2026-12-11）：0.1.8 的目录条目待合并，详情页版本、隔离目录安装与 lovstudio.cn 副本还没有核实。上一版已上线（2026-12-10）：0.1.7 的目录条目已合并（`lovstudio/skills` 40430e4）；lovstudio.ai 详情页显示 v0.1.7；隔离目录项目级安装得到 0.1.7，与源码提交 63b0dd3 逐文件一致。lovstudio.cn 的副本同日核实为 0.1.7 |
+| lovstudio | 已上线（live，免费，2026-12-11）：0.1.8 的目录条目已合并（`lovstudio/skills` cec0353）；lovstudio.ai 详情页显示 v0.1.8；隔离目录项目级安装得到 0.1.8，与源码提交 7880e61 逐文件一致。lovstudio.cn 的副本同日核实为 0.1.8 |
 | workbuddy、skillpay | 未发布 |
