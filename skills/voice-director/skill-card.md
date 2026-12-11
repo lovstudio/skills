@@ -58,7 +58,7 @@ MIT。只涵盖本 Skill 的指令、脚本、参考文档和测试；合成服�
 
 ## Skill Version
 
-0.1.0（2026-12-10）
+0.1.1（2026-12-11）
 
 ## Ethical Considerations
 
@@ -87,5 +87,5 @@ MIT。只涵盖本 Skill 的指令、脚本、参考文档和测试；合成服�
 
 ### Distribution
 
-本地已安装；源码是私有仓库，公开副本由 `lovstudio/skills` 目录镜像提供；lovstudio.ai 已上线（2026-12-10，
-v0.1.0，隔离目录试装通过），lovstudio.cn 的副本待核实；WorkBuddy 与 SkillPay 未发布。
+本地已安装；源码是私有仓库，公开副本由 `lovstudio/skills` 目录镜像提供；lovstudio.ai 已上线 0.1.0（2026-12-10，
+隔离目录试装通过，lovstudio.cn 同日核实），0.1.1 的目录条目待合并；WorkBuddy 与 SkillPay 未发布。

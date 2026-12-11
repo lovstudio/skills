@@ -7,7 +7,7 @@ license: MIT
 compatibility: "Portable Agent Skills format. Python 3.9+ with numpy; scipy optional (BS.1770 loudness); ffmpeg optional (converting source clips); mlx-whisper optional (per-line listen-back, Apple silicon). Synthesis needs the provider key in the environment (Doubao Seed-TTS 2.0: VOICENGINE_API_KEY). PyYAML only for validate_skill.py."
 metadata:
   author: lovstudio
-  version: "0.1.0"
+  version: "0.1.1"
   card_standard: lovstudio/skill-card/v1
   content_class: deterministic-output
   tags:

@@ -1,6 +1,6 @@
 # 纪录短片 · Documentary Short
 
-![Version](https://img.shields.io/badge/version-0.1.7-CC785C)
+![Version](https://img.shields.io/badge/version-0.1.8-CC785C)
 
 `lov-documentary-media-creator` · Documentary Short
 
