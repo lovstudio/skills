@@ -10,7 +10,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.1.7"
+  version: "0.1.8"
   card_standard: lovstudio/skill-card/v1
   content_class: authored-prose
   tags:

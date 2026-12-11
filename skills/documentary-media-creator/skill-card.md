@@ -60,11 +60,11 @@ Global；本地 Agent Skills 宿主。
 
 方案、证据账本、时间线与检查报告、旁白写法检查报告、成片检查报告与状态报告、发布读数台账；Markdown、JSON 与 JSON Lines。不含渲染好的视频。
 
-校验：`check_timeline.py` 的 52 个单元测试（含一部已发布成片的回归）；`script_lint.py` 的 25 个单元测试（回归样例是按被退回和获批准的稿子的句式另写的虚构稿）；`final_check.py` 与 `retro.py` 的 8 个单元测试，`voice_liveliness.py` 的 6 个单元测试；`scripts/validate_skill.py`。
+校验：`check_timeline.py` 的 52 个单元测试（含一部已发布成片的回归）；`script_lint.py` 的 25 个单元测试（回归样例是按被退回和获批准的稿子的句式另写的虚构稿）；`final_check.py` 与 `retro.py` 的 8 个单元测试，`voice_liveliness.py` 的 7 个单元测试；`scripts/validate_skill.py`。
 
 ## Skill Version
 
-0.1.7
+0.1.8
 
 ## Ethical Considerations
 
@@ -96,5 +96,5 @@ Global；本地 Agent Skills 宿主。
 |---|---|
 | 本地 | 已安装（2026-12-08） |
 | github | 私有源码仓库 `lovstudio/documentary-media-creator-skill`（2026-12-08 推送）；公开副本由 `lovstudio/skills` 目录镜像提供 |
-| lovstudio | 已上线（live，免费，2026-12-10）：0.1.7 的目录条目已合并（`lovstudio/skills` 40430e4）；lovstudio.ai 详情页显示 v0.1.7；隔离目录项目级安装得到 0.1.7，与源码提交 63b0dd3 逐文件一致。lovstudio.cn 的副本另行上传，记录时还没有核实 |
+| lovstudio | 待上线（pending，免费，2026-12-11）：0.1.8 的目录条目待合并，详情页版本、隔离目录安装与 lovstudio.cn 副本还没有核实。上一版已上线（2026-12-10）：0.1.7 的目录条目已合并（`lovstudio/skills` 40430e4）；lovstudio.ai 详情页显示 v0.1.7；隔离目录项目级安装得到 0.1.7，与源码提交 63b0dd3 逐文件一致。lovstudio.cn 的副本同日核实为 0.1.7 |
 | workbuddy、skillpay | 未发布 |

@@ -10404,8 +10404,8 @@ skills:
   name_zh: 纪录短片
   paid: false
   category: Video Creation
-  version: 0.1.7
-  updated_at: 2026-12-10 09:54:14+00:00
+  version: 0.1.8
+  updated_at: 2026-12-11 00:59:33+00:00
   description: "Documentary Short: make a 1.5–5 minute documentary about a real person or a recurring piece of history from real footage and the subject's own words. Five topic questions and an evidence ledger come first; narration, timeline and the encoded cut each get a repeatable check, and published numbers go into a ledger."
   tagline_en: Turn a real person or a recurring piece of history into a 1.5–5 minute documentary short built on real footage and their own words, with every number and quote sourced and checked.
   tagline_zh: 用真实影像和当事人自己的话，把一个人或一段反复发生的历史做成 1.5–5 分钟的纪录短片；数字和引语都有出处，出片前后各查一遍。
@@ -10444,8 +10444,8 @@ skills:
   name_zh: 配音导演
   paid: false
   category: Video Creation
-  version: 0.1.0
-  updated_at: 2026-12-10 11:06:49+00:00
+  version: 0.1.1
+  updated_at: 2026-12-11 00:59:33+00:00
   description: "Voice Director: pick a synthetic voice for narration or reminders. Several voices read the same passage beside the real source audio at matched loudness; the chosen one reads the whole script in one pass, which is cut into one file per line and checked for flat delivery and voice drift. Every request is logged."
   tagline_en: Hear several synthetic voices read the same passage beside the real audio, then synthesize the chosen one in a single pass, cut it line by line and catch flat or drifting lines.
   tagline_zh: 几种合成声音念同一段、接着原声比；选定后整段一次合成、切成逐句，念得太平或中途像换了人的句子先查出来。

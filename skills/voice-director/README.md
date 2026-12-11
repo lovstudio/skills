@@ -1,6 +1,6 @@
 # 配音导演 · Voice Director
 
-![Version](https://img.shields.io/badge/version-0.1.0-CC785C)
+![Version](https://img.shields.io/badge/version-0.1.1-CC785C)
 
 `lov-voice-director` · Voice Director
 
