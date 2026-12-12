@@ -1,6 +1,6 @@
 # PDF大师 · PDF Master
 
-![Version](https://img.shields.io/badge/version-1.5.6-CC785C)
+![Version](https://img.shields.io/badge/version-1.7.1-CC785C)
 
 Markdown to professionally typeset PDF with [reportlab](https://docs.reportlab.com/). CJK/Latin mixed text, code blocks, tables, images, Obsidian callouts, emoji fallback, formulas, cover pages, TOC, bookmarks, watermarks, and 16 themes.
 
@@ -65,6 +65,7 @@ watermark: DRAFT
 | `--frontispiece` | | Full-page image after cover |
 | `--code-max-lines` | `30` | Max lines per code block |
 | `--image-cover` | `false` | Use frontispiece image as full-bleed cover |
+| `--image-captions` | `alt` | Image caption source: `alt`, `title` (only `![alt](src "title")`), or `none` |
 
 ## Themes
 

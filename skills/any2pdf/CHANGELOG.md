@@ -3,6 +3,45 @@
 All notable changes to this skill are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/)
 
+## [1.7.1] - 2026-12-12
+
+### Fixed
+
+- `consulting-navy` 的章节色块标题（`SectionBanner`）不再单独落在页底：它原先没有 keepWithNext，排到页底时正文落到下一页；现在色块标题与后面的内容同页，标题后的间距照 1.6.0 的规则把绑定传给正文、小标题或表格
+
+### Added
+
+- tests/test_keep_with_next.py：在 `consulting-navy` 下用逐段加长的正文把色块标题推过页面各个位置，校验它与紧随的正文同页
+
+## [1.7.0] - 2026-12-04
+
+### Fixed
+
+- 中文标点避头尾：全角 ，；：！？》〉）」』】〕｝］％…・ 不再出现在行首；两个收尾标点在行末相遇（」，、。」、）；）时，前一个字或整个拉丁词跟着换到下一行（「ChatCut）；」不再断成「ChatCu / t）；」）；行末不留开括号；悬挂的标点不再把这一行的空格压没（「• Token 一」不再变成「•Token一」）。实现是 `_break_cjk_lines()`，只在 reportlab 4.x 且断行函数签名对得上时启用（在 4.4.10 上核对过），否则打印一行 WARN 并沿用 reportlab 原生断行；运行中出错也退回原生断行
+- 拉丁单词溢出时往回找断点的范围从半行扩到整行，窄表格里的英文词不再被拦腰断开
+- 行内图片（emoji）正好溢出行尾时，reportlab 原生 CJK 断行会报 `TypeError: ord() expected a character`；现在图片整体换到下一行
+- 表头、表格单元格和代码块使用 `wordWrap='CJK'`，中英混排按中文边界断行
+- 章节书签和目录链接落在标题所在的页：`ChapterMark` 是标题前的零高度 flowable，keepWithNext 或分页（分页布局里它在 `PageBreak` 之前）把标题推到下一页时，书签还留在上一页；现在标题绘制时把目标重新绑定到自己，跳转定位到标题、保持当前缩放
+- 文档没有 H1 时，H2 书签放在顶层，不再全部嵌在第一个 H2 下面
+
+### Added
+
+- H3 作为下一级书签（无 H1 时是第二级，有 H1 时是第三级）；有子项的书签默认折叠
+- tests/test_cjk_layout.py：按宽度扫描校验避头尾、整词换行、悬挂不挤压、行内图片不报错、版本不符时退回原生断行，并校验书签层级和落页
+
+## [1.6.0] - 2026-11-23
+
+### Fixed
+
+- 标题不再孤悬在表格、图片之上：H3–H5 的 `keepWithNext` 原本只绑到紧随其后的 `Spacer`（表格、图片、公式、callout 之前的间距，以及每个 H3 之后的 1mm），标题留在页底、表格或图片落到下一页；现在 Spacer 会把绑定传给真正的内容。H3 后接正文段落的同类孤行一并修复
+- 标题后接长表格时只要求“标题 + 表头 + 首行”放得下（`KeepWithTableStart`），长表格仍在当前页起排并跨页拆分，不会整体推到下一页留下大片空白
+- 有图注的图片与图注保持同页
+
+### Added
+
+- `--image-captions alt|title|none`（frontmatter `image-captions`）：默认 `alt` 与旧版一致；`title` 只把显式的 `![alt](src "图注")` title 渲染为图注，适合 `lov-illustrate` 这类 alt 只作无障碍文本、图内已有标题的插图；`none` 不渲染图注。非法值报错退出
+- tests/test_keep_with_next.py：逐个垂直位置扫描“标题 + 表格 / 图片 / 段落”，并校验长表格不被整体推页
+
 ## [1.5.6] - 2026-11-20
 
 ### Fixed

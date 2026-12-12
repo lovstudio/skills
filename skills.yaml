@@ -492,10 +492,10 @@ skills:
     card_path: pricing-cards/fill-web-form.md
 - name: any2pdf
   runtime_name: lov-any2pdf
-  updated_at: 2026-11-20 12:35:41+00:00
+  updated_at: 2026-12-12 18:29:03+00:00
   display_name: PDF Master
   repo: lovstudio/any2pdf-skill
-  version: 1.5.6
+  version: 1.7.1
   name_zh: PDF大师
   paid: false
   featured: true

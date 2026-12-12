@@ -15,7 +15,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: contributors
-  version: "1.5.6"
+  version: "1.7.1"
   tags:
     - markdown
     - pdf
@@ -118,6 +118,13 @@ is never the default merely because the user omitted a style.
 | Image as cover | `--image-cover true` (requires `--frontispiece`) |
 | Back cover image | `--banner <path>` |
 | Back cover text | `--disclaimer "声明"` and/or `--copyright "© 信息"` |
+| Images already carry their own title | `--image-captions title` (or `none`) |
+
+Images from `lov-illustrate` keep alt as accessibility text, and its programmatic
+illustrations burn the title into the image. The default `alt` mode would print that
+alt again as a caption, so pass `--image-captions title`: only an explicit Markdown
+title such as `![alt](fig.png "图 3 来源：…")` becomes a caption. Use `none` when no
+image in the document should get one.
 
 ### Theme Name Mapping
 
@@ -155,12 +162,13 @@ Key components:
 3. **Mixed text renderer**: `_draw_mixed()` handles CJK/Latin mixed text on canvas (cover, headers, footers)
 4. **Code block handler**: `esc_code()` preserves indentation, mid-line alignment, and line breaks in reportlab Paragraphs
 5. **Smart table widths**: Proportional column widths based on content length, with 18mm minimum
-6. **Bookmark system**: `ChapterMark` flowable creates PDF sidebar bookmarks + named anchors
+6. **Bookmark system**: `ChapterMark` (H1/H2) and `HeadingParagraph` (H3) create sidebar bookmarks (H3 one level below its chapter) + named anchors; each heading re-binds its destination where it is drawn
 7. **Heading preprocessor**: `_preprocess_md()` splits merged headings like `# Part## Chapter` into separate lines
 8. **Image handler**: local, relative, `file://`, and remote markdown images are scaled into the body frame with fallback text on errors
 9. **Callout renderer**: Obsidian-style `> [!NOTE]` blocks render as themed boxed callouts
 10. **Formula renderer**: display formulas use optional matplotlib mathtext images, with styled text fallback
 11. **Emoji fallback**: emoji are rendered as cached Twemoji PNGs when available, or with a local emoji font fallback
+12. **Kinsoku line breaking**: `_break_cjk_lines()` replaces reportlab's CJK break decision, guarded by `_install_kinsoku()`
 
 ## Hard-Won Lessons
 
@@ -178,7 +186,29 @@ all spaces → `&nbsp;`, preserving indentation and mid-line alignment before `_
 ### CJK/Latin Word Wrapping
 
 Default reportlab breaks lines only at spaces, causing ugly splits like "Claude\nCode".
-**Fix**: Set `wordWrap='CJK'` on body/bullet styles to allow breaks at CJK character boundaries.
+**Fix**: Set `wordWrap='CJK'` on body, bullet, table header/cell and code styles to allow
+breaks at CJK character boundaries.
+
+### Chinese Punctuation Opening a Line
+
+reportlab's CJK splitters (`textsplit.dumbSplit`, `paragraph.cjkFragSplit`) let full-width
+，；：！？》 open a line, hang only one closing mark, end lines on （「, cut a Latin word that
+overflows more than half a line back ("ChatCu / t）；"), and raise `TypeError` when an inline
+image (emoji) overflows. **Fix**: `_break_cjk_lines()` replaces their break decision: a closing
+mark hangs in the margin without squeezing the line's spaces, two marks meeting at the line end
+take the character or Latin word before them down, an opening bracket moves down, and a Latin
+word looks back over the whole line. `_install_kinsoku()` installs it only for reportlab 4.x
+with the expected splitter signatures (checked on 4.4.10); otherwise it prints one `WARN` and
+reportlab's own rules apply, as they also do if the replacement ever raises.
+
+### Bookmarks One Page Early
+
+`ChapterMark` is a zero-height flowable placed before an H1/H2 (in page-break layouts, before
+the `PageBreak`). When the heading moved to the next page, the bookmark and the TOC link stayed
+on the previous one. **Fix**: `HeadingParagraph` and `SectionBanner` re-bind the destination to
+their own top when drawn; H3 headings add second-level bookmarks the same way. The outline starts
+at the highest heading level present, so without an H1 the H2 chapters are top-level bookmarks
+instead of all nesting under the first one.
 
 ### Songti Reading Needs a Sans Hierarchy
 
@@ -205,6 +235,16 @@ markdown's directory. **Fix**: `main()` now passes `input_dir` (the .md's direct
 into the builder, and the image handler resolves relative paths against it. Missing
 images now also emit a `WARN: image not found: ...` to stderr instead of silently
 dropping.
+
+### Headings Orphaned Above Tables and Images
+
+H3–H5 styles set `keepWithNext`, but reportlab binds a keepWithNext run only to the
+single flowable after it. The `Spacer` placed before tables, images, math and
+callouts (and after every H3) became that partner, so the heading stayed at the
+page bottom while its table or image moved to the next page. **Fix**:
+`_carry_keep_with_next()` lets such Spacers pass the binding on, and the doc
+template's `KeepWithTableStart` requires only the heading plus the table header and
+first body row to fit, so long tables still start and split on the current page.
 
 ### Multi-Line Image References (pandoc `--wrap=auto`)
 
@@ -257,6 +297,7 @@ arguments take precedence over frontmatter values.
 | `--code-max-lines` | `code-max-lines` | `30` | Max lines per code block |
 | `--image-cover` | `image-cover` | `false` | Use frontispiece as full-bleed cover (page 1), text cover becomes page 2 |
 | `--heading-top-spacer` | `heading-top-spacer` | `5` | Top spacer before H1/H2 chapter titles in mm |
+| `--image-captions` | `image-captions` | `alt` | Caption under images: `alt` = alt text, `title` = only `![alt](src "title")`, `none` = no captions |
 | `--wm-size` | `wm-size` | auto (half page width) | Watermark font size; auto-scales so text width ≈ 50% of page width |
 | `--wm-opacity` | `wm-opacity` | `0.1` | Watermark opacity (0.0–1.0) |
 | `--wm-angle` | `wm-angle` | `35` | Watermark rotation angle in degrees |
@@ -395,9 +436,10 @@ sudo apt install fonts-dejavu-core fonts-liberation fonts-freefont-ttf fonts-not
 
 ## 维护备注
 
-- 默认 layout 对每个 H2 强制 `PageBreak`（md2pdf.py:1899），中文大纲类文档会产出大量半空页；在自定义主题的 `layout` 里加 `"continuous_headings": true`（`songti-reading` 用的就是这个）（2026-09-05, 1c67671）
+- 默认 layout 对每个 H2 强制 `PageBreak`（md2pdf.py:2142），中文大纲类文档会产出大量半空页；在自定义主题的 `layout` 里加 `"continuous_headings": true`（`songti-reading` 用的就是这个）（2026-09-05, 1c67671）
 - 正文里的 ASCII 流程图会按普通文本断词换行；靠调小 `code_size`/`code_leading`（如 10.0→8.6、16.2→14.2）让整行放得下，不要改图（2026-09-05, 1c67671）
 - 实际脚本路径是 `scripts/md2pdf.py`，SKILL.md 正文写的 `md2pdf/scripts/md2pdf.py` 不存在（2026-09-05, 1c67671）
+- `consulting-navy` 的 H2 色块标题（`SectionBanner`）原先没设 keepWithNext，会单独落在页底、正文排到下一页；1.7.1 起与下文同页，`tests/test_keep_with_next.py` 按页面位置扫描校验（2026-12-12）
 
 ## Runtime context (shared)
 

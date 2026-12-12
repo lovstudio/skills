@@ -25,6 +25,7 @@ Dependencies:
 import re, os, sys, json, argparse, io, tempfile, hashlib, urllib.parse, urllib.request
 from bisect import bisect_right as _bisect_right
 from datetime import date
+from unicodedata import category
 from reportlab.lib.pagesizes import A4, LETTER
 from reportlab.lib.units import mm
 from reportlab.lib.colors import Color, HexColor, black, white
@@ -33,7 +34,7 @@ from reportlab.lib.enums import TA_LEFT, TA_CENTER, TA_JUSTIFY
 from reportlab.lib.utils import ImageReader
 from reportlab.platypus import (
     BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, PageBreak,
-    Table, TableStyle, NextPageTemplate, Flowable, Image as RLImage
+    Table, TableStyle, NextPageTemplate, Flowable, Image as RLImage, KeepTogether
 )
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase import pdfdoc
@@ -818,23 +819,233 @@ def _has_markdown_image(line):
     return bool(_markdown_image_matches(line))
 
 # ═══════════════════════════════════════════════════════════════════════
+# CJK LINE BREAKING — punctuation kinsoku
+# ═══════════════════════════════════════════════════════════════════════
+# wordWrap='CJK' paragraphs are broken by reportlab's textsplit.dumbSplit (one
+# font) and paragraph.cjkFragSplit (mixed fonts). Stock, full-width ，；：！？》
+# may open a line, a line may end on （「, only one closing mark can hang, a
+# Latin word that overflows looks back just half a line for a break ("Pytho /
+# n" in narrow table cells), and an inline image (emoji) at the overflow point
+# raises TypeError. _break_cjk_lines() replaces the break decision of both
+# splitters. It is installed only when reportlab's version and splitter
+# signatures match what it was checked against (reportlab 4.4.10); otherwise,
+# or if it ever raises, reportlab's own splitters run unchanged.
+_NO_LINE_START = "，；：！？》〉）」』】〕｝］％…・"  # joins reportlab's ALL_CANNOT_START
+_NO_LINE_END = "（「『【《〈〔｛［"
+_KINSOKU = {}  # set by _install_kinsoku(): on, no_start, fuzz, paragraph module
+
+
+def _break_cjk_lines(G, width, max_widths, forced=None):
+    """Greedy line filling with Chinese kinsoku.
+
+    G holds one-character strings ('' for an image), width(k, measure) is the
+    width of G[k] on a line of that measure, forced(k) marks a <br/>. Returns
+    (start, end, measure, used, extra_space, forced_break, leftover) per line,
+    the values reportlab's splitters build their lines from."""
+    no_start, fuzz = _KINSOKU["no_start"], _KINSOKU["fuzz"]
+    n = len(G)
+    lines = []
+    i = used = start = 0
+    measure = max_widths[0]
+    while i < n:
+        g = G[i]
+        w = width(i, measure)
+        i += 1
+        used += w
+        brk = bool(forced and forced(i - 1))
+        if not brk and not (used > measure + fuzz and used > 0):
+            continue
+        extra = measure - used
+        if not brk:
+            if g and ord(g) < 0x3000:
+                # overflow inside a Latin word: break after the last space, CJK
+                # glyph or image on the line, never after an opening bracket
+                for j in range(i - 1, start, -1):
+                    gj = G[j]
+                    if not gj or category(gj) == "Zs" or (ord(gj) >= 0x3000 and gj not in _NO_LINE_END):
+                        k = j + 1
+                        if k < i:
+                            extra += sum(width(m, measure) for m in range(k + 1, i))
+                            g, w, i = G[k], width(k, measure), k + 1
+                            break
+            if (not g or g not in no_start) and i > start + 1:
+                i -= 1  # the overflowing glyph opens the next line
+                extra += w
+            elif i < n and G[i] and G[i] in no_start:
+                # the hanging mark meets another (」， 。」 ）；): carry the glyph before
+                # them down as well, with the whole Latin word it ends ("ChatCut）；")
+                j = i - 1
+                while j > start + 1 and G[j] and G[j] in no_start:
+                    j -= 1
+                while (j > start + 1 and G[j] and G[j - 1] and ord(G[j]) < 0x3000
+                       and ord(G[j - 1]) < 0x3000 and not G[j - 1].isspace()):
+                    j -= 1
+                if j > start + 1:
+                    extra += sum(width(m, measure) for m in range(j, i))
+                    i = j
+            while i - 1 > start + 1 and G[i - 1] and G[i - 1] in _NO_LINE_END:
+                i -= 1  # an opening bracket never ends a line
+                extra += width(i, measure)
+            if extra < 0 and G[i - 1] and G[i - 1] in no_start:
+                # the mark hangs in the margin; justifying the overfull line would
+                # squeeze its spaces away ("• Token 一" -> "•Token一")
+                extra = 0
+        lines.append((start, i, measure, used, extra, brk, False))
+        measure = max_widths[min(len(lines), len(max_widths) - 1)]
+        start, used = i, 0
+    if used > 0:
+        lines.append((start, n, measure, used, measure - used, False, True))
+    return lines
+
+
+def _kinsoku_dumbSplit(word, widths, maxWidths):
+    if not isinstance(maxWidths, (list, tuple)):
+        maxWidths = [maxWidths]
+    return [[extra, word[s:e] if leftover else word[s:e].strip()]
+            for s, e, _, _, extra, _, leftover in _break_cjk_lines(word, lambda k, m: widths[k], maxWidths)]
+
+
+def _kinsoku_cjkFragSplit(frags, maxWidths, calcBounds, encoding="utf8"):
+    P = _KINSOKU["paragraph"]
+    if not isinstance(maxWidths, (list, tuple)):
+        maxWidths = [maxWidths]
+    U = []
+    for f in frags:
+        text = f.text.decode(encoding) if isinstance(f.text, bytes) else f.text
+        if text:
+            U.extend(P.cjkU(t, f, encoding) for t in text)
+        else:
+            U.append(P.cjkU(text, f, encoding))
+
+    def width(k, measure):
+        w = U[k].width
+        if hasattr(w, "normalizedValue"):
+            w._normalizer = measure
+            w = w.normalizedValue(measure)
+        return w
+
+    lines = _break_cjk_lines(U, width, maxWidths, lambda k: hasattr(U[k].frag, "lineBreak"))
+    return P.ParaLines(kind=1, lines=[P.makeCJKParaLine(U[s:e], m, used, extra, brk, calcBounds)
+                                      for s, e, m, used, extra, brk, _ in lines])
+
+
+def _kinsoku_unsupported(version, TS, P):
+    """Why _break_cjk_lines must not replace reportlab's splitters, or None."""
+    import inspect
+    try:
+        if not (4, 0) <= tuple(int(x) for x in re.findall(r"\d+", version)[:2]) < (5, 0):
+            return f"reportlab {version} is not 4.x"
+        for fn, params in ((TS.dumbSplit, ["word", "widths", "maxWidths"]),
+                           (P.cjkFragSplit, ["frags", "maxWidths", "calcBounds", "encoding"]),
+                           (P.makeCJKParaLine, ["U", "maxWidth", "widthUsed", "extraSpace", "lineBreak", "calcBounds"])):
+            if list(inspect.signature(fn).parameters) != params:
+                return f"reportlab {version} changed {fn.__name__}()"
+        TS.ALL_CANNOT_START, P.cjkU, P.ParaLines  # AttributeError if one is gone
+    except Exception as e:
+        return f"reportlab {version}: {e!r}"
+    return None
+
+
+def _install_kinsoku():
+    """Route reportlab's CJK splitters through _break_cjk_lines, once per process."""
+    if _KINSOKU:
+        return _KINSOKU["on"]
+    import reportlab
+    from reportlab.lib import textsplit as TS
+    from reportlab.platypus import paragraph as P
+    from reportlab.rl_config import _FUZZ
+    _KINSOKU["on"] = False
+    why = _kinsoku_unsupported(getattr(reportlab, "Version", "?"), TS, P)
+    if why:
+        print(f"WARN: {why}; CJK punctuation line breaking uses reportlab's own rules", file=sys.stderr)
+        return False
+    stock = TS.ALL_CANNOT_START
+    _KINSOKU.update(no_start=stock + "".join(c for c in _NO_LINE_START if c not in stock),
+                    fuzz=_FUZZ, paragraph=P)
+    if getattr(TS.dumbSplit, "_lov_kinsoku", False):  # md2pdf loaded twice in one process
+        _KINSOKU["on"] = True
+        return True
+    stock_dumb, stock_frag = TS.dumbSplit, P.cjkFragSplit
+
+    def fallback(err):
+        if not _KINSOKU.get("warned"):
+            _KINSOKU["warned"] = True
+            print(f"WARN: CJK line breaking fell back to reportlab's own ({err!r})", file=sys.stderr)
+
+    def dumbSplit(word, widths, maxWidths):
+        try:
+            return _kinsoku_dumbSplit(word, widths, maxWidths)
+        except Exception as e:
+            fallback(e)
+            return stock_dumb(word, widths, maxWidths)
+
+    def cjkFragSplit(frags, maxWidths, calcBounds, encoding="utf8"):
+        try:
+            return _kinsoku_cjkFragSplit(frags, maxWidths, calcBounds, encoding)
+        except Exception as e:
+            fallback(e)
+            return stock_frag(frags, maxWidths, calcBounds, encoding)
+
+    dumbSplit._lov_kinsoku = cjkFragSplit._lov_kinsoku = True
+    TS.dumbSplit, P.cjkFragSplit = dumbSplit, cjkFragSplit
+    _KINSOKU["on"] = True
+    return True
+
+# ═══════════════════════════════════════════════════════════════════════
 # CUSTOM FLOWABLES
 # ═══════════════════════════════════════════════════════════════════════
 _anchor_counter = [0]
 _outline_level = [-1]
 _cur_chapter = [""]
 
+def _new_anchor():
+    _anchor_counter[0] += 1
+    return f"anchor_{_anchor_counter[0]}"
+
+def _add_outline(canv, title, key, level):
+    # reportlab refuses an outline level more than one below the previous entry
+    target = min(level, _outline_level[0] + 1)
+    _outline_level[0] = target
+    canv.addOutlineEntry(title, key, level=target, closed=True)
+
+def _bind_anchor(canv, key, height):
+    """Point destination key at the top of the flowable now being drawn."""
+    _, top = canv.absolutePosition(0, height)
+    canv.bookmarkHorizontalAbsolute(key, top + 12)
+
 class ChapterMark(Flowable):
+    """Zero-height TOC target and outline entry placed before an H1/H2.
+    level is the heading level (0 = H1); outline_level is set by parse_md."""
     width = height = 0
     def __init__(self, t, level=0):
-        Flowable.__init__(self); self.title = t; self.level = level
-        _anchor_counter[0] += 1; self.key = f"anchor_{_anchor_counter[0]}"
+        Flowable.__init__(self); self.title = t; self.level = self.outline_level = level
+        self.key = _new_anchor()
     def draw(self):
         _cur_chapter[0] = self.title
         self.canv.bookmarkPage(self.key)
-        target = min(self.level, _outline_level[0] + 1)
-        _outline_level[0] = target
-        self.canv.addOutlineEntry(self.title, self.key, level=target, closed=(target==0))
+        _add_outline(self.canv, self.title, self.key, self.outline_level)
+
+class HeadingParagraph(Paragraph):
+    """Heading that moves its bookmark to where it is actually drawn.
+
+    keepWithNext or a page break can carry an H1/H2 to the next page while the
+    ChapterMark before it stays behind, so the heading re-binds the mark's
+    destination (anchor) to itself. An H3 has no ChapterMark and adds its own
+    outline entry (outline_level)."""
+    anchor = None
+    outline_level = None
+    def draw(self):
+        if self.anchor:
+            _bind_anchor(self.canv, self.anchor, self.height)
+            if self.outline_level is not None:
+                _add_outline(self.canv, self.getPlainText(), self.anchor, self.outline_level)
+                self.outline_level = None
+        Paragraph.draw(self)
+
+def _heading(markup, style, anchor, outline_level=None):
+    p = HeadingParagraph(markup, style)
+    p.anchor, p.outline_level = anchor, outline_level
+    return p
 
 class HRule(Flowable):
     def __init__(self, w, thick=0.5, clr=None):
@@ -885,7 +1096,7 @@ class SectionBanner(Flowable):
     """Consulting-report section banner: ALL-CAPS heading on a tinted bg
     with a thick accent left bar + thin underline rule.
     Used for top-level H2 section markers in the consulting-navy theme."""
-    def __init__(self, frame_w, title, accent, ink, tint, size=15):
+    def __init__(self, frame_w, title, accent, ink, tint, size=15, anchor=None):
         Flowable.__init__(self)
         self.width = frame_w
         self.height = 14*mm
@@ -894,9 +1105,13 @@ class SectionBanner(Flowable):
         self._ink = ink
         self._tint = tint
         self._size = size
+        self._anchor = anchor  # ChapterMark key to re-bind here (see HeadingParagraph)
+        self.keepWithNext = 1  # a section heading never ends a page alone
 
     def draw(self):
         c = self.canv
+        if self._anchor:
+            _bind_anchor(c, self._anchor, self.height)
         # Tinted background block
         c.setFillColor(self._tint)
         c.rect(0, 0, self.width, self.height, fill=1, stroke=0)
@@ -924,6 +1139,21 @@ class SectionBanner(Flowable):
         for font, txt in segs:
             c.setFont(font, self._size); c.drawString(x, text_y, txt)
             x += c.stringWidth(txt, font, self._size)
+
+class KeepWithTableStart(KeepTogether):
+    """keepWithNext group used by the doc template. When the group ends in a
+    Table, only the table's header and first body row have to fit next to the
+    heading; a long table still starts on the current page and splits there
+    instead of pushing heading + table to a new page and leaving a gap."""
+    def wrap(self, aW, aH):
+        W, H = KeepTogether.wrap(self, aW, aH)
+        last = self._content[-1]
+        rows = getattr(last, "_rowHeights", None) if isinstance(last, Table) else None
+        if rows:
+            rr = last.repeatRows
+            head = rr if isinstance(rr, int) else max(rr) + 1
+            self._H -= sum(rows[head + 1:])
+        return W, H
 
 # ═══════════════════════════════════════════════════════════════════════
 # PDF BUILDER
@@ -992,12 +1222,12 @@ class PDFBuilder:
             s['code'] = ParagraphStyle('Code', fontName="Mono", fontSize=code_size, leading=code_leading,
                 textColor=HexColor("#3D3D3A"), alignment=TA_LEFT, spaceBefore=4, spaceAfter=4,
                 leftIndent=14, rightIndent=8, backColor=None,
-                borderColor=None, borderWidth=0, borderPadding=6)
+                borderColor=None, borderWidth=0, borderPadding=6, wordWrap='CJK')
         else:
             s['code'] = ParagraphStyle('Code', fontName="Mono", fontSize=code_size, leading=code_leading,
                 textColor=HexColor("#3D3D3A"), alignment=TA_LEFT, spaceBefore=4, spaceAfter=4,
                 leftIndent=8, rightIndent=8, backColor=T["canvas_sec"],
-                borderColor=T["border"], borderWidth=0.5, borderPadding=6)
+                borderColor=T["border"], borderWidth=0.5, borderPadding=6, wordWrap='CJK')
         s['toc1'] = ParagraphStyle('T1', fontName="Serif", fontSize=12, leading=20,
             textColor=T["ink"], leftIndent=0, spaceBefore=6, spaceAfter=2)
         s['toc2'] = ParagraphStyle('T2', fontName="Sans", fontSize=10, leading=16,
@@ -1006,10 +1236,11 @@ class PDFBuilder:
         table_body_size = L.get("table_body_size", 8)
         table_leading = L.get("table_leading", 11)
         table_body_font = L.get("table_body_font", "Sans")
+        # CJK wrapping breaks mixed cells at CJK boundaries instead of cutting Latin words
         s['th'] = ParagraphStyle('TH', fontName="SansBold", fontSize=table_header_size, leading=table_leading,
-            textColor=white, alignment=TA_CENTER)
+            textColor=white, alignment=TA_CENTER, wordWrap='CJK')
         s['tc'] = ParagraphStyle('TC', fontName=table_body_font, fontSize=table_body_size, leading=table_leading,
-            textColor=T["ink"], alignment=TA_LEFT)
+            textColor=T["ink"], alignment=TA_LEFT, wordWrap='CJK')
         return s
 
     # ── Page callbacks ──
@@ -1515,6 +1746,17 @@ class PDFBuilder:
             path = os.path.join(self.input_dir, path)
         return path
 
+    @staticmethod
+    def _image_title(raw):
+        m = re.search(r'\s+(["\'])(.*)\1\s*$', raw.strip())
+        return m.group(2).strip() if m else ""
+
+    def _image_caption(self, src, alt):
+        mode = self.cfg.get("image_captions", "alt")
+        if mode == "title":
+            return self._image_title(src)
+        return alt if mode == "alt" else ""
+
     def _image_flowables(self, src, alt=""):
         ST = self.ST
         clean_src = self._clean_image_src(src)
@@ -1528,8 +1770,10 @@ class PDFBuilder:
             img = RLImage(path, width=iw * scale, height=ih * scale)
             img.hAlign = "CENTER"
             flowables = [Spacer(1, 2*mm), img]
-            if alt:
-                flowables.append(Paragraph(md_inline(alt, self.accent_hex), ST['caption']))
+            caption = self._image_caption(src, alt)
+            if caption:
+                img.keepWithNext = 1
+                flowables.append(Paragraph(md_inline(caption, self.accent_hex), ST['caption']))
             flowables.append(Spacer(1, 2*mm))
             return flowables
         except Exception as e:
@@ -1850,7 +2094,7 @@ class PDFBuilder:
                     if self.L.get("continuous_headings", False):
                         cm = ChapterMark(title, level=0); story.append(cm)
                         story.append(Spacer(1, 3*mm))
-                        story.append(Paragraph(md_inline(title, ah, force_cjk_bold=True), ST['part']))
+                        story.append(_heading(md_inline(title, ah, force_cjk_bold=True), ST['part'], cm.key))
                         # keepWithNext binds the heading to the body paragraph only when nothing sits between them
                         toc.append(('part', title, cm.key))
                         i += 1; continue
@@ -1861,7 +2105,7 @@ class PDFBuilder:
                     if hdeco == "rules":
                         story.append(HRuleCentered(self.body_w, 40*mm, 0.8, self.T["accent"]))
                         story.append(Spacer(1, 8*mm))
-                    story.append(Paragraph(md_inline(title, ah, force_cjk_bold=True), ST['part']))
+                    story.append(_heading(md_inline(title, ah, force_cjk_bold=True), ST['part'], cm.key))
                     if hdeco == "rules":
                         story.append(Spacer(1, 8*mm))
                         story.append(HRuleCentered(self.body_w, 25*mm, 0.8, self.T["accent"]))
@@ -1886,20 +2130,20 @@ class PDFBuilder:
                     story.append(SectionBanner(
                         self.body_w, title,
                         accent=self.T["accent"], ink=self.T["ink"],
-                        tint=self.T["canvas_sec"], size=self.L["h2_size"]))
+                        tint=self.T["canvas_sec"], size=self.L["h2_size"], anchor=cm.key))
                     story.append(Spacer(1, 4*mm))
                     toc.append(('chapter', title, cm.key))
                     i += 1; continue
                 if self.L.get("continuous_headings", False):
                     story.append(Spacer(1, 3*mm))
-                    story.append(Paragraph(md_inline(title, ah, force_cjk_bold=True), ST['chapter']))
+                    story.append(_heading(md_inline(title, ah, force_cjk_bold=True), ST['chapter'], cm.key))
                     # keepWithNext binds the heading to the body paragraph only when nothing sits between them
                     toc.append(('chapter', title, cm.key))
                     i += 1; continue
                 story.append(PageBreak())
                 hts = self.cfg.get("heading_top_spacer")
                 story.append(Spacer(1, hts*mm if hts else 12*mm))
-                story.append(Paragraph(md_inline(title, ah, force_cjk_bold=True), ST['chapter']))
+                story.append(_heading(md_inline(title, ah, force_cjk_bold=True), ST['chapter'], cm.key))
                 if hdeco == "rules":
                     story.append(Spacer(1, 5*mm))
                     story.append(HRuleCentered(self.body_w, 35*mm, 1.2, self.T["accent"]))
@@ -1915,7 +2159,8 @@ class PDFBuilder:
             # H3 = Section
             if stripped.startswith('### ') and not stripped.startswith('#### '):
                 story.append(Spacer(1, 3*mm))
-                story.append(Paragraph(md_inline(stripped[4:].strip(), ah, force_cjk_bold=True), ST['h3']))
+                story.append(_heading(md_inline(stripped[4:].strip(), ah, force_cjk_bold=True), ST['h3'],
+                                      _new_anchor(), outline_level=2))
                 story.append(Spacer(1, 1*mm))
                 i += 1; continue
 
@@ -1989,7 +2234,27 @@ class PDFBuilder:
                 i += 1
             continue
 
+        # The highest heading level present heads the outline: without an H1, H2
+        # chapters are top-level bookmarks rather than nested under the first one.
+        marks = [f for f in story if getattr(f, "outline_level", None) is not None]
+        top = min((f.outline_level for f in marks), default=0)
+        for f in marks:
+            f.outline_level -= top
+        self._carry_keep_with_next(story)
         return story, toc
+
+    @staticmethod
+    def _carry_keep_with_next(story):
+        """reportlab groups a keepWithNext run with the one flowable after it.
+        A Spacer there (H3's trailing gap, the gap before a table, image, math
+        or callout) would become that partner, leaving the heading alone at the
+        page bottom; let Spacers pass the binding on to the real content."""
+        carry = False
+        for f in story:
+            if carry and isinstance(f, Spacer):
+                f.keepWithNext = 1
+                continue
+            carry = bool(f.getKeepWithNext())
 
     def build_toc(self, toc):
         ST = self.ST; ah = self.accent_hex; ink = self.T["ink"]
@@ -2007,6 +2272,8 @@ class PDFBuilder:
     # ── Build PDF ──
     def build(self, md_text, output_path):
         register_fonts(self.L.get("cjk_bold_style", "serif"))
+        _install_kinsoku()
+        _outline_level[0] = -1
         print("Parsing markdown...")
         story_content, toc = self.parse_md(md_text)
         print(f"  {len(story_content)} elements, {len(toc)} TOC entries")
@@ -2019,7 +2286,8 @@ class PDFBuilder:
                               leftMargin=self.lm, rightMargin=self.rm,
                               topMargin=self.tm, bottomMargin=self.bm,
                               title=self.cfg.get("title", ""),
-                              author=self.cfg.get("author", ""))
+                              author=self.cfg.get("author", ""),
+                              keepTogetherClass=KeepWithTableStart)
 
         templates = [
             PageTemplate(id='normal', frames=[body_frame], onPage=self._normal_page),
@@ -2127,6 +2395,8 @@ class PDFBuilder:
 # ═══════════════════════════════════════════════════════════════════════
 # CLI
 # ═══════════════════════════════════════════════════════════════════════
+IMAGE_CAPTION_MODES = ("alt", "title", "none")
+
 def parse_frontmatter(md_text):
     """Return (frontmatter, markdown_without_frontmatter). Simple key: value parser."""
     fm_match = re.match(r'^---\s*\n(.*?)\n---\s*(?:\n|$)', md_text, re.DOTALL)
@@ -2206,6 +2476,8 @@ def main():
     parser.add_argument("--wm-spacing-x", default=None, type=float, help="Watermark horizontal spacing in pt (default 9999 = single centered per page)")
     parser.add_argument("--wm-spacing-y", default=None, type=float, help="Watermark vertical spacing in pt (default 9999 = single centered per page)")
     parser.add_argument("--heading-top-spacer", default=None, type=float, help="Top spacer before H1/H2 chapter titles in mm (default 5)")
+    parser.add_argument("--image-captions", default=None, choices=IMAGE_CAPTION_MODES,
+                        help="Caption under images: alt (default) = alt text, title = only ![alt](src \"title\"), none = no captions")
     args = parser.parse_args()
 
     with open(args.input, encoding='utf-8') as f:
@@ -2234,6 +2506,9 @@ def main():
     banner = args.banner if args.banner is not None else fm_get(frontmatter, "banner", default=_default_banner)
     if str(banner).lower() == "none":
         banner = ""
+    image_captions = args.image_captions or str(fm_get(frontmatter, "image-captions", "image_captions", default="alt")).strip().lower()
+    if image_captions not in IMAGE_CAPTION_MODES:
+        parser.error(f"image-captions must be one of {', '.join(IMAGE_CAPTION_MODES)}, got {image_captions!r}")
 
     config = {
         "title": title,
@@ -2264,6 +2539,7 @@ def main():
         "wm_spacing_x": args.wm_spacing_x if args.wm_spacing_x is not None else parse_float(fm_get(frontmatter, "wm-spacing-x", "wm_spacing_x"), 9999),
         "wm_spacing_y": args.wm_spacing_y if args.wm_spacing_y is not None else parse_float(fm_get(frontmatter, "wm-spacing-y", "wm_spacing_y"), 9999),
         "heading_top_spacer": args.heading_top_spacer if args.heading_top_spacer is not None else parse_float(fm_get(frontmatter, "heading-top-spacer", "heading_top_spacer"), 5),
+        "image_captions": image_captions,
         # Resolve relative image paths in the markdown against its directory
         "input_dir": os.path.dirname(os.path.abspath(args.input)),
     }
