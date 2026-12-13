@@ -103,8 +103,8 @@ distribution:
       status: not_planned
   free:
     - channel: github
-      status: pending
-      note: "0.1.0 已于 2026-12-13 经 lovstudio/skills#182 上线；0.1.1 目录与镜像更新待合并"
+      status: live
+      note: "2026-12-13 lovstudio/skills#183 已合并，目录与镜像在 main f951e1a（0.1.0 经 #182 上线）"
     - channel: lovstudio
-      status: pending
-      note: "0.1.0 已上线并通过隔离目录试装；0.1.1 详情页与试装待验证"
+      status: live
+      note: "2026-12-13 刷新后官网读到 f951e1a；详情页 HTTP 200 显示 0.1.1；隔离目录项目模式试装 0.1.1 成功，测试通过"

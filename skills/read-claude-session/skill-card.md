@@ -74,5 +74,5 @@ manual transcript hunting and jsonl cleanup when handing a session to another ag
 
 ### Distribution
 
-免费渠道 GitHub、Lovstudio：0.1.0 已上线（2026-12-13，目录 PR #182）；0.1.1 pending，目录更新、详情页与试装待验证；
+免费渠道 GitHub、Lovstudio：live（2026-12-13：目录 PR #183 合并于 main f951e1a；官网详情页 HTTP 200 显示 0.1.1；隔离目录试装成功）；
 付费渠道 `workbuddy`、`skillpay` 未计划。
