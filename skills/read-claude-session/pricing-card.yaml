@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: "省去手工定位会话文件、清洗几十 MB jsonl 的时间，让另一个 Agent 直接接手。"
+basis: "本地只读的跨 Agent 会话交接工具，与免费的 lov-read-codex-session 对称。"
+boundary: "包含会话定位、交接链接、摘要与精简全文；不含统计费用、公开分享、跨机器同步或恢复会话。"
+review_trigger: "Claude Code 记录格式、桌面应用元数据或链接格式变化时。"
+confidence: internal

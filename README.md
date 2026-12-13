@@ -40,7 +40,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 ## 技能列表
 
 <!-- COUNT:START -->
-> **257 个技能** — 227 个免费 + 30 个付费。
+> **258 个技能** — 228 个免费 + 30 个付费。
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -258,7 +258,8 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [Tauri Backend Tuner](https://github.com/lovstudio/optimize-tauri-backend-skill) (`optimize-tauri-backend`) | [Tauri 后端调优](https://github.com/lovstudio/optimize-tauri-backend-skill) | 优化 Tauri 后端结构、命令边界和长 IPC 生命周期，降低 Rust 重启带来的开发摩擦。 |
 | ![Free](https://img.shields.io/badge/Free-green) | [Storage Organizer](https://github.com/lovstudio/organize-storage-skill) (`organize-storage`) | [存储整理师](https://github.com/lovstudio/organize-storage-skill) | 把混乱的存储盘整理成项目优先的归档结构，同卷安全迁移、可回滚、不删除。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Port Keeper](https://github.com/lovstudio/project-port-skill) (`project-port`) | [端口管家](https://github.com/lovstudio/project-port-skill) | 给每个项目分配一个稳定且唯一的开发端口，彻底告别端口撞车。 |
-| ![Free](https://img.shields.io/badge/Free-green) | [Codex Session Reader](https://github.com/lovstudio/read-codex-session-skill) (`read-codex-session`) | [Codex 会话阅读](https://github.com/lovstudio/read-codex-session-skill) | 读取本地Codextask/thread的回合摘要、状态、工具活动与完成结果 |
+| ![Free](https://img.shields.io/badge/Free-green) | [Claude Session Handoff](https://github.com/lovstudio/read-claude-session-skill) (`read-claude-session`) | [Claude 会话交接](https://github.com/lovstudio/read-claude-session-skill) | 生成 Claude 会话的交接链接，让 Codex 等 Agent 凭链接或标题读回会话全过程。 — 相关: `read-codex-session` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Codex Session Reader](https://github.com/lovstudio/read-codex-session-skill) (`read-codex-session`) | [Codex 会话阅读](https://github.com/lovstudio/read-codex-session-skill) | 读取本地Codextask/thread的回合摘要、状态、工具活动与完成结果 — 相关: `read-claude-session` |
 | ![Free](https://img.shields.io/badge/Free-green) | [API Refiner](https://github.com/lovstudio/refactor-api-skill) (`refactor-api`) | [API 精修](https://github.com/lovstudio/refactor-api-skill) | 识别后端接口重复并在保持调用契约的前提下实施重构 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Module Refactorer](https://github.com/lovstudio/refactor-modular-skill) (`refactor-modular`) | [模块拆分师](https://github.com/lovstudio/refactor-modular-skill) | 按职责拆分长文件并保持公共接口、依赖和行为一致 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Release Pilot](https://github.com/lovstudio/release-via-cicd-skill) (`release-via-cicd`) | [自动发版](https://github.com/lovstudio/release-via-cicd-skill) | 配置或运行现有项目发布流水线，并回读产物与真实上线状态 — 依赖: `branding-consistency` |

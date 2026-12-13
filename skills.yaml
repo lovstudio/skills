@@ -9512,6 +9512,8 @@ skills:
   tagline_en: Read turn summaries, status, tool activity and results of a local Codex task
     or thread.
   tagline_zh: 读取本地Codextask/thread的回合摘要、状态、工具活动与完成结果
+  related:
+  - read-claude-session
   pricing:
     model: free_entry
     visibility: public
@@ -11084,3 +11086,41 @@ skills:
     card_path: pricing-cards/promo-poster.md
   depends_on:
   - branding-consistency
+- name: read-claude-session
+  runtime_name: lov-read-claude-session
+  display_name: Claude Session Handoff
+  name_zh: Claude 会话交接
+  repo: lovstudio/read-claude-session-skill
+  paid: false
+  category: Dev Tools
+  version: 0.1.0
+  updated_at: 2026-12-13 16:30:00+00:00
+  description: "Hand a local Claude Code session to another agent: generate its claude:// handoff link, or read it back by link, title or ID as a summary or condensed Markdown."
+  tagline_en: "Hand a Claude session to Codex: generate its claude:// link, then read back a summary or the condensed full transcript."
+  tagline_zh: 生成 Claude 会话的交接链接，让 Codex 等 Agent 凭链接或标题读回会话全过程。
+  related:
+  - read-codex-session
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits:
+    - 0
+    - 0
+    delivery_unit_zh: 当前版本 Skill：交接链接生成、会话定位、摘要与精简全文读取的标准库脚本与回归测试
+    delivery_unit_en: "Current Skill with a stdlib script for handoff links, session resolution, summaries and condensed transcripts, plus regression tests"
+    value_zh: 不用在界面里找会话 ID：在 Claude 会话里拿到交接链接，另一个 Agent 凭链接或侧边栏标题读回压缩前后的全部记录、子代理记录与改动过的文件。
+    value_en: "No need to find a session ID in the app: get a handoff link inside the Claude session, and another agent reads back every transcript segment before and after compaction, sub-agent transcripts and edited files by link or sidebar title."
+    anchor_zh: 在一次约 40 MB 记录、上百次工具调用的真实会话上实测：链接、local_ ID、标题与 CLI UUID 四种输入解析一致，整理为约 23 万字符的 Markdown。Codex 宿主内读取尚未实测。
+    anchor_en: "Tested on one real session with about 40 MB of transcript and over a hundred tool calls: link, local_ ID, title and CLI UUID resolve to the same session, condensed to about 230,000 characters of Markdown. Reading from inside Codex is not yet tested."
+    basis_zh: 六维加权 2.3/5，只有一个真实会话、公开镜像易复制，与免费的 Codex 会话阅读对称，按免费入口积累证据。
+    basis_en: "Six-dimension score 2.3/5 with one real session and an easily copied public mirror; it mirrors the free Codex Session Reader and ships as a free entry to collect evidence."
+    boundary_zh: 只读本机记录，不修改、不外传；不含统计费用、公开分享、跨机器同步或恢复会话。
+    boundary_en: "Reads local transcripts only and never edits or uploads them; excludes cost statistics, public sharing, cross-machine sync and resuming sessions."
+    maintenance_zh: 随 Claude Code 记录格式、桌面应用会话元数据与链接格式的变化复评，无更新时限承诺。
+    maintenance_en: "Review as Claude Code transcript formats, desktop session metadata and link formats change; no update SLA is included."
+    confidence: entry
+    review_trigger_zh: 十次真实交接、第一份来自 Codex 侧的使用反馈，或记录与链接格式变化时复评。
+    review_trigger_en: "Review after ten real handoffs, the first usage feedback from the Codex side, or a change in transcript or link formats."
+    card_path: pricing-cards/read-claude-session.md

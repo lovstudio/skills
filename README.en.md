@@ -41,7 +41,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 ## Skills
 
 <!-- COUNT:START -->
-> **257 skills** — 227 Free + 30 Paid.
+> **258 skills** — 228 Free + 30 Paid.
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -259,7 +259,8 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 | ![Free](https://img.shields.io/badge/Free-green) | [Tauri Backend Tuner](https://github.com/lovstudio/optimize-tauri-backend-skill) (`optimize-tauri-backend`) | Reduce Tauri Rust restart pain by modularizing the backend, shrinking command surfaces, and hardening long IPC streams. |
 | ![Free](https://img.shields.io/badge/Free-green) | [Storage Organizer](https://github.com/lovstudio/organize-storage-skill) (`organize-storage`) | Turn a messy drive into a project-first archive without deleting or overwriting. — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Port Keeper](https://github.com/lovstudio/project-port-skill) (`project-port`) | Assign each project a stable, unique dev port so services stop colliding. |
-| ![Free](https://img.shields.io/badge/Free-green) | [Codex Session Reader](https://github.com/lovstudio/read-codex-session-skill) (`read-codex-session`) | Read turn summaries, status, tool activity and results of a local Codex task or thread. |
+| ![Free](https://img.shields.io/badge/Free-green) | [Claude Session Handoff](https://github.com/lovstudio/read-claude-session-skill) (`read-claude-session`) | Hand a Claude session to Codex: generate its claude:// link, then read back a summary or the condensed full transcript. — related: `read-codex-session` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Codex Session Reader](https://github.com/lovstudio/read-codex-session-skill) (`read-codex-session`) | Read turn summaries, status, tool activity and results of a local Codex task or thread. — related: `read-claude-session` |
 | ![Free](https://img.shields.io/badge/Free-green) | [API Refiner](https://github.com/lovstudio/refactor-api-skill) (`refactor-api`) | Refactor redundant backend APIs — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Module Refactorer](https://github.com/lovstudio/refactor-modular-skill) (`refactor-modular`) | Refactor a large file into cohesive modules — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Release Pilot](https://github.com/lovstudio/release-via-cicd-skill) (`release-via-cicd`) | Set up or run a verified CI/CD release — requires: `branding-consistency` |
