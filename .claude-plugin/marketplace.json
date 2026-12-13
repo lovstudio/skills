@@ -37,7 +37,7 @@
     {
       "name": "dev-tools",
       "source": "./",
-      "description": "Dev Tools — 107 free skills bundled together.",
+      "description": "Dev Tools — 108 free skills bundled together.",
       "category": "Dev Tools",
       "skills": [
         "./skills/env-management",
@@ -147,7 +147,8 @@
         "./skills/read-codex-session",
         "./skills/search-project",
         "./skills/zsh-alias",
-        "./skills/claude-account-migrate"
+        "./skills/claude-account-migrate",
+        "./skills/read-claude-session"
       ],
       "strict": false
     },

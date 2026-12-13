@@ -1,0 +1,22 @@
+[
+  {
+    "type": "case",
+    "title": "把一次长会话交给 Codex 复核",
+    "description": "一个在 Claude 桌面应用里跑了上百次工具调用、中途经历过一次压缩的长会话。用户想让本地 Codex 读到全过程，但界面上找不到会话 ID。",
+    "input": {
+      "items": [
+        "Claude 桌面应用中的当前会话（只知道侧边栏标题）",
+        "约 40 MB 的会话 jsonl，其中大部分是内部记录"
+      ]
+    },
+    "prompt": "把这个会话交给 Codex；然后在另一边读取 claude://claude.ai/epitaxy/local_… 的全过程。",
+    "output": {
+      "items": [
+        "交接模式：标题、claude:// 链接、记录文件位置和一行可粘贴给 Codex 的交接语",
+        "摘要模式：用户消息数、工具调用与出错次数、压缩次数、改动过的文件和最近几轮",
+        "--full 模式：约 23 万字符的精简 Markdown，含压缩摘要与截断后的工具输入输出"
+      ]
+    },
+    "evidence": "在 Claude Code 桌面应用内对该会话实测：链接、local_ ID、标题、CLI UUID 四种输入解析到同一会话；Codex 宿主内的读取尚未实测。"
+  }
+]

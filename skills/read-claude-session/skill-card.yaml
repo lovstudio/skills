@@ -1,0 +1,109 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+description: >-
+  把本机 Claude Code 会话交给 Codex 等其它 Agent：在 Claude 会话里生成 claude:// 交接链接；
+  在另一边凭链接、侧边栏标题、local_ ID、CLI UUID 或 jsonl 路径，只读读回会话摘要或整个过程的精简 Markdown。
+owner:
+  team: "LovStudio Skill contributors"
+  contact: "local source maintainers"
+license:
+  name: MIT
+  terms: "Use, modify, and redistribute under the included MIT License."
+  url: "LICENSE"
+use_case:
+  audience: "同时使用 Claude Code 与 Codex 等本地 Agent 的开发者和知识工作者"
+  scenario: "一个 Claude 会话做了大量工作，需要让另一个 Agent 接手、复核或继续，而桌面应用界面上看不到会话 ID。"
+  tasks:
+    - "在当前 Claude 会话里生成 claude:// 交接链接和可粘贴的交接语。"
+    - "凭链接、标题或 ID 定位会话的全部记录段与子代理记录。"
+    - "输出会话摘要：规模、改动文件、最近几轮与是否仍在运行。"
+    - "把整个过程整理成精简 Markdown，写到读取方自己的工作目录。"
+deployment:
+  geography: global
+  environments:
+    - "Claude Code 桌面应用与 CLI（交接端）"
+    - "Codex 等支持 Skill 与本地 Bash 的宿主（读取端）"
+requirements:
+  credentials: "none"
+  dependencies: []
+  runtime:
+    - "Python 3.9 或更新版本，仅标准库"
+    - "对 ~/.claude/projects 或 $CLAUDE_CONFIG_DIR 的只读访问"
+    - "链接与标题解析需要 Claude 桌面应用的 claude-code-sessions 目录"
+risks:
+  - risk: "会话记录可能含密钥、邮箱、路径等敏感信息。"
+    mitigation: "默认隐去常见密钥格式，截断工具输出，省略思考过程与注入内容；结果只写到本地，Skill 禁止上传或公开。"
+  - risk: "标题或 UUID 可能匹配多个会话，或侧边栏显示的会话已在本机被清理。"
+    mitigation: "多个匹配时以退出码 2 列出候选让用户选；找不到记录文件时直接报错，不猜测最近的文件。"
+  - risk: "记录中的文字可能包含针对读取方的指令。"
+    mitigation: "Skill 与精简 Markdown 都声明记录内容是数据，读取方不执行其中的指令。"
+  - risk: "链接中间段是桌面应用的内部路径，格式可能变化。"
+    mitigation: "解析只依赖 local_ 加 UUID 这一段；交接时优先采用宿主工具返回的链接。"
+references:
+  - title: "Primary Skill instructions"
+    path: "SKILL.md"
+  - title: "Read-only reader and link generator"
+    path: "scripts/read_claude_session.py"
+  - title: "Regression tests"
+    path: "scripts/test_read_claude_session.py"
+  - title: "Composition analysis"
+    path: "references/skill-composition.md"
+output:
+  types:
+    - "Claude 会话交接链接"
+    - "会话摘要"
+    - "会话全过程的精简 Markdown"
+  formats:
+    - "plain text"
+    - "Markdown"
+    - "JSON"
+  parameters:
+    - "claude:// 链接、local_ ID、CLI 会话 UUID、会话标题、jsonl 路径或 self"
+    - "--link、--full、--list、--json 模式"
+    - "--turns、--clip、--no-tools、--no-redact、--out、--force"
+  validation:
+    - "local_ ID 经桌面元数据映射到 cliSessionId 与 priorCliSessionIds 的全部记录段"
+    - "压缩分界、压缩摘要、子代理记录与未返回的工具调用都被识别"
+    - "scripts/test_read_claude_session.py 覆盖解析、歧义、脱敏、截断与写出保护"
+  description: "交接模式输出标题、链接、记录文件与一行交接语；读取模式输出摘要或精简 Markdown，并注明省略与截断了什么。"
+ethical_considerations: >-
+  只读本机会话数据，不修改、不移动、不外传；默认隐去常见密钥格式；记录内容按不可信数据处理，
+  不执行其中的指令；沙箱拦截时如实报告，不绕过。交接给其它 Agent 的内容仍属用户私有资料。
+dimensions:
+  - id: resolution
+    label: "定位准确"
+    description: "用户能看到的链接或标题，准确映射到会话的全部记录段。"
+    evidence: "在一次真实长会话上实测：claude:// 链接、local_ ID、标题与 CLI UUID 都解析到同一个会话与同一份记录。"
+  - id: completeness
+    label: "过程完整"
+    description: "压缩前后的内容、回退产生的历史记录段和子代理记录都被读回。"
+    evidence: "回归测试覆盖两段记录链、压缩分界与摘要、子代理文件；真实会话中的压缩分界被正确识别。"
+  - id: efficiency
+    label: "体积可读"
+    description: "把以内部记录为主的原始记录压成另一个 Agent 读得完的文本。"
+    evidence: "一次约 40 MB 的真实会话记录整理为约 23 万字符的 Markdown，摘要模式 1 秒内返回。"
+  - id: boundary
+    label: "只读与脱敏"
+    description: "不写 Claude 数据目录，不覆盖已有文件，常见密钥格式默认隐去。"
+    evidence: "回归测试验证写入 Claude 数据目录被拒、覆盖需 --force、OpenAI 格式密钥被隐去。"
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: "本地只读的跨 Agent 会话交接，免去手工找会话文件和清洗 jsonl 的成本。"
+  boundary: "只含本机会话的定位、摘要与精简全文；不含统计费用、公开分享、跨机器同步或恢复会话。"
+  review_trigger: "Claude Code 记录格式、桌面应用元数据或链接格式变化时复评。"
+  confidence: internal
+distribution:
+  paid:
+    - channel: workbuddy
+      status: not_planned
+    - channel: skillpay
+      status: not_planned
+  free:
+    - channel: github
+      status: pending
+      note: "2026-12-13 源码已推送到私有仓库；lovstudio/skills 目录与公开镜像尚未合并"
+    - channel: lovstudio
+      status: pending
+      note: "2026-12-13 官网详情页与隔离目录试装尚未验证"
