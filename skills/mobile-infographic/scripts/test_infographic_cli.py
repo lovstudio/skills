@@ -12,6 +12,7 @@ from __future__ import annotations
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -117,6 +118,11 @@ class TemplateAssemblyTests(unittest.TestCase):
             self.assertIn('data-style="stage"', html, template)
             self.assertNotIn("{{ACCENT_DEEP}}", html, template)
             self.assertNotIn('class="appendix', html.split("</style>")[-1], template)
+
+    def test_base_css_ships_the_matrix_component(self):
+        css = (cli.ASSETS_DIR / "card-base.css").read_text(encoding="utf-8")
+        for selector in (".matrix {", ".mx-cell {", ".mx-head {", ".mx-sym {", ".mx-num {", ".mx-bar {", ".mx-c4 {"):
+            self.assertIn(selector, css)
 
     def test_metric_focus_opens_with_a_hero_number(self):
         brand = json.loads((cli.ASSETS_DIR / "brand-profile.json").read_text(encoding="utf-8"))
@@ -422,6 +428,23 @@ class AuditScoringTests(unittest.TestCase):
         ])
         checks = self.audit(measurement)
         self.assertEqual(checks["bar_value"]["status"], "fail")
+
+    def test_bar_value_reads_bracketed_numbers(self):
+        for text, want in [("（178235 人）", 178235), ("(17.8 万)", 17.8), ("1,234 次", 1234), (" 42 起", 42)]:
+            self.assertEqual(cli.parse_bar_value(text), want)
+        self.assertIsNone(cli.parse_bar_value("约十人"))
+
+    def test_scaffolded_bar_values_pass_their_own_audit(self):
+        rows = cli.build_bar_rows(["新海|25|说明|名单|voice", "新界|13|说明|名单|civic"], "S1")
+        texts = re.findall(r'<span class="bar-value"[^>]*>([^<]*)</span>', "\n".join(rows))
+        self.assertEqual(len(texts), 2)
+        measurement = good_measurement(bars=[
+            {"label": "新海", "value_text": texts[0], "group": 0},
+            {"label": "新界", "value_text": texts[1], "group": 0},
+        ])
+        checks = self.audit(measurement)
+        self.assertEqual(checks["bar_value"]["status"], "pass")
+        self.assertEqual(checks["bar_order"]["status"], "pass")
 
     def test_bare_number_title_fails(self):
         checks = self.audit(good_measurement(title="44 起"))
