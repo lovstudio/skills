@@ -17,6 +17,6 @@
         "--full 模式：约 23 万字符的精简 Markdown，含压缩摘要与截断后的工具输入输出"
       ]
     },
-    "evidence": "在 Claude Code 桌面应用内对该会话实测：链接、local_ ID、标题、CLI UUID 四种输入解析到同一会话；Codex 宿主内的读取尚未实测。"
+    "evidence": "在 Claude Code 桌面应用内对该会话实测：链接、local_ ID、标题、CLI UUID 四种输入解析到同一会话；在 Codex CLI 的 :workspace 沙箱策略下实测可读取该会话并写出精简全文；尚未由 Codex 对话中的 Agent 实际调用。"
   }
 ]

@@ -7,7 +7,7 @@ license: MIT
 compatibility: "Python 3.9+ standard library. Reads local Claude Code transcripts (~/.claude/projects) and, when present, Claude desktop session metadata."
 metadata:
   author: lovstudio
-  version: "0.1.0"
+  version: "0.1.1"
   card_standard: lovstudio/skill-card/v1
   content_class: deterministic-output
   tags:

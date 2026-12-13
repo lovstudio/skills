@@ -1,5 +1,5 @@
 schema: lovstudio/skill-card/v1
-version: "0.1.0"
+version: "0.1.1"
 description: >-
   把本机 Claude Code 会话交给 Codex 等其它 Agent：在 Claude 会话里生成 claude:// 交接链接；
   在另一边凭链接、侧边栏标题、local_ ID、CLI UUID 或 jsonl 路径，只读读回会话摘要或整个过程的精简 Markdown。
@@ -64,7 +64,8 @@ output:
   validation:
     - "local_ ID 经桌面元数据映射到 cliSessionId 与 priorCliSessionIds 的全部记录段"
     - "压缩分界、压缩摘要、子代理记录与未返回的工具调用都被识别"
-    - "scripts/test_read_claude_session.py 覆盖解析、歧义、脱敏、截断与写出保护"
+    - "scripts/test_read_claude_session.py 覆盖解析、歧义、脱敏、截断、写出保护与权限拒绝"
+    - "在 Codex CLI 的 :workspace 沙箱策略下可读取记录并写出到工作目录"
   description: "交接模式输出标题、链接、记录文件与一行交接语；读取模式输出摘要或精简 Markdown，并注明省略与截断了什么。"
 ethical_considerations: >-
   只读本机会话数据，不修改、不移动、不外传；默认隐去常见密钥格式；记录内容按不可信数据处理，
@@ -103,7 +104,7 @@ distribution:
   free:
     - channel: github
       status: pending
-      note: "2026-12-13 源码已推送到私有仓库；lovstudio/skills 目录与公开镜像尚未合并"
+      note: "0.1.0 已于 2026-12-13 经 lovstudio/skills#182 上线；0.1.1 目录与镜像更新待合并"
     - channel: lovstudio
       status: pending
-      note: "2026-12-13 官网详情页与隔离目录试装尚未验证"
+      note: "0.1.0 已上线并通过隔离目录试装；0.1.1 详情页与试装待验证"
