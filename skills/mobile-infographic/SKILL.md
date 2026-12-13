@@ -11,7 +11,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: skill-publisher
-  version: "0.20.0"
+  version: "0.21.0"
   card_standard: lovstudio/skill-card/v1
   content_class: microcopy
   tags:
@@ -123,6 +123,10 @@ sibling Skill that is not shipped with this source.
     （最多一条），只有来源本身有一句必须原样呈现的结论时才用，否则不写。小节副标题不要复述
     标题，不写「报告称／报告显示」这类来源提示，也不写「最该记住／值得关注」这类元话术——
     要么给事实，要么给编码说明（如「角度 = 案例数」）。
+11. **竞品对照用统一维度。** 两到四个产品横向比较（竞品分析、选型）时用 `matrix` 组件：行是维度、
+    列是产品，共同具备的能力合成一行，矩阵只放有差异的维度。每家取证读到同一层（功能文档这一层），
+    文档没写的格子标「未列出」而不是「不支持」；Star、下载量只做活跃度矩阵的一行，不单独成节；
+    「只能选 X」这类排他结论要逐家核对。细则见 `references/template-grammar.md` 的「竞品对照」。
 
 ## 风格与表现力
 
@@ -140,7 +144,7 @@ sibling Skill that is not shipped with this source.
   不要让读者在一段话里找答案。没有单一数字时，就让主图形（条形、柱、色块）出现在第一屏。
 - **一个关系只画一次。** 同一组数换算出来的两张图合成一张，例如市值与股数共用一条分段色块。
 - **按关系选编码。** 排位用横向条形（`bar-ranking`，按数值倒序）；时间顺序或阶段用竖柱（`columns`，按时间排）；
-  构成用分段色块（`split`）；流程用 `step-strip`。柱高与色块宽度必须和数值成比例，`audit` 以
+  构成用分段色块（`split`）；流程用 `step-strip`；两到四个产品的多维对照用矩阵（`matrix`）。柱高与色块宽度必须和数值成比例，`audit` 以
   `scale_integrity` 校验。
 - **内容少就短。** 不为凑小节把卡拉长；只回答一个问题的卡通常在两个 3:4 屏以内。
 - 组件的 HTML 骨架见 [`references/components.md`](references/components.md)。
@@ -169,7 +173,7 @@ Read before authoring:
 1. `references/mobile-reading-standard.md` — 字号下限、行宽、对比度、安全区、比例与一屏信息量。
 2. `references/template-grammar.md` — 六个语义模板的适用关系与选择规则。
 3. `references/spec-schema.md` — HTML `data-*` 契约与 audit 字段。
-4. `references/components.md` — hero、split、columns、section、chips 五个表现力组件的骨架。
+4. `references/components.md` — hero、split、columns、section、chips、matrix 六个表现力组件的骨架。
 
 Read `references/series-and-export.md` when the output is a series, a long image,
 or platform-specific delivery.

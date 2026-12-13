@@ -671,11 +671,10 @@ MEASURE_JS = r"""
   card.querySelectorAll('.bar-row').forEach((row) => {
     const value = row.querySelector('.bar-value');
     const label = row.querySelector('.bar-label');
-    const parsed = value ? parseFloat(value.textContent) : NaN;
     const chart = row.closest('.chart');
     bars.push({
       label: label ? label.textContent.trim().slice(0, 40) : '',
-      value: Number.isFinite(parsed) ? parsed : null,
+      value_text: value ? value.textContent : '',
       group: chart ? charts.indexOf(chart) : -1,
     });
   });
@@ -903,6 +902,17 @@ def add_issue(checks: list[dict[str, Any]], check_id: str, level: str,
     })
 
 
+BAR_VALUE_RE = re.compile(r"^[\s（(【\[]*([+-]?\d[\d,，]*(?:\.\d+)?)")
+
+
+def parse_bar_value(text: str) -> float | None:
+    """Read the number a bar row shows; the scaffold wraps it in brackets, e.g. 「（25 人）」."""
+    match = BAR_VALUE_RE.match(text or "")
+    if not match:
+        return None
+    return float(re.sub(r"[,，]", "", match.group(1)))
+
+
 def audit_measurements(m: dict[str, Any], ratio_expected: tuple[int, int] | None,
                        image_px: tuple[int, int] | None, scale: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     checks: list[dict[str, Any]] = []
@@ -931,12 +941,15 @@ def audit_measurements(m: dict[str, Any], ratio_expected: tuple[int, int] | None
                   f"长卡高度 {round(canvas['h'])}px（约 {screens:.1f} 个 3:4 屏）：单卡不设高度上限，"
                   "内容多就继续加长同一张图，用章节小节维持阅读节奏")
 
+    for bar in m.get("bars", []):
+        if "value" not in bar:
+            bar["value"] = parse_bar_value(bar.get("value_text", ""))
     bars = [bar for bar in m.get("bars", []) if bar.get("value") is not None]
     unparsed = [bar for bar in m.get("bars", []) if bar.get("value") is None]
     add_issue(checks, "bar_value", "error", not unparsed,
               "条形数值可解析" if not unparsed else
               "条形数值无法解析：" + "; ".join(f"「{bar['label']}」" for bar in unparsed[:4])
-              + "（数值必须以数字开头，例如「10 起」；单位写在数字后面）")
+              + "（数值以数字开头，可以包在括号里，例如「10 起」「（25 人）」；单位写在数字后面）")
     groups: dict[Any, list[dict[str, Any]]] = {}
     for bar in bars:
         groups.setdefault(bar.get("group", 0), []).append(bar)

@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.21.0] - 2026-12-13
+
+### Added
+
+- `matrix` 组件（`card-base.css` 与 `references/components.md`）：行是维度、列是 2–4 个产品，格内只放符号（● ◐ —）或不超过 6 个字的短值；数值行用 `mx-num` 带行内条形；产品颜色在 `.matrix` 上用 `--mx-color-1`…`--mx-color-4` 声明
+- SKILL.md 红线第 11 条与 `references/template-grammar.md` 新增「竞品对照」：维度统一、共同能力合成一行、各家取证读到同一层、资料没写的格子标「未列出」、排他结论逐家核对、Star 等流行度只作活跃度矩阵的一行、写明数据日期并区分事实与判断。起因：一张三产品选型卡按各家卖点分别罗列，只读了其中一家的 README，导致能力误判和「只能选 X」的过度结论
+- 新增 3 条测试：括号数值解析、scaffold 生成的条形数值通过自身审计、`card-base.css` 含 matrix 组件
+
+### Changed
+
+- `references/mobile-reading-standard.md` 的「侧向分栏的密集网格」禁令为 `matrix` 组件开例外；`spec-schema.md` 的 `bar_value` 说明同步
+
+### Fixed
+
+- `audit` 的 `bar_value`：scaffold 生成的「（25 人）」以全角括号开头，原先在浏览器里用 `parseFloat` 解析失败，Skill 自己生成的卡过不了自己的审计。改为把原文传回 Python，由 `parse_bar_value` 解析，允许前置括号与千分位逗号
+- 卡片正文以 `section` 开头时，小节顶线紧贴标题分割线形成双线；第一个小节不再画顶线
+
 ## [0.20.0] - 2026-11-21
 
 ### Added

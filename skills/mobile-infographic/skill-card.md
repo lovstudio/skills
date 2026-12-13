@@ -63,7 +63,7 @@ global。运行在本地 Agent 会话；没有浏览器时只能使用 `scaffold
 
 ## Skill Version
 
-0.1.0
+0.21.0
 
 ## Ethical Considerations
 
@@ -92,5 +92,5 @@ See [`pricing-card.yaml`](pricing-card.yaml). 免费；价值在于降低重复�
 
 ## Distribution
 
-- 免费渠道：`github`、`lovstudio`（本地源码已就绪，尚未发布）。
+- 免费渠道：`github`、`lovstudio`。0.21.0 发布中（2026-12-13）：源码已推送，官网目录、详情页与安装尚未回读。
 - 付费渠道：暂无计划。
