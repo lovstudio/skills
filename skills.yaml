@@ -11093,8 +11093,8 @@ skills:
   repo: lovstudio/read-claude-session-skill
   paid: false
   category: Dev Tools
-  version: 0.1.0
-  updated_at: 2026-12-13 16:30:00+00:00
+  version: 0.1.1
+  updated_at: 2026-12-13 15:58:00+00:00
   description: "Hand a local Claude Code session to another agent: generate its claude:// handoff link, or read it back by link, title or ID as a summary or condensed Markdown."
   tagline_en: "Hand a Claude session to Codex: generate its claude:// link, then read back a summary or the condensed full transcript."
   tagline_zh: 生成 Claude 会话的交接链接，让 Codex 等 Agent 凭链接或标题读回会话全过程。
@@ -11112,8 +11112,8 @@ skills:
     delivery_unit_en: "Current Skill with a stdlib script for handoff links, session resolution, summaries and condensed transcripts, plus regression tests"
     value_zh: 不用在界面里找会话 ID：在 Claude 会话里拿到交接链接，另一个 Agent 凭链接或侧边栏标题读回压缩前后的全部记录、子代理记录与改动过的文件。
     value_en: "No need to find a session ID in the app: get a handoff link inside the Claude session, and another agent reads back every transcript segment before and after compaction, sub-agent transcripts and edited files by link or sidebar title."
-    anchor_zh: 在一次约 40 MB 记录、上百次工具调用的真实会话上实测：链接、local_ ID、标题与 CLI UUID 四种输入解析一致，整理为约 23 万字符的 Markdown。Codex 宿主内读取尚未实测。
-    anchor_en: "Tested on one real session with about 40 MB of transcript and over a hundred tool calls: link, local_ ID, title and CLI UUID resolve to the same session, condensed to about 230,000 characters of Markdown. Reading from inside Codex is not yet tested."
+    anchor_zh: 在一次约 40 MB 记录、上百次工具调用的真实会话上实测：链接、local_ ID、标题与 CLI UUID 四种输入解析一致，整理为约 23 万字符的 Markdown。在 Codex CLI 的 :workspace 沙箱策略下也能读取并写出，尚未由 Codex 对话中的 Agent 实际调用。
+    anchor_en: "Tested on one real session with about 40 MB of transcript and over a hundred tool calls: link, local_ ID, title and CLI UUID resolve to the same session, condensed to about 230,000 characters of Markdown. It also reads and writes under the Codex CLI :workspace sandbox profile; not yet invoked by an agent inside a Codex conversation."
     basis_zh: 六维加权 2.3/5，只有一个真实会话、公开镜像易复制，与免费的 Codex 会话阅读对称，按免费入口积累证据。
     basis_en: "Six-dimension score 2.3/5 with one real session and an easily copied public mirror; it mirrors the free Codex Session Reader and ships as a free entry to collect evidence."
     boundary_zh: 只读本机记录，不修改、不外传；不含统计费用、公开分享、跨机器同步或恢复会话。

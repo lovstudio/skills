@@ -1,6 +1,6 @@
 # Claude 会话交接 · Claude Session Handoff
 
-![Version](https://img.shields.io/badge/version-0.1.0-CC785C)
+![Version](https://img.shields.io/badge/version-0.1.1-CC785C)
 
 把本机 Claude Code 会话的全过程交给 Codex 等其它 Agent：在 Claude 会话里生成 `claude://`
 交接链接，在另一边凭链接、侧边栏标题或 ID 读回摘要与精简全文。

@@ -145,6 +145,15 @@ def main() -> int:
         assert again.returncode == 1 and "--force" in again.stderr, again
         assert run(home, app, LOCAL, "--full", "--out", str(out), "--force").returncode == 0
 
+        locked = root / "locked"
+        locked.mkdir()
+        locked.chmod(0o500)
+        try:
+            denied = run(home, app, LOCAL, "--full", "--out", str(locked / "session.md"))
+        finally:
+            locked.chmod(0o700)
+        assert denied.returncode == 1 and "无法访问" in denied.stderr and "Traceback" not in denied.stderr, denied
+
         listing = run(home, app, "--list", "整理")
         assert listing.stdout.splitlines()[0].startswith(LOCAL), listing.stdout
 

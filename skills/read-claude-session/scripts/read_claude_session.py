@@ -680,6 +680,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         for s in error.candidates[:20]:
             print(f"  {s['sessionId']}\t{s.get('title')}\t{s.get('cwd') or ''}", file=sys.stderr)
         return 2 if error.candidates else 1
+    except OSError as error:
+        # Host sandboxes (Codex, Claude Code) deny reads or writes with EPERM; report the path, not a traceback.
+        where = short_path(Path(error.filename)) if error.filename else "?"
+        print(f"error: 无法访问 {where}：{error.strerror}。如果是宿主沙箱拦截，请让用户授权该路径，"
+              "或把 --out 指到允许写入的工作目录", file=sys.stderr)
+        return 1
     return 0
 
 

@@ -52,7 +52,7 @@ MIT；按仓库内 `LICENSE` 使用、修改与再分发。
 
 ## Skill Version
 
-0.1.0
+0.1.1
 
 ## Ethical Considerations
 
@@ -74,5 +74,5 @@ manual transcript hunting and jsonl cleanup when handing a session to another ag
 
 ### Distribution
 
-免费渠道 GitHub、Lovstudio：pending（2026-12-13：源码仓库已推送；目录 PR、官网详情页与隔离目录试装尚未验证）；
+免费渠道 GitHub、Lovstudio：0.1.0 已上线（2026-12-13，目录 PR #182）；0.1.1 pending，目录更新、详情页与试装待验证；
 付费渠道 `workbuddy`、`skillpay` 未计划。
