@@ -92,5 +92,5 @@ See [`pricing-card.yaml`](pricing-card.yaml). 免费；价值在于降低重复�
 
 ## Distribution
 
-- 免费渠道：`github`、`lovstudio`。0.21.0 发布中（2026-12-13）：源码已推送，官网目录、详情页与安装尚未回读。
+- 免费渠道：`github`、`lovstudio`。0.21.0 已上线（2026-12-13 回读）：目录 lovstudio/skills#180 已合并，lovstudio.ai 详情页 HTTP 200 并显示 0.21.0，`npx lovstudio skills add mobile-infographic --project` 在空目录安装出 0.21.0。
 - 付费渠道：暂无计划。
