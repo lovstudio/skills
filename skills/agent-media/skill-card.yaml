@@ -1,0 +1,68 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+description: 在本机浏览 Codex、Claude 素材，核对大文件与相同内容的副本。
+owner:
+  team: Lovstudio.AI
+  contact: https://lovstudio.ai
+license:
+  name: MIT
+  terms: 保留版权声明。素材权属不随本工具转移。
+  url: LICENSE
+use_case:
+  audience: 经常用 Agent 生成素材的个人用户
+  scenario: 工作区文件增长，需要找出重复副本和占用较大的文件
+  tasks: [目录扫描, 内容查重, 图库预览, 核对清单]
+deployment:
+  geography: global
+  environments: [macOS, Linux]
+requirements:
+  credentials: none
+  dependencies: [lov-branding-consistency]
+  runtime: [Python 3.9+, 可选 FFmpeg 与 zstd, 管理模式需要 Send2Trash]
+risks:
+  - risk: 对话和文件路径可能涉及隐私
+    mitigation: 限制在本机回环地址，默认不开启会话扫描
+  - risk: 移动文件可能影响其它项目引用
+    mitigation: 按文件版本重新核对，保留确认步骤并使用系统废纸篓
+references:
+  - title: 使用说明
+    path: README.md
+output:
+  types: [文件清单, 占用摘要, 本机图库]
+  formats: [JSON, HTML]
+  parameters: [agent, source, kind, min-size, duplicates]
+  validation: [按 inode 统计, 内容哈希, 版本变化时跳过]
+  description: 分别统计工作区和会话，显示具体路径和保护状态。
+ethical_considerations: 仅处理有权查看的本机目录。不要公开会话或含路径清单。
+dimensions:
+  - id: integrity
+    label: 文件身份
+    description: 区分硬链接、相同大小和内容重复
+    evidence: tests/test_library.py 中的硬链接和完整哈希测试
+    score: null
+  - id: coverage
+    label: 来源覆盖
+    description: 区分工作区文件与会话记录
+    evidence: 临时工作区、JSONL 与归档图片读取测试
+    score: null
+  - id: control
+    label: 操作边界
+    description: 限制过期选择和未核对的移动
+    evidence: 只读模式、过期 ID 与单次核对票据测试
+    score: null
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: 本机运行，无托管成本，先让不同环境的用户核验扫描结果。
+  boundary: 本机目录，不含云端同步或人工恢复。
+  review_trigger: 引入托管组件或运行维护范围变更时复评。
+  confidence: case-backed
+distribution:
+  paid: []
+  free: [github, lovstudio]
+  status:
+    github: pending
+    lovstudio: pending
+    workbuddy: unavailable
+    skillpay: unavailable
