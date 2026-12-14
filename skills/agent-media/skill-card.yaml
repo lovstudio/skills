@@ -62,7 +62,9 @@ distribution:
   paid: []
   free: [github, lovstudio]
   status:
-    github: pending
-    lovstudio: pending
+    github: live
+    lovstudio: live
     workbuddy: unavailable
     skillpay: unavailable
+  verified_on: "2026-12-14"
+  verification: "公开目录已合并，lovstudio.ai 页面返回 200 并显示 0.1.0。隔离安装后通过九项测试。"
