@@ -58,4 +58,4 @@ Python 3.9+、本地浏览器。可选 FFmpeg、zstd。移动需安装 Send2Tras
 
 ## Distribution
 
-2026-12-14，GitHub 目录和 Lovstudio.AI 待验证。未提交 WorkBuddy 或 SkillPay。
+2026-12-14，[GitHub 目录](https://github.com/lovstudio/skills/tree/main/skills/agent-media) 已收录。[Lovstudio.AI 详情页](https://lovstudio.ai/skills/agent-media) 返回 200，显示 0.1.0。隔离安装后通过九项回归测试。未提交 WorkBuddy 或 SkillPay。
