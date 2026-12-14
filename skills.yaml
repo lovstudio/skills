@@ -5472,6 +5472,42 @@ skills:
     review_trigger_en: Review after a version change, ten external real uses, hosted
       infrastructure, or a material increase in upstream maintenance.
     card_path: pricing-cards/search-twitter.md
+- name: agent-media
+  runtime_name: lov-agent-media
+  updated_at: 2026-12-14 09:23:45+00:00
+  display_name: Agent Media Library
+  repo: lovstudio/agent-media-skill
+  name_zh: Agent 素材库
+  paid: false
+  category: General
+  version: 0.1.0
+  description: Browse local Codex and Claude media, compare duplicate files and review large files in a gallery or CLI.
+  tagline_en: Browse Codex and Claude media in one local gallery, verify duplicates and review large files before moving them to Trash.
+  tagline_zh: 在本机浏览 Codex 和 Claude 的素材，按大小筛选，核对重复副本，确认后再移到废纸篓。
+  depends_on:
+  - branding-consistency
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits: [0, 0]
+    delivery_unit_zh: 本机图库、命令行工具与可复现测试
+    delivery_unit_en: Local gallery, CLI and reproducible tests
+    value_zh: 浏览多个工作区，找出大文件并比较相同内容的副本。
+    value_en: Find large files and compare identical copies across workspaces.
+    anchor_zh: 将分散的文件清单和内容比对放在一起，减少重复查找。
+    anchor_en: Review disk use and content matches together to reduce manual searching.
+    basis_zh: 本机处理无需托管，开放免费使用以积累不同环境下的验证结果。
+    basis_en: Local processing has no hosting overhead. Free access supports testing in more environments.
+    boundary_zh: 只处理本机授权目录。会话只读，不提供云端存储或恢复服务。
+    boundary_en: Authorized local folders only. Session records are read-only. No cloud storage or recovery service.
+    maintenance_zh: 随 Agent 会话格式和本机媒体兼容性变化更新。
+    maintenance_en: Review changes in agent session formats and local media support.
+    confidence: case-backed
+    review_trigger_zh: 累计十次独立使用、接入新宿主或增加托管服务时复评。
+    review_trigger_en: Review after ten independent uses, new host support or a hosted service.
+    card_path: pricing-cards/agent-media.md
 - name: search-file
   runtime_name: lov-search-file
   updated_at: 2026-09-25 16:54:46+00:00

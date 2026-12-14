@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: 统一查看多个 Agent 工作区中的大文件和完整内容重复组，减少手工定位与反复核对。
+basis: 本地处理、不托管用户素材，提供免费入口以积累跨机器兼容性证据。
+boundary: 本机授权目录。外部云存储、团队索引和人工恢复不包含在内。
+review_trigger: 支持新宿主、引入托管能力或运行维护范围变化时复评。
+confidence: case-backed

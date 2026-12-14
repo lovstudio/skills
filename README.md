@@ -40,13 +40,14 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 ## 技能列表
 
 <!-- COUNT:START -->
-> **258 个技能** — 228 个免费 + 30 个付费。
+> **259 个技能** — 229 个免费 + 30 个付费。
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
 | | 英文名 | 中文名 | 描述 |
 |---|---|---|---|
 | **通用** | | | |
+| ![Free](https://img.shields.io/badge/Free-green) | [Agent Media Library](https://github.com/lovstudio/agent-media-skill) (`agent-media`) | [Agent 素材库](https://github.com/lovstudio/agent-media-skill) | 在本机浏览 Codex 和 Claude 的素材，按大小筛选，核对重复副本，确认后再移到废纸篓。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Requirements Compass](https://github.com/lovstudio/brainstorm-skill) (`brainstorm`) | [需求梳理](https://github.com/lovstudio/brainstorm-skill) | 通过证据和聚焦追问明确需求、约束、取舍及验收条件 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Website Filing Assistant](https://github.com/lovstudio/china-website-filing-skill) (`china-website-filing`) | [网站备案助手](https://github.com/lovstudio/china-website-filing-skill) | 把中国大陆网站从备案准备推进到 ICP、域名上线、公安联网备案与合规巡检，并保留权威证据链。 |
 | ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Mac Cleaner](https://github.com/lovstudio/macos-disk-optimizer-skill) (`clean-mac`) | [Mac 清理助手](https://github.com/lovstudio/macos-disk-optimizer-skill) | 按目标容量整理 Mac 磁盘，找出持续回填的来源，项目发布后即时瘦身；保护应用工作区与仍被加载的构建目录，云盘迁移核对通过才释放空间。 |
