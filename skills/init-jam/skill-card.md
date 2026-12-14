@@ -58,4 +58,4 @@ Python 3.9+、lov-branding-consistency。源校验用 PyYAML。管理操作要�
 
 ## Distribution
 
-2026-12-14 · GitHub 公开目录与 Lovstudio.AI 详情页、安装待核对。WorkBuddy 和 SkillPay 未计划发布。
+2026-12-14 · [GitHub 公开目录](https://github.com/lovstudio/skills/tree/main/skills/init-jam) 与 [Lovstudio.AI 详情页](https://lovstudio.ai/skills/init-jam) 已收录 v0.1.0。独立安装后，十五项离线测试与公开页核验均已通过。WorkBuddy 和 SkillPay 未计划发布。
