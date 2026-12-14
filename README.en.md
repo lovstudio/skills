@@ -41,7 +41,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 ## Skills
 
 <!-- COUNT:START -->
-> **258 skills** — 228 Free + 30 Paid.
+> **259 skills** — 229 Free + 30 Paid.
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -62,6 +62,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 | ![Free](https://img.shields.io/badge/Free-green) | [Hanzi Lens](https://github.com/lovstudio/hanzi-lens-skill) (`hanzi-lens`) | See one Chinese character through evidence — readings, form, history, classical context, meaning, and a professional visual. — requires: `professional-infographic`, `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Image Maker](https://github.com/lovstudio/image-creator-skill) (`image-creator`) | Create an image, designed graphic, or image prompt — requires: `branding-consistency`; related: `professional-infographic`, `professional-portrait`, `riso-portrait`, `image-translation-errata`, `bw-portrait`, `image-style` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Image Translation Review](https://github.com/lovstudio/image-translation-errata-skill) (`image-translation-errata`) | Expose bad machine translation, show the correction, and preserve the original image. — requires: `branding-consistency`; related: `translation-review`, `image-creator`, `fact-check` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Jam Digital Twin](https://github.com/lovstudio/init-jam-skill) (`init-jam`) | Turn approved notes into an OpenAgents Jam and check what visitors can read and fork. — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Knowledge Organizer](https://github.com/lovstudio/kb-organize-skill) (`kb-organize`) | Organize a knowledge base and its references — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Video Inventory](https://github.com/lovstudio/list-videos-skill) (`list-videos`) | List every video file in a folder or across volumes in seconds with an incremental cache and optional ffprobe details. |
 | ![Free](https://img.shields.io/badge/Free-green) | [Universal Video Grabber](https://github.com/lovstudio/media-crawler-skill) (`media-crawler`) | Turn an authorized social-media link into a verified local media file, with a WeChat client capture fallback for publisher-restricted Channels videos. — requires: `branding-consistency` |

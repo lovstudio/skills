@@ -40,7 +40,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 ## 技能列表
 
 <!-- COUNT:START -->
-> **258 个技能** — 228 个免费 + 30 个付费。
+> **259 个技能** — 229 个免费 + 30 个付费。
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -61,6 +61,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [Hanzi Lens](https://github.com/lovstudio/hanzi-lens-skill) (`hanzi-lens`) | [汉字镜](https://github.com/lovstudio/hanzi-lens-skill) | 用证据看懂一个汉字：读音、字形、字书、经典语境与专业信息图。 — 依赖: `professional-infographic`, `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Image Maker](https://github.com/lovstudio/image-creator-skill) (`image-creator`) | [造图师](https://github.com/lovstudio/image-creator-skill) | 按用途生成图像、制作可编辑图文布局或整理图像提示词 — 依赖: `branding-consistency`; 相关: `professional-infographic`, `professional-portrait`, `riso-portrait`, `image-translation-errata`, `bw-portrait`, `image-style` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Image Translation Review](https://github.com/lovstudio/image-translation-errata-skill) (`image-translation-errata`) | [图片译校](https://github.com/lovstudio/image-translation-errata-skill) | 保留错误机翻的证据，用校样式删改给出正确译文，同时尽量不动原图布局。 — 依赖: `branding-consistency`; 相关: `translation-review`, `image-creator`, `fact-check` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Jam Digital Twin](https://github.com/lovstudio/init-jam-skill) (`init-jam`) | [Jam 数字分身](https://github.com/lovstudio/init-jam-skill) | 把选定的笔记和文章做成 OpenAgents 问答分身，核对访客能看到的话题和发布状态。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Knowledge Organizer](https://github.com/lovstudio/kb-organize-skill) (`kb-organize`) | [知识库管家](https://github.com/lovstudio/kb-organize-skill) | 检查并整理知识库索引、重复文档、图片位置和内部引用 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Video Inventory](https://github.com/lovstudio/list-videos-skill) (`list-videos`) | [视频清单](https://github.com/lovstudio/list-videos-skill) | 用增量缓存扫描指定目录或全局（主目录与外接卷），秒级列出全部视频文件及大小、修改时间，可选ffprobe补时长、分辨率与编码 |
 | ![Free](https://img.shields.io/badge/Free-green) | [Universal Video Grabber](https://github.com/lovstudio/media-crawler-skill) (`media-crawler`) | [万能视频下载](https://github.com/lovstudio/media-crawler-skill) | 将有权保存的视频号等社交媒体链接变成可验证的本地媒体文件；发布方限制微信外解析的视频号内容自动回退到本机微信客户端取流。 — 依赖: `branding-consistency` |

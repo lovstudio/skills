@@ -11124,3 +11124,39 @@ skills:
     review_trigger_zh: 十次真实交接、第一份来自 Codex 侧的使用反馈，或记录与链接格式变化时复评。
     review_trigger_en: "Review after ten real handoffs, the first usage feedback from the Codex side, or a change in transcript or link formats."
     card_path: pricing-cards/read-claude-session.md
+- name: init-jam
+  runtime_name: lov-init-jam
+  display_name: Jam Digital Twin
+  name_zh: Jam 数字分身
+  repo: lovstudio/init-jam-skill
+  paid: false
+  category: General
+  version: 0.1.0
+  updated_at: 2026-12-14 09:25:00+00:00
+  description: "Prepare and verify an OpenAgents Jam from approved notes, articles and working methods. Check visitor topics, publication and Fork access."
+  tagline_en: "Turn approved notes into an OpenAgents Jam and check what visitors can read and fork."
+  tagline_zh: 把选定的笔记和文章做成 OpenAgents 问答分身，核对访客能看到的话题和发布状态。
+  depends_on:
+  - branding-consistency
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits: [0, 0]
+    delivery_unit_zh: 文本草稿工具、示例计划、访客核验脚本和回归测试
+    delivery_unit_en: "Text draft tools, an example plan, a visitor check and regression tests"
+    value_zh: 区分链接可访问和已公开发布，发现默认身份残留、话题漏传或正文不一致。
+    value_en: "Catch missing topics, mismatched text and default identities. Distinguish link access from public release."
+    anchor_zh: 对照两个真实入口，识别出旧引导页并核对十个话题及示例。
+    anchor_en: "Two real links checked, including ten published topics and their example questions."
+    basis_zh: 官方已有创建流程，独立使用反馈有限，先免费开放。
+    basis_en: "Free entry while independent feedback is limited and the platform already offers setup."
+    boundary_zh: 不包含 OpenAgents 的问答额度、代运营或自动同步。
+    boundary_en: "OpenAgents usage, managed hosting and automatic synchronization are excluded."
+    maintenance_zh: 按平台变化复查审核流程、字段和公开入口。
+    maintenance_en: "Review setup, public metadata and URL changes when the service changes."
+    confidence: entry
+    review_trigger_zh: 十次独立验收反馈或平台规则变化时复评。
+    review_trigger_en: "Review after ten independent checks or changes to platform behavior."
+    card_path: pricing-cards/init-jam.md
