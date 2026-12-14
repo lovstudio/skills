@@ -41,7 +41,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 ## Skills
 
 <!-- COUNT:START -->
-> **259 skills** — 229 Free + 30 Paid.
+> **260 skills** — 230 Free + 30 Paid.
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
