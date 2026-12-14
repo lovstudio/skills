@@ -194,7 +194,8 @@
         "./skills/upload-image",
         "./skills/xbti-creator",
         "./skills/tencent-meeting-cowork",
-        "./skills/project-handover"
+        "./skills/project-handover",
+        "./skills/init-jam"
       ],
       "strict": false
     },

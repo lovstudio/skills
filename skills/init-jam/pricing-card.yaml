@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: 识别能访问却未发布的页面，核对预期内容和真实访客入口。
+basis: 官方已有创建流程，目前只有一组实际对照，先免费开放，便于用户自行复核。
+boundary: 含本地检查和平台交付指南。平台额度、代运营和持续同步另计，不随安装提供。
+review_trigger: 取得十次独立验收反馈或平台访问方式变化时复评。
+confidence: entry

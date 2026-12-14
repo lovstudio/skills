@@ -1,0 +1,69 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+description: 从获准资料整理 OpenAgents 问答页，核对云端状态与访客可见内容。
+owner:
+  team: Lovstudio.AI
+  contact: https://github.com/lovstudio/skills/issues
+license:
+  name: MIT
+  terms: MIT 适用于工具，原始材料与平台内容遵循各自授权。
+  url: LICENSE
+use_case:
+  audience: 创作者、教师与知识库维护者
+  scenario: 准备公开问答页或核对已有 Jam
+  tasks: [整理方法, 编排话题, 核对链接和公开状态]
+deployment:
+  geography: global
+  environments: [Agent Skills, Python]
+requirements:
+  credentials: 管理和实发试问需要相应 OpenAgents 权限
+  dependencies: [lov-branding-consistency]
+  runtime: [Python 3.9+, PyYAML for validation]
+risks:
+  - risk: 资料或历史对话外泄
+    mitigation: 限定来源，发布前核准公开范围，拒绝把管理链接用于验收
+  - risk: 混淆已创建与已公开
+    mitigation: 对照发布标记、访客地址与 Fork 开关
+references:
+  - title: 使用说明
+    path: SKILL.md
+output:
+  types: [知识稿, 话题, 检查结果]
+  formats: [Markdown, JSON]
+  parameters: [plan, count, agent, require-published, require-fork]
+  validation: [计划检查, 内容逐项比对, 访客视图复查]
+  description: 可预览的文本草稿和按阶段验证的结果
+ethical_considerations: 明示 AI 身份，限制承诺和披露范围，不冒充本人，不默认上传资料。
+dimensions:
+  - id: identity
+    label: 身份
+    description: 识别同名不同账号
+    evidence: 两个真实入口的账号对照和独立测试
+    score: null
+  - id: content
+    label: 内容
+    description: 比对话题和示例
+    evidence: 十项原文核验与同数量内容变化测试
+    score: null
+  - id: access
+    label: 可访问性
+    description: 区分链接与发布
+    evidence: 真实地址回读和 Fork 开关测试
+    score: null
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: 以免费方式积累更多独立案例
+  boundary: 不含平台用量或托管服务
+  review_trigger: 十次独立验收反馈或平台规则变化
+  confidence: entry
+distribution:
+  paid: []
+  free: [github, lovstudio]
+  status:
+    github: pending
+    lovstudio: pending
+    workbuddy: not_planned
+    skillpay: not_planned
+  evidence: "2026-12-14 · 待核对公开目录、详情页和独立安装"
