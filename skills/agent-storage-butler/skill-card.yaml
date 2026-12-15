@@ -62,9 +62,9 @@ distribution:
   paid: []
   free: [github, lovstudio]
   status:
-    github: pending
-    lovstudio: pending
+    github: live
+    lovstudio: live
     workbuddy: unavailable
     skillpay: unavailable
   verified_on: "2026-12-15"
-  verification: "0.3.0 新安装名和调用 ID 已在本地准备，公开目录和官网待验证。"
+  verification: "已核验 GitHub 公开副本、Lovstudio.AI 的 0.3.0 安装页和隔离安装。安装名 agent-storage-butler，调用 ID 为 lov-agent-storage-butler，14 项测试全部通过。"
