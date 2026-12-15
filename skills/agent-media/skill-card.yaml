@@ -62,9 +62,9 @@ distribution:
   paid: []
   free: [github, lovstudio]
   status:
-    github: pending
-    lovstudio: pending
+    github: live
+    lovstudio: live
     workbuddy: unavailable
     skillpay: unavailable
   verified_on: "2026-12-15"
-  verification: "0.2.0 待核验公开目录、官网版本与隔离安装。"
+  verification: "公开目录已收录。lovstudio.ai 返回 200 并显示 Agent Storage Butler 0.2.0。隔离安装后，12 项回归测试通过。"
