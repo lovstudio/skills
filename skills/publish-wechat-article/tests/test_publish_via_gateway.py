@@ -1,24 +1,26 @@
 from __future__ import annotations
 
-import importlib.util
+import io
 import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "publish_via_gateway.py"
 sys.path.insert(0, str(SCRIPT.parent))
-SPEC = importlib.util.spec_from_file_location("publish_via_gateway", SCRIPT)
-assert SPEC and SPEC.loader
-MODULE = importlib.util.module_from_spec(SPEC)
-sys.modules[SPEC.name] = MODULE
-SPEC.loader.exec_module(MODULE)
+import publish_via_gateway as MODULE
 
 
 class GatewayPublisherTests(unittest.TestCase):
+    def setUp(self):
+        isolated = mock.patch("publication_artifacts._shared_profile", return_value=None)
+        isolated.start()
+        self.addCleanup(isolated.stop)
+
     def _write_cover_receipt(self, root: Path, cover: Path) -> Path:
         logo = root / "publication-logo.png"
         logo.write_bytes(b"official-logo")
@@ -66,7 +68,7 @@ class GatewayPublisherTests(unittest.TestCase):
             markdown.write_text(
                 """---
 title: 测试文章
-author: 手工川
+author: 示例号
 cover: image.jpg
 ---
 
@@ -459,7 +461,7 @@ cover: image.jpg
             root = Path(temporary)
             article = root / "article.md"
             cover = root / "cover.jpg"
-            article.write_text("# 我调研了去 AI 味 Prompt\n\n## 测试结果\n\n第一名。\n", encoding="utf-8")
+            article.write_text("# 我调研了几种计时器\n\n## 测试结果\n\n第一名。\n", encoding="utf-8")
             cover.write_bytes(b"cover")
             receipt = self._write_cover_receipt(root, cover)
 
@@ -467,7 +469,7 @@ cover: image.jpg
                 MODULE.main(
                     [
                         str(article),
-                        "--title", "我调研了去 AI 味 Prompt",
+                        "--title", "我调研了几种计时器",
                         "--app-id", "wx-test",
                         "--wechat-secret-locator", "secret-locator",
                         "--gateway-key-locator", "gateway-locator",
@@ -478,6 +480,54 @@ cover: image.jpg
                         "--dry-run",
                     ]
                 )
+
+    def _dry_run_hero_less(self, *extra: str) -> dict[str, object]:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            article = root / "article.md"
+            cover = root / "cover.jpg"
+            article.write_text("# 标题\n\n导语。\n", encoding="utf-8")
+            cover.write_bytes(b"cover")
+            receipt = self._write_cover_receipt(root, cover)
+            profile = root / "brand.json"
+            profile.write_text(
+                json.dumps({"blocks": {"opening_hero": {"enabled": False}}}), encoding="utf-8"
+            )
+            output = io.StringIO()
+            with redirect_stdout(output):
+                code = MODULE.main(
+                    [
+                        str(article),
+                        "--title", "标题",
+                        "--app-id", "wx-test",
+                        "--wechat-secret-locator", "secret-locator",
+                        "--gateway-key-locator", "gateway-locator",
+                        "--cover", str(cover),
+                        "--cover-composition-receipt", str(receipt),
+                        "--allow-compact-markdown",
+                        "--dry-run",
+                        *[str(profile) if item == "PROFILE" else item for item in extra],
+                    ]
+                )
+        self.assertEqual(code, 0)
+        return json.loads(output.getvalue())
+
+    def test_gateway_publish_follows_profile_opening_hero_switch(self) -> None:
+        result = self._dry_run_hero_less("--brand-profile", "PROFILE")
+
+        self.assertEqual(result["status"], "prepared")
+        self.assertFalse(result["bodyHeroVerified"])
+        self.assertFalse(result["bodyHero"]["required"])
+        self.assertEqual(result["bodyHero"]["decidedBy"], "brand-profile")
+        self.assertIs(result["bodyHero"]["openingHeroEnabled"], False)
+
+    def test_gateway_publish_keeps_legacy_allow_flag_and_records_it(self) -> None:
+        result = self._dry_run_hero_less("--allow-unverified-body-hero")
+
+        self.assertEqual(result["status"], "prepared")
+        self.assertFalse(result["bodyHero"]["required"])
+        self.assertEqual(result["bodyHero"]["decidedBy"], "allow-unverified-body-hero")
+        self.assertIsNone(result["bodyHero"]["brandProfile"])
 
     def test_cover_composition_receipt_must_match_uploaded_cover(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

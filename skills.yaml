@@ -1518,19 +1518,17 @@ skills:
     card_path: pricing-cards/article-creator.md
 - name: publish-wechat-article
   runtime_name: lov-publish-wechat-article
-  updated_at: 2026-11-20 12:49:26+00:00
+  updated_at: 2026-12-15 09:17:42+00:00
   display_name: WeChat Publisher
   repo: lovstudio/publish-wechat-article-skill
   name_zh: 公众号发布助手
   paid: false
   category: Content Creation
-  version: 0.9.1
-  description: Read, minimally edit, create, verify, and publish WeChat Official Account
-    drafts with branded-cover requirements, WeChat-copy HTML, remote readback, and
-    explicit publication states.
-  tagline_en: Move a prepared article through WeChat draft creation, persisted-state
-    verification, and publication without confusing a saved draft with a live post.
-  tagline_zh: 统一读取、局部编辑、创建、回读与发布公众号文章，并严格区分草稿、提交发布和正式上线。
+  version: 0.13.0
+  description: Preview local media, preserve native players in WeChat drafts, and
+    verify saved changes against the approved article before publication.
+  tagline_en: Preview audio and video, preserve native players in WeChat drafts, and verify each saved edit.
+  tagline_zh: 音视频原位审稿，局部修改公众号草稿时保留原生播放器，保存后逐项核对正文和素材。
   depends_on:
   - image-decorator
   - lovpen-cli
@@ -1544,25 +1542,24 @@ skills:
     price_range_credits:
     - 0
     - 0
-    delivery_unit_zh: 公开 Skill 源码、公众号状态机、远端回读工作流、48 项回归测试与当前版本说明
-    delivery_unit_en: Public source, WeChat publication state machine, remote-readback
-      workflows, 48 regression tests, and current-version notes
+    delivery_unit_zh: 公开源码、媒体审稿与微信转换、原草稿局改与回读、127 项离线测试和版本说明
+    delivery_unit_en: Public source, media preview and export, draft edits and readback,
+      127 offline tests, and release notes
     value_zh: 减少公众号富文本、图片上传、原创字段、草稿回读和发布状态误报造成的人工返工。
     value_en: Reduce manual rework caused by WeChat rich text, image upload, originality
       fields, draft readback, and false publication-state claims.
     anchor_zh: 一次可靠交付把本地内容准备、远端草稿写入、持久化回读和发布状态核验连成一条可审计链路。
     anchor_en: One reliable delivery connects local preparation, remote draft creation,
       persisted readback, and publication-state verification in an auditable chain.
-    basis_zh: 六维加权得分 3.7/5；已有 48 项回归测试和真实发布链经验，但缺少公开跨账号成功率，且运行依赖用户自己的微信权限与环境配置，因此官网先免费公开。
-    basis_en: The six-dimension score is 3.7/5, backed by 48 regression tests and
-      real publication-chain experience but lacking public cross-account success rates
-      and depending on each user's own WeChat permissions and environment.
+    basis_zh: 沿用 3.7/5 的内部评估。127 项离线回归测试覆盖稿件、媒体和回读。尚缺跨账号成功率，使用时需自行配置微信权限和运行环境。
+    basis_en: Retains the internal 3.7/5 assessment with 127 offline regression tests.
+      Public cross-account success rates are unavailable. Users supply their own permissions and environment.
     boundary_zh: 包含草稿读取、最小编辑、新建、远端回读和正式发布状态核验；不含公众号凭据、托管额度、素材许可、人工审批、代运营或支持 SLA。
     boundary_en: Includes draft reading, minimal editing, creation, remote readback,
       and publication-state verification; excludes WeChat credentials, hosted quotas,
       asset rights, human approval, managed operations, and support SLAs.
-    maintenance_zh: 随微信公众号 API、私有网页接口、Lovpen 输出契约、网关和真实跨账号结果复评。
-    maintenance_en: Review against WeChat APIs, private web interfaces, Lovpen output
+    maintenance_zh: 随微信公众号 API、后台编辑器、Lovpen 输出契约、网关和真实跨账号结果复评。
+    maintenance_en: Review against WeChat APIs, editor behavior, Lovpen output
       contracts, the gateway, and real cross-account outcomes.
     confidence: internal
     review_trigger_zh: 形成稳定跨账号成功率、托管 SLA、代发布支持或持续网关成本后复评。

@@ -20,8 +20,9 @@
 - 图文封面：永久素材 `media_id`；图片素材最多 10 MiB，支持 BMP/PNG/JPEG/JPG/GIF。
 - 正文图片：先经 `media/uploadimg` 获取微信 URL；仅 JPG/PNG 且小于 1 MiB，不占永久图片素材数量。
 - 原创声明：公开 `draft/add` / `draft/update` 文档没有 `copyright_type`、`original_article_type` 或等价字段。2026-08-27 实测给这两个接口附加这些字段会被静默忽略：调用成功、`draft/get` 不返回、后台未勾选。不得根据 HTTP 200 或 `errcode=0` 报告原创已设置。
+- 更新草稿：`draft/update` 对空的 `thumb_media_id` 返回 40007 invalid media_id。草稿在公众号助手里改过后，`draft/get` 的 `thumb_media_id` 会变空、封面只以编辑页 `cdn_url` 保存，网关原样提交就会触发这个错误。`draft/update` 还会把网页端声明的原创重置为未声明。
 
-公众号网页编辑器另有登录态私有端点 `mp.weixin.qq.com/cgi-bin/operate_appmsg`，可观察到 `copyright_type0`、`original_article_type0` 与 `reprint_permit_type0`。该端点不是公开 OpenAPI，字段和行为没有兼容性承诺；只能在授权登录态中使用，并以保存后重载回读为完成证据。
+公众号网页编辑器另有登录态私有端点 `mp.weixin.qq.com/cgi-bin/operate_appmsg`，可观察到 `copyright_type0`、`original_article_type0` 与 `reprint_permit_type0`。该端点不是公开 OpenAPI，字段和行为没有兼容性承诺；只能在授权登录态中使用，并以保存后重载回读为完成证据。2026-10 起的新版编辑器不再暴露旧命名表单字段，本 Skill 已不直接调用该端点，原创声明改在编辑器界面完成，见 [编辑器补全契约](editor-enrichment.md)。
 
 文档字段和账号权限会调整。执行真实发布前重新打开对应官方页面，页面现值优先于本文件。
 
