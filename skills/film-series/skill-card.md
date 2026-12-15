@@ -43,4 +43,4 @@ Python 3.9+、Pillow、FFmpeg 6+、ffprobe、libx264、libass、匹配字体与 
 [免费提供](pricing-card.yaml)。跨团队连续复用效果待验证，不含外部服务。
 
 ## Distribution
-2026-12-16 公开目录、官网和隔离安装待核验。WorkBuddy 和 SkillPay 未计划。
+2026-12-16 已核验 GitHub 公开目录、[官网详情页](https://lovstudio.ai/skills/film-series) 和[短片](https://lovstudio.ai/skills/film-series/cases/film-series-echo)。全新目录安装 0.1.0 后复剪 600 帧通过。WorkBuddy 和 SkillPay 未计划。
