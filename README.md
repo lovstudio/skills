@@ -40,7 +40,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 ## 技能列表
 
 <!-- COUNT:START -->
-> **261 个技能** — 231 个免费 + 30 个付费。
+> **262 个技能** — 232 个免费 + 30 个付费。
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -281,6 +281,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [Shell Shortcuts](https://github.com/lovstudio/zsh-alias-skill) (`zsh-alias`) | [终端快捷指令](https://github.com/lovstudio/zsh-alias-skill) | Addazshalias/functiontotheuser's~/.zshrc,idempotentlyandsafely.SupportsbothASCII |
 | **Video Creation** | | | |
 | ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [3D Motion Atlas](https://github.com/lovstudio/3d-motion-media-creator-skill) (`3d-motion-media-creator`) | [三维图志](https://github.com/lovstudio/3d-motion-media-creator-skill) | 没有实拍也能把工序、产品构造与尺度做成三维分章短片，示意画面与真实资料清楚并置。 — 依赖: `branding-consistency`, `motion-media-creator`; 相关: `media-creator` |
+| ![Free](https://img.shields.io/badge/Free-green) | [A City in an Arc](https://github.com/lovstudio/city-arc-skill) (`city-arc`) | [一弧一城](https://github.com/lovstudio/city-arc-skill) | 跟着抵达广播剪一部城市短片，让站棚、伞面和碗沿接成同一道弧。每镜有当地的声音和中英文题名，剪完逐刀叠看。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Video Shrink](https://github.com/lovstudio/compress-video-skill) (`compress-video`) | [视频瘦身](https://github.com/lovstudio/compress-video-skill) | 把指定视频压到尽可能小且画质不明显下降：默认HEVCCRF28保留分辨率，可选质量档、目标体积、VMAF画质门禁与替换原文件模式 |
 | ![Free](https://img.shields.io/badge/Free-green) | [Documentary Short](https://github.com/lovstudio/documentary-media-creator-skill) (`documentary-media-creator`) | [纪录短片](https://github.com/lovstudio/documentary-media-creator-skill) | 用真实影像和当事人自己的话，把一个人或一段反复发生的历史做成 1.5–5 分钟的纪录短片；数字和引语都有出处，出片前后各查一遍。 — 依赖: `branding-consistency`; 相关: `media-creator`, `motivational-media-creator-claude-version`, `voice-director` |
 | ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Fourier Portrait](https://github.com/lovstudio/fourier-portrait-skill) (`fourier-portrait`) | [傅里叶画像](https://github.com/lovstudio/fourier-portrait-skill) | 把一张人像照片做成竖版短片：一串旋转的圆逐级画出整张脸，配乐、旁白与音效卡点，在重拍处揭晓。 — 依赖: `branding-consistency`; 相关: `media-creator` |

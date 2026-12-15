@@ -1,0 +1,73 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+name: 一弧一城
+display_name_en: A City in an Arc
+description: 让城市里的不同景物以相似的弧线接续，用抵达广播和当地的声音组织短片。
+owner:
+  team: City Arc maintainers
+  contact: Repository issues
+license:
+  name: MIT
+  terms: Covers this package only. Clear media separately.
+  url: LICENSE
+use_case:
+  audience: 城市影像创作者与剪辑师
+  scenario: 制作或审查以景物弧线匹配转场的城市短片
+  tasks: [抵达录音编排, 实物弧线试接, 声画与题名复核]
+deployment:
+  geography: global
+  environments: [Local editing workstation]
+requirements:
+  credentials: none
+  dependencies: [lov-branding-consistency]
+  runtime: ["Python 3.9+", "FFmpeg and ffprobe 6+, NumPy and Pillow for media checks", "Video editor for production"]
+risks:
+  - risk: 画面突变不能证明轮廓匹配
+    mitigation: 对照前后帧与叠图，再正常播放。
+  - risk: 实录与配乐的使用范围可能不同
+    mitigation: 分项核实并保留必要署名。
+references:
+  - title: Direction
+    path: references/direction.md
+  - title: Checks
+    path: references/checks.md
+output:
+  types: [Film, Shot list, Review evidence]
+  formats: [MP4, JSON, JPEG, Markdown]
+  parameters: [city, recording, frame rate, aspect, languages]
+  validation: [cut positions, overlay review, playback, source review]
+  description: 由宿主执行剪辑，按范围交付成片、样段或审片记录。
+ethical_considerations: 不把合成声音说成同期录音。不复用其他作品的授权。不分发项目素材。
+dimensions:
+  - id: continuity
+    label: 切口
+    description: 对照计划与实片
+    evidence: 22 个计划帧号与明显变化位置一致
+    score: null
+  - id: geometry
+    label: 轮廓
+    description: 人工标点配合切口叠图
+    evidence: 已输出 22 组叠图，偏移检测另有构造测试
+    score: null
+  - id: sync
+    label: 声画
+    description: 核对动作帧与起音帧
+    evidence: 错拍样例触发提示，音色与来源仍需人工确认
+    score: null
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: 单片复核已完成，跨城验证有限
+  boundary: 不含媒体授权、生成服务或代发
+  review_trigger: 获得第二座城市的成片证据或交付范围改变
+  confidence: low
+distribution:
+  paid: []
+  free: [github, lovstudio]
+  status:
+    github: pending
+    lovstudio: pending
+    workbuddy: not_planned
+    skillpay: not_planned
+  evidence: "2026-12-15 目录、版本与隔离安装待核验"

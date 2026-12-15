@@ -293,7 +293,7 @@
     {
       "name": "video-creation",
       "source": "./",
-      "description": "Video Creation — 19 free skills bundled together.",
+      "description": "Video Creation — 20 free skills bundled together.",
       "category": "Video Creation",
       "skills": [
         "./skills/video-chapter",
@@ -315,7 +315,8 @@
         "./skills/documentary-media-creator",
         "./skills/voice-director",
         "./skills/xiaonuan-style-media-creator",
-        "./skills/media-cloner"
+        "./skills/media-cloner",
+        "./skills/city-arc"
       ],
       "strict": false
     },

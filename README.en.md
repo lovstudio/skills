@@ -41,7 +41,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 ## Skills
 
 <!-- COUNT:START -->
-> **261 skills** — 231 Free + 30 Paid.
+> **262 skills** — 232 Free + 30 Paid.
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -282,6 +282,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 | ![Free](https://img.shields.io/badge/Free-green) | [Shell Shortcuts](https://github.com/lovstudio/zsh-alias-skill) (`zsh-alias`) | Add a zsh alias or function to ~/.zshrc idempotently and safely. |
 | **Video Creation** | | |
 | ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [3D Motion Atlas](https://github.com/lovstudio/3d-motion-media-creator-skill) (`3d-motion-media-creator`) | Create chapter-based 3D process, product breakdown and scale films alongside clearly labeled real-world references. — requires: `branding-consistency`, `motion-media-creator`; related: `media-creator` |
+| ![Free](https://img.shields.io/badge/Free-green) | [A City in an Arc](https://github.com/lovstudio/city-arc-skill) (`city-arc`) | Cut a city film to an arrival announcement. Match a station roof to an umbrella or a bowl, then check each cut with overlays, local sound and bilingual titles. — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Video Shrink](https://github.com/lovstudio/compress-video-skill) (`compress-video`) | Shrink a video as far as possible without visible quality loss, with quality presets, size targets and VMAF gates. |
 | ![Free](https://img.shields.io/badge/Free-green) | [Documentary Short](https://github.com/lovstudio/documentary-media-creator-skill) (`documentary-media-creator`) | Turn a real person or a recurring piece of history into a 1.5–5 minute documentary short built on real footage and their own words, with every number and quote sourced and checked. — requires: `branding-consistency`; related: `media-creator`, `motivational-media-creator-claude-version`, `voice-director` |
 | ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Fourier Portrait](https://github.com/lovstudio/fourier-portrait-skill) (`fourier-portrait`) | Turn one portrait photo into a vertical short where rotating Fourier circles redraw the whole face, with music, narration and a reveal on the drop. — requires: `branding-consistency`; related: `media-creator` |

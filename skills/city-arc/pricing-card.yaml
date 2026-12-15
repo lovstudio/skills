@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: 让剪辑师从计划帧直接查看相邻画面、叠图和需要复听的动作。
+basis: 在一部已有影片上复核了切点，跨城市复现和省时收益仍缺证据。
+boundary: 提供制作方法、三镜示例和本地检查，不包含影片素材、授权、渲染服务和发布。
+review_trigger: 另一座城市完成全流程制作或交付范围变化
+confidence: low
