@@ -3151,13 +3151,13 @@ skills:
   - review-media-creator
   - documentary-media-creator
   - voice-director
-  updated_at: 2026-12-15 05:53:08+00:00
+  updated_at: 2026-12-15 06:00:35+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
   name_zh: 天才剪辑师
   paid: true
   category: Video Creation
-  version: 0.49.0
+  version: 0.49.1
   description: Edit recordings and interviews, make motion graphics, motivational
     films, product promos and style studies, or test a product idea before building it.
     Turn a brief into a native Seko canvas, reuse references, compare takes by shot,
