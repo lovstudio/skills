@@ -1,6 +1,6 @@
 # Agent 空间管家 · Agent Storage Butler
 
-0.2.0 在 Lovstudio.AI 免费提供。首次安装与持续使用均为 0 Credits。面向在本机生成图片、音视频和文档的 Agent 用户。
+0.3.0 在 Lovstudio.AI 免费提供。首次安装与持续使用均为 0 Credits。面向在本机生成图片、音视频和文档的 Agent 用户。
 
 ## 交付和边界
 

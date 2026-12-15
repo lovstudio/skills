@@ -1,5 +1,5 @@
 schema: lovstudio/skill-card/v1
-version: "0.2.0"
+version: "0.3.0"
 description: Agent 空间管家按类型和大小列出 Codex 和 Claude 的图片、视频和文档，支持本机预览和来源核对。
 owner:
   team: Lovstudio.AI
@@ -62,9 +62,9 @@ distribution:
   paid: []
   free: [github, lovstudio]
   status:
-    github: live
-    lovstudio: live
+    github: pending
+    lovstudio: pending
     workbuddy: unavailable
     skillpay: unavailable
   verified_on: "2026-12-15"
-  verification: "公开目录已收录。lovstudio.ai 返回 200 并显示 Agent Storage Butler 0.2.0。隔离安装后，12 项回归测试通过。"
+  verification: "0.3.0 新安装名和调用 ID 已在本地准备，公开目录和官网待验证。"

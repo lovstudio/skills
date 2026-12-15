@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- 安装名统一为 `agent-storage-butler`，调用 ID 为 `lov-agent-storage-butler`，对应 Agent Storage Butler · Agent 空间管家。
+- 命令行入口为 `scripts/agent_storage_butler.py`。原 Python 入口、启动器、环境变量和已有大小偏好仍可用。
+
 ## 0.2.0
 
 - 产品更名为 Agent 空间管家（Agent Storage Butler）。原安装名 `agent-media`、调用 ID `lov-agent-media`、命令和个人偏好保持兼容。

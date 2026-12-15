@@ -42,7 +42,9 @@ def folder(value):
 
 def parse(argv=None):
     profile = read_profile(profile_path())
-    prefs = profile.get("skills", {}).get("lov-agent-media", {}).get("records", {})
+    skills = profile.get("skills", {})
+    prefs = skills.get("lov-agent-storage-butler", {}).get("records", {})
+    legacy = skills.get("lov-agent-media", {}).get("records", {})
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["scan", "gui", "review", "trash"])
     p.add_argument(
@@ -78,7 +80,11 @@ def parse(argv=None):
         "--min-size",
         dest="minimum",
         type=size,
-        default=str(os.getenv("AGENT_MEDIA_MIN_SIZE") or prefs.get("min_size", "0")),
+        default=str(
+            os.getenv("AGENT_STORAGE_BUTLER_MIN_SIZE")
+            or os.getenv("AGENT_MEDIA_MIN_SIZE")
+            or prefs.get("min_size", legacy.get("min_size", "0"))
+        ),
     )
     p.add_argument("--query", default="")
     p.add_argument(
@@ -169,10 +175,14 @@ def main(argv=None):
     return 0
 
 
-if __name__ == "__main__":
+def cli():
     try:
         sys.exit(main())
     except (OSError, ValueError) as e:
         sys.exit(str(e))
     except KeyboardInterrupt:
         sys.exit(130)
+
+
+if __name__ == "__main__":
+    cli()

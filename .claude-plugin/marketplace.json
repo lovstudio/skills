@@ -171,7 +171,7 @@
         "./skills/describe-image",
         "./skills/personal-vocabulary",
         "./skills/search-twitter",
-        "./skills/agent-media",
+        "./skills/agent-storage-butler",
         "./skills/search-file",
         "./skills/praise-before-work",
         "./skills/brainstorm",

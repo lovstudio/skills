@@ -38,7 +38,7 @@ Python 3.9+、本地浏览器。可选 FFmpeg、zstd。移动需安装 Send2Tras
 
 ## Skill Version
 
-0.2.0
+0.3.0
 
 ## Ethical Considerations
 
@@ -58,4 +58,4 @@ Python 3.9+、本地浏览器。可选 FFmpeg、zstd。移动需安装 Send2Tras
 
 ## Distribution
 
-2026-12-15，[GitHub 目录](https://github.com/lovstudio/skills/tree/main/skills/agent-media) 已收录 0.2.0。[Lovstudio.AI 详情页](https://lovstudio.ai/skills/agent-media) 返回 200，显示 Agent Storage Butler 及 0.2.0。隔离安装后，两个启动入口均可用，12 项回归测试通过。未提交 WorkBuddy 或 SkillPay。
+2026-12-15，0.3.0 的[公开源码](https://github.com/lovstudio/skills/tree/main/skills/agent-storage-butler)、[安装页](https://lovstudio.ai/skills/agent-storage-butler)和隔离安装待核验。
