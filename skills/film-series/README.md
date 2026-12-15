@@ -6,7 +6,7 @@
 
 **第一集拍一所大学，下一集只说“换成灯塔”。** 片头、画幅和字幕还认得出是同一个栏目。故事要重新找。
 
-[看 25 秒动画《回音》](https://raw.githubusercontent.com/lovstudio/skills/main/skills/film-series/assets/echo-zh.mp4) · 听第 13 秒的海面。随包短片以字幕讲述虚构故事，配有原创音乐和汽笛声。
+[看 25 秒动画《回音》](https://cdn.jsdelivr.net/gh/lovstudio/skills@94c0358f02eab7c9ddb941b5404f2c3691c48e81/skills/film-series/assets/echo-zh.mp4) · 听第 13 秒的海面。随包短片以字幕讲述虚构故事，配有原创音乐和汽笛声。
 
 ## 安装
 

@@ -19,7 +19,7 @@
     "titleEn": "Echo · A lighthouse, a daughter and a distant reply",
     "descriptionEn": "A daughter joins her father on the night watch. Listen at 13 seconds. A fictional 25-second animation with Chinese captions and original sound.",
     "cover": "assets/after-dark.jpg",
-    "video": "https://raw.githubusercontent.com/lovstudio/skills/main/skills/film-series/assets/echo-zh.mp4",
+    "video": "https://cdn.jsdelivr.net/gh/lovstudio/skills@94c0358f02eab7c9ddb941b5404f2c3691c48e81/skills/film-series/assets/echo-zh.mp4",
     "id": "film-series-echo"
   },
   {
