@@ -43,4 +43,4 @@ Lovstudio.AI · [问题反馈](https://github.com/lovstudio/skills/issues)
 [定价依据](pricing-card.yaml)。免费使用，不含下游模型和执行服务。
 
 ## Distribution
-2026-12-15 · 源包已通过校验，公开目录、Lovstudio.AI 详情页和独立安装待核验。
+2026-12-15 · [Lovstudio.AI 详情页](https://lovstudio.ai/skills/prompt-distiller) 返回 HTTP 200，显示 v0.2.0。[免费副本](https://github.com/lovstudio/skills/tree/main/skills/prompt-distiller) 已收录。隔离安装包含主包和文案审校依赖，字数检查通过。

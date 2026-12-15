@@ -71,8 +71,8 @@ distribution:
   paid: []
   free: [github, lovstudio]
   status:
-    github: pending
-    lovstudio: pending
+    github: live
+    lovstudio: live
     workbuddy: not_published
     skillpay: not_published
-  evidence: "2026-12-15 · 源包通过校验，待核对公开目录、官网详情页与独立安装结果。"
+  evidence: "2026-12-15 · 公开目录已收录。官网详情页返回 HTTP 200，显示 v0.2.0。隔离安装包含主包与依赖，本地字数检查通过。"
