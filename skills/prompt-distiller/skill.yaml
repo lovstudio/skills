@@ -1,0 +1,44 @@
+schema: skill-manifest/v1
+id: lov-prompt-distiller
+display_name: "提示词提炼师"
+display_name_en: "Prompt Distiller"
+version: "0.2.0"
+runtime: skill-runtime/v1
+context:
+  profile:
+    schema: user-profile/v1
+    source: shared-profile
+    read:
+      - user
+      - brand
+      - workspace
+      - preferences
+      - skills.lov-prompt-distiller
+    persist:
+      enabled: true
+      namespace: skills.lov-prompt-distiller
+      records_path: skills.lov-prompt-distiller.records
+      write_policy: direct-user-statement
+      atomic: true
+    fields:
+      - path: user.language
+        required: false
+        question: 希望用什么语言写提示词？
+      - path: skills.lov-prompt-distiller.records.prompt_language
+        required: false
+        question: 需要沿用已指定的提示词语言吗？
+      - path: skills.lov-prompt-distiller.records.recreation_preference
+        required: false
+        question: 复刻提示词有什么长期偏好？
+  preferences:
+    namespace: lov_prompt_distiller
+    fields:
+      - path: user.language
+        required: false
+        question: 希望使用哪种语言输出？
+      - path: user.timezone
+        required: false
+        question: 需要使用哪个时区处理日期和时间？
+  interaction:
+    ask_missing: true
+    max_questions: 1

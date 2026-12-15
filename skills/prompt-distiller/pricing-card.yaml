@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.2.0"
+value_anchor: 让下一位执行者直接理解用户真正认可的标准，减少反复澄清和过度约束。
+model: free
+currency: CNY
+list_price_cny: 0
+basis: 有一组真实的长短稿及明确反馈，独立使用者跨模型复现效果尚未验证。先提供免费使用。
+boundary: 只生成提示词并辅助检查长度，不提供下游制作、模型额度、审计或渠道发送。
+review_trigger: 积累跨领域独立使用反馈或交付范围变化后复评。
+confidence: low

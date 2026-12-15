@@ -11193,3 +11193,39 @@ skills:
     review_trigger_zh: 十次独立验收反馈或平台规则变化时复评。
     review_trigger_en: "Review after ten independent checks or changes to platform behavior."
     card_path: pricing-cards/init-jam.md
+- name: prompt-distiller
+  runtime_name: lov-prompt-distiller
+  display_name: Prompt Distiller
+  name_zh: 提示词提炼师
+  repo: lovstudio/prompt-distiller-skill
+  paid: false
+  category: General
+  version: 0.2.0
+  updated_at: 2026-12-15 03:51:15+00:00
+  description: "Turn a conversation, draft or finished work into a concise prompt that preserves the user's goals and leaves room for creative choices."
+  tagline_en: "Turn feedback into a reusable prompt that keeps the key requirements and leaves room for new ideas."
+  tagline_zh: 把多轮修改提炼成一条能直接复用的提示词，保留关键要求，给下一次创作留出空间。
+  depends_on:
+  - branding-consistency
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits: [0, 0]
+    delivery_unit_zh: 提示词提炼方法、免安装版、取舍示例和本地字数检查工具
+    delivery_unit_en: "Prompt workflow, standalone instructions, examples and a local length checker"
+    value_zh: 把用户真正看重的效果写进新委托，保留指定细节，放开可替换的做法。
+    value_en: "Keep the intended effect and explicit constraints while letting the next creator choose how to deliver them."
+    anchor_zh: 一组匿名长短稿保留了同一目标和验收要求，短稿符合回复字数上限。
+    anchor_en: "An anonymized rewrite retained the goal and acceptance criteria while meeting the reply limit."
+    basis_zh: 通用工具也能代写提示词，跨模型独立验证尚少，现阶段免费开放。
+    basis_en: "Free access reflects the availability of alternatives and limited independent testing across models."
+    boundary_zh: 只生成提示词，不含模型用量、下游作品制作或代发布。
+    boundary_en: "Covers prompt writing only. Model usage, production and publishing are excluded."
+    maintenance_zh: 根据实际反馈维护取舍示例和字数检查。
+    maintenance_en: "Review examples and length checks as feedback arrives."
+    confidence: entry
+    review_trigger_zh: 积累跨领域独立反馈或交付范围变化后复评。
+    review_trigger_en: "Review after independent use in multiple fields or a change in scope."
+    card_path: pricing-cards/prompt-distiller.md
