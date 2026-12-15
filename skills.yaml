@@ -3151,19 +3151,19 @@ skills:
   - review-media-creator
   - documentary-media-creator
   - voice-director
-  updated_at: 2026-12-15 04:50:06+00:00
+  updated_at: 2026-12-15 05:53:08+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
   name_zh: 天才剪辑师
   paid: true
   category: Video Creation
-  version: 0.48.0
+  version: 0.49.0
   description: Edit recordings and interviews, make motion graphics, motivational
     films, product promos and style studies, or test a product idea before building it.
-    Build a native Seko canvas from a product brief, connect reference assets to shots,
-    and organize editable prompts by scene. Seko sign-in required for this route.
-  tagline_en: Edit footage, interviews and promos, or turn a launch brief into an editable native Seko canvas with references and shot prompts.
-  tagline_zh: 口播、采访、实录精剪等七类视频都能做。想做产品发布视频或验证创意时，从一句需求出发，在商汤 Seko 原生无限画布里连接素材、编排分镜，按镜头分组。
+    Turn a brief into a native Seko canvas, reuse references, compare takes by shot,
+    and import selected clips into the editor. Seko sign-in required for this route.
+  tagline_en: Edit footage and interviews, or turn a launch brief into a Seko canvas with shared references, alternative takes and a selected timeline.
+  tagline_zh: 口播、采访、实录精剪等七类视频都能做。做产品发布片或验证创意时，在商汤 Seko 原生画布中复用素材、横排分镜、纵向比较同镜版本，选片后进入编辑器。
   pricing:
     model: vip_membership
     visibility: public
