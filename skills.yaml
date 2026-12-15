@@ -3150,27 +3150,26 @@ skills:
   - review-media-creator
   - documentary-media-creator
   - voice-director
-  updated_at: 2026-12-15 06:00:35+00:00
+  updated_at: 2026-12-15 18:04:44+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
   name_zh: 天才剪辑师
   paid: true
   category: Video Creation
-  version: 0.49.1
-  description: Edit recordings and interviews, make motion graphics, motivational
-    films, product promos and style studies, or test a product idea before building it.
-    Turn a brief into a native Seko canvas, reuse references, compare takes by shot,
-    and import selected clips into the editor. Seko sign-in required for this route.
-  tagline_en: Edit footage and interviews, or turn a launch brief into a Seko canvas with shared references, alternative takes and a selected timeline.
-  tagline_zh: 口播、采访、实录精剪等七类视频都能做。做产品发布片或验证创意时，在商汤 Seko 原生画布中复用素材、横排分镜、纵向比较同镜版本，选片后进入编辑器。
+  version: 0.50.0
+  description: Edit recordings and interviews, create motion graphics, motivational
+    films and style studies, or make a product film from one real task. Compare shots
+    on a native Seko canvas with a signed-in account. Check both cuts and their QR codes.
+  tagline_en: Edit footage and interviews, or turn a product brief into a film that shows one real task and how viewers can try it.
+  tagline_zh: 天才剪辑师能做口播、采访等七类视频。做单产品介绍片时，从用户遇到的困难讲起，用一次真实操作演示怎样上手。
   pricing:
     model: vip_membership
     visibility: public
     delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的工作流、脚本、模板与使用说明
     delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the current
       workflow, scripts, templates, and usage notes
-    value_zh: 口播、采访、实录精剪等七类视频都能做。想做产品发布视频或验证创意时，从一句需求出发，在商汤 Seko 原生无限画布里连接素材、编排分镜，按镜头分组。
-    value_en: Edit footage, interviews and promos, or turn a launch brief into an editable native Seko canvas with references and shot prompts.
+    value_zh: 单产品介绍片展示使用场景、操作和下一步。可在商汤 Seko 的原生画布上复用素材、比较镜头，或用概念片验证想法。
+    value_en: Demonstrate a product in use, compare takes on a native Seko canvas or test an idea with a concept film.
     anchor_zh: 一次长录屏到成片任务保守可省 2–8 小时的剪辑、字幕回灌、封面返工和交付排错。
     anchor_en: A long-recording workflow can conservatively save 2–8 hours of editing,
       subtitle rework, cover iteration, and delivery debugging.
