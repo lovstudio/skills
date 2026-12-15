@@ -1,26 +1,115 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agent 素材库</title><link rel="stylesheet" href="style.css"><script src="gallery.js" defer></script></head>
-<body><main>
-<header><h1>Agent 素材库</h1><span id="mode"></span><button id="refresh">重新扫描</button></header>
-<section class="filters" aria-label="筛选">
-<label>Agent<select id="agent"><option value="">全部</option><option>Codex</option><option>Claude</option><option value="Custom">自选</option></select></label>
-<label>来源<select id="source"><option value="">全部</option><option value="workspace">工作区</option><option value="session">会话</option></select></label>
-<label>类型<select id="kind"><option value="">全部</option><option value="video">视频</option><option value="image">图片</option><option value="audio">音频</option><option value="document">文档</option><option value="archive">压缩包</option><option value="other">其他</option></select></label>
-<select id="min" aria-label="大小"><option value="0">全部大小</option><option value="10000000">≥ 10 MB</option><option value="100000000">≥ 100 MB</option><option value="1000000000">≥ 1 GB</option><option value="5000000000">≥ 5 GB</option></select>
-<input type="search" id="query" placeholder="搜索文件名、项目或路径" aria-label="搜索">
-<select id="sort" aria-label="排序"><option value="size">体积最大</option><option value="modified">最近修改</option><option value="name">文件名</option><option value="duplicate">内容重复</option></select>
-<button id="reset">重置</button>
-</section>
-<div class="bar"><strong id="count" aria-live="polite">正在读取…</strong><button id="multi">多选</button>
-<nav><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></nav></div>
-<div id="batch" hidden><b id="selection"></b><button id="pick">全选本页</button><button id="clear">清空</button><button id="export">导出清单</button><button class="danger" id="review" hidden>核对删除</button></div>
-<div role="status" id="status"></div>
-<div id="grid"></div><footer id="foot"></footer>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agent Storage Butler</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1 data-zh="Agent 空间管家">Agent Storage Butler</h1>
+    <span id="mode"></span>
+    <button id="language"></button>
+    <button id="refresh" data-zh="重新扫描">Rescan</button>
+  </header>
+  <section class="filters" data-zh-label="筛选" aria-label="Filters">
+    <label>Agent
+      <select id="agent">
+        <option value="" data-zh="全部">All</option>
+        <option>Codex</option><option>Claude</option>
+        <option value="Custom" data-zh="自选">Custom</option>
+      </select>
+    </label>
+    <label><span data-zh="来源">Source</span>
+      <select id="source">
+        <option value="" data-zh="全部">All</option>
+        <option value="workspace" data-zh="工作区">Workspace</option>
+        <option value="session" data-zh="会话">Session</option>
+      </select>
+    </label>
+    <label><span data-zh="类型">Type</span>
+      <select id="kind">
+        <option value="" data-zh="全部">All</option>
+        <option value="video" data-zh="视频">Videos</option>
+        <option value="image" data-zh="图片">Images</option>
+        <option value="audio" data-zh="音频">Audio</option>
+        <option value="document" data-zh="文档">Documents</option>
+        <option value="archive" data-zh="压缩包">Archives</option>
+        <option value="other" data-zh="其他">Other</option>
+      </select>
+    </label>
+    <label><span data-zh="大小">Size</span>
+      <select id="min">
+        <option value="0" data-zh="全部大小">Any size</option>
+        <option value="10000000">≥ 10 MB</option>
+        <option value="100000000">≥ 100 MB</option>
+        <option value="1000000000">≥ 1 GB</option>
+        <option value="5000000000">≥ 5 GB</option>
+      </select>
+    </label>
+    <label class="search"><span data-zh="搜索">Search</span>
+      <input type="search" id="query" placeholder="File, project or path" data-zh-placeholder="文件名、项目或路径">
+    </label>
+    <label><span data-zh="排序">Sort by</span>
+      <select id="sort">
+        <option value="size" data-zh="体积最大">Largest first</option>
+        <option value="modified" data-zh="最近修改">Recently modified</option>
+        <option value="name" data-zh="文件名">File name</option>
+        <option value="duplicate" data-zh="内容重复">Duplicates</option>
+      </select>
+    </label>
+    <button id="reset" data-zh="重置">Reset</button>
+  </section>
+  <div class="bar">
+    <strong id="count" aria-live="polite"></strong>
+    <button id="multi"></button>
+    <nav>
+      <button id="prev" data-zh="上一页">Previous</button>
+      <span id="page"></span>
+      <button id="next" data-zh="下一页">Next</button>
+    </nav>
+  </div>
+  <div id="batch" hidden>
+    <b id="selection"></b><button id="pick"></button>
+    <button id="clear" data-zh="清空">Clear</button>
+    <button id="export" data-zh="导出清单">Export list</button>
+    <button class="danger" id="review" hidden data-zh="核对删除">Review for Trash</button>
+  </div>
+  <div role="status" id="status"></div>
+  <div id="grid"></div>
+  <footer id="foot"></footer>
 </main>
-<dialog id="preview"><header><b id="title"></b><button id="back">←</button><button id="forward">→</button><button id="close">关闭</button></header>
-<div id="player"></div><p id="info"></p><code id="path"></code>
-<div class="bar"><button id="copy">复制路径</button><a id="thread" hidden>打开 Codex 会话</a><button id="group">同项目</button><button id="same">同内容文件</button><button id="compat">兼容预览</button><button id="choose">选中</button></div></dialog>
-<dialog id="confirm"><h2>核对要移到废纸篓的文件</h2><p>移动后，项目中的引用可能失效。清空废纸篓前仍可能占用磁盘。</p>
-<div id="targets"></div><div class="bar"><b id="amount"></b><button id="cancel">取消</button><button id="trash" class="danger">确认移到废纸篓</button></div></dialog>
-</body></html>
+<dialog id="preview" aria-labelledby="title">
+  <header>
+    <b id="title"></b>
+    <button id="back" aria-label="Previous file" data-zh-label="上一个文件">←</button>
+    <button id="forward" aria-label="Next file" data-zh-label="下一个文件">→</button>
+    <button id="close" data-zh="关闭">Close</button>
+  </header>
+  <div id="player"></div>
+  <p id="info"></p>
+  <code id="path"></code>
+  <div class="bar">
+    <button id="copy" data-zh="复制路径">Copy path</button>
+    <a id="thread" hidden data-zh="打开 Codex 会话">Open in Codex</a>
+    <button id="group" data-zh="同项目">Same project</button>
+    <button id="same" data-zh="同内容文件">Matching copies</button>
+    <button id="compat" data-zh="兼容预览">Compatible preview</button>
+    <button id="choose"></button>
+  </div>
+</dialog>
+<dialog id="confirm" aria-labelledby="warning">
+  <h2 id="warning" data-zh="核对要移到废纸篓的文件">Review files before moving to Trash</h2>
+  <p data-zh="移动后，项目中的引用可能失效。清空废纸篓前仍可能占用磁盘。">Moving files can break project links. Files may still use disk space until you empty the Trash.</p>
+  <div id="targets"></div>
+  <div class="bar">
+    <b id="amount"></b>
+    <button id="cancel" data-zh="取消">Cancel</button>
+    <button id="trash" class="danger" data-zh="确认移到废纸篓">Move to Trash</button>
+  </div>
+</dialog>
+</body>
+</html>

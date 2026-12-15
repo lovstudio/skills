@@ -5469,16 +5469,16 @@ skills:
     card_path: pricing-cards/search-twitter.md
 - name: agent-media
   runtime_name: lov-agent-media
-  updated_at: 2026-12-14 09:23:45+00:00
-  display_name: Agent Media Library
+  updated_at: 2026-12-15 08:42:27+00:00
+  display_name: Agent Storage Butler
   repo: lovstudio/agent-media-skill
-  name_zh: Agent 素材库
+  name_zh: Agent 空间管家
   paid: false
   category: General
-  version: 0.1.0
-  description: Browse local Codex and Claude media, compare duplicate files and review large files in a gallery or CLI.
-  tagline_en: Browse Codex and Claude media in one local gallery, verify duplicates and review large files before moving them to Trash.
-  tagline_zh: 在本机浏览 Codex 和 Claude 的素材，按大小筛选，核对重复副本，确认后再移到废纸篓。
+  version: 0.2.0
+  description: Find large files in local Codex and Claude workspaces with Agent Storage Butler. Preview media and review duplicates.
+  tagline_en: See which images, videos and documents take up the most space in Codex and Claude. Preview files locally.
+  tagline_zh: 按图片、视频或文档筛选 Codex 和 Claude 的文件，从最大的看起，在本机预览并核对来源。
   depends_on:
   - branding-consistency
   pricing:

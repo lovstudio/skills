@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scan, review or manage the local Agent media library."""
+"""Agent Storage Butler finds large files in local Codex and Claude workspaces."""
 
 import argparse
 import importlib.util
