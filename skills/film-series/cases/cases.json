@@ -1,0 +1,42 @@
+[
+  {
+    "type": "case",
+    "title": "《回音》里，船看见灯了吗？",
+    "description": "女儿第一次陪父亲在岛上值夜班。远处的船看见灯了吗？听第 13 秒的海面。25 秒虚构动画，以字幕、音乐和汽笛声讲述。",
+    "input": {
+      "items": [
+        "自制动画与音效 assets/echo.mp4",
+        "本地中文字体"
+      ]
+    },
+    "prompt": "把灯塔与海上来船剪成一段 25 秒短片，留一段空白给汽笛。",
+    "output": {
+      "items": [
+        "两版各 600 帧，6 条字幕，2 页分镜",
+        "Blender 重开检查 7 段画面与 1 条打包音轨"
+      ]
+    },
+    "titleEn": "Echo · A lighthouse, a daughter and a distant reply",
+    "descriptionEn": "A daughter joins her father on the night watch. Listen at 13 seconds. A fictional 25-second animation with Chinese captions and original sound.",
+    "cover": "assets/after-dark.jpg",
+    "video": "https://raw.githubusercontent.com/lovstudio/skills/main/skills/film-series/assets/echo-zh.mp4",
+    "id": "film-series-echo"
+  },
+  {
+    "type": "case",
+    "title": "从同系列四次交付中提取不变的规格",
+    "description": "在工具编写前，按连续选题完成四集。回读母版区分系列共性与每集不同的时长。此案例记录制作方法的来源。",
+    "input": {
+      "items": [
+        "一组连续短片委托，后续每次给出新主题并沿用上一集的形式"
+      ]
+    },
+    "prompt": "简述需求：为新对象另做一集，保留已有开场、人物叙事、封面和带配音的交付形式。",
+    "output": {
+      "items": [
+        "四份 2400 × 1000 母版，时长各自确定，均有两条音轨、字幕和封面附件",
+        "每集另交手机字幕版、封面、分镜和剪辑工程"
+      ]
+    }
+  }
+]

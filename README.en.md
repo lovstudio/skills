@@ -41,7 +41,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 ## Skills
 
 <!-- COUNT:START -->
-> **262 skills** — 232 Free + 30 Paid.
+> **263 skills** — 233 Free + 30 Paid.
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -285,6 +285,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 | ![Free](https://img.shields.io/badge/Free-green) | [A City in an Arc](https://github.com/lovstudio/city-arc-skill) (`city-arc`) | Cut a city film to an arrival announcement. Match a station roof to an umbrella or a bowl, then check each cut with overlays, local sound and bilingual titles. — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Video Shrink](https://github.com/lovstudio/compress-video-skill) (`compress-video`) | Shrink a video as far as possible without visible quality loss, with quality presets, size targets and VMAF gates. |
 | ![Free](https://img.shields.io/badge/Free-green) | [Documentary Short](https://github.com/lovstudio/documentary-media-creator-skill) (`documentary-media-creator`) | Turn a real person or a recurring piece of history into a 1.5–5 minute documentary short built on real footage and their own words, with every number and quote sourced and checked. — requires: `branding-consistency`; related: `media-creator`, `motivational-media-creator-claude-version`, `voice-director` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Film Series](https://github.com/lovstudio/film-series-skill) (`film-series`) | Film a campus, then a lighthouse. Keep the opening, tell a new story and get two cuts and a storyboard. — requires: `branding-consistency` |
 | ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Fourier Portrait](https://github.com/lovstudio/fourier-portrait-skill) (`fourier-portrait`) | Turn one portrait photo into a vertical short where rotating Fourier circles redraw the whole face, with music, narration and a reveal on the drop. — requires: `branding-consistency`; related: `media-creator` |
 | ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Group Interview Short](https://github.com/lovstudio/group-interview-media-creator-skill) (`group-interview-media-creator`) | Turn a phone recording of a group dinner or salon into a vertical film where every guest appears, plus a solo short per guest, honoring each person's privacy requests. — requires: `branding-consistency`, `media-creator`, `interview-media-creator`; related: `interview-media-creator`, `media-creator`, `media-publisher` |
 | ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Interview Short](https://github.com/lovstudio/interview-media-creator-skill) (`interview-media-creator`) | Turn one phone interview into a 2–4 minute vertical short that opens on the guest's own words, with chapters, question cards, captions, music and A/B covers. — requires: `branding-consistency`, `media-creator`; related: `group-interview-media-creator`, `koubo-media-creator`, `media-creator`, `media-publisher`, `motion-media-creator`, `logo-sting`, `visit-media-creator` |

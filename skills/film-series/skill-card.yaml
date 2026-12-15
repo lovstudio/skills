@@ -1,0 +1,69 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+description: 系列微电影 · Film Series。每集换一个主体，沿用栏目形式，交付新故事、双版影片与分镜。
+owner:
+  team: Lovstudio.AI
+  contact: https://lovstudio.ai
+license:
+  name: MIT
+  terms: 本包与原创示例按 MIT 提供，用户素材和外部服务另依各自许可。
+  url: LICENSE
+use_case:
+  audience: 经营系列栏目的创作者、校园影像团队、地方文化记录者
+  scenario: 从新选题起步，或给一组已有短片续拍
+  tasks: [故事创作, 镜头编排, 声音设计, 组接与交付复检]
+deployment:
+  geography: global
+  environments: [有本地文件与媒体工具权限的 Agent]
+requirements:
+  credentials: 本地演示无需凭据。外部生成服务需要自己的授权。
+  dependencies: [lov-branding-consistency]
+  runtime: ["Python 3.9+", Pillow, "FFmpeg 6+ with libx264 and libass", ffprobe, 字体文件, "Blender 4.5 可选"]
+risks:
+  - risk: 前集的故事或地标被误用
+    mitigation: 对照历史摘要和操作片头，回看真实地点与镜头
+  - risk: 可获取的素材不具备二次发布许可
+    mitigation: 逐项记录授权范围，有疑问仅供内部审片
+  - risk: 人声与字幕含义错位
+    mitigation: 先试读再混音，导出后复听并回看硬字幕
+references:
+  - {title: 使用说明, path: SKILL.md}
+  - {title: 剪辑流程, path: references/edit.md}
+output:
+  types: [影片, 封面, 分镜, 可选剪辑工程]
+  formats: [MP4, JPEG, PDF, JSON, SRT, BLEND]
+  parameters: [主体, 栏目规格, 镜头, 对白, 声音, 使用范围]
+  validation: [完整解码, 分轨检查, 字幕回读, 人工复听]
+  description: 每集在单独目录交付，保留旧版。工程需相邻母版。
+ethical_considerations: 尊重肖像、声音、地图与音乐使用权。标明虚构及演绎，不将示例当作纪实或机构背书。
+dimensions:
+  - id: continuity
+    label: 系列连续性
+    description: 保留形式，检测重复片名、特征或结尾
+    evidence: 双集测试识别重复，仍需审阅近义复述
+    score: null
+  - id: delivery
+    label: 成片完整性
+    description: 同一时间线交付双版和分镜
+    evidence: 虚构片两版各解码 600 帧，封面附件与字幕回读通过
+    score: null
+  - id: sound
+    label: 声音可修改性
+    description: 支持对白与效果声分轨
+    evidence: 本地有声测试重开工程核对三轨，随包练习核对一轨
+    score: null
+pricing:
+  model: free
+  basis: 独立团队连续复用的证据尚少，提供可直接试剪的免费版本
+  boundary: 不含第三方素材许可、算力与服务
+  review_trigger: 独立团队连续使用三集后复评
+  confidence: low
+distribution:
+  paid: []
+  free: [github, lovstudio]
+  status:
+    github: pending
+    lovstudio: pending
+    workbuddy: not_planned
+    skillpay: not_planned
+  evidence: "2026-12-16 本地试剪通过，待核对公开目录、详情页和隔离安装"

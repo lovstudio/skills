@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: 沿用系列规格，减少逐集重排字幕、重做分镜和核对导出的重复工作。
+basis: 已有多集制作记录，工具在短片中验证，跨团队收益待测，开放免费试用。
+boundary: 提供方法、示例和本地脚本。其他素材、版权、模型服务、算力及代制作另行解决。
+review_trigger: 获得独立团队连续三集的复用反馈，或交付范围改变。
+confidence: low
