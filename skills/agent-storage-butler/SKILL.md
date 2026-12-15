@@ -1,7 +1,7 @@
 ---
-name: lov-agent-media
+name: lov-agent-storage-butler
 description: >
-  Agent 空间管家，按大小找出 Codex 和 Claude 工作目录里的图片、视频和其他大文件。在本机预览、查看来源，按需核对重复副本。适用于“打开 Agent 空间管家”或“打开 Agent 素材库”。
+  Agent 空间管家，按大小找出 Codex 和 Claude 工作目录里的图片、视频和其他大文件。在本机预览、查看来源，按需核对重复副本。适用于“打开 Agent 空间管家”或“查看 Agent 工作区的大文件”。
   Use Agent Storage Butler to find large files in local Codex and Claude workspaces.
 license: MIT
 compatibility: "Python 3.9+ on macOS or Linux. Optional FFmpeg, zstd and Send2Trash."
@@ -9,7 +9,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.2.0"
+  version: "0.3.0"
   card_standard: lovstudio/skill-card/v1
   content_class: deterministic-output
   tags: [codex, claude, media, disk-usage, duplicates]
@@ -27,7 +27,7 @@ metadata:
 - “找出 100 MB 以上的重复文件，先给我核对。”
 - “Use Agent Storage Butler to find the largest videos in Claude and Codex.”
 
-旧称 “Agent 素材库” 和 “Agent Media Library” 仍指向本 Skill。调用 ID 保留 `lov-agent-media`。
+调用 ID 为 `lov-agent-storage-butler`。用户说“Agent 素材库”或“Agent Media Library”时也可使用。
 
 ### Do not activate when
 
@@ -45,8 +45,8 @@ metadata:
 ### 2. 分析
 
 ```bash
-python3 -B "$SKILL_DIR/scripts/agent_media.py" scan --min-size 100MB --duplicates --json
-python3 -B "$SKILL_DIR/scripts/agent_media.py" scan --agent Codex --kind video --limit 20 --json
+python3 -B "$SKILL_DIR/scripts/agent_storage_butler.py" scan --min-size 100MB --duplicates --json
+python3 -B "$SKILL_DIR/scripts/agent_storage_butler.py" scan --agent Codex --kind video --limit 20 --json
 ```
 
 按需使用 `--source workspace`、`--query` 或 `--kind image|video|audio|document|archive|other`。默认返回最大的 30 项，`--limit 0` 返回全部，汇总不受分页影响。`--duplicates` 在同尺寸候选上做完整 SHA-256 校验，可能读取大量数据。
@@ -55,7 +55,7 @@ python3 -B "$SKILL_DIR/scripts/agent_media.py" scan --agent Codex --kind video -
 
 ### 3. 图形界面
 
-用户要浏览时运行 `python3 -B "$SKILL_DIR/scripts/agent_media.py" gui`，要求查重时加 `--duplicates`。仅向本机用户返回进程打印的临时回环地址。界面可切换中英文，指定语言时在返回地址后加 `#lang=en` 或 `#lang=zh`。说明关闭进程会断开界面，不把地址写入公开文档。保留服务直到用户完成浏览。原始媒体与转码缓存只在本机读取。预览 MOV 遇到兼容问题可点「兼容预览」。报告无法验证的音轨或解码限制。
+用户要浏览时运行 `python3 -B "$SKILL_DIR/scripts/agent_storage_butler.py" gui`，要求查重时加 `--duplicates`。仅向本机用户返回进程打印的临时回环地址。界面可切换中英文，指定语言时在返回地址后加 `#lang=en` 或 `#lang=zh`。说明关闭进程会断开界面，不把地址写入公开文档。保留服务直到用户完成浏览。原始媒体与转码缓存只在本机读取。预览 MOV 遇到兼容问题可点「兼容预览」。报告无法验证的音轨或解码限制。
 
 只有用户要求管理文件时才加 `--allow-trash`。GUI 中由用户自行勾选，核对完整路径和体积，再确认移到废纸篓。导出 JSON 清单本身不会移动文件。
 
@@ -68,7 +68,7 @@ python3 -B "$SKILL_DIR/scripts/agent_media.py" scan --agent Codex --kind video -
 
 ## User Profile
 
-大小阈值依次使用当前请求、`AGENT_MEDIA_MIN_SIZE`、`skills.lov-agent-media.records.min_size` 和默认值 0。仅在用户明确给出长期偏好时，用 `scripts/profile_store.py record --skill-id lov-agent-media --path records.min_size --value '"100MB"' --confirm` 按实际值持久化并报告保存路径。不要存会话、目录清单或凭据。
+大小阈值依次使用当前请求、环境变量 `AGENT_STORAGE_BUTLER_MIN_SIZE`、`skills.lov-agent-storage-butler.records.min_size` 和默认值 0。对应的新字段缺省时兼容旧环境变量 `AGENT_MEDIA_MIN_SIZE` 和旧偏好 `skills.lov-agent-media.records.min_size`。仅在用户明确给出长期偏好时，用 `scripts/profile_store.py record --skill-id lov-agent-storage-butler --path records.min_size --value '"100MB"' --confirm` 按实际值持久化并报告保存路径。不要存会话、目录清单或凭据。
 
 ## 验收和边界
 

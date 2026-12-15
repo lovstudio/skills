@@ -331,7 +331,7 @@ def server_for(args, tmp):
 
 def serve(args):
     with (
-        tempfile.TemporaryDirectory(prefix="agent-media-") as tmp,
+        tempfile.TemporaryDirectory(prefix="agent-storage-butler-") as tmp,
         server_for(args, tmp) as http,
     ):
         url = "http://" + http.host + http.prefix

@@ -1,6 +1,6 @@
 # Agent 空间管家 · Agent Storage Butler
 
-![Version](https://img.shields.io/badge/version-0.2.0-CC785C)
+![Version](https://img.shields.io/badge/version-0.3.0-CC785C)
 
 看看 Codex 和 Claude 里哪些文件最占空间。按图片、视频或文档筛选，从最大的文件看起。遇到同名视频，先预览画面，再核对来源。扫描在本机完成，默认只读。
 
@@ -9,18 +9,20 @@ Find the largest images, videos and documents in your local Codex and Claude wor
 ## 安装
 
 ```bash
-npx lovstudio skills add agent-media -g -y
+npx lovstudio skills add agent-storage-butler -g -y
 ```
 
-Python 3.9 及以上即可扫描和浏览。macOS 和 Linux 支持本机文件系统，主要在 macOS 验证。无需云端账号。macOS 可双击 `Agent Storage Butler.command` 打开只读图库。旧版 `Agent Media.command` 仍可使用。安装名 `agent-media` 和调用 ID `lov-agent-media` 保持不变。
+Python 3.9 及以上即可扫描和浏览。macOS 和 Linux 支持本机文件系统，主要在 macOS 验证。无需云端账号。macOS 可双击 `Agent Storage Butler.command` 打开只读图库。旧版 `Agent Media.command` 仍可使用。在 Claude Code 和 Codex 中使用 `lov-agent-storage-butler` 调用。
+
+[产品与安装](https://lovstudio.ai/skills/agent-storage-butler) · [公开源码](https://github.com/lovstudio/skills/tree/main/skills/agent-storage-butler)
 
 ## Quick start
 
 Ask your agent to “Open Agent Storage Butler and show me the largest videos in Claude and Codex.” You can also run the following commands from the Skill directory with Python 3.9 or later.
 
 ```bash
-python3 -B scripts/agent_media.py gui --open
-python3 -B scripts/agent_media.py scan --kind video --min-size 100MB --json
+python3 -B scripts/agent_storage_butler.py gui --open
+python3 -B scripts/agent_storage_butler.py scan --kind video --min-size 100MB --json
 ```
 
 Choose **Videos** under **Type** and sort by **Largest first**. The gallery follows your browser language. Use the language switch or append `#lang=en` to the local URL for English. Keep this URL private. Press Ctrl+C in the terminal to stop the gallery.
@@ -34,9 +36,9 @@ Choose **Videos** under **Type** and sort by **Largest first**. The gallery foll
 ## 直接运行
 
 ```bash
-python3 -B scripts/agent_media.py scan --min-size 100MB --duplicates --json
-python3 -B scripts/agent_media.py gui --duplicates
-python3 -B scripts/agent_media.py gui --sessions --agent Claude
+python3 -B scripts/agent_storage_butler.py scan --min-size 100MB --duplicates --json
+python3 -B scripts/agent_storage_butler.py gui --duplicates
+python3 -B scripts/agent_storage_butler.py gui --sessions --agent Claude
 ```
 
 打开终端显示的本机地址。用右上角的语言按钮切换中英文，筛选和排序会保留。用 Ctrl+C 停止，临时预览会随正常退出清理。浏览器重新获得焦点时复核已有文件，点击「重新扫描」发现新文件或已放回的文件。不要公开本机地址或分享包含文件路径的清单。
@@ -54,7 +56,7 @@ python3 -B scripts/agent_media.py gui --sessions --agent Claude
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install Send2Trash
-.venv/bin/python -B scripts/agent_media.py gui --allow-trash --duplicates
+.venv/bin/python -B scripts/agent_storage_butler.py gui --allow-trash --duplicates
 ```
 
 「多选」可跨页保留选择。先看完整路径再确认。文件已变化时重新核对。废纸篓功能受系统和卷支持情况限制。没有永久删除入口。
@@ -63,7 +65,7 @@ python3 -m venv .venv
 
 ## Profile 与验证
 
-只读取 [共享 Profile](references/user-profile.md) 中配置的可选偏好。明确指定的 `--min-size` 优先于环境变量和已保存的阈值。示例中的目录不写入 Profile。
+只读取 [共享 Profile](references/user-profile.md) 中配置的可选偏好。明确指定的 `--min-size` 优先于环境变量和已保存的阈值。新环境变量为 `AGENT_STORAGE_BUTLER_MIN_SIZE`。旧环境变量、原有大小偏好和 `scripts/agent_media.py` 入口仍可使用。示例中的目录不写入 Profile。
 
 ```bash
 python3 -B -m unittest discover -s tests

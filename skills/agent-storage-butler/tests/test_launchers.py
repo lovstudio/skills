@@ -12,7 +12,7 @@ class LauncherTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as tmp:
             stub = Path(tmp) / "python3"
-            stub.write_text('#!/bin/sh\nset -eu\ntest -f scripts/agent_media.py\nprintf "%s\\n" "$@"\n')
+            stub.write_text('#!/bin/sh\nset -eu\ntest -f scripts/agent_storage_butler.py\nprintf "%s\\n" "$@"\n')
             stub.chmod(0o755)
             for name in ("Agent Storage Butler.command", "Agent Media.command"):
                 with self.subTest(name=name):
@@ -26,5 +26,5 @@ class LauncherTests(unittest.TestCase):
                     )
                     self.assertEqual(
                         result.stdout.splitlines(),
-                        ["-B", "scripts/agent_media.py", "gui", "--open"],
+                        ["-B", "scripts/agent_storage_butler.py", "gui", "--open"],
                     )

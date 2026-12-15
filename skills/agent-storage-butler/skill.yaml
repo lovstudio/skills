@@ -1,8 +1,8 @@
 schema: skill-manifest/v1
-id: lov-agent-media
+id: lov-agent-storage-butler
 display_name: "Agent 空间管家"
 display_name_en: "Agent Storage Butler"
-version: "0.2.0"
+version: "0.3.0"
 runtime: skill-runtime/v1
 context:
   profile:
@@ -13,15 +13,15 @@ context:
       - brand
       - workspace
       - preferences
-      - skills.lov-agent-media
+      - skills.lov-agent-storage-butler
     persist:
       enabled: true
-      namespace: skills.lov-agent-media
-      records_path: skills.lov-agent-media.records
+      namespace: skills.lov-agent-storage-butler
+      records_path: skills.lov-agent-storage-butler.records
       write_policy: direct-user-statement
       atomic: true
     fields:
-      - path: skills.lov-agent-media.records.min_size
+      - path: skills.lov-agent-storage-butler.records.min_size
         required: false
         question: 是否需要默认文件大小下限？
       - path: user.name
@@ -47,7 +47,7 @@ context:
         required: false
         question: 如果已有品牌语气或审美关键词，请提供它们。
   preferences:
-    namespace: lov_agent_media
+    namespace: lov_agent_storage_butler
     fields:
       - path: user.language
         required: false

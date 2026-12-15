@@ -14,7 +14,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from agent_media import parse
+from agent_storage_butler import parse
 from library import scan, select, plan, trash, summary, embedded
 from viewer import Store, server_for
 
@@ -34,6 +34,31 @@ class LibraryTests(unittest.TestCase):
 
     def rows(self, *flags):
         return scan(parse(["scan", *self.args, *flags]))[0]
+
+    def test_profile_rename_and_precedence(self):
+        profile = self.root / "profile.json"
+        records = {"lov-agent-media": {"records": {"min_size": "3MB"}}}
+        with patch.dict(os.environ, {"SKILL_PROFILE_PATH": str(profile)}, clear=True):
+            profile.write_text(json.dumps({"skills": records}))
+            self.assertEqual(parse(["scan"]).minimum, 3_000_000)
+            records["lov-agent-storage-butler"] = {"records": {"min_size": "0"}}
+            profile.write_text(json.dumps({"skills": records}))
+            self.assertEqual(parse(["scan"]).minimum, 0)
+            os.environ["AGENT_MEDIA_MIN_SIZE"] = "4MB"
+            self.assertEqual(parse(["scan"]).minimum, 4_000_000)
+            os.environ["AGENT_STORAGE_BUTLER_MIN_SIZE"] = "5MB"
+            self.assertEqual(parse(["scan"]).minimum, 5_000_000)
+            self.assertEqual(parse(["scan", "--min-size", "6MB"]).minimum, 6_000_000)
+            self.assertEqual(json.loads(profile.read_text()), {"skills": records})
+
+    def test_legacy_cli_runs_the_same_scan(self):
+        scripts = Path(__file__).resolve().parents[1] / "scripts"
+        def run(entry):
+            result = subprocess.check_output([
+                sys.executable, "-B", str(scripts / entry), "scan", *self.args, "--json",
+            ], cwd=self.root)
+            return json.loads(result)
+        self.assertEqual(run("agent_media.py"), run("agent_storage_butler.py"))
 
     def test_scope(self):
         (self.work / "secret.txt").write_bytes(b"test")

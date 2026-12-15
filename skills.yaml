@@ -5464,15 +5464,15 @@ skills:
     review_trigger_en: Review after a version change, ten external real uses, hosted
       infrastructure, or a material increase in upstream maintenance.
     card_path: pricing-cards/search-twitter.md
-- name: agent-media
-  runtime_name: lov-agent-media
-  updated_at: 2026-12-15 08:42:27+00:00
+- name: agent-storage-butler
+  runtime_name: lov-agent-storage-butler
+  updated_at: 2026-12-15 12:00:10+00:00
   display_name: Agent Storage Butler
-  repo: lovstudio/agent-media-skill
+  repo: lovstudio/agent-storage-butler-skill
   name_zh: Agent 空间管家
   paid: false
   category: General
-  version: 0.2.0
+  version: 0.3.0
   description: Find large files in local Codex and Claude workspaces with Agent Storage Butler. Preview media and review duplicates.
   tagline_en: See which images, videos and documents take up the most space in Codex and Claude. Preview files locally.
   tagline_zh: 按图片、视频或文档筛选 Codex 和 Claude 的文件，从最大的看起，在本机预览并核对来源。
@@ -5499,7 +5499,7 @@ skills:
     confidence: case-backed
     review_trigger_zh: 累计十次独立使用、接入新宿主或增加托管服务时复评。
     review_trigger_en: Review after ten independent uses, new host support or a hosted service.
-    card_path: pricing-cards/agent-media.md
+    card_path: pricing-cards/agent-storage-butler.md
 - name: search-file
   runtime_name: lov-search-file
   updated_at: 2026-09-25 16:54:46+00:00

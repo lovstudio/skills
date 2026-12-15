@@ -10,7 +10,7 @@
 
 ## Atomic Handoffs
 
-核心由 lov-agent-media 从限定目录生成带版本 ID 的文件清单，负责按内容比对和移后复查。可选上游是 lov-search-file 找到的用户确认目录。需要历史正文时，可按用户要求将记录路径交给对应 session 读取能力，后者独立负责会话解释。其它邻近能力不参与默认流程。
+核心由 lov-agent-storage-butler 从限定目录生成带版本 ID 的文件清单，负责按内容比对和移后复查。可选上游是 lov-search-file 找到的用户确认目录。需要历史正文时，可按用户要求将记录路径交给对应 session 读取能力，后者独立负责会话解释。其它邻近能力不参与默认流程。
 
 ## Overlap Decisions
 
