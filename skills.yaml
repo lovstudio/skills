@@ -3153,27 +3153,27 @@ skills:
   - review-media-creator
   - documentary-media-creator
   - voice-director
-  updated_at: 2026-12-15 02:26:06+00:00
+  updated_at: 2026-12-15 03:27:30+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
   name_zh: 天才剪辑师
   paid: true
   category: Video Creation
-  version: 0.46.0
+  version: 0.47.0
   description: Edit recordings and interviews, make motion graphics, motivational
     films, product promos and style studies, or test a product idea before building it.
-    The built-in storyboard compares shots and scripts a presenter-led concept video
-    with a specific invitation for feedback.
-  tagline_en: Edit footage, interviews and promos, or test a product idea with a storyboard, a presenter and an AI concept video before building it.
-  tagline_zh: 口播、采访、实录精剪等七类视频都能做。产品还没打样，也能先用分镜画布和出镜讲解做一条 AI 概念片，看看谁愿意试。
+    Connect reusable assets, shots and sound on a local canvas, then cut a presenter-led
+    concept video to test the problem that inspired the product.
+  tagline_en: Edit footage, interviews and promos, or test a product idea with an offline workflow canvas and a presenter-led concept video.
+  tagline_zh: 口播、采访、实录精剪等七类视频都能做。从产品最初要解决的麻烦出发，在工作流画布上连接素材、镜头和音轨，做一条有人出镜的 AI 概念片，看看谁愿意试。
   pricing:
     model: vip_membership
     visibility: public
     delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的工作流、脚本、模板与使用说明
     delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the current
       workflow, scripts, templates, and usage notes
-    value_zh: 口播、采访、实录精剪等七类视频都能做。产品还没打样，也能先用分镜画布和出镜讲解做一条 AI 概念片，看看谁愿意试。
-    value_en: Edit footage, interviews and promos, or test a product idea with a storyboard, a presenter and an AI concept video before building it.
+    value_zh: 口播、采访、实录精剪等七类视频都能做。从产品最初要解决的麻烦出发，在工作流画布上连接素材、镜头和音轨，做一条有人出镜的 AI 概念片，看看谁愿意试。
+    value_en: Edit footage, interviews and promos, or test a product idea with an offline workflow canvas and a presenter-led concept video.
     anchor_zh: 一次长录屏到成片任务保守可省 2–8 小时的剪辑、字幕回灌、封面返工和交付排错。
     anchor_en: A long-recording workflow can conservatively save 2–8 hours of editing,
       subtitle rework, cover iteration, and delivery debugging.
