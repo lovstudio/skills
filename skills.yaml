@@ -1366,6 +1366,7 @@ skills:
     review_trigger_en: Review after 20 cross-surface cases or the addition of hosted
       brand knowledge, team workflows, or batch review.
 - name: human-writing
+  catalog_parent: article-creator
   runtime_name: lov-human-writing
   updated_at: 2026-09-25 16:54:46+00:00
   display_name: Text Editor
@@ -1416,6 +1417,7 @@ skills:
       measurements, or when hosted capabilities expand the delivery boundary.
     card_path: pricing-cards/human-writing.md
 - name: writing-style
+  catalog_parent: article-creator
   runtime_name: lov-writing-style
   updated_at: 2026-11-15 08:49:19+00:00
   display_name: My Writing Voice
@@ -1468,30 +1470,28 @@ skills:
     card_path: pricing-cards/writing-style.md
 - name: article-creator
   runtime_name: lov-article-creator
-  updated_at: 2026-12-15 15:04:32+00:00
+  updated_at: 2026-12-15 17:35:31+00:00
   display_name: Genius Writer
   repo: lovstudio/article-creator-skill
   name_zh: 天才写手
   paid: true
   category: Content Creation
-  version: 0.13.0
-  description: Compare drafts with published edits, write short WeChat field notes
-    or long reports, and verify sources, evidence, and inline or section answers.
-  tagline_en: Turn a field test into a short WeChat story or an in-depth report and check answers with or without headings.
-  tagline_zh: 对读底稿和发表稿，写现场短记或分节长文。没有小标题也能核对原话、答案和证据。
+  version: 0.14.0
+  description: Write and revise articles, compare drafts with published edits, learn an author's voice, and prepare WeChat posts or technical blogs.
+  tagline_en: Write in your own voice, learn from edits and prepare WeChat articles or technical blogs in one place.
+  tagline_zh: 一个入口写公众号和技术博客，学习文风，对读初稿与发表稿，按需要改稿、配图和审稿。
   depends_on:
   - branding-consistency
-  - writing-style
   - illustrate
   pricing:
     model: vip_membership
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：私有仓库中对应版本的完整 Skill 源码（会员账号下载）、公众号文章包工作流、回归测试与当前版本说明
+    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：私有仓库中对应版本的完整 Skill 源码（会员账号下载）、文章创作与审稿模块、回归测试与当前版本说明
     delivery_unit_en: 'Included in the full Lovstudio.AI VIP Membership: full Skill
       source from the private repository at the released version (downloaded by member
-      accounts), WeChat article-package workflows, regression tests, and current-version
+      accounts), writing and review modules, regression tests, and current-version
       notes'
-    value_zh: 把正文写作、模板装配、正文配图、品牌封面、可按偏好关闭的 4:3 正文首图、转载保真与发布前验收连接成一个可复测的文章包。
+    value_zh: 对照作者的删改学习选材和文风，交付正文、公众号文章包或技术博客。各免费工具仍可独立安装。
     value_en: Connect writing, template assembly, body figures, branded covers, an
       optional 4:3 hero image, repost fidelity, and pre-publication acceptance into
       one reproducible article package.
@@ -1517,6 +1517,7 @@ skills:
       version change, a material support-cost change, or a delivery-mode change.
     card_path: pricing-cards/article-creator.md
 - name: publish-wechat-article
+  catalog_parent: article-creator
   runtime_name: lov-publish-wechat-article
   updated_at: 2026-12-15 17:26:29+00:00
   display_name: WeChat Publisher
@@ -1909,6 +1910,7 @@ skills:
       change in support cost.
     card_path: pricing-cards/translation-review.md
 - name: style-clone
+  catalog_parent: article-creator
   runtime_name: lov-style-clone
   updated_at: 2026-11-20 12:49:26+00:00
   display_name: Voice Replica
@@ -8350,6 +8352,8 @@ skills:
     review_trigger_zh: 十次真实业务使用或维护成本明显变化后复评。
     review_trigger_en: Review after ten business uses or a material maintenance change.
 - name: anti-wechat-ai-check
+  catalog_parent: article-creator
+  catalog_legacy: true
   runtime_name: lov-anti-wechat-ai-check
   display_name: Writing Pattern Scan (Legacy)
   updated_at: 2026-11-20 12:35:41+00:00
@@ -8730,6 +8734,7 @@ skills:
     review_trigger_zh: 十次真实业务使用或维护成本明显变化后复评。
     review_trigger_en: Review after ten business uses or a material maintenance change.
 - name: dev-blog
+  catalog_parent: article-creator
   runtime_name: lov-dev-blog
   display_name: Dev Journal
   updated_at: 2026-11-20 12:49:26+00:00
@@ -9419,6 +9424,8 @@ skills:
     review_trigger_zh: 十次真实业务使用或维护成本明显变化后复评。
     review_trigger_en: Review after ten business uses or a material maintenance change.
 - name: output-for-article
+  catalog_parent: article-creator
+  catalog_legacy: true
   runtime_name: lov-output-for-article
   display_name: Article Output (Legacy)
   updated_at: '2026-09-25 16:28:27+00:00'
@@ -9563,6 +9570,8 @@ skills:
     review_trigger_zh: 十次真实业务使用或维护成本明显变化后复评。
     review_trigger_en: Review after ten business uses or a material maintenance change.
 - name: repost-wechat-article
+  catalog_parent: article-creator
+  catalog_legacy: true
   runtime_name: lov-repost-wechat-article
   display_name: Article Repost (Legacy)
   updated_at: 2026-11-20 12:49:26+00:00
@@ -9882,6 +9891,8 @@ skills:
     review_trigger_zh: 十次真实业务使用或维护成本明显变化后复评。
     review_trigger_en: Review after ten business uses or a material maintenance change.
 - name: wechat-article-branding
+  catalog_parent: article-creator
+  catalog_legacy: true
   runtime_name: lov-wechat-article-branding-skill
   display_name: Article Branding (Legacy)
   updated_at: 2026-11-20 12:49:26+00:00
@@ -9919,6 +9930,8 @@ skills:
     review_trigger_zh: 十次真实业务使用或维护成本明显变化后复评。
     review_trigger_en: Review after ten business uses or a material maintenance change.
 - name: wechat-article-operator
+  catalog_parent: article-creator
+  catalog_legacy: true
   runtime_name: lov-wechat-article-operator
   display_name: WeChat Draft Operator (Legacy)
   updated_at: '2026-09-25 16:28:27+00:00'
@@ -10761,6 +10774,7 @@ skills:
     review_trigger_en: "Review after three user-accepted cases (at least one on a product or company), ten real uses, or automated tests for the evidence script."
     card_path: pricing-cards/competitor-research.md
 - name: blogger-cloner
+  catalog_parent: article-creator
   runtime_name: lov-blogger-cloner
   display_name: Creator Clone
   name_zh: 博主克隆
