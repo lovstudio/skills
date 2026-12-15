@@ -1,6 +1,6 @@
 # 公众号发布助手 · WeChat Publisher
 
-![Version](https://img.shields.io/badge/version-0.13.0-CC785C)
+![Version](https://img.shields.io/badge/version-0.14.0-CC785C)
 
 微信公众号远端操作的唯一入口：读取或局部编辑已有草稿，也可从 Markdown、HTML 或纯文本创建草稿并通过统一网关回读核验。正式发布与草稿创建使用不同状态，只有微信返回公开文章标识时才报告已发布。
 
@@ -9,11 +9,14 @@
 改结尾时，先读原稿，只动核准段落，保存重载后逐项核对音频、视频和视频号的身份、顺序与位置。有媒体缺失时先定位原因，已有绑定的素材可按授权从素材库补回。整个流程默认停在草稿。
 
 - [制作可播放的审稿页并转换到微信](references/article-media.md)
+- [核对视频素材库，按授权上传新视频](references/video-library.md)
 - [读取原稿，验证局部修改](references/draft-patch.md)
 - [核对和恢复原生播放器](references/player-recovery.md)
 - [按发布账号设置核对加标或无标封面](references/share-cover.md)
 
 ## 主要能力
+
+- 按已审文件核对视频，在公众号后台选取推荐封面并保存素材。上传前核实文件与协议授权，保存后通过网关和后台交叉核对。图文内播放单独验收。
 
 - 读取已有草稿；按 mutation plan 做最小修改，保存重载后比较 before/after 状态
 - 预检标题、作者、摘要、封面、正文与图片限制
