@@ -66,8 +66,8 @@ distribution:
   paid: []
   free: [github, lovstudio]
   status:
-    github: pending
-    lovstudio: pending
+    github: live
+    lovstudio: live
     workbuddy: not_planned
     skillpay: not_planned
-  evidence: "2026-12-15 目录、版本与隔离安装待核验"
+  evidence: "2026-12-15 免费目录和详情页已核验，HTTP 200，v0.1.0 隔离安装通过，六项测试通过"
