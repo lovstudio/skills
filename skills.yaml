@@ -11227,3 +11227,39 @@ skills:
     review_trigger_zh: 积累跨领域独立反馈或交付范围变化后复评。
     review_trigger_en: "Review after independent use in multiple fields or a change in scope."
     card_path: pricing-cards/prompt-distiller.md
+- name: city-arc
+  runtime_name: lov-city-arc
+  depends_on:
+  - branding-consistency
+  display_name: A City in an Arc
+  name_zh: 一弧一城
+  repo: lovstudio/city-arc-skill
+  paid: false
+  category: Video Creation
+  version: 0.1.0
+  updated_at: 2026-12-15 05:33:07+00:00
+  description: "Create and review a city film with matched arcs across real contours, an arrival announcement, local sounds and bilingual subject titles."
+  tagline_zh: 跟着抵达广播剪一部城市短片，让站棚、伞面和碗沿接成同一道弧。每镜有当地的声音和中英文题名，剪完逐刀叠看。
+  tagline_en: Cut a city film to an arrival announcement. Match a station roof to an umbrella or a bowl, then check each cut with overlays, local sound and bilingual titles.
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits: [0, 0]
+    delivery_unit_zh: 弧形城市短片制作指南、三镜逐镜表示例和本地检查工具
+    delivery_unit_en: A city film guide, a three-shot example and a local review tool
+    value_zh: 先用三个景别试接弧线，导出后逐帧比对切口，定位可能闪过的多余画面。
+    value_en: Try the match at three scales, then compare planned cuts with decoded frames to locate possible flashes.
+    anchor_zh: 一部已有横片的 22 个切点与实片变化位置吻合。已用一帧异常画面测试定位。
+    anchor_en: All 22 planned cuts matched the changes in one existing film. A separate test caught a one-frame flash.
+    basis_zh: 免费。跨城制作和独立用户节省的时间仍待验证。
+    basis_en: Free while cross-city results and independent time savings remain unmeasured.
+    boundary_zh: 由宿主执行剪辑。素材、授权、生成费用与代发布不在内。轮廓与听感需审片确认。
+    boundary_en: Use your own editor and review the picture and sound. Media, rights, generation costs and publishing are excluded.
+    maintenance_zh: 按真实成片复核结果维护示例与检查项，无托管服务。
+    maintenance_en: Examples and checks evolve with review findings. No hosted service is included.
+    confidence: low
+    review_trigger_zh: 第二座城市完成全片制作或交付范围变化时复评。
+    review_trigger_en: Review after a full production for a second city or a change in scope.
+    card_path: pricing-cards/city-arc.md

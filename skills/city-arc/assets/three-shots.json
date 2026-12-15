@@ -1,0 +1,9 @@
+{
+  "fps": 25, "frames": 200, "rights": "pending",
+  "recording": "Train arrival demo cue sheet (no recording supplied)",
+  "shots": [
+    {"at": 0, "zh": "站棚", "en": "Platform Canopy", "cue": "报出站名", "edge": "拱形钢梁上缘", "sound": "轮轨渐慢", "motion": "follow", "out": [0.74,0.55,0.49,0.55,0.74]},
+    {"at": 50, "zh": "油纸伞", "en": "Oil-paper Umbrella", "cue": "第一处停顿", "edge": "伞面", "sound": "伞骨撑开，雨点击伞", "motion": "turn", "sync": [64,65], "in": [0.72,0.56,0.50,0.56,0.72], "out": [0.75,0.57,0.50,0.57,0.75]},
+    {"at": 110, "zh": "面碗", "en": "Noodle Bowl", "cue": "尾音渐远", "edge": "后侧碗沿", "sound": "瓷勺轻触，店内人声延续", "motion": "steady", "sync": [136,136], "in": [0.73,0.57,0.51,0.57,0.73]}
+  ]
+}
