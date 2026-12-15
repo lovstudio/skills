@@ -22,7 +22,7 @@ from urllib.request import Request, urlopen
 from publish_via_gateway import (
     DEFAULT_GATEWAY_BASE,
     USER_AGENT,
-    GatewayPublishError,
+    GatewayPublishError, ManagedSecrets, WechatGatewayClient,
     resolve_env_manager_path,
     resolve_managed_secrets,
 )
@@ -518,6 +518,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     submit = subparsers.add_parser("submit", help="提交 media_id 并可选等待终态")
     submit.add_argument("--media-id", required=True)
+    submit.add_argument("--approved-snapshot", type=Path, help="保存并重载核对过的原稿快照。")
+    submit.add_argument("--media-package", type=Path, help="含原生媒体的稿件必须带绑定清单及确认快照。")
     submit.add_argument("--wait-seconds", type=float, default=300.0)
     submit.add_argument("--poll-seconds", type=float, default=5.0)
     _add_common_options(submit)
@@ -526,6 +528,31 @@ def build_parser() -> argparse.ArgumentParser:
     status.add_argument("--publish-id", required=True)
     _add_common_options(status)
     return parser
+
+
+def check_submission(client, media_id, approved_path, package):
+    from draft_patch import NATIVE, read, tree, verify_delivery, normalized
+    try:
+        approved = read(approved_path) if approved_path else None
+        index = approved["index"] if approved is not None else 0
+        if type(index) is not int or index < 0:
+            raise ValueError
+        latest = client.get_draft(media_id, index)
+        current = tree(latest)
+        if latest["media_id"] != media_id or latest["index"] != index:
+            raise ValueError
+        if current.select_one(NATIVE) or package:
+            if not package or not approved:
+                raise PublishError("draft_get", "原生媒体稿需 --media-package 和 --approved-snapshot，先重新读取并核验。")
+            verify_delivery(latest, package)
+        if approved is not None:
+            expected = tree(approved)
+            if (approved["media_id"] != media_id or normalized(current) != normalized(expected)
+                    or any(latest.get(k) != approved.get(k) for k in ("app_id", "copyright_type"))
+                    or {**latest["article_fields"], "content": None} != {**approved["article_fields"], "content": None}):
+                raise ValueError
+    except (GatewayPublishError, AttributeError, ValueError, TypeError, KeyError, IndexError, OSError):
+        raise PublishError("draft_get", "发布前回读未通过，请核对原稿版本、身份、字段与播放器绑定。") from None
 
 
 def run(args: argparse.Namespace) -> tuple[dict[str, object], int]:
@@ -571,6 +598,9 @@ def run(args: argparse.Namespace) -> tuple[dict[str, object], int]:
     else:
         if gateway_context:
             managed_credentials, gateway_api_key = gateway_context
+            client = WechatGatewayClient(args.gateway_base, managed_credentials.app_id,
+                                         ManagedSecrets(managed_credentials.app_secret, gateway_api_key))
+            check_submission(client, args.media_id.strip(), args.approved_snapshot, args.media_package)
             submitted = submit_draft_via_gateway(
                 base_url=args.gateway_base,
                 app_id=managed_credentials.app_id,
@@ -581,6 +611,8 @@ def run(args: argparse.Namespace) -> tuple[dict[str, object], int]:
             )
         else:
             assert token is not None
+            if args.approved_snapshot or args.media_package:
+                raise PublishError("draft_get", "直接诊断通道不支持媒体包核验，请使用默认网关。")
             submitted = submit_draft(token, args.media_id, args.timeout)
         publish_id = str(submitted["publish_id"])
         if args.wait_seconds <= 0:

@@ -92,14 +92,7 @@ def _campaign_is_active(campaign: dict[str, Any], now: datetime) -> bool:
     return True
 
 
-def validate_editorial_components(
-    source: Path,
-    content: str,
-    profile_path: Path,
-    *,
-    now: datetime | None = None,
-) -> dict[str, object]:
-    """Return evidence or raise when active profile components are absent."""
+def load_brand_profile(profile_path: Path) -> tuple[Path, dict[str, Any]]:
     profile_path = profile_path.expanduser().resolve()
     if not profile_path.is_file():
         raise EditorialComponentError(f"品牌 Profile 不存在：{profile_path}")
@@ -109,10 +102,35 @@ def validate_editorial_components(
         raise EditorialComponentError(f"品牌 Profile 无法读取：{error}") from error
     if not isinstance(profile, dict):
         raise EditorialComponentError("品牌 Profile 顶层必须是 JSON object。")
-
-    blocks = profile.get("blocks", {})
-    if not isinstance(blocks, dict):
+    if not isinstance(profile.get("blocks", {}), dict):
         raise EditorialComponentError("品牌 Profile 的 blocks 必须是 object。")
+    return profile_path, profile
+
+
+def opening_hero_enabled(profile_path: Path) -> tuple[Path, bool | None]:
+    """Return blocks.opening_hero.enabled, or None when the Profile leaves it unset."""
+    resolved, profile = load_brand_profile(profile_path)
+    opening_hero = profile.get("blocks", {}).get("opening_hero")
+    if opening_hero is None:
+        return resolved, None
+    if not isinstance(opening_hero, dict):
+        raise EditorialComponentError("品牌 Profile 的 blocks.opening_hero 必须是 object。")
+    enabled = opening_hero.get("enabled")
+    if enabled is not None and not isinstance(enabled, bool):
+        raise EditorialComponentError("品牌 Profile 的 blocks.opening_hero.enabled 必须是 true 或 false。")
+    return resolved, enabled
+
+
+def validate_editorial_components(
+    source: Path,
+    content: str,
+    profile_path: Path,
+    *,
+    now: datetime | None = None,
+) -> dict[str, object]:
+    """Return evidence or raise when active profile components are absent."""
+    profile_path, profile = load_brand_profile(profile_path)
+    blocks = profile.get("blocks", {})
 
     checked_at = now or datetime.now().astimezone()
     errors: list[str] = []

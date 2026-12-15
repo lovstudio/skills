@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import handoff
 import json
 import mimetypes
 import re
@@ -17,7 +18,11 @@ from urllib.parse import unquote, urlparse
 from PIL import Image
 
 from publication_artifacts import ArtifactContractError, validate_cover_composition_receipt
-from editorial_components import EditorialComponentError, validate_editorial_components
+from editorial_components import (
+    EditorialComponentError,
+    opening_hero_enabled,
+    validate_editorial_components,
+)
 
 
 MIB = 1024 * 1024
@@ -181,16 +186,22 @@ def find_images(source: Path, content: str) -> list[ImageReference]:
     return references
 
 
-def _benchmark_reproducibility_errors(content: str, title: str) -> list[str]:
-    quantified_claim = bool(re.search(r"排名|排行榜|第一名|总分|雷达图", content)) and bool(
-        re.search(r"评分|得分|分数|权重", content)
-    )
-    is_benchmark = (
-        bool(re.search(r"调研|评测|benchmark", title, re.IGNORECASE))
-        or ("## 测试方法" in content and "## 测试结果" in content)
-        or quantified_claim
-    )
-    if not is_benchmark:
+def _research_disclosure_errors(content: str, title: str) -> list[str]:
+    """纯数据调研文章即使不是 benchmark，也必须公开口径、局限与复现入口。"""
+    if not re.search(r"调研|调查|统计|抓取", title):
+        return []
+    errors: list[str] = []
+    if not re.search(r"口径|样本|范围|定义", content):
+        errors.append("调研文章必须公开样本口径或统计定义。")
+    if not re.search(r"局限|不足|边界|无法|不代表", content):
+        errors.append("调研文章必须公开局限性。")
+    if not re.search(r"复现|开源|数据集|仓库|github", content, re.IGNORECASE):
+        errors.append("调研文章必须提供复现或数据入口。")
+    return errors
+
+
+def _benchmark_reproducibility_errors(content: str, title: str, mode: str = "auto") -> list[str]:
+    if not handoff.benchmark(content, title, mode):
         return []
     headings = [match.group(1).strip() for match in re.finditer(r"(?m)^##\s+(.+?)\s*$", content)]
     missing = [heading for heading in BENCHMARK_REQUIRED_SECTIONS if heading not in headings]
@@ -234,6 +245,25 @@ def _first_markdown_body_image(content: str, base_dir: Path) -> ImageReference |
     if html_match:
         return _classify_image(html_match.group(1), base_dir)
     return None
+
+
+def resolve_body_hero_requirement(
+    brand_profile: Path | None,
+    *,
+    allow_unverified: bool = False,
+) -> dict[str, object]:
+    """Decide the 4:3 body hero gate from blocks.opening_hero.enabled; unset means enabled."""
+    profile_path: str | None = None
+    enabled: bool | None = None
+    if brand_profile:
+        resolved, enabled = opening_hero_enabled(brand_profile)
+        profile_path = str(resolved)
+    source = {"brandProfile": profile_path, "openingHeroEnabled": enabled}
+    if enabled is False:
+        return {"required": False, "decidedBy": "brand-profile", **source}
+    if allow_unverified:
+        return {"required": False, "decidedBy": "allow-unverified-body-hero", **source}
+    return {"required": True, "decidedBy": "brand-profile" if enabled else "default-enabled", **source}
 
 
 def _body_hero_errors(source: Path, content: str, cover: Path) -> tuple[list[str], dict[str, object]]:
@@ -291,8 +321,11 @@ def analyze_article(
     cover_composition_receipt: Path | None = None,
     require_lovpen: bool = False,
     require_composed_cover: bool = False,
-    require_body_hero: bool = False,
+    check_body_hero: bool = False,
+    allow_unverified_body_hero: bool = False,
     brand_profile: Path | None = None,
+    share_cover_logo: bool | None = None,
+    media_package: Path | None = None,
 ) -> dict[str, object]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -335,8 +368,16 @@ def analyze_article(
         errors.append("未找到文章标题，请通过 --title 提供。")
     elif len(inferred_title) > 32:
         errors.append(f"标题为 {len(inferred_title)} 字，平台上限为 32 字。")
+    media = {}
+    mode = "auto"
+    try:
+        mode = handoff.editorial_mode(source, content, inferred_title, digest)
+        media = handoff.media_evidence(source, content, lovpen_wechat_html, media_package)
+    except (ValueError, OSError) as error:
+        errors.append(str(error))
     if source.suffix.lower() in {".md", ".markdown", ".mdown"}:
-        errors.extend(_benchmark_reproducibility_errors(content, inferred_title))
+        errors.extend(_benchmark_reproducibility_errors(content, inferred_title, mode))
+        errors.extend(_research_disclosure_errors(content, inferred_title))
 
     _append_length_error(errors, "作者", author, 16)
     _append_length_error(errors, "摘要", digest, 120)
@@ -376,15 +417,15 @@ def analyze_article(
     if cover_composition_receipt:
         try:
             cover_composition = validate_cover_composition_receipt(
-                cover_composition_receipt,
-                cover,
+                cover_composition_receipt, cover, brand_profile=brand_profile,
+                share_cover_logo=share_cover_logo,
             )
         except ArtifactContractError as error:
             errors.append(str(error))
     elif require_composed_cover:
         errors.append(
             "常规草稿创建必须提供 --cover-composition-receipt；"
-            "先用 lov-wechat-branding-cover-composition 生成最终分享封面。"
+            "请按分享封面策略生成上传件与收据。"
         )
 
     lovpen_info: dict[str, object] = {"lovpenArtifactVerified": False}
@@ -425,15 +466,6 @@ def analyze_article(
     if remote_images:
         warnings.append("正文含远程图片；微信会过滤外部图片 URL，发布前需下载并经 media/uploadimg 重写。")
 
-    body_hero_info: dict[str, object] = {"bodyHeroVerified": False}
-    if require_body_hero:
-        body_hero_errors, hero = _body_hero_errors(source, content, cover)
-        errors.extend(body_hero_errors)
-        body_hero_info = {
-            "bodyHeroVerified": not body_hero_errors,
-            "bodyHero": hero,
-        }
-
     publication_components: dict[str, object] = {"publicationComponentsVerified": False}
     if brand_profile:
         try:
@@ -444,6 +476,27 @@ def analyze_article(
             )
         except EditorialComponentError as error:
             errors.append(str(error))
+
+    body_hero_info: dict[str, object] = {"bodyHeroVerified": False}
+    if check_body_hero:
+        try:
+            policy = resolve_body_hero_requirement(
+                brand_profile,
+                allow_unverified=allow_unverified_body_hero,
+            )
+        except EditorialComponentError as error:
+            # An unreadable Profile is already reported by the component check above.
+            if str(error) not in errors:
+                errors.append(str(error))
+        else:
+            body_hero_info["bodyHero"] = policy
+            if policy["required"]:
+                body_hero_errors, hero = _body_hero_errors(source, content, cover)
+                errors.extend(body_hero_errors)
+                body_hero_info = {
+                    "bodyHeroVerified": not body_hero_errors,
+                    "bodyHero": {**policy, **hero},
+                }
 
     if source.suffix.lower() not in {".md", ".markdown", ".mdown", ".html", ".htm", ".txt"}:
         warnings.append("正文扩展名不常见；确认 transport 会把它作为 UTF-8 文本处理。")
@@ -463,6 +516,8 @@ def analyze_article(
         "contentBytes": content_bytes,
         "cover": cover_info,
         **cover_composition,
+        **media,
+        "editorialMode": mode,
         **lovpen_info,
         **body_hero_info,
         **publication_components,
@@ -488,12 +543,13 @@ def _print_human(report: dict[str, object]) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
+    handoff.add_options(parser)
     parser.add_argument("source", type=Path, help="Markdown、HTML 或纯文本正文")
     parser.add_argument("--cover", type=Path, required=True, help="文章封面图片")
     parser.add_argument(
         "--cover-composition-receipt",
         type=Path,
-        help="由 lov-wechat-branding-cover-composition 生成的 cover-composition.json",
+        help="与分享封面策略一致的 cover-composition.json",
     )
     parser.add_argument(
         "--lovpen-wechat-html",
@@ -518,7 +574,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--allow-unverified-body-hero",
         action="store_true",
-        help="仅用于诊断旧链路；允许跳过正文第一块 4:3 首图验收。",
+        help=(
+            "仅用于诊断旧链路；允许跳过正文第一块 4:3 首图验收。"
+            "Profile 的 blocks.opening_hero.enabled=false 时无需此参数。"
+        ),
     )
     parser.add_argument("--title", help="显式标题；省略时从正文推断")
     parser.add_argument("--author")
@@ -547,8 +606,11 @@ def main(argv: Iterable[str] | None = None) -> int:
         cover_composition_receipt=args.cover_composition_receipt,
         require_lovpen=not args.allow_compact_markdown,
         require_composed_cover=not args.allow_unverified_cover,
-        require_body_hero=not args.allow_unverified_body_hero,
+        check_body_hero=True,
+        allow_unverified_body_hero=args.allow_unverified_body_hero,
         brand_profile=args.brand_profile,
+        share_cover_logo=args.share_cover_logo,
+        media_package=args.media_package,
     )
     if args.as_json:
         print(json.dumps(report, ensure_ascii=False, indent=2))

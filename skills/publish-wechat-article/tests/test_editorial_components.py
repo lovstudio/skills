@@ -29,7 +29,7 @@ class EditorialComponentTests(unittest.TestCase):
                     "blocks": {
                         "endcap": {
                             "enabled": True,
-                            "title": "关于手工川",
+                            "title": "关于示例号",
                             "paragraphs": ["长期品牌介绍。"],
                             "links": [{"url": "https://example.com/about"}],
                             "card": {
@@ -44,7 +44,7 @@ class EditorialComponentTests(unittest.TestCase):
                                 "enabled": True,
                                 "status": "open",
                                 "capacity_state": "available",
-                                "ends_at": "2026-09-06T18:00:00+08:00",
+                                "ends_at": "2099-09-06T18:00:00+08:00",
                                 "title": "活动招募",
                                 "required_text": ["https://example.com/signup"],
                                 "asset": str(self.poster),
@@ -67,7 +67,7 @@ class EditorialComponentTests(unittest.TestCase):
 
 报名：https://example.com/signup
 
-## 关于手工川
+## 关于示例号
 
 长期品牌介绍。
 
@@ -92,7 +92,7 @@ class EditorialComponentTests(unittest.TestCase):
         profile["blocks"]["campaigns"][0]["capacity_state"] = "full"
         self.profile.write_text(json.dumps(profile), encoding="utf-8")
         source = self.root / "article.md"
-        content = """## 关于手工川
+        content = """## 关于示例号
 
 长期品牌介绍。
 
@@ -114,7 +114,7 @@ class EditorialComponentTests(unittest.TestCase):
 
 https://example.com/signup
 
-## 关于手工川
+## 关于示例号
 
 长期品牌介绍。
 

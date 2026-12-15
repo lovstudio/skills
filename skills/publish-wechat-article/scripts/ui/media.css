@@ -1,0 +1,53 @@
+:root {
+  --ink: #162d3b;
+  --muted: #50636e;
+  --link: #07659b;
+  --paper: #fff;
+  --wash: #eff6fa;
+  --error: #a0311a;
+  --line: #d3e3ee;
+  --video: #10171b;
+}
+body {
+  margin: auto;
+  max-width: 732px;
+  font: 16px/1.75 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+header {margin: 24px 16px 0}
+header h1 {font-size: clamp(24px, 4.6vw, 34px); line-height: 1.4; margin: 0 0 9px; text-wrap: balance}
+header small, .soundslot .hint, .soundslot .duration {color: var(--muted); font-size: 14px}
+figure.soundslot {margin: 20px 0 24px; text-align: left; line-height: 1.55; overflow-wrap: anywhere}
+.track {margin-bottom: 14px}
+.track video, .track audio {display: block; width: 100%; max-height: min(68vh, 600px)}
+.track video {object-fit: contain; background: var(--video)}
+.track audio {height: 48px; accent-color: var(--link)}
+.track .name {display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-weight: 600}
+.track .duration {white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 400}
+.soundslot summary {color: var(--link); cursor: pointer; padding: 12px 0}
+.soundslot .alert {color: var(--error)}
+.soundslot .jump, .soundslot .keys {display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0}
+.soundslot button, dialog button {
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--link);
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 12px;
+}
+.soundslot button.active, .soundslot button:focus-visible {color: var(--paper); background: var(--link)}
+.soundslot .matrix {display: grid; grid-template-columns: repeat(auto-fit,minmax(48px,1fr))}
+.soundslot .matrix button {padding: 8px 2px}
+.soundslot .lab {display: block; color: var(--link); padding: 10px 0}
+img[data-enlarge] {cursor: zoom-in}
+dialog {width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; overscroll-behavior: contain}
+dialog .scroll {overflow: auto; height: calc(100% - 64px); display: flex}
+dialog .scroll img {max-width: none; width: max(950px,100%); margin: auto}
+dialog nav {height: 64px; padding: 0 15px; display: flex; align-items: center; justify-content: space-between; font-size: 14px}
+body:has(dialog[open]) {overflow: hidden}

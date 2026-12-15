@@ -8,6 +8,7 @@ arguments, printed, or written into the receipt.
 from __future__ import annotations
 
 import argparse
+import handoff
 import hashlib
 import html
 import importlib.util
@@ -16,6 +17,7 @@ import mimetypes
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -30,7 +32,12 @@ from typing import Any, Iterable
 
 from publication_artifacts import ArtifactContractError, validate_cover_composition_receipt
 from editorial_components import EditorialComponentError, validate_editorial_components
-from preflight_article import _benchmark_reproducibility_errors, _body_hero_errors
+from preflight_article import (
+    _benchmark_reproducibility_errors,
+    _body_hero_errors,
+    _research_disclosure_errors,
+    resolve_body_hero_requirement,
+)
 
 
 DEFAULT_GATEWAY_BASE = "https://api.lovstudio.ai/wechat/official-account"
@@ -722,9 +729,9 @@ class WechatGatewayClient:
             raise GatewayPublishError("draft_add", "微信网关未返回 media_id。")
         return media_id
 
-    def get_draft(self, media_id: str) -> dict[str, Any]:
+    def get_draft(self, media_id: str, index: int = 0) -> dict[str, Any]:
         body = json.dumps(
-            {"app_id": self.app_id, "app_secret": self.secrets.app_secret, "media_id": media_id},
+            {"app_id": self.app_id, "app_secret": self.secrets.app_secret, "media_id": media_id, "index": index},
             ensure_ascii=False,
         ).encode("utf-8")
         return self._request_json(
@@ -733,6 +740,15 @@ class WechatGatewayClient:
             body=body,
             content_type="application/json",
         )
+
+    def update_draft(self, media_id: str, index: int, articles: dict[str, Any],
+                     expected_article_sha256: str) -> dict[str, Any]:
+        body = json.dumps({"app_id": self.app_id, "app_secret": self.secrets.app_secret,
+                           "media_id": media_id, "index": index, "articles": articles,
+                           "expected_article_sha256": expected_article_sha256},
+                          ensure_ascii=False).encode("utf-8")
+        return self._request_json("/draft/update", stage="draft_update", body=body,
+                                  content_type="application/json", timeout=120)
 
 
 def upload_body_image_with_retry(
@@ -747,6 +763,26 @@ def upload_body_image_with_retry(
                 raise
             time.sleep(0.5 * (2**attempt))
     raise GatewayPublishError("upload_body_image", "正文图片上传重试异常结束。")
+
+
+def draft_readback_errors(
+    readback: dict[str, Any], *, media_id: str, title: str, image_count: int
+) -> list[str]:
+    errors = []
+    if readback.get("media_id") != media_id:
+        errors.append("回读的 media_id 与新建草稿不一致")
+    if readback.get("title") != title:
+        errors.append("回读标题与提交标题不一致")
+    if readback.get("image_count") != image_count:
+        errors.append(f"回读正文图片数为 {readback.get('image_count')}，提交时为 {image_count}")
+    if not readback.get("thumb_media_id"):
+        # An edit in 公众号助手 blanked thumb_media_id while the cover stayed as the editor's cdn_url.
+        errors.append(
+            "回读的 thumb_media_id 为空，接口无法确认封面，但不能据此判为封面丢失："
+            "草稿在公众号助手等处改过后，封面只以编辑页 cdn_url 保存，"
+            "用 enrich_via_wechat_web_api.py snapshot 在编辑页核对"
+        )
+    return errors
 
 
 def update_receipt(
@@ -784,11 +820,16 @@ def update_receipt(
         technical.pop(stale_key, None)
     receipt["technicalDetail"] = technical
     receipt_path.parent.mkdir(parents=True, exist_ok=True)
-    receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    fd, name = tempfile.mkstemp(dir=receipt_path.parent)
+    with os.fdopen(fd, "w", encoding="utf-8") as handle:
+        json.dump(receipt, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+    Path(name).replace(receipt_path)
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
+    handoff.add_options(parser)
     parser.add_argument("markdown", type=Path)
     parser.add_argument("--app-id", required=True)
     parser.add_argument("--wechat-secret-locator", required=True)
@@ -830,7 +871,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--allow-unverified-body-hero",
         action="store_true",
-        help="仅用于诊断旧链路；允许跳过正文第一块 4:3 首图验收。",
+        help=(
+            "仅用于诊断旧链路；允许跳过正文第一块 4:3 首图验收。"
+            "Profile 的 blocks.opening_hero.enabled=false 时无需此参数。"
+        ),
     )
     parser.add_argument("--need-open-comment", type=int, choices=(0, 1), default=1)
     parser.add_argument("--only-fans-can-comment", type=int, choices=(0, 1), default=0)
@@ -884,7 +928,13 @@ def main(argv: list[str] | None = None) -> int:
         raise GatewayPublishError("input", f"作者超过 16 个字符：{len(author)}")
     if len(digest) > 120:
         raise GatewayPublishError("input", f"摘要超过 120 个字符：{len(digest)}")
-    benchmark_errors = _benchmark_reproducibility_errors(raw_markdown, title)
+    try:
+        mode = handoff.editorial_mode(markdown_path, raw_markdown, title, digest)
+        media = handoff.media_evidence(markdown_path, raw_markdown, args.lovpen_html, args.media_package)
+    except (OSError, ValueError) as exc:
+        raise GatewayPublishError("handoff", str(exc)) from None
+    benchmark_errors = _benchmark_reproducibility_errors(raw_markdown, title, mode)
+    benchmark_errors += _research_disclosure_errors(raw_markdown, title)
     if benchmark_errors:
         raise GatewayPublishError("content_quality", "；".join(benchmark_errors))
 
@@ -892,8 +942,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cover_composition_receipt:
         try:
             cover_evidence = validate_cover_composition_receipt(
-                args.cover_composition_receipt,
-                cover,
+                args.cover_composition_receipt, cover, brand_profile=args.brand_profile,
+                share_cover_logo=args.share_cover_logo,
             )
         except ArtifactContractError as error:
             raise GatewayPublishError("cover_validation", str(error)) from None
@@ -901,7 +951,7 @@ def main(argv: list[str] | None = None) -> int:
         raise GatewayPublishError(
             "cover_validation",
             "常规草稿创建必须提供 --cover-composition-receipt；"
-            "先用 lov-wechat-branding-cover-composition 生成最终分享封面。",
+            "请按分享封面策略生成上传件与收据。",
         )
 
     lovpen_metrics: dict[str, int] | None = None
@@ -920,12 +970,19 @@ def main(argv: list[str] | None = None) -> int:
             )
         content_html, images, _ = render_compact_markdown(markdown_path)
         layout = "compact-markdown-diagnostic"
-    body_hero_evidence: dict[str, Any] = {"bodyHeroVerified": False}
-    if not args.allow_unverified_body_hero:
+    try:
+        body_hero_policy = resolve_body_hero_requirement(
+            args.brand_profile,
+            allow_unverified=args.allow_unverified_body_hero,
+        )
+    except EditorialComponentError as error:
+        raise GatewayPublishError("body_hero", str(error)) from None
+    body_hero_evidence: dict[str, Any] = {"bodyHeroVerified": False, "bodyHero": body_hero_policy}
+    if body_hero_policy["required"]:
         body_hero_errors, body_hero = _body_hero_errors(markdown_path, raw_markdown, cover)
         if body_hero_errors:
             raise GatewayPublishError("body_hero", "；".join(body_hero_errors))
-        body_hero_evidence = {"bodyHeroVerified": True, "bodyHero": body_hero}
+        body_hero_evidence = {"bodyHeroVerified": True, "bodyHero": {**body_hero_policy, **body_hero}}
     missing = [str(image.path) for image in images if not image.path.is_file()]
     if missing:
         raise GatewayPublishError("input", f"正文图片不存在，共 {len(missing)} 张。")
@@ -939,6 +996,9 @@ def main(argv: list[str] | None = None) -> int:
         "layout": layout,
         "compactHtmlCharsBeforeUpload": len(content_html),
         "cover": str(cover),
+        **media,
+        "editorialMode": mode,
+        "verificationPending": media.get("nativePlayersPending", False),
         **cover_evidence,
         **body_hero_evidence,
         **publication_components,
@@ -959,6 +1019,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"status": "prepared", **base_result}, ensure_ascii=False, indent=2))
         return 0
 
+    if media and not args.receipt:
+        raise GatewayPublishError("handoff", "新建含原生播放器的草稿需要 --receipt 保留原稿标识。")
+    if args.receipt and args.receipt.exists():
+        previous = json.loads(args.receipt.read_text(encoding="utf-8"))
+        if previous.get("mediaId") or previous.get("verificationPending"):
+            raise GatewayPublishError("draft_create", "收据关联已有草稿或待确认的写入，请先核对原稿，禁止重复创建。")
     env_manager_script = resolve_env_manager_path(args.env_manager_script)
     secrets = resolve_managed_secrets(
         env_manager_script=env_manager_script,
@@ -986,6 +1052,11 @@ def main(argv: list[str] | None = None) -> int:
         verify_lovpen_fidelity(content_html, lovpen_metrics, lovpen_fingerprint)
     visible_text_chars, content_html_bytes = validate_wechat_content_size(content_html)
 
+    if args.receipt:
+        update_receipt(args.receipt.expanduser().resolve(), state="draft_creating", media_id=None,
+                       verification_pending=True, detail={
+                           **media, "submittedHtmlSha256": hashlib.sha256(content_html.encode()).hexdigest(),
+                           "blocker": "创建请求结果待核实，请先查草稿箱，禁止直接重试。"})
     media_id = client.add_draft(
         title=title,
         author=author,
@@ -1012,8 +1083,11 @@ def main(argv: list[str] | None = None) -> int:
                 "lovpenArtifact": base_result.get("lovpenArtifact"),
                 "lovpenArtifactBytes": base_result.get("lovpenArtifactBytes"),
                 "lovpenArtifactSha256": base_result.get("lovpenArtifactSha256"),
-                "coverCompositionVerified": base_result.get("coverCompositionVerified"),
+                **media,
+                **cover_evidence,
                 "coverCompositionReceipt": base_result.get("coverCompositionReceipt"),
+                "bodyHeroVerified": base_result.get("bodyHeroVerified"),
+                "bodyHero": base_result.get("bodyHero"),
                 "blocker": "草稿已创建，等待远端回读验收。",
             },
         )
@@ -1029,14 +1103,16 @@ def main(argv: list[str] | None = None) -> int:
                 detail={"blocker": str(error), "verificationStage": error.stage},
             )
         raise
-    verified = (
-        readback.get("media_id") == media_id
-        and readback.get("title") == title
-        and readback.get("image_count") == len(images)
-        and bool(readback.get("thumb_media_id"))
+    readback_errors = draft_readback_errors(
+        readback, media_id=media_id, title=title, image_count=len(images)
     )
-    if not verified:
-        error = GatewayPublishError("draft_get", "草稿已创建，但远端回读未通过完整性校验。")
+    for key, expected in (("digest", digest), ("author", author), ("content_source_url", source_url)):
+        if expected and readback.get(key) != expected:
+            readback_errors.append("回读字段与提交内容不一致 " + key)
+    if readback_errors:
+        error = GatewayPublishError(
+            "draft_get", "草稿已创建，但远端回读未通过完整性校验：" + "；".join(readback_errors) + "。"
+        )
         if args.receipt:
             update_receipt(
                 args.receipt.expanduser().resolve(),
@@ -1084,7 +1160,7 @@ def main(argv: list[str] | None = None) -> int:
             args.receipt.expanduser().resolve(),
             state="draft_created",
             media_id=media_id,
-            verification_pending=False,
+            verification_pending=media.get("nativePlayersPending", False),
             detail={
                 "transport": "uni-api-gateway",
                 "gatewayBase": args.gateway_base,
@@ -1098,17 +1174,20 @@ def main(argv: list[str] | None = None) -> int:
                 "lovpenFidelityVerified": base_result.get("lovpenFidelityVerified"),
                 "lovpenFidelityMetrics": base_result.get("lovpenFidelityMetrics"),
                 "lovpenFidelitySha256": base_result.get("lovpenFidelitySha256"),
-                "coverCompositionVerified": base_result.get("coverCompositionVerified"),
+                **media,
+                **cover_evidence,
                 "coverCompositionReceipt": base_result.get("coverCompositionReceipt"),
                 "coverCompositionSchema": base_result.get("coverCompositionSchema"),
                 "coverArtifactSha256": base_result.get("coverArtifactSha256"),
                 "coverLogoSha256": base_result.get("coverLogoSha256"),
                 "coverLogoVariant": base_result.get("coverLogoVariant"),
+                "bodyHeroVerified": base_result.get("bodyHeroVerified"),
+                "bodyHero": base_result.get("bodyHero"),
                 "remoteImageCount": readback.get("image_count"),
                 "remoteContentChars": readback.get("content_length"),
                 "remoteUpdateTime": readback.get("update_time"),
                 **remote_lovpen_audit,
-                "blocker": None,
+                "blocker": "等待保存并重载核验原生播放器。" if media.get("nativePlayersPending") else None,
             },
         )
     print(json.dumps(result, ensure_ascii=False, indent=2))

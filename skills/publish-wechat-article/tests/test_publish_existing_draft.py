@@ -139,8 +139,8 @@ class PublishExistingDraftTests(unittest.TestCase):
 
     def test_extracts_ipv4_and_validates_environment_credentials(self) -> None:
         self.assertEqual(
-            extract_ipv4("invalid ip ::ffff:61.169.208.170, not in whitelist"),
-            "61.169.208.170",
+            extract_ipv4("invalid ip ::ffff:192.0.2.1, not in whitelist"),
+            "192.0.2.1",
         )
         credentials = credentials_from_environment({
             "WECHAT_APP_ID": "wx1234567890abcdef",
