@@ -3,6 +3,15 @@
 All notable changes to this skill are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/)
 
+## [0.14.0] - 2026-12-16
+
+### Added
+
+- Check permanent video materials through the gateway, then compare video identity and moderation status with the signed-in official account.
+- Support a reviewed MP4 through the official video form with explicit per-file approval, recommended cover, crop verification and a single save. Block uncertain retries.
+- Hand off candidate fingerprints for human review before attaching a native player. Keep playback verification separate from library approval.
+- Add 21 offline tests including a simulated upload form. No WeChat account is required for the test suite.
+
 ## [0.13.0] - 2026-12-15
 
 ### Added

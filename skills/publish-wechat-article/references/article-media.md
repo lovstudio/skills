@@ -1,5 +1,7 @@
 # 正文音视频审稿和微信导出
 
+完成导出后，已审稿的 MP4 附件可进入[视频素材库核对与入库](video-library.md)。仅供审稿的本地样片和视频号引用不走该流程。
+
 同一文章包只编辑 `manuscript.md`、`media.json` 和可选的 `work/appearance.css.txt`。每个标记独占一段，名称由字母、数字、连字符或下划线组成，和 `slots` 一一对应。不要手改导出的 Markdown 或 HTML。
 
 ```markdown

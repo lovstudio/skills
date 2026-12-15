@@ -1,6 +1,6 @@
 ---
 name: lov-publish-wechat-article
-description: 同步微信公众号草稿，保留原生播放器。支持音视频审稿、视频号引用、原稿局改、重载核验和经授权的正式发布。Use when asked to preview media, sync, patch, verify or publish WeChat Official Account drafts.
+description: 同步微信公众号草稿，保留原生播放器。支持核对视频素材、按授权上传新视频、音视频审稿、视频号引用、原稿局改、重载核验和经授权的正式发布。Use when asked to check or upload a WeChat video, sync, patch, verify or publish WeChat Official Account drafts.
 license: MIT
 compatibility: Python 3.10+；图片 Caption 准备需要 lov-image-decorator 与 Pillow 9.1+；网关发布需要 beautifulsoup4 与 lov-env-management；常规草稿创建需要品牌封面收据与支持 `render --format wechat` 的 lovpen-cli；音视频转换与解码需要 FFmpeg、ffprobe；编辑器补全需要 ego-browser（ego lite）且用户已在其中登录公众号后台。
 depends_on:
@@ -10,7 +10,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.13.0"
+  version: "0.14.0"
   tags:
     - wechat-official-account
     - article-publishing
@@ -27,6 +27,7 @@ metadata:
 ### Activate when
 
 - 用户要求把 Markdown、HTML 或纯文本导入、同步或保存到微信公众号草稿箱。
+- 用户要求核对图文视频的素材库身份、上传已审稿的 MP4 或检查转码审核情况。
 - 用户要求为公众号草稿设置原创声明、推荐语、作者、阅读原文或品牌封面，并核验保存结果。
 - 用户要求提交已有 `media_id` 正式发布，或查询既有 `publish_id` 的发布状态。
 - 用户要求读取当前草稿、替换封面、插入或修改明确区块，并确认保存结果。
@@ -42,6 +43,7 @@ metadata:
 
 - 有原草稿，先 [读取与局改](references/draft-patch.md)。保留用户已在手机或后台改过的内容。已有原生播放器或原创声明时，在原编辑器内修改指定段落，避开整篇覆盖。
 - 有新音视频，先 [制作可播放审稿页与微信版](references/article-media.md)。同一份源稿保持媒体位置，确认后再转换。只有原作者视频号引用权时仅使用原生引用，不能把对方视频上传到自己的素材库。
+- 图文需要新视频时先 [只读查库，再按授权入库](references/video-library.md)。通过网关核对已有素材，用已登录的 ego-browser 操作官方视频表单。保存、审核、图文内实播分别核验。超时只回读，不重传。
 - 用户要求找回播放器，先 [只读核对绑定](references/player-recovery.md)。仅在获准后复用素材库中身份、顺序和位置都明确的素材。首次上传、接受协议、公开托管、声明原创、正式发布分别核对授权范围。
 - 仅需普通图文，按下方输入契约继续。若用户只要求保存，同步原草稿或创建新稿后即停止，不提交发布。
 

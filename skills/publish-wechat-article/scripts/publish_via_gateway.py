@@ -659,6 +659,13 @@ class WechatGatewayClient:
             raise GatewayPublishError(stage, "微信网关响应格式异常。")
         return payload
 
+    def list_videos(self, offset: int) -> dict[str, Any]:
+        """Fetch one page of permanent videos via the configured gateway."""
+        body = dict(app_id=self.app_id, app_secret=self.secrets.app_secret,
+                    type="video", offset=offset, count=20)
+        return self._request_json("/material/list", stage="material_list",
+                                  body=json.dumps(body).encode(), content_type="application/json")
+
     def upload_body_image(self, image: BodyImage) -> str:
         if not image.path.is_file():
             raise GatewayPublishError("upload_body_image", f"正文图片不存在：{image.path}")
