@@ -5466,7 +5466,7 @@ skills:
     card_path: pricing-cards/search-twitter.md
 - name: agent-storage-butler
   runtime_name: lov-agent-storage-butler
-  updated_at: 2026-12-15 12:00:10+00:00
+  updated_at: 2026-12-15 12:05:35+00:00
   display_name: Agent Storage Butler
   repo: lovstudio/agent-storage-butler-skill
   name_zh: Agent 空间管家

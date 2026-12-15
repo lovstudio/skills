@@ -58,4 +58,4 @@ Python 3.9+、本地浏览器。可选 FFmpeg、zstd。移动需安装 Send2Tras
 
 ## Distribution
 
-2026-12-15，0.3.0 的[公开源码](https://github.com/lovstudio/skills/tree/main/skills/agent-storage-butler)、[安装页](https://lovstudio.ai/skills/agent-storage-butler)和隔离安装待核验。
+2026-12-15，0.3.0 的[公开源码](https://github.com/lovstudio/skills/tree/main/skills/agent-storage-butler)、[安装页](https://lovstudio.ai/skills/agent-storage-butler)已核验。在空目录安装 `agent-storage-butler` 后，`lov-agent-storage-butler` 的 14 项测试全部通过。
