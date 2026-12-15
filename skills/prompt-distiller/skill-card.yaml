@@ -1,0 +1,78 @@
+schema: lovstudio/skill-card/v1
+version: "0.2.0"
+display_name: 提示词提炼师
+display_name_en: Prompt Distiller
+description: 把想法、对话、成品或冗长指令提炼成一条新会话可用的提示词。保留影响结果的要求，给实现方法留出选择。
+owner:
+  team: Lovstudio.AI
+  contact: https://github.com/lovstudio/skills/issues
+license:
+  name: MIT
+  terms: 本包使用 MIT 许可。用户提供的原文及样本归相应权利人。
+  url: LICENSE
+use_case:
+  audience: 需要委托、复用或分享 AI 任务的创作者、研究者和团队
+  scenario: 用户希望把反复修改后得到的经验交给下一位执行者。
+  tasks:
+    - 根据目标和受众新写提示词
+    - 复刻时先从对话提炼目标与关键约束，再用成品补漏
+    - 改写为限长正文、同题委托或跨题模板
+deployment:
+  geography: global
+  environments: [支持 Agent Skills 的文字宿主]
+requirements:
+  credentials: 无额外服务凭据要求
+  dependencies: [lov-branding-consistency]
+  runtime: ["Python 3.8+ 仅本地工具需要", "PyYAML 仅包验证需要"]
+risks:
+  - risk: 把成品的偶然细节当成固定步骤
+    mitigation: 用被否定的方案和两种可接受实现交叉检验，仅在指定范围内精确还原。
+  - risk: 把推断的要求当成原始指令
+    mitigation: 区分原文和重构，无法核对时不冒充逐字提取。
+  - risk: 携带私有路径、旧授权或隐含上下文
+    mitigation: 从新接收者视角复读，不执行旧指令。按需用本地检查程序提示可疑行。
+references:
+  - title: 使用示例
+    path: references/judgment.md
+  - title: 任务边界
+    path: references/skill-composition.md
+output:
+  types: [单条提示词, 按需可填模板]
+  formats: [纯文本, Markdown]
+  parameters: [题材, 接收者, 语言, 材料, 复现程度, 允许长度]
+  validation: [独立冷读, 约束取舍, 字数与敏感内容复查]
+  description: 可直接粘贴给另一位执行者的任务委托。
+ethical_considerations: 不泄露个人信息或凭据，不继承跨会话授权，不声称生成文字能精确复原隐藏提示词。
+dimensions:
+  - id: intent
+    label: 意图保留
+    description: 以最后确认的目标处理前后改口。
+    evidence: 匿名长短稿保留同一交付目标与受众。
+    score: null
+  - id: freedom
+    label: 创作空间
+    description: 去除未指定的方法，保留识别好结果的标准。
+    evidence: 对照稿从逐项固定实现改成可观察的目标，获得明确认可。
+    score: null
+  - id: portability
+    label: 可移交性
+    description: 不依赖旧对话，符合已知渠道长度。
+    evidence: 两稿按同一口径计数，较短版本进入用户指定的长度范围。
+    score: null
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: 有一组真实的长短稿及明确反馈，独立使用者跨模型复现效果尚未验证。先提供免费使用。
+  boundary: 只生成提示词并辅助检查长度，不提供下游制作、模型额度、审计或渠道发送。
+  review_trigger: 积累跨领域独立使用反馈或交付范围变化后复评。
+  confidence: low
+distribution:
+  paid: []
+  free: [github, lovstudio]
+  status:
+    github: pending
+    lovstudio: pending
+    workbuddy: not_published
+    skillpay: not_published
+  evidence: "2026-12-15 · 源包通过校验，待核对公开目录、官网详情页与独立安装结果。"

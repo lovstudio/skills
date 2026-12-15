@@ -40,7 +40,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 ## 技能列表
 
 <!-- COUNT:START -->
-> **260 个技能** — 230 个免费 + 30 个付费。
+> **261 个技能** — 231 个免费 + 30 个付费。
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -76,6 +76,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [My Vocabulary](https://github.com/lovstudio/personal-vocabulary-skill) (`personal-vocabulary`) | [我的词库](https://github.com/lovstudio/personal-vocabulary-skill) | 一份可跨语音输入法复用的个人词汇表。 |
 | ![Free](https://img.shields.io/badge/Free-green) | [A Little Encouragement](https://github.com/lovstudio/praise-before-work-skill) (`praise-before-work`) | [开工夸夸](https://github.com/lovstudio/praise-before-work-skill) | 开工前先收到一段具体的夸奖，再开始处理任务。 |
 | ![Free](https://img.shields.io/badge/Free-green) | [Project Handover](https://github.com/lovstudio/project-handover-skill) (`project-handover`) | [项目交接](https://github.com/lovstudio/project-handover-skill) | 把做到一半的项目交给别人继续：盘点脱敏、补读最新进展、写交接文档与接手约定，打包后在全新目录从零重建验收。 — 依赖: `branding-consistency`; 相关: `repo-takeover`, `checkpoint` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Prompt Distiller](https://github.com/lovstudio/prompt-distiller-skill) (`prompt-distiller`) | [提示词提炼师](https://github.com/lovstudio/prompt-distiller-skill) | 把多轮修改提炼成一条能直接复用的提示词，保留关键要求，给下一次创作留出空间。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [WeChat Article Reader](https://github.com/MarkShawn2020/read-wechat-article-skill) (`read-wechat-article`) | [公众号文章读取器](https://github.com/MarkShawn2020/read-wechat-article-skill) | 把公开公众号文章整理为可离线 Markdown，保留正文、原图和来源。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [File Finder](https://github.com/lovstudio/search-file-skill) (`search-file`) | [文件寻踪](https://github.com/lovstudio/search-file-skill) | 从历史 AI 对话找回仍然存在的文件，并用会话证据与存储耐久度排序。 |
 | ![Free](https://img.shields.io/badge/Free-green) | [X Post Recovery](https://github.com/lovstudio/search-twitter-skill) (`search-twitter`) | [X 原帖寻回](https://github.com/lovstudio/search-twitter-skill) | 恢复 X/Twitter 逐字正文与截图证据，并明确列出仍无法证明的缺口。 |

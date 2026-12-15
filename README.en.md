@@ -41,7 +41,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 ## Skills
 
 <!-- COUNT:START -->
-> **260 skills** — 230 Free + 30 Paid.
+> **261 skills** — 231 Free + 30 Paid.
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -77,6 +77,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 | ![Free](https://img.shields.io/badge/Free-green) | [My Vocabulary](https://github.com/lovstudio/personal-vocabulary-skill) (`personal-vocabulary`) | One personal vocabulary reused across speech-input apps. |
 | ![Free](https://img.shields.io/badge/Free-green) | [A Little Encouragement](https://github.com/lovstudio/praise-before-work-skill) (`praise-before-work`) | Start each task with specific encouragement, then get to work. |
 | ![Free](https://img.shields.io/badge/Free-green) | [Project Handover](https://github.com/lovstudio/project-handover-skill) (`project-handover`) | Hand an in-flight project to someone else: privacy-scanned package, handover doc and agent guide, verified by a rebuild from scratch. — requires: `branding-consistency`; related: `repo-takeover`, `checkpoint` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Prompt Distiller](https://github.com/lovstudio/prompt-distiller-skill) (`prompt-distiller`) | Turn feedback into a reusable prompt that keeps the key requirements and leaves room for new ideas. — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [WeChat Article Reader](https://github.com/MarkShawn2020/read-wechat-article-skill) (`read-wechat-article`) | Turn a public WeChat article URL into offline Markdown with original images and metadata. — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [File Finder](https://github.com/lovstudio/search-file-skill) (`search-file`) | Recover files from past AI chats with conversation evidence, existence checks, and durable-copy ranking. |
 | ![Free](https://img.shields.io/badge/Free-green) | [X Post Recovery](https://github.com/lovstudio/search-twitter-skill) (`search-twitter`) | Recover verbatim X/Twitter posts, screenshot evidence, and the gaps that still cannot be proven. |

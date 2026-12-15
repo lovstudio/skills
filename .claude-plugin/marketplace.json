@@ -155,7 +155,7 @@
     {
       "name": "general",
       "source": "./",
-      "description": "General — 36 free skills bundled together.",
+      "description": "General — 37 free skills bundled together.",
       "category": "General",
       "skills": [
         "./skills/image-translation-errata",
@@ -195,7 +195,8 @@
         "./skills/xbti-creator",
         "./skills/tencent-meeting-cowork",
         "./skills/project-handover",
-        "./skills/init-jam"
+        "./skills/init-jam",
+        "./skills/prompt-distiller"
       ],
       "strict": false
     },
