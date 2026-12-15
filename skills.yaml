@@ -11260,3 +11260,39 @@ skills:
     review_trigger_zh: 第二座城市完成全片制作或交付范围变化时复评。
     review_trigger_en: Review after a full production for a second city or a change in scope.
     card_path: pricing-cards/city-arc.md
+- name: film-series
+  runtime_name: lov-film-series
+  depends_on:
+  - branding-consistency
+  display_name: Film Series
+  name_zh: 系列微电影
+  repo: lovstudio/film-series-skill
+  paid: false
+  category: Video Creation
+  version: 0.1.0
+  updated_at: 2026-12-15 17:31:40+00:00
+  description: "Create the next short film about a campus, place or object with a new story, a consistent opening, a captioned cut and an editable timeline."
+  tagline_zh: 一集拍校园，下一集拍灯塔。保留栏目的片头和画幅，换一个人、一个故事，剪出双版短片和分镜。
+  tagline_en: Film a campus, then a lighthouse. Keep the opening, tell a new story and get two cuts and a storyboard.
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits: [0, 0]
+    delivery_unit_zh: 系列创作指南、本地剪辑与复检工具、25 秒原创试剪短片
+    delivery_unit_en: A directing guide, local editing and review tools, and a 25-second practice film
+    value_zh: 保留系列规格，检查重复细节，从同一剪辑表导出母版、手机字幕版和分镜。
+    value_en: Keep the series format, flag repeated details and export a master, a mobile cut and a storyboard.
+    anchor_zh: 两版样片各解码 600 帧，重开剪辑工程复核七段画面和声音分轨。
+    anchor_en: Both sample cuts decoded to 600 frames. Reopening the edit confirmed seven picture strips and packed audio.
+    basis_zh: 免费试剪。独立团队连续使用的时间收益待验证。
+    basis_en: Free to try while time savings for independent teams remain unmeasured.
+    boundary_zh: 宿主负责创作、取材和配音。不含外部素材许可、生成服务、渲染算力或代发布。
+    boundary_en: The host sources media and creates the story and voice work. External rights, generation, compute and publishing are excluded.
+    maintenance_zh: 按实片回读和工具兼容性维护，不含托管服务。
+    maintenance_en: Maintained against real edits and tool changes. No hosting included.
+    confidence: low
+    review_trigger_zh: 独立团队连续制作三集或交付范围变化时复评。
+    review_trigger_en: Review after an independent team completes three episodes or the scope changes.
+    card_path: pricing-cards/film-series.md
