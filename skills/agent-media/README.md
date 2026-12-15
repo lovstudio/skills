@@ -1,8 +1,10 @@
-# Agent 素材库 · Agent Media Library
+# Agent 空间管家 · Agent Storage Butler
 
-![Version](https://img.shields.io/badge/version-0.1.0-CC785C)
+![Version](https://img.shields.io/badge/version-0.2.0-CC785C)
 
-看看 Codex 和 Claude 生成的文件占了多少空间。按大小、类型或来源浏览，预览图片和音视频，比较内容相同的副本。可从对话发起分析，也能在本机网页里多选和管理。
+看看 Codex 和 Claude 里哪些文件最占空间。按图片、视频或文档筛选，从最大的文件看起。遇到同名视频，先预览画面，再核对来源。扫描在本机完成，默认只读。
+
+Find the largest images, videos and documents in your local Codex and Claude workspaces. Preview a file and check its source before you decide what to keep. The gallery opens in read-only mode.
 
 ## 安装
 
@@ -10,11 +12,22 @@
 npx lovstudio skills add agent-media -g -y
 ```
 
-Python 3.9 及以上即可扫描和浏览。macOS 和 Linux 支持本机文件系统，主要在 macOS 验证。无需云端账号。macOS 可双击 `Agent Media.command` 打开只读图库。源代码安装可在本目录直接运行下列命令。
+Python 3.9 及以上即可扫描和浏览。macOS 和 Linux 支持本机文件系统，主要在 macOS 验证。无需云端账号。macOS 可双击 `Agent Storage Butler.command` 打开只读图库。旧版 `Agent Media.command` 仍可使用。安装名 `agent-media` 和调用 ID `lov-agent-media` 保持不变。
+
+## Quick start
+
+Ask your agent to “Open Agent Storage Butler and show me the largest videos in Claude and Codex.” You can also run the following commands from the Skill directory with Python 3.9 or later.
+
+```bash
+python3 -B scripts/agent_media.py gui --open
+python3 -B scripts/agent_media.py scan --kind video --min-size 100MB --json
+```
+
+Choose **Videos** under **Type** and sort by **Largest first**. The gallery follows your browser language. Use the language switch or append `#lang=en` to the local URL for English. Keep this URL private. Press Ctrl+C in the terminal to stop the gallery.
 
 ## 从 Agent 使用
 
-- “打开 Agent 素材库，按体积从大到小列出两个工作区的视频。”
+- “打开 Agent 空间管家，看看 Codex 和 Claude 里哪些视频最占空间。”
 - “比较 100 MB 以上的文件，按内容找重复副本，先不要移动。”
 - “只看 Claude 会话中的内嵌图片，告诉我它们在哪条记录里。”
 
@@ -26,7 +39,7 @@ python3 -B scripts/agent_media.py gui --duplicates
 python3 -B scripts/agent_media.py gui --sessions --agent Claude
 ```
 
-打开终端显示的本机地址。用 Ctrl+C 停止，临时预览会随正常退出清理。浏览器重新获得焦点时复核已有文件，点击「重新扫描」发现新文件或已放回的文件。不要公开本机地址或分享包含文件路径的清单。
+打开终端显示的本机地址。用右上角的语言按钮切换中英文，筛选和排序会保留。用 Ctrl+C 停止，临时预览会随正常退出清理。浏览器重新获得焦点时复核已有文件，点击「重新扫描」发现新文件或已放回的文件。不要公开本机地址或分享包含文件路径的清单。
 
 默认扫描家目录下的 `Documents/Codex`、Codex 配置目录中的 `generated_images`、`visualizations`、`worktrees`，以及 macOS 的 `Library/Application Support/Claude/scratch-workspaces`。可用 `CODEX_HOME` 和 `CLAUDE_CONFIG_DIR` 指向其他配置目录。目录不存在时会计入扫描提示。
 

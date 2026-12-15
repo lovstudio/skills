@@ -1,8 +1,8 @@
-# Agent 素材库 · Agent Media Library · Skill Card
+# Agent 空间管家 · Agent Storage Butler · Skill Card
 
 ## Description
 
-统一浏览 Codex 和 Claude 在本机生成的素材，查出大文件和内容重复的副本。
+按图片、视频或文档筛选 Codex 和 Claude 的本机文件，从大到小查看，预览内容并核对来源。
 
 ## Owner
 
@@ -34,11 +34,11 @@ Python 3.9+、本地浏览器。可选 FFmpeg、zstd。移动需安装 Send2Tras
 
 ## Skill Output
 
-本机图库、JSON 文件清单、统计摘要和移后回执。支持来源、类型、大小和内容筛选。
+中英文双语本机图库、JSON 文件清单、统计摘要和移后回执。支持按来源、类型和大小筛选，按需比对重复内容。
 
 ## Skill Version
 
-0.1.0
+0.2.0
 
 ## Ethical Considerations
 
@@ -58,4 +58,4 @@ Python 3.9+、本地浏览器。可选 FFmpeg、zstd。移动需安装 Send2Tras
 
 ## Distribution
 
-2026-12-14，[GitHub 目录](https://github.com/lovstudio/skills/tree/main/skills/agent-media) 已收录。[Lovstudio.AI 详情页](https://lovstudio.ai/skills/agent-media) 返回 200，显示 0.1.0。隔离安装后通过九项回归测试。未提交 WorkBuddy 或 SkillPay。
+2026-12-15，0.2.0 待核验 [GitHub 目录](https://github.com/lovstudio/skills/tree/main/skills/agent-media)、[Lovstudio.AI 详情页](https://lovstudio.ai/skills/agent-media) 和隔离安装。未提交 WorkBuddy 或 SkillPay。

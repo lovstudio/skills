@@ -48,7 +48,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 | | Skill | Description |
 |---|---|---|
 | **General** | | |
-| ![Free](https://img.shields.io/badge/Free-green) | [Agent Media Library](https://github.com/lovstudio/agent-media-skill) (`agent-media`) | Browse Codex and Claude media in one local gallery, verify duplicates and review large files before moving them to Trash. — requires: `branding-consistency` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Agent Storage Butler](https://github.com/lovstudio/agent-media-skill) (`agent-media`) | See which images, videos and documents take up the most space in Codex and Claude. Preview files locally. — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Requirements Compass](https://github.com/lovstudio/brainstorm-skill) (`brainstorm`) | Help clarify requirements through brainstorming — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Website Filing Assistant](https://github.com/lovstudio/china-website-filing-skill) (`china-website-filing`) | Move a mainland China website from filing readiness through ICP, domain launch, public security filing, and verified compliance follow-up. |
 | ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Mac Cleaner](https://github.com/lovstudio/macos-disk-optimizer-skill) (`clean-mac`) | Free up Mac storage safely, find what keeps refilling it, and slim projects once published; cloud archives free space only after verification. |

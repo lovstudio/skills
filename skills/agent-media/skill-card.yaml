@@ -1,6 +1,6 @@
 schema: lovstudio/skill-card/v1
-version: "0.1.0"
-description: 在本机浏览 Codex、Claude 素材，核对大文件与相同内容的副本。
+version: "0.2.0"
+description: Agent 空间管家按类型和大小列出 Codex 和 Claude 的图片、视频和文档，支持本机预览和来源核对。
 owner:
   team: Lovstudio.AI
   contact: https://lovstudio.ai
@@ -10,8 +10,8 @@ license:
   url: LICENSE
 use_case:
   audience: 经常用 Agent 生成素材的个人用户
-  scenario: 工作区文件增长，需要找出重复副本和占用较大的文件
-  tasks: [目录扫描, 内容查重, 图库预览, 核对清单]
+  scenario: 想查清哪些文件最占空间，并通过预览和路径判断是否保留
+  tasks: [目录扫描, 分类筛选, 图库预览, 核对清单, 内容查重]
 deployment:
   geography: global
   environments: [macOS, Linux]
@@ -43,7 +43,7 @@ dimensions:
   - id: coverage
     label: 来源覆盖
     description: 区分工作区文件与会话记录
-    evidence: 临时工作区、JSONL 与归档图片读取测试
+    evidence: 工作目录、JSONL 与归档图片读取测试
     score: null
   - id: control
     label: 操作边界
@@ -62,9 +62,9 @@ distribution:
   paid: []
   free: [github, lovstudio]
   status:
-    github: live
-    lovstudio: live
+    github: pending
+    lovstudio: pending
     workbuddy: unavailable
     skillpay: unavailable
-  verified_on: "2026-12-14"
-  verification: "公开目录已合并，lovstudio.ai 页面返回 200 并显示 0.1.0。隔离安装后通过九项测试。"
+  verified_on: "2026-12-15"
+  verification: "0.2.0 待核验公开目录、官网版本与隔离安装。"
