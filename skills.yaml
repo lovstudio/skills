@@ -1468,17 +1468,17 @@ skills:
     card_path: pricing-cards/writing-style.md
 - name: article-creator
   runtime_name: lov-article-creator
-  updated_at: 2026-12-15 05:26:51+00:00
+  updated_at: 2026-12-15 15:04:32+00:00
   display_name: Genius Writer
   repo: lovstudio/article-creator-skill
   name_zh: 天才写手
   paid: true
   category: Content Creation
-  version: 0.12.0
-  description: Write and review WeChat articles with exact-copy checks, question-by-question
-    field reports, evidence figures, optional cover assets, and faithful reposting.
-  tagline_en: Write WeChat field reports, preserve approved copy, and check evidence, figures and answers before publication.
-  tagline_zh: 从材料到公众号成稿，按问题写实测，逐字保留指定段落，核对答案、图表与随文音视频。
+  version: 0.13.0
+  description: Compare drafts with published edits, write short WeChat field notes
+    or long reports, and verify sources, evidence, and inline or section answers.
+  tagline_en: Turn a field test into a short WeChat story or an in-depth report and check answers with or without headings.
+  tagline_zh: 对读底稿和发表稿，写现场短记或分节长文。没有小标题也能核对原话、答案和证据。
   depends_on:
   - branding-consistency
   - writing-style
