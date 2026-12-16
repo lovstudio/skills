@@ -58,4 +58,4 @@ JSON 摘要、重名报告和只读文件预览。
 
 ## Distribution
 
-2026-12-16，本地测试通过。公开副本、网站和隔离安装待验证。
+2026-12-16 已核对 [GitHub 公开副本](https://github.com/lovstudio/skills/tree/main/skills/agent-master)、[国际站](https://lovstudio.ai/skills/agent-master) 和 [国内站](https://lovstudio.cn/skills/agent-master) 的 0.1.1。空项目安装通过六项测试，并通过同目录的空间管家完成文件扫描。

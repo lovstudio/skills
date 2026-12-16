@@ -62,9 +62,9 @@ distribution:
   paid: []
   free: [github, lovstudio]
   status:
-    github: pending
-    lovstudio: pending
+    github: live
+    lovstudio: live
     workbuddy: unavailable
     skillpay: unavailable
   verified_on: "2026-12-16"
-  verification: "本机功能已测试。公开副本、官网与隔离安装待核对。"
+  verification: "国际站和国内站已核对 0.1.1，公开镜像与项目安装文件一致。隔离安装通过六项测试，已验证项目内的空间管家调用。"
