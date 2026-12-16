@@ -1,0 +1,6 @@
+interface:
+  display_name: "Video Studio · 旧指令"
+  short_description: "仅兼容 $lov-media-creator，日常请用 $lov-video-studio"
+  default_prompt: "Use $lov-video-studio to edit this video."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,182 @@
+{
+  "3d-motion-media-creator": {
+    "repo": "lovstudio/3d-motion-media-creator-skill",
+    "sha256": "3ac55b77797ff3c40a194ff92e81a3ec999cf5de3a0e5d3189196603f99cf5f5",
+    "source_commit": "0be5394aec9154cb8a0f7ff3474f7d2afa0c09b7",
+    "version": "0.1.1"
+  },
+  "academic-translator": {
+    "repo": "lovstudio/academic-translator-skill",
+    "sha256": "a5161fa0c4161d9b2720da1d77168a008384d64fa3d5833084b497e2a4cac228",
+    "source_commit": "47621a36a683958ce9ddf228dd9aebcb7b15bb11",
+    "version": "0.2.1"
+  },
+  "article-creator": {
+    "repo": "lovstudio/article-creator-skill",
+    "sha256": "d243a1f37637c9346df55702ee16093d07489f81f5bcca2e15a8e5b767a2d2d5",
+    "source_commit": "d6f0c69e204180746db863217fa0f6bc2a59278f",
+    "version": "0.17.0"
+  },
+  "clean-mac": {
+    "repo": "lovstudio/macos-disk-optimizer-skill",
+    "sha256": "b525e1c9822ef198dfca7387ff39e864ec5e91af42657d52d6692ed5fd1a209b",
+    "source_commit": "d263d3fbb6622e4f75d111ed131ec6d82447f5da",
+    "version": "0.8.0"
+  },
+  "event-curator": {
+    "repo": "lovstudio/event-curator-skill",
+    "sha256": "6dd0111aeb669a3c1565d4490c660b0b1de4073f5b2f84e8b9df8071c384f59e",
+    "source_commit": "8323140fe8271312750f536fae92af8f09c4591d",
+    "version": "0.2.1"
+  },
+  "event-poster": {
+    "repo": "lovstudio/event-poster-skill",
+    "sha256": "c0d9ea2f0890eccd2d55c10497a93f2d23835e8b9d78107ed2c119e025532afd",
+    "source_commit": "68c153eff872ee89fb8fb66210f569bc6d12040f",
+    "version": "0.6.5"
+  },
+  "fourier-portrait": {
+    "repo": "lovstudio/fourier-portrait-skill",
+    "sha256": "7d1406fad663ba816110fa38c659b0dff08b53286ba913cbff20317972caa9b4",
+    "source_commit": "0d8aff8b163a42191c1ec55c258bbf5ec26ab1fb",
+    "version": "0.2.2"
+  },
+  "gmail-cowork": {
+    "repo": "lovstudio/gmail-cowork-skill",
+    "sha256": "cdf80d4eb8751d19c9a4075e7ac9c980e66b358927c8dac7b32523adeffb9250",
+    "source_commit": "9d4ee34f5ad0a677a73bf3a6443536e885c640d6",
+    "version": "0.1.0"
+  },
+  "group-interview-media-creator": {
+    "repo": "lovstudio/group-interview-media-creator-skill",
+    "sha256": "7ac74377354a15f29692da541f7baec8bf0837edc70f5c91f5de8569312acd90",
+    "source_commit": "fdbf6a2ed03c3af998214f1280d0f942c8d76098",
+    "version": "0.5.0"
+  },
+  "interview-media-creator": {
+    "repo": "lovstudio/interview-media-creator-skill",
+    "sha256": "9423ea0a5901f0687b71681837913ba165aab6d42ec289e2591832a0e0c0f6b0",
+    "source_commit": "49700f555d24c3f3833cc6fb1f424ab389b7fcb9",
+    "version": "0.10.0"
+  },
+  "media-creator": {
+    "repo": "lovstudio/media-creator-skill",
+    "sha256": "b025282b0c9c08495bbc5ca2f8689adb4d91ea2636ee8948d4af371565794cf8",
+    "source_commit": "69ce150a126c376bf1c2c3be83fdf0ec7be96082",
+    "version": "0.52.1"
+  },
+  "motion-media-creator": {
+    "repo": "lovstudio/motion-media-creator-skill",
+    "sha256": "a6457ab452c252bf103dce20131c04c2ce297cd909931f46fd49c17955a4e026",
+    "source_commit": "3a27c60a8a73e49e874be57fef5a42247b32d52e",
+    "version": "0.11.0"
+  },
+  "oh-my-landingpage": {
+    "repo": "lovstudio/oh-my-landingpage-skill",
+    "sha256": "48e6dbc13eeb6663e630bc299527db245b242d7b477f66e924c3287d2f7421cb",
+    "source_commit": "bb3da2c1eab8442d76fb193d287c2087636f0989",
+    "version": "0.4.1"
+  },
+  "paper-translator": {
+    "repo": "lovstudio/paper-translator-skill",
+    "sha256": "0566f9cf457586a9767e084831ffefd5047062a2d3e6867419e42e2ae267dd2c",
+    "source_commit": "c18ee469f2fec7f56a0270944ec0354910caee84",
+    "version": "0.2.1"
+  },
+  "professional-infographic": {
+    "repo": "lovstudio/professional-infographic-skill",
+    "sha256": "fb219ff85651f96743f301b8232d0da5b68bf7fdd136e478aca3bc1b293937e6",
+    "source_commit": "58f814986d7ea15c24b5f071cc3b44f9e7e2e8a8",
+    "version": "0.5.3"
+  },
+  "promo-media-creator": {
+    "repo": "lovstudio/promo-media-creator-skill",
+    "sha256": "874c2484f391d9883b2fa2b8dcb1fe5c6f14dcc04fc25da0d01bd78687d0fee6",
+    "source_commit": "0a3aef89e14e3cdf56d2b92269dec8acca09d1ed",
+    "version": "0.1.1"
+  },
+  "promo-poster": {
+    "repo": "lovstudio/promo-poster-skill",
+    "sha256": "7a71f47aa79a87a5244e37e9c83fbaf2ef62039bc8119111d74f00d509d94abd",
+    "source_commit": "0b2fe5cc6a08844a21543a907b0103a8250a8558",
+    "version": "0.1.1"
+  },
+  "proposal": {
+    "repo": "lovstudio/proposal-skill",
+    "sha256": "ea645c46df079c6a346c6bf4dbb132133c930ee9180d91214ef992b6e51314e5",
+    "source_commit": "ca30b00195acbc66b534427b225a7e33b56f09e9",
+    "version": "1.1.1"
+  },
+  "review-media-creator": {
+    "repo": "lovstudio/review-media-creator-skill",
+    "sha256": "c33d16e926cc1ee5bbde5ea77d049b3fcfa3db61a84c228a1b247f8b5933b986",
+    "source_commit": "2fe72b1052f85451536e2cbb470cb15a97dd525d",
+    "version": "0.1.0"
+  },
+  "subtitle-freedom": {
+    "repo": "lovstudio/subtitle-freedom-skill",
+    "sha256": "126a473dd30c40d8fb6a4776cfbb93f7ae4df3300acfe32437dbbe32901d7852",
+    "source_commit": "0105a635267f18659eb0d6d2564823a82b9fa6c6",
+    "version": "1.3.1"
+  },
+  "typeless-prompt": {
+    "repo": "lovstudio/typeless-prompt-skill",
+    "sha256": "f792be346c5b65bb3e218b9a75bd0643fde3cc8affbd3a8a2407d136c187700b",
+    "source_commit": "205dfe6198bebb0e33eda24802fe2be3db54a37c",
+    "version": "0.2.2"
+  },
+  "visual-clone": {
+    "repo": "lovstudio/visual-clone-skill",
+    "sha256": "369390ad4544c23554ff8fda4604f82386f16a3387f60ed4d3757ca7dc0e462f",
+    "source_commit": "71d9b65a376bd1079a43740f4ac9cc55d285fd63",
+    "version": "1.1.1"
+  },
+  "wdb-avatar-history": {
+    "repo": "lovstudio/wdb-avatar-history-skill",
+    "sha256": "fe4bae2bc3a82684b63f1879ef785894838f4a974bc485f77ebd0a775727f2fb",
+    "source_commit": "c52a356355becdf449b180eb1054f9b983b81d8d",
+    "version": "0.1.0"
+  },
+  "wdb-cli": {
+    "repo": "lovstudio/wdb-cli-skill",
+    "sha256": "b7c32ecd58a1ad1f79fb2c401b5daafea49834fdc26fddd546b560c9862820ca",
+    "source_commit": "8cda5a89536a12edecf33d27a9c07b51b8e12f54",
+    "version": "0.6.7"
+  },
+  "wdb-cowork": {
+    "repo": "lovstudio/wdb-cowork-skill",
+    "sha256": "e1bcfd838db0fbbe27cd512e11d698e011b3c55309101ebda1508468cbbf57bd",
+    "source_commit": "a76a80c30bea140db14dc1297d46dfb84123c8ec",
+    "version": "0.4.2"
+  },
+  "wdb-export": {
+    "repo": "lovstudio/wdb-export-skill",
+    "sha256": "9b20fa7d28c1a5ee0f4dbb37a19aec3f88fc285bdedaa4ea40e7d8b0f03a184b",
+    "source_commit": "ce8ca92a51e38aded7938883854ab486f54d6da2",
+    "version": "0.1.4"
+  },
+  "wdb-networkx-analysis": {
+    "repo": "lovstudio/wdb-networkx-analysis-skill",
+    "sha256": "62e1582f81d7d167647c0bdce9655079a1b3f1ad62b86a361b4d0680f64cc352",
+    "source_commit": "1512fa82da17e0e838b61cf39d4ae57645585a71",
+    "version": "0.1.0"
+  },
+  "write-professional-book": {
+    "repo": "lovstudio/write-professional-book-skill",
+    "sha256": "8a7daaf76aaf776e7ad21490f023da86e667eab450ac0c747da8d102efe058af",
+    "source_commit": "4a2548c4088c48900769440a3796b4ca1a1cada1",
+    "version": "0.6.0"
+  },
+  "wxmp-cli": {
+    "repo": "lovstudio/wxmp-cli-skill",
+    "sha256": "bb6f89d4bf7af7663c71424e4918959f3ac6f19a296829c760d648c2851b5f15",
+    "source_commit": "e8e630107dd66c5813dbd3c40bd27ce0f17feaae",
+    "version": "0.1.2"
+  },
+  "wxmp-cracker": {
+    "repo": "lovstudio/wxmp-cracker-skill",
+    "sha256": "1d29735152a5f99bbc862b395c5da55585775c87571895f016e881f3b88ae5c3",
+    "source_commit": "df3a49e471eb29225391377b63e6cb6cd1e4f840",
+    "version": "0.4.2"
+  }
+}

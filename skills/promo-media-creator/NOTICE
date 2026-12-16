@@ -1,0 +1,14 @@
+lov-promo-media-creator
+Copyright (c) 2026 LovStudio
+
+This product includes software derived from video-shotcraft
+(https://github.com/Vincentwei1021/video-shotcraft), licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0), checked out 2026-11-17 at commit 42f922fe076f6428814d10f6184caf22a8b2adc2:
+
+- assets/starter/src/sc/kit.tsx — the 2.5D texture camera (generalised from assets/lib/PageCam.tsx, including its layout-scale
+  `zoom` technique), the odometer digits (rewritten from assets/lib/DigitRoll.tsx to a position-driven roll) and mulberry32
+  (assets/lib/helpers/rand.ts). Modified.
+- scripts/sfx_source.py — copied from assets/scripts/sfx-source.py. Modified: User-Agent string only.
+
+Scene recipes in assets/starter/src/sc/scenes.tsx are independent implementations that follow the motion grammar and timing
+parameters documented in video-shotcraft's shot cards (references/shots/*.md); no shot-card text or demo source is redistributed.

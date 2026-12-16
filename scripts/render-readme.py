@@ -175,6 +175,8 @@ def render_count(skills: list[dict], lang: str) -> str:
     total = len(skills)
     paid = sum(1 for s in skills if s.get("paid"))
     free = total - paid
+    if not paid:
+        return f"> **{total} free skills**" if lang == "en" else f"> **{total} 个技能，全部免费**"
     if lang == "en":
         return f"> **{total} skills** — {free} Free + {paid} Paid."
     return f"> **{total} 个技能** — {free} 个免费 + {paid} 个付费。"

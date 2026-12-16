@@ -1,0 +1,78 @@
+entrypoint: lov-article-creator
+modules:
+  article-writing: references/modules/article-writing.md
+  editorial-template: references/modules/editorial-template.md
+  body-figures: references/modules/body-figures.md
+  cover-package: references/modules/cover-package.md
+  quality-gate: references/modules/quality-gate.md
+  voice: modules/writing-style/guide.md
+  review: modules/human-writing/guide.md
+  sample: modules/style-clone/guide.md
+  corpus: modules/blogger-cloner/guide.md
+  book: references/modules/book.md
+  blog: references/modules/blog.md
+  learn: references/modules/learn.md
+  author: references/author-dispatch.md
+  genres: references/genres.md
+  channels: references/channels.md
+  short-post: references/short-post.md
+  repost: references/repost-source-fidelity.md
+pipelines:
+  outline: [author, genres]
+  text: [author, genres, article-writing, voice, review]
+  patch: [article-writing, voice, review]
+  polish: [review, voice]
+  learn: [learn, author]
+  sample: [sample, review]
+  corpus: [corpus]
+  book: [book, voice, review]
+  workflow: [author, genres, article-writing, voice, review, body-figures, channels, learn]
+  blog: [author, genres, blog, voice, review]
+  adapt: [genres, channels, voice, review]
+  short: [author, genres, voice, review, short-post, channels]
+  full: [author, genres, article-writing, voice, review, editorial-template, body-figures, cover-package, quality-gate]
+  rewrite: [author, genres, article-writing, voice, review, editorial-template, body-figures, quality-gate]
+  visual: [cover-package, quality-gate]
+  figures: [body-figures, quality-gate]
+  brand: [editorial-template, body-figures, cover-package, quality-gate]
+  repost: [repost, editorial-template, cover-package, quality-gate]
+  audit: [quality-gate]
+  handoff: [channels]
+  save: [channels]
+aliases:
+  短图文: short
+  公众号贴图: short
+  小红书图文笔记: short
+  short-post: short
+  newspic: short
+  lov-write-professional-book: book
+  professional: book
+  professional-book: book
+  lov-article-creator: full
+  lov-article-writing: text
+  lov-writing-style: text
+  lov-human-writing: polish
+  lov-style-clone: sample
+  lov-blogger-cloner: corpus
+  lov-dev-blog: blog
+  lov-editorial-template: brand
+  lov-body-figures: figures
+  lov-cover-package: visual
+  lov-quality-gate: audit
+  lov-anti-wechat-ai-check: polish
+  lov-output-for-article: save
+  lov-repost-wechat-article: repost
+  lov-wechat-article-branding-skill: brand
+  lov-wechat-article-branding: brand
+  lov-wechat-article-operator: handoff
+  lov-publish-wechat-article: handoff
+  lov-wechat-branding-article-access: handoff
+  lov-wechat-branding-brand-application: brand
+  lov-wechat-branding-content-intelligence: outline
+  lov-wechat-branding-cover-composition: visual
+  lov-wechat-branding-cover-direction: visual
+  lov-wechat-branding-quality-gate: audit
+  blog-writer: blog
+  deep-tech-article: text
+  seo-content-writer: text
+  auto-event-processor: text

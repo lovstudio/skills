@@ -1,0 +1,48 @@
+{
+  "note": "合成示例，素材和台词都是虚构的。字段说明见 references/project-schema.md 第 4 节。存为 <paths.clips>/<KEY>.design.json，KEY 用小写 ASCII。段落字段和 EDL 相同，见 edl.example.json。片头卡的文字按 project.json 的 cards.clip_title_lines 生成，片尾 photo 段（id 为 <KEY>99）和片尾卡都是 build_clips.py 生成的，这些不写进 segments。片尾底图默认用 cover_frame；要换一帧写 end_frame，形如 {\"source\": \"CLIP_A\", \"time\": 75.0}；要换照片写 end_photo，形如 {\"file\": \"PHOTO_A\", \"focus\": [0.5, 0.45], \"why\": \"片尾用合影\"}。可选字段：title_card_pos（lower 时片头文字放下部）、title_card_offset、title_card_duration、end_xfade（进片尾底图的叠化帧数，本人静帧默认 0，照片默认 12）、music_duck（在某段压低音乐）、cover_shade。music 是 project.json 里 music.tracks 的键，不写就用 music.default_track。person_key、verification、uncertain_words、total_seconds 只给人看，脚本不读。复制后删掉这条 note。",
+  "person_key": "guest_a",
+  "title": "示例标题｜嘉宾甲",
+  "cover_hook": "示例钩子上半句\n下半句",
+  "cover_frame": {"source": "CLIP_A", "time": 72.0, "why": "本人正脸、神情放松的一帧，片尾底图默认也用它"},
+  "music": "a",
+  "title_card_anchor": "guest_a02",
+  "title_card_lines": ["示例栏目", "嘉宾甲"],
+  "end_card_lines": ["示例栏目", "2026 第一期 · 1.15 · 示例城市"],
+  "end_xfade": 0,
+  "music_duck": [{"segment": "guest_a04", "db": -3}],
+  "segments": [
+    {
+      "id": "guest_a01", "kind": "video", "source": "CLIP_A", "source_start": 120.0, "source_end": 123.4,
+      "audio": true, "xfade_in": 0, "no_snap": true, "fade_out_ms": 30, "zoom": [1.2, 1.2],
+      "subs": [{"text": "示例钩子这一句", "at": 120.2, "to": 121.8}, "没有前文也成立"],
+      "role": "钩子",
+      "rationale": "第一声就是台词，没有前文也能听懂。片头卡落在下一段开头，钩子上不压字卡。下一段同一人，景别差 20%"
+    },
+    {
+      "id": "guest_a02", "kind": "video", "source": "CLIP_A", "source_start": 70.5, "source_end": 78.2,
+      "audio": true, "xfade_in": 0, "zoom": [1.0, 1.0],
+      "tag": {"name": "嘉宾甲", "note": "示例身份"},
+      "subs": ["大家好 我是嘉宾甲", "示例自我介绍的后半句"],
+      "role": "片头卡 + 自我介绍",
+      "rationale": "律动第一拍落在这一刀。名牌由脚本推迟到片头卡结束之后"
+    },
+    {
+      "id": "guest_a03", "kind": "video", "source": "CLIP_B", "source_start": 210.0, "source_end": 221.5,
+      "audio": true, "xfade_in": 0, "gain_db": 2.0, "zoom": [1.2, 1.2], "focus": [0.5, 0.4],
+      "cutaways": [{"at": 214.0, "to": 216.0, "source": "CLIP_A", "from": 80.0, "zoom": [1.0, 1.05]}],
+      "subs": ["示例主体第一句", "说到谁就切到谁", "示例主体第三句"],
+      "role": "主体",
+      "rationale": "这一句偏轻，整段抬 2 dB。声音走本段，第 214 到 216 秒画面切到被提到的人。下一段同一人，景别差 20%"
+    },
+    {
+      "id": "guest_a04", "kind": "video", "source": "CLIP_B", "source_start": 270.0, "source_end": 279.0,
+      "audio": true, "xfade_in": 0, "fade_out_ms": 30, "zoom": [1.0, 1.0],
+      "subs": [{"text": "示例收尾这一句", "at": 270.2, "to": 272.0}, "话说完再留半拍"],
+      "role": "收尾",
+      "rationale": "桌上有人插话，这一段的人声对音乐比值擦线，所以 music_duck 把音乐压低 3 dB"
+    }
+  ],
+  "verification": [{"id": "guest_a01", "method": "短窗转写加耳听", "result": "台词一致"}],
+  "uncertain_words": ["示例存疑词：第 3 段，定不了就进耳听清单"],
+  "total_seconds": 35.6
+}

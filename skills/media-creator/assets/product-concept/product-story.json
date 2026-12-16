@@ -1,0 +1,54 @@
+{
+  "goal": "launch",
+  "product": "Git",
+  "problem": "Two edits in one file. Only the title belongs in the next commit.",
+  "audience": "Developers reviewing a change before a commit.",
+  "audience_type": "developer",
+  "status": "Local Git demonstration. One tracked file has a staged title and an unstaged colour change. No remote push.",
+  "presenter": "Voice-over with real terminal captures. No on-camera presenter.",
+  "action": "Try git diff --staged in a repository with staged changes. Documentation: https://git-scm.com/docs/git-diff",
+  "format": "36 seconds. Recompose the terminal for 16:9 and 9:16.",
+  "style": "Show one file throughout. Match the cursor to the narration and hold the changed lines.",
+  "production": {
+    "ratio": "16:9",
+    "resolution": "1080P",
+    "shots": [
+      {
+        "title": "Two edits",
+        "seconds": 5,
+        "voice": "Two edits. One file. Which change will you commit?",
+        "prompt": "Show the tracked sample.txt with title Launch and colour green. Hold on the two lines."
+      },
+      {
+        "title": "An incomplete answer",
+        "seconds": 6,
+        "voice": "You check the file. You see both changes, but you only meant to commit the title.",
+        "prompt": "Return to the file and show the two modifications in the editor. Keep the same filename visible."
+      },
+      {
+        "title": "The wrong clue",
+        "seconds": 6,
+        "voice": "Run git diff. All you see is a change from blue to green.",
+        "prompt": "Show the real git diff output. Follow the colour line. Pause for the viewer to decide."
+      },
+      {
+        "title": "One flag",
+        "seconds": 7,
+        "voice": "Now add dash dash staged. Git shows the title changing from Preview to Launch.",
+        "prompt": "Type git diff --staged. Hold the actual output, using real terminal text and a subtle key sound."
+      },
+      {
+        "title": "The decision",
+        "seconds": 6,
+        "voice": "A plain git commit will include the title. The colour change stays on your machine.",
+        "prompt": "Reveal the staged copy with git show :sample.txt. Show blue and Launch, and keep the working copy beside it. Do not commit."
+      },
+      {
+        "title": "Your turn",
+        "seconds": 6,
+        "voice": "Before your next commit, try git diff with the staged flag.",
+        "prompt": "Hold git diff --staged and git-scm.com/docs/git-diff. Leave a quiet beat at the end."
+      }
+    ]
+  }
+}

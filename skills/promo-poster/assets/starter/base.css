@@ -1,0 +1,20 @@
+/* 画布和共用部件，一般不用改。这组图自己的颜色、字体、版式写在 set.html 里。
+   图层从下到上：底色 → 色块（class="under"）→ 纸纹 → 照片、物件、字、二维码 */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#888}
+.p{position:relative;width:var(--w,1080px);height:var(--h,1440px);margin-bottom:40px;overflow:hidden;isolation:isolate;
+  background:var(--bg,#ece6d8);color:var(--fg,#17140f);-webkit-font-smoothing:antialiased;
+  font-family:var(--font,"Noto Serif SC Variable","Songti SC","SimSun",serif)}
+.p>*{position:absolute;z-index:4}
+.p>.under{z-index:1}
+.p.grain::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:url(a/grain.png) 0 0/var(--w,1080px) var(--h,1440px);mix-blend-mode:soft-light;opacity:.5}
+.p img{display:block}
+.p h1{font-weight:900;line-height:1.15;white-space:nowrap}
+/* 大标题里的逗号占一整格，显得松：写成 <em>，</em> 收窄 */
+.p h1 em{font-style:normal;display:inline-block;width:.62em;margin-left:-.02em}
+.sub{left:72px;bottom:160px;font-size:42px;line-height:1.5;font-weight:700}
+.ft{left:72px;bottom:72px;height:60px;display:flex;align-items:center;gap:20px;font-size:36px;font-weight:600;white-space:nowrap}
+.ft .logo{height:60px}
+.qrt{right:72px;bottom:72px;background:#fff;padding:calc(var(--qr,188px)*.14)}
+.qrt .qr{width:var(--qr,188px);height:var(--qr,188px)}

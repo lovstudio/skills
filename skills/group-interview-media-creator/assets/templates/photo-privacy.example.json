@@ -1,0 +1,20 @@
+{
+  "note": "合成示例。字段说明见 references/project-schema.md 第 6.2 节。坐标都是归一化的 [x0, y0, x1, y1]。boxes 是照片的隐私框，框全身：脸、手臂、手和袖口；kind 用 qr、restricted_face、restricted_body。banned 是任何裁切都躲不开的整张照片。frames 按素材名分组，是源视频在 start 到 end 这段时间里的区域，box 取这段时间里最坏那一帧的范围。margin 是框向外留的边距，单个框可以用自己的 margin 覆盖默认值：脸用默认 0.03，大范围的手臂框用小边距。复制后删掉这条 note。",
+  "margin": 0.03,
+  "frame_margin": 0.0,
+  "boxes": {
+    "PHOTO_A": [
+      {"box": [0.05, 0.12, 0.18, 0.38], "kind": "restricted_face"},
+      {"box": [0.02, 0.38, 0.22, 0.95], "kind": "restricted_body", "margin": 0.005},
+      {"box": [0.82, 0.05, 0.88, 0.15], "kind": "qr"}
+    ]
+  },
+  "banned": {
+    "PHOTO_C": "受保护的嘉宾在画面中央，任何裁切都躲不开"
+  },
+  "frames": {
+    "CLIP_B": [
+      {"start": 300.0, "end": 330.0, "box": [0.94, 0.0, 1.0, 1.0], "kind": "restricted_body", "margin": 0.02}
+    ]
+  }
+}

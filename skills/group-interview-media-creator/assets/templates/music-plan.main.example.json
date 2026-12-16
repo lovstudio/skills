@@ -1,0 +1,53 @@
+{
+  "note": "合成示例，镜头 id 对应 edl.example.json，小节表和说明都是虚构的。字段说明见 references/project-schema.md 第 5 节。存为 <paths.project>/music-plan.main.json，track 是 project.json 里 music.tracks 的键。rationale 和 mix_note 会进 cues-*.json，不写人名。复制后删掉这条 note。",
+  "title_lift_db": 9.0,
+  "title_lift_ramp_s": [-0.1, 0.05, 2.7, 3.1],
+  "mix_intent": {"intent": "clear", "reason": "对白都是信息句，音乐让开"},
+  "acts": [
+    {
+      "id": "act1", "track": "a", "eq": true,
+      "start": {"t": 0}, "end": {"shot": "m03", "plus": 1.0},
+      "entry": {"bar": 4, "at": {"card": "title", "cut": true}},
+      "groove": [[4, 20], [24, 32]],
+      "fill_to": {"shot": "m03", "plus": 2.0},
+      "tail_fade_s": 0.4, "fade_in_s": 0.6, "fade_out_s": 1.0,
+      "card_lifts": true,
+      "env": [{"at": {"shot": "m03", "plus": 1.0}, "db": 0}],
+      "rationale": "第一幕（0–{next_start:.1f}）：前奏垫冷开场，律动在片名那一刀（{entry:.2f} s）进入",
+      "mix_note": "片名卡只有音乐，抬起来接住开场；字卡定格时没有人声，配乐跟着抬"
+    },
+    {
+      "id": "act2", "track": "b", "eq": false,
+      "start": {"shot": "m03"}, "end": {"shot": "m05"},
+      "groove": [[0, 30]],
+      "quiet": {"bars": [31, 34], "at": {"shot": "m04"}, "min_bars_before": 2, "then": [[0, 4], [4, 30]]},
+      "fill_to": {"shot": "m05", "plus": 1.0},
+      "tail_fade_s": 0.4, "fade_in_s": 0.1, "fade_out_s": 1.2,
+      "env": [
+        {"at": {"quiet": true, "plus": 3.0}, "db": 0},
+        {"at": {"quiet": true, "plus": 3.5}, "db": 4},
+        {"at": {"shot": "m05", "plus": -0.6}, "db": 4},
+        {"at": {"shot": "m05", "plus": -0.1}, "db": 0},
+        {"at": {"shot": "m05"}, "db": 0}
+      ],
+      "rationale": "第二幕（{start:.1f}–{end:.1f}）：换曲的第一声就在那一刀，安静段约 {quiet:.1f} s 起垫这一轮的主题",
+      "mix_note": "第一幕的尾巴压在下面 1 秒，不留空洞；停顿处把尾声抬一点，下一句开口前收回；在 {end:.2f} 那一刀前收住"
+    },
+    {
+      "id": "act3", "track": "a", "eq": true,
+      "start": {"shot": "m05"}, "end": {"film_end": true},
+      "groove": [[4, 8], [24, 32], [8, 20]],
+      "ending": {"bars": [32, 34], "at": {"card": "end"}},
+      "tail_fade_s": 1.0, "fade_in_s": 0.2, "fade_out_s": 1.2,
+      "env": [
+        {"at": {"first_photo_after": {"shot": "m05"}, "plus": -0.4}, "db": 0},
+        {"at": {"first_photo_after": {"shot": "m05"}, "plus": 0.4}, "db": 4},
+        {"at": {"chord": true, "plus": -0.2}, "db": 4},
+        {"at": {"chord": true}, "db": 7},
+        {"at": {"film_end": true}, "db": 7}
+      ],
+      "rationale": "第三幕（{start:.1f}–{total:.1f}）：律动以重拍硬进，和开场呼应，收尾和弦约 {chord:.1f} s 落在片尾卡",
+      "mix_note": "片尾照片没有对白，配乐抬起来；收尾和弦再抬一点，和片尾卡一起落下"
+    }
+  ]
+}

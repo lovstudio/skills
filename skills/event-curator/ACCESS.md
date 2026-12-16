@@ -1,0 +1,1 @@
+Lovstudio.AI grants recipients of this free distribution permission to install and run this Skill at no charge. No purchase or account is needed. Other license terms and prior entitlements are unchanged.

@@ -1,0 +1,14 @@
+{
+  "note": "合成示例。字段说明见 references/project-schema.md 第 6.1 节。zones 是源素材时间轴上的禁用区间，构建时任何用到的区间相交超过 0.02 秒就停止。scope 是 av 时画面和声音都禁用，audio 时只禁声音。kind 只用这四个中性值，reason 写给自己看，不写人名和机构名。reviewed 记“看过了，是误报”的时间段，source、start、end、why 都要写：门禁不读它，只有 build_catalog.py 核对普查结果和禁用词候选时认它。代码读 zones 和 reviewed，其余键给人看。复制后删掉这条 note。",
+  "zones": [
+    {"id": "z1", "source": "CLIP_A", "start": 60.0, "end": 66.0, "scope": "av", "kind": "qr_or_phone", "reason": "二维码入画"},
+    {"id": "z2", "source": "CLIP_A", "start": 140.5, "end": 152.0, "scope": "av", "kind": "restricted_person", "reason": "当事人不希望公开，编辑判断"},
+    {"id": "z3", "source": "CLIP_B", "start": 300.0, "end": 318.0, "scope": "audio", "kind": "restricted_org", "reason": "当事人不希望公开这段声音，编辑判断，画面可以用"},
+    {"id": "z4", "source": "CLIP_B", "start": 420.0, "end": 431.0, "scope": "av", "kind": "editorial", "reason": "当事人不希望公开，编辑判断"}
+  ],
+  "reviewed": [
+    {"source": "CLIP_B", "start": 350.0, "end": 352.5, "why": "同音的普通词，听过了，不是禁用词"}
+  ],
+  "silent_sources": {"CLIP_C": "全程数字静音，只能配乐"},
+  "photo_rules": {"rule": "受保护的嘉宾入画的照片写进 photo-privacy.json：裁得开就框 boxes，裁不开就写 banned"}
+}

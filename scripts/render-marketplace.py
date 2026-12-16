@@ -120,7 +120,7 @@ def render() -> dict:
         "name": MARKETPLACE_NAME,
         "owner": OWNER,
         "metadata": {
-            "description": "Lovstudio skills — install via `npx lovstudio skills add <name>`; `... add skills` installs the free catalog and paid entries are redeemed individually.",
+            "description": "Lovstudio.AI Skills · Install for free with npx lovstudio skills add <name> -g -y",
         },
         "plugins": plugins,
     }

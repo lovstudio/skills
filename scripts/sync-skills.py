@@ -43,6 +43,7 @@ import yaml
 
 from catalog_entries import is_installable, is_internal
 from skill_display_names import apply_catalog_names
+from public_release import check_public_release
 
 ROOT = Path(__file__).resolve().parent.parent
 YAML_PATH = ROOT / "skills.yaml"
@@ -359,6 +360,14 @@ def mirror_one(skill: dict, skip_clone: bool, names: dict[str, str]) -> str | No
     name = skill["name"]
     repo = skill["repo"]
     dest = MIRROR_ROOT / name
+
+    # Never overwrite a reviewed public runtime with an unreviewed private checkout.
+    try:
+        if check_public_release(skill, dest):
+            print(f"  verified release {name}")
+            return None
+    except (ValueError, KeyError, OSError) as exc:
+        return f"release validation failed: {exc}"
 
     if skip_clone and dest.exists():
         touched = harden_npx_commands(dest, names)

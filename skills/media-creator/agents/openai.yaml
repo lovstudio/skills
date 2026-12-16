@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Studio"
+  short_description: "剪采访与实录，做动态图形、纪录片和产品片"
+  default_prompt: "Use $lov-video-studio to turn my footage or brief into a video for my audience."

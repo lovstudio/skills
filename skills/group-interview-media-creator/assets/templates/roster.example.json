@@ -1,0 +1,10 @@
+{
+  "note": "合成示例，人和身份都是虚构的。字段说明见 references/project-schema.md。全员表：录像里出镜的每个人一条，开剪前写好，存为 <paths.project>/roster.json，check_timeline.py 会对账。key 是这个人的编号。name 是称呼，formal 是正式写法，人名条按这两个之一写才对得上。role 是身份，source 记称呼和身份是从哪确认的。in_film 写这个人进不进片，不进片时 reason 必须写原因。clip 是 project.json 里 clips 的键，没有单人片就留空。protected 为 true 表示本人要求不入片：名字不得出现在任何时间线的字幕、人名条、字卡里，也不得出现在 clips 的 label 里，要同时把名字写进 privacy.banned_terms；交付报告里这一行只写“应本人要求不入片”。复制后删掉这条 note。",
+  "people": [
+    {"key": "guest_a", "name": "嘉宾甲", "formal": "示例姓名甲", "role": "示例身份", "source": "作者确认的名单", "in_film": true, "reason": "", "clip": "guest_a", "protected": false},
+    {"key": "guest_b", "name": "嘉宾乙", "formal": "示例姓名乙", "role": "示例身份", "source": "作者确认的名单", "in_film": true, "reason": "", "clip": "guest_b", "protected": false},
+    {"key": "guest_c", "name": "嘉宾丙", "formal": "示例姓名丙", "role": "示例身份", "source": "作者确认的名单", "in_film": false, "reason": "只在远景里出现过，没有说话", "clip": "", "protected": false},
+    {"key": "host", "name": "主持人", "formal": "示例姓名戊", "role": "主持人", "source": "作者确认的名单", "in_film": true, "no_tag": true, "reason": "", "clip": "", "protected": false},
+    {"key": "guest_d", "name": "嘉宾丁", "formal": "示例姓名丁", "role": "示例身份", "source": "聊天记录", "in_film": false, "reason": "本人要求不公开露面", "clip": "", "protected": true}
+  ]
+}

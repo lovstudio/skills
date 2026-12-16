@@ -1,0 +1,44 @@
+{
+  "schema": "review-ledger/v1",
+  "_note": "示例：听雨纪要是虚构的产品。复制一份到项目里，改成真实内容。",
+  "product": "听雨纪要",
+  "label": "实测",
+  "relation": { "kind": "friend", "say": "朋友做的" },
+  "recorded_on": "2026-03-14",
+  "recording": { "file": "recordings/tingyu.mp4", "length": "21:30" },
+  "tasks": [
+    {
+      "id": "minutes",
+      "what": "把一段 40 分钟的会议录音整理成纪要",
+      "expect": "五分钟内出一份能直接发的纪要",
+      "start": "03:12",
+      "end": "07:40",
+      "result": "partly",
+      "saw": "出了纪要，6 条待办都在，人名错了 2 处",
+      "spent": { "unit": "积分", "before": 120, "after": 95 }
+    }
+  ],
+  "claims": [
+    { "text": "四分半就出来了", "type": "tested", "task": "minutes", "measures": "time" },
+    { "text": "花了 25 个积分", "also": ["25 积分"], "type": "tested", "task": "minutes", "measures": "spent" },
+    { "text": "6 条待办一条没漏", "type": "tested", "task": "minutes" },
+    { "text": "人名错了 2 处", "type": "tested", "task": "minutes", "bad": true },
+    { "text": "会员一个月 30 块", "type": "screen", "at": "12:40", "saw": "专业版 ¥30 / 月", "checked_on": "2026-03-16" },
+    { "text": "现在打 8 折", "type": "screen", "at": "12:46", "saw": "春季 8 折，3 月 31 日止", "until": "2026-03-31", "checked_on": "2026-03-16" },
+    { "text": "官网写着支持 12 种语言", "type": "vendor", "at": "00:48", "saw": "支持 12 种语言" },
+    { "text": "记会议我会接着用它", "type": "opinion" }
+  ],
+  "plain": ["40 分钟的会议录音"],
+  "one_sided": "",
+  "privacy": {
+    "account": "右上角头像和昵称已打码",
+    "contact": "没有出现",
+    "balance": "只露出测试前后的积分，其余打码",
+    "invite": "没有出现",
+    "qr": "没有出现",
+    "secret": "没有出现",
+    "others": "会议录音是自己录的样本，没有别人",
+    "banner": "没有过期的横幅"
+  },
+  "ask_author": []
+}
