@@ -1,0 +1,71 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+description: 把对话、实测或观察里的一件发现写成一段独立可读的笔记。
+owner:
+  team: Lovstudio.AI
+  contact: https://github.com/lovstudio/skills/issues
+license:
+  name: MIT
+  terms: 分发时保留版权与许可声明。原始材料的权利归属不变。
+  url: LICENSE
+use_case:
+  audience: 想在阅读和讨论后留下一段笔记的人
+  scenario: 理解一个概念后，把最有用的例子和解释写在一起。
+  tasks: [定位主题, 提炼解释, 核对证据, 单段改写]
+deployment:
+  geography: global
+  environments: [Agent Skills]
+requirements:
+  credentials: none
+  dependencies: [lov-branding-consistency]
+  runtime: [文本生成宿主, Python 3.8+ 用于 Profile, PyYAML 用于验证]
+risks:
+  - risk: 把局部测量推广到整体
+    mitigation: 给读数标明对象、条件和单位。
+  - risk: 省略反例后产生错误因果
+    mitigation: 不确定性影响结论时随句保留。
+references:
+  - title: 写作规则
+    path: SKILL.md
+  - title: 练习与复测
+    path: references/examples.md
+output:
+  types: [单段笔记]
+  formats: [Markdown, 纯文本]
+  parameters: [材料, 主题, 篇幅, 语言]
+  validation: [核对事实, 独立阅读, 单段检查]
+  description: 同段短题和正文，可按要求更改篇幅和样式。
+ethical_considerations: 不写入个人标识，不伪造亲历和引语。保留影响事实判断的限定。
+dimensions:
+  - id: fidelity
+    label: 事实准确
+    description: 数字与对象一一对应。
+    evidence: references/examples.md 的 Python 断言分别复核码位数、字节数和集合大小。
+    score: null
+  - id: clarity
+    label: 独立阅读
+    description: 离开原对话也能复述问题和原因。
+    evidence: cases/cases.json 的 Unicode 例子从集合中的两个词讲到重音的两种写法。
+    score: null
+  - id: restraint
+    label: 取舍
+    description: 只交付一个段落，保留有依据的边界。
+    evidence: cases/cases.json 记录五句的实用样本，references/examples.md 书店练习保留未决原因。
+    score: null
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: 轻量写作能力，无托管服务。
+  boundary: 仅对提供的材料成段，不含外部调查和发布。
+  review_trigger: 增加批量服务或取得独立复用数据时复评。
+  confidence: low
+distribution:
+  paid: []
+  free: [github, lovstudio]
+  channels:
+    github: pending
+    lovstudio: pending
+    workbuddy: not_planned
+    skillpay: not_planned
+  evidence: 2026-12-16 等待核对公开副本、官网版本及独立安装。

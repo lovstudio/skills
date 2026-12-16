@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: 把一次问答写成能直接收录的段落，保留解释和证据。
+basis: 通用文本模型即可使用，替代方案多，无托管成本，缺少跨用户省时数据。
+boundary: 覆盖用户提供材料的单段改写，不含模型费用、外部调查、存储与发布。
+review_trigger: 若引入持续托管、批量整理或有跨用户复用数据，再复评。
+confidence: low
