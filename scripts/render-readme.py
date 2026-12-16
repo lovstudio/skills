@@ -76,11 +76,11 @@ def load_skills() -> list[dict]:
     ]
 
 
-def render_deps_suffix(skill: dict, lang: str) -> str:
+def render_deps_suffix(skill: dict, lang: str, install_names: dict[str, str]) -> str:
     """Append `— 依赖/相关: a, b` or `— requires/related: a, b` to the tagline."""
     parts = []
-    deps = skill.get("depends_on") or []
-    rels = skill.get("related") or []
+    deps = [install_names.get(d, d) for d in (skill.get("depends_on") or [])]
+    rels = [install_names.get(d, d) for d in (skill.get("related") or [])]
     if lang == "zh":
         if deps:
             parts.append("依赖: " + ", ".join(f"`{d}`" for d in deps))
@@ -130,6 +130,8 @@ def pick_tagline(skill: dict, lang: str) -> str:
 
 def render_table(skills: list[dict], lang: str) -> str:
     """Render skill table. lang='en' or 'zh'."""
+    # Customer-facing names can change while purchase and dependency keys stay stable.
+    install_names = {s["name"]: s.get("install_name") or s["name"] for s in skills}
     grouped: dict[str, list[dict]] = {}
     for s in skills:
         cat = s.get("category", "Misc")
@@ -151,12 +153,14 @@ def render_table(skills: list[dict], lang: str) -> str:
         rows.append(f"| **{display}** | | | |" if lang == "zh" else f"| **{display}** | | |")
         for s in sorted(grouped[key], key=lambda x: x["name"]):
             badge = PAID_BADGE if s.get("paid") else FREE_BADGE
-            link = f"https://github.com/{s['repo']}"
-            tagline = pick_tagline(s, lang) + render_deps_suffix(s, lang)
+            install_name = install_names[s["name"]]
+            link = (f"https://lovstudio.ai/skills/{install_name}" if s.get("install_name")
+                    else f"https://github.com/{s['repo']}")
+            tagline = pick_tagline(s, lang) + render_deps_suffix(s, lang, install_names)
             english_name = (s.get("display_name") or "").strip()
             english_cell = (
-                f"[{english_name}]({link}) (`{s['name']}`)"
-                if english_name else f"[`{s['name']}`]({link})"
+                f"[{english_name}]({link}) (`{install_name}`)"
+                if english_name else f"[`{install_name}`]({link})"
             )
             if lang == "zh":
                 zh_name = (s.get("name_zh") or s.get("display_name") or s["name"]).strip()
