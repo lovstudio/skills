@@ -13,6 +13,7 @@ public struct Review: Codable, Sendable {
     }
     public mutating func skip(_ path: String) {
         if skipped.remove(path) != nil {return}
+        guard !skipped.contains(where: {contains($0,path)}) else {return}
         skipped = skipped.filter {!contains(path,$0)}
         marked = marked.filter {!contains(path,$0) && !contains($0,path)}
         skipped.insert(path)
