@@ -40,7 +40,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 ## 技能列表
 
 <!-- COUNT:START -->
-> **264 个技能** — 233 个免费 + 31 个付费。
+> **264 个技能** — 234 个免费 + 30 个付费。
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -69,7 +69,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [Media Finder](https://github.com/lovstudio/media-fetch-skill) (`media-fetch`) | [影视寻宝](https://github.com/lovstudio/media-fetch-skill) | 检索并选择合适版本，qBittorrent 与 aria2 续传兜底，最后验收本地媒体与字幕状态。 |
 | ![Free](https://img.shields.io/badge/Free-green) | [Knowledge Capture](https://github.com/lovstudio/memory-add-skill) (`memory-add`) | [知识入库](https://github.com/lovstudio/memory-add-skill) | 将用户指定信息保存为带分类、标签和来源的知识文档及索引 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Knowledge Finder](https://github.com/lovstudio/memory-search-skill) (`memory-search`) | [知识寻回](https://github.com/lovstudio/memory-search-skill) | 跨已配置的 memory 与 distill 知识记录检索并返回可追溯结果 — 依赖: `branding-consistency` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Mosaic Reader](https://github.com/lovstudio/mosaic-reader-skill) (`mosaic-reader`) | [马赛克读字](https://github.com/lovstudio/mosaic-reader-skill) | 截图打码后还能辨出哪些字？在本机比对色块和残留笔画，看不准的位置留空。 — 依赖: `branding-consistency` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Mosaic Reader](https://github.com/lovstudio/mosaic-reader-skill) (`mosaic-reader`) | [马赛克读字](https://github.com/lovstudio/mosaic-reader-skill) | 截图打码后还能辨出哪些字？在本机比对色块和残留笔画，看不准的位置留空。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Image Prompt Crafter](https://github.com/lovstudio/nano-banana-pro-skill) (`nano-banana-pro`) | [图像提示师](https://github.com/lovstudio/nano-banana-pro-skill) | 将图像需求整理为结构清晰、遵循参考素材的生成或编辑提示词 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [NetEase NCM to MP3](https://github.com/lovstudio/ncm2mp3-skill) (`ncm2mp3`) | [网易云 NCM 转 MP3](https://github.com/lovstudio/ncm2mp3-skill) | 把网易云下载的 .ncm 变成任何播放器都能放、带标题封面的 MP3，并修好其他工具转出的杂音文件。 |
 | ![Free](https://img.shields.io/badge/Free-green) | [Content Keeper](https://github.com/lovstudio/output-skill) (`output`) | [内容收纳](https://github.com/lovstudio/output-skill) | 将已确认内容按指定文件名与文本格式保存并回读校验 — 依赖: `branding-consistency` |
