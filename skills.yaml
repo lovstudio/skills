@@ -3327,7 +3327,7 @@ skills:
   name_zh: Video Studio
   paid: false
   category: Video Creation
-  version: 0.52.1
+  version: 0.52.2
   description: Video Studio edits interviews, talking heads, screen recordings, travel
     stories and documentaries. Turn data into motion graphics, produce product films
     or show a range of work in one reel.
