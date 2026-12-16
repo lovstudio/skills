@@ -60,4 +60,4 @@ JSON 给出坐标、可能读法和无法判断的原因。校验时同时查看
 
 ### Distribution
 
-2026-12-16，免费公开副本和官网免登录安装待验证。未提交 WorkBuddy 和 SkillPay。
+2026-12-16 已核验。lovstudio.ai 详情页返回 HTTP 200，显示 0.1.1 免费版。全新用户目录无需登录即可安装，22 个文件与发布时的公开副本一致。未提交 WorkBuddy 和 SkillPay。
