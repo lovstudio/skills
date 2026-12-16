@@ -61,9 +61,9 @@
   },
   "media-creator": {
     "repo": "lovstudio/media-creator-skill",
-    "sha256": "b025282b0c9c08495bbc5ca2f8689adb4d91ea2636ee8948d4af371565794cf8",
-    "source_commit": "69ce150a126c376bf1c2c3be83fdf0ec7be96082",
-    "version": "0.52.1"
+    "sha256": "24a69a61a371b1a7ab00148cd3509bdc6d2919bad5400bc7fed4cc89e628a754",
+    "source_commit": "83bc6076c8dfff385b716703df33cbde3b0d963a",
+    "version": "0.52.2"
   },
   "motion-media-creator": {
     "repo": "lovstudio/motion-media-creator-skill",

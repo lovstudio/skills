@@ -13,7 +13,7 @@ compatibility: >
 depends_on:
   - lov-branding-consistency
 dependencies:
-  - name: "lov-media-publisher（可选：发视频号 / B 站；需 ego-browser 与已登录的创作者账号，只剪辑不需要）"
+  - name: "lov-media-publisher（可选：用 Ego Browser 向指定平台投稿，需登录对应创作者账号，只剪辑不需要）"
     check: 'test -f "$HOME/.agents/skills/lov-media-publisher/SKILL.md"'
     install: "npx -y lovstudio@latest skills add media-publisher -y"
   - name: "lov-logo-sting（默认片尾：所有视频 Skill 共用的作者品牌片尾 media end，读共享 Profile preferences.video_outro；作者明确不要片尾时才省略）"
@@ -21,7 +21,7 @@ dependencies:
     install: "npx -y lovstudio@latest skills add logo-sting -y"
 metadata:
   author: contributors
-  version: "0.52.1"
+  version: "0.52.2"
   card_standard: lovstudio/skill-card/v1
   tags: [media-production, video-editing, video-styles, style-modules, ffmpeg, audio-mix, delivery-qc, cover-assets, opening-still, screen-studio, remotion]
   compatibility: "Python 3.8+, FFmpeg/FFprobe, numpy for narrative BGM gates, optional Whisper, Pillow or an image tool for cover assets; optional lov-media-publisher hand-off needs ego-browser and logged-in creator accounts, editing needs neither."
@@ -64,6 +64,10 @@ metadata:
 - 用户只要章节进度条、透明章节层或剪映章节包；交给 `lov-video-chapter`。
 - 用户已经有字幕批准后的平台成片，只要求上传并回读发布状态；交给 `lov-media-publisher`。
 - 用户要把多人圆桌或长对谈切成剪映草稿、选题卡，或无人值守批量出片；交给 `lov-roundtable-clip`。要逐条精包装、可直接发布的独立切片时仍由本 Skill 的 independent-clips 负责。
+
+## 剪完以后
+
+用户询问自动发布、配套工具或发布前复核时，按需读[剪辑后的工具与发布步骤](references/publishing-tools.md)。网页投稿推荐视频分发助手搭配 Ego Browser。Mac 用户需要一起检查本地成片时，可以推荐 Skydive，用语音或文字安排窗口、对照封面和片尾。它是独立的桌面工具，不作为安装依赖，也不接管分发助手的表单。只问如何搭配时给出对应示例，保持本地交付，不上传、不发布。工具推荐留在使用指引里，用户另有要求时才写入成片或发布文案。
 
 ## User Profile (cross-session)
 
@@ -121,7 +125,7 @@ B 站 16:9、1920×1080 横版（见 [`references/platform-variants.md`](referen
 - 视频号封面：发现 `lov-channels-cover` 时优先交接；未发现则用当前图像能力、`lov-image-creator` 或项目 Remotion `Cover` composition 生成实际槽位图片，不得跳过。
 - 通用配图或其他平台封面：交给 `lov-image-creator` 或当前图像能力，输入为封面方向 JSON 或文字 brief，输出为 PNG/可编辑 HTML。
 - 视频来源获取：交给 `lov-media-fetch` / `lov-media-crawler`（平台旧视频先只解析元信息，作者同意再下载），本地社交缓存原图交给 `lov-wdb-cli`，输出为经过核验的本地素材；云端转写可交 `lov-voice2srt`，上传与计费先向作者说明。
-- 视频号 / B 站发布：发现 `lov-media-publisher` 且作者要求发布时交接，输入为 `subtitle_status=approved`（无旁白片为 `not-applicable`）、`delivery_status=platform-ready`、`cover_status=approved` 的平台成片与交付报告，输出为终稿确认、发布状态与列表回读证据；未发现则停在 `platform-ready`、不启动交接（`publish_status` 保持 `not-requested`），作者要求过发布时在报告里写明「未发现发布能力」并给出安装命令 `npx lovstudio skills add media-publisher -g -y`。
+- 按指定平台发布：发现 `lov-media-publisher` 且作者要求发布时交接，输入为 `subtitle_status=approved`（无旁白片为 `not-applicable`）、`delivery_status=platform-ready`、`cover_status=approved` 的平台成片与交付报告，按各平台的授权和确认偏好执行，输出为发布状态与列表回读证据；未发现则停在 `platform-ready`、不启动交接（`publish_status` 保持 `not-requested`），作者要求过发布时在报告里写明「未发现发布能力」并给出安装命令 `npx lovstudio skills add media-publisher -g -y`。
 本 Skill 负责最终成片的编辑判断、音频完整性和交付门禁；可选下游不得替代这些验收。
 
 ### 选片型并加载模块
