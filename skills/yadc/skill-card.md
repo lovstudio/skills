@@ -34,11 +34,11 @@ macOS 14 或更高版本、Python 3.9 以上、Swift 5.10 以上与 clang。
 
 ## Skill Output
 
-本地网页和 JSON 统计。支持跨层动态排序、内容预览、多选、标记与巡检快照。
+本地网页和 JSON 统计。支持跨层动态排序和巡检快照。在主榜或预览中都能多选、复制路径和标记。
 
 ## Skill Version
 
-0.3.0
+0.4.0
 
 ## Ethical Considerations
 

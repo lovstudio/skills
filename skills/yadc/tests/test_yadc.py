@@ -78,6 +78,28 @@ class Panel(unittest.TestCase):
                 self.assertEqual(Path(preview['rows'][0]['path']).name,'sheet')
                 self.assertEqual(ctx,self.post('context'))
                 self.post('skip',paths=targets,enabled=False)
+                # A preview is a separate list. Its query and ordering must not
+                # replace the host position, even after bulk actions in the dialog.
+                def contents(**options):
+                    return self.post('page',preview=True,path=str(root/'Collection'),**options)
+                parent_page=self.post('page',scope='open',foldersOnly=True,opened=[])
+                ctx=self.post('context')
+                children=[r['path'] for r in contents(logical=True)['rows']]
+                self.assertEqual(children,[str(root/'Collection'/x) for x in ('Keep','Small')])
+                self.assertEqual(contents(query='Small')['count'],1)
+                self.assertEqual(contents(limit=1)['count'],2)
+                self.post('mark',paths=children,enabled=True)
+                self.assertEqual(set(contents()['review']['marked']),set(children))
+                self.post('mark',paths=children,enabled=False)
+                self.post('skip',paths=children,enabled=True)
+                skipped=contents()
+                self.assertEqual(set(skipped['review']['skipped']),set(children))
+                self.assertEqual([r['path'] for r in skipped['rows']],children)
+                self.assertEqual(self.post('context'),ctx)
+                self.assertEqual(self.post('page',scope='open',foldersOnly=True)['here']['ranked']['logical'],
+                                 parent_page['here']['ranked']['logical']-228000)
+                self.post('skip',paths=children,enabled=False)
+                self.assertEqual(contents()['review']['skipped'],[])
                 self.post('refresh')
                 self.assertEqual(flat(),['Collection','Prints'])
                 self.ready(p['version'])
