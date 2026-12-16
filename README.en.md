@@ -41,7 +41,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 ## Skills
 
 <!-- COUNT:START -->
-> **263 skills** — 233 Free + 30 Paid.
+> **264 skills** — 233 Free + 31 Paid.
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -70,6 +70,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 | ![Free](https://img.shields.io/badge/Free-green) | [Media Finder](https://github.com/lovstudio/media-fetch-skill) (`media-fetch`) | Find the right edition, resume through the faster transport, and verify the local media and subtitle status. |
 | ![Free](https://img.shields.io/badge/Free-green) | [Knowledge Capture](https://github.com/lovstudio/memory-add-skill) (`memory-add`) | Save a knowledge note with categories and tags — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Knowledge Finder](https://github.com/lovstudio/memory-search-skill) (`memory-search`) | Search a personal knowledge base — requires: `branding-consistency` |
+| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Mosaic Reader](https://github.com/lovstudio/mosaic-reader-skill) (`mosaic-reader`) | Check which letters survive pixelation. Compare local glyphs and leave uncertain positions blank. — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Image Prompt Crafter](https://github.com/lovstudio/nano-banana-pro-skill) (`nano-banana-pro`) | Create a structured image prompt — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [NetEase NCM to MP3](https://github.com/lovstudio/ncm2mp3-skill) (`ncm2mp3`) | Turn NetEase Cloud Music downloads into MP3s that play anywhere, with tags and covers, and repair the noise-only files other converters left behind. |
 | ![Free](https://img.shields.io/badge/Free-green) | [Content Keeper](https://github.com/lovstudio/output-skill) (`output`) | Save the current content to a file — requires: `branding-consistency` |
