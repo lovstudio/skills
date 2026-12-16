@@ -1,6 +1,6 @@
 schema: lovstudio/skill-card/v1
-version: "0.1.0"
-description: "YADC 磁盘排行在 Mac 本地网页中展示文件夹占用，支持跳过、标记和巡检。"
+version: "0.3.0"
+description: "YADC 磁盘排行在 Mac 本地网页中提供 Global 模式，跨层动态排名，可预览文件夹、多选复制路径、标记或跳过。"
 owner:
   team: Lovstudio.AI
   contact: "https://lovstudio.ai"

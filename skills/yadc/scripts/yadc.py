@@ -23,7 +23,7 @@ STATE = Path(os.getenv('YADC_STATE_DIR', Path.home() / 'Library/Application Supp
 INFO = STATE / 'server.json'
 DATA = '/System/Volumes/Data'
 ACTIONS = {'select', 'status', 'page', 'mark', 'skip', 'reset', 'goal', 'record', 'refresh', 'home'}
-VERSION = '0.1.0'
+VERSION = '0.3.0'
 
 
 def key():
@@ -125,8 +125,9 @@ class Session:
             if not self.worker or body.get('generation') != self.generation:
                 raise ValueError('扫描位置已变更，请刷新')
             result = self.worker.call(body)
-            if action == 'page':
-                self.current = dict(path=result['here']['path'],scope=body.get('scope'),version=result['version'])
+            if action == 'page' and not body.get('preview'):
+                self.current = {k:body[k] for k in ('scope','logical','query','opened','foldersOnly') if k in body}
+                self.current.update(path=result['here']['path'],version=result['version'])
             return result
 
     def status(self):
@@ -154,9 +155,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         assets = {'/':('index.html','text/html'), '/app.js':('app.js','text/javascript'), '/style.css':('style.css','text/css')}
-        if self.headers.get('Host') != self.server.address or self.path not in assets:
+        path = self.path.partition('?')[0]
+        if self.headers.get('Host') != self.server.address or path not in assets:
             return self.finish_body(404,{})
-        name, mime = assets[self.path]
+        name, mime = assets[path]
         self.finish_body(200,(BASE/'assets'/name).read_bytes(),mime+'; charset=utf-8')
 
     def do_POST(self):
@@ -205,7 +207,7 @@ def serve(binary,root):
         raise SystemExit
     signal.signal(signal.SIGTERM,shutdown)
     session = Session(binary,root)
-    with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
+    with ThreadingHTTPServer(('127.0.0.1',int(os.getenv('YADC_PORT','0'))),Handler) as server:
         server.timeout = 2
         server.address = '127.0.0.1:'+str(server.server_port)
         server.session = session
@@ -288,7 +290,7 @@ def main():
             print('YADC 已停止')
         elif a.command == 'context' and status.get('ready'):
             current = api(data['url'],dict(action='context'))['current'] or {}
-            page = api(data['url'],dict(action='page',generation=status['generation'],path=current.get('path'),limit=10))
+            page = api(data['url'],dict(action='page',generation=status['generation'],limit=10,**current))
             print(json.dumps({k:page[k] for k in ('here','top','plan','planBytes','free','review')},ensure_ascii=False))
         else:
             print(json.dumps({**data,**status,'version':data['version'],'revision':status.get('version')},ensure_ascii=False))
