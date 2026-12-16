@@ -1,0 +1,68 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.1"
+description: 马赛克读字在本机比对截图色块和字体，证据不足的字留空。
+owner:
+  team: Lovstudio.AI
+  contact: https://lovstudio.ai
+license:
+  name: MIT
+  terms: 代码按 MIT 许可使用。图片和字体归原权利人。
+  url: LICENSE
+use_case:
+  audience: 截图提供者、编辑与研究者
+  scenario: 核对截图打码效果与可辨字符。
+  tasks: [定位色块, 比对候选, 标记歧义]
+deployment:
+  geography: global
+  environments: [本地 Python, 可选 macOS CoreText]
+requirements:
+  credentials: none
+  dependencies: [lov-branding-consistency]
+  runtime: [Python 3.9+, Pillow 10+, NumPy 1.24+, fontTools 4+]
+risks:
+  - risk: 不同文字可产生相同色块。
+    mitigation: 逐位置比较替换误差，歧义留空，句子名次不参与独立搜索。
+  - risk: 转发和压缩破坏网格。
+    mitigation: 检查格内误差和可见的参照字。
+references:
+  - title: 测量指南
+    path: references/measurement.md
+  - title: 合成对照
+    path: scripts/selftest.py
+output:
+  types: [周期区域, 候选文字, 留空原因]
+  formats: [JSON, 简短说明]
+  parameters: [box, pitch, origin, size, step, mode]
+  validation: [独立字表, 排版扰动, 已知原文对照]
+  description: 只在可区分的位置保留候选字。
+ethical_considerations: 仅分析获准使用的图片。不得将推测归于具体发言人。
+dimensions:
+  - id: evidence
+    label: 字形证据
+    description: 对比字位误差和候选间距。
+    evidence: scripts/selftest.py 对照均值、中心与左上取样。
+    score: null
+  - id: abstention
+    label: 留空
+    description: 粗网格不输出拟造文字。
+    evidence: 两张实图的匿名结构记录见 cases/cases.json。
+    score: null
+  - id: speed
+    label: 重复运行
+    description: 缓存固定字表的字模。
+    evidence: 自测分别计时首次构建和缓存读取。
+    score: null
+pricing:
+  model: free
+  basis: 本地分析和对照测试全部免费。
+  boundary: 不含托管识别。
+  confidence: medium-low
+distribution:
+  paid: []
+  free: [github, lovstudio]
+  status:
+    github: pending_public_mirror
+    lovstudio: pending_verification
+    checked_at: "2026-12-16"
+    workbuddy: not_submitted
+    skillpay: not_submitted

@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.1"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: 复用多种本地字模和取样方式，免去每张图重写排版与核对程序的准备时间。
+basis: 免费提供完整的本地分析和自测工具，方便独立复核，无托管推理费用。
+boundary: 等宽截图分析和可复核候选，不保证恢复原文，不含人工取证和外部数据查询。
+review_trigger: 收到十组有原文的授权实拍对照或字体渲染机制改变时复评。
+confidence: medium-low
