@@ -23,7 +23,7 @@ STATE = Path(os.getenv('YADC_STATE_DIR', Path.home() / 'Library/Application Supp
 INFO = STATE / 'server.json'
 DATA = '/System/Volumes/Data'
 ACTIONS = {'select', 'status', 'page', 'mark', 'skip', 'reset', 'goal', 'record', 'refresh', 'home'}
-VERSION = '0.3.0'
+VERSION = '0.4.0'
 
 
 def key():
