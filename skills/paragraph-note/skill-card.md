@@ -43,4 +43,4 @@ Lovstudio.AI · [问题反馈](https://github.com/lovstudio/skills/issues)
 [免费](pricing-card.yaml)。仅从已有材料写成一段，通用模型也可承担，尚无独立省时数据。扩展为托管或批量服务时复评。
 
 ## Distribution
-2026-12-16 · GitHub 公开副本和官网待核验。WorkBuddy、SkillPay 未列入本次发布。
+2026-12-16 · [GitHub 公开副本](https://github.com/lovstudio/skills/tree/main/skills/paragraph-note) 和[官网](https://lovstudio.ai/skills/paragraph-note)已上线。详情页返回 HTTP 200，显示 v0.1.0 和 Unicode 示例。隔离安装包含审校依赖，源校验通过。WorkBuddy、SkillPay 未列入本次发布。

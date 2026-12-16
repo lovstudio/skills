@@ -64,8 +64,8 @@ distribution:
   paid: []
   free: [github, lovstudio]
   channels:
-    github: pending
-    lovstudio: pending
+    github: live
+    lovstudio: live
     workbuddy: not_planned
     skillpay: not_planned
-  evidence: 2026-12-16 等待核对公开副本、官网版本及独立安装。
+  evidence: 2026-12-16 公开副本已合并，lovstudio.ai 详情页 HTTP 200，显示 v0.1.0 和 Unicode 示例。隔离安装与源校验通过。
