@@ -5621,13 +5621,13 @@ skills:
     members:
     - agent-storage-butler
   runtime_name: lov-agent-master
-  updated_at: 2026-12-16 07:02:46+00:00
+  updated_at: 2026-12-16 07:14:42+00:00
   display_name: Agent Master
   repo: lovstudio/agent-master-skill
   name_zh: Agent Master
   paid: false
   category: General
-  version: 0.1.0
+  version: 0.1.1
   description: Check Codex for duplicate Skill names and inspect large files with Agent Storage Butler.
   tagline_en: Check for duplicate Codex skills and inspect large Claude and Codex files with Agent Storage Butler.
   tagline_zh: 检查 Codex 的重名 Skill，用 Agent 空间管家查看 Claude 和 Codex 的本地大文件。

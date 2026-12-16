@@ -1,6 +1,6 @@
 # Agent Master
 
-![Version](https://img.shields.io/badge/version-0.1.0-CC785C)
+![Version](https://img.shields.io/badge/version-0.1.1-CC785C)
 
 在同一个入口检查 Codex 的 Skill 选择列表和 Agent 工作区的存储占用。查重默认只给出数量和重名项。要找大文件时，Agent Master 调用旗下的 [Agent Storage Butler · Agent 空间管家](https://lovstudio.ai/skills/agent-storage-butler)，保留它的独立安装和图形界面。
 
@@ -11,6 +11,8 @@ Check Codex for conflicting skill names. Find large files in Claude and Codex wi
 ```sh
 npx lovstudio skills add agent-master -g -y
 ```
+
+只给当前项目安装时，使用 `npx lovstudio skills add agent-master --project -y`。Agent Master 优先使用同一安装目录中的 Agent Storage Butler。
 
 安装后可直接询问 Agent。
 

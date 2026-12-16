@@ -52,7 +52,7 @@ def inventory(executable, cwd, timeout=25):
             return reply["result"]
 
     try:
-        request("initialize", {"clientInfo": {"name": "agent_master", "version": "0.1.0"}}, 1)
+        request("initialize", {"clientInfo": {"name": "agent_master", "version": "0.1.1"}}, 1)
         request("initialized", None)
         result = request("skills/list", {"cwds": [str(cwd)], "forceReload": True}, 2)
         records = result.get("data", []) if isinstance(result, dict) else []
@@ -106,9 +106,13 @@ def storage_program(root):
         roots = [root.expanduser()]
     else:
         home = Path.home()
+        # Follow the trusted installed entry, never the project being scanned.
+        install = Path(__file__).resolve().parents[1]
         roots = [home / ".agents/skills" / BUTLER,
                  Path(os.environ.get("CODEX_HOME") or home / ".codex") / "skills" / BUTLER,
                  home / ".claude/skills" / BUTLER]
+        if install.name == "lov-agent-master" and install.parent.name == "skills":
+            roots.insert(0, install.parent / BUTLER)
     for candidate in roots:
         spec = candidate / "SKILL.md"
         script = candidate / "scripts/agent_storage_butler.py"
