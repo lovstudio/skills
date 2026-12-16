@@ -3150,26 +3150,24 @@ skills:
   - review-media-creator
   - documentary-media-creator
   - voice-director
-  updated_at: 2026-12-15 18:04:44+00:00
+  updated_at: 2026-12-16 01:43:05+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
-  name_zh: 天才剪辑师
+  name_zh: Video Studio
   paid: true
   category: Video Creation
-  version: 0.50.0
-  description: Edit recordings and interviews, create motion graphics, motivational
-    films and style studies, or make a product film from one real task. Compare shots
-    on a native Seko canvas with a signed-in account. Check both cuts and their QR codes.
-  tagline_en: Edit footage and interviews, or turn a product brief into a film that shows one real task and how viewers can try it.
-  tagline_zh: 天才剪辑师能做口播、采访等七类视频。做单产品介绍片时，从用户遇到的困难讲起，用一次真实操作演示怎样上手。
+  version: 0.51.0
+  description: Video Studio edits interviews, talking heads, screen recordings, travel stories and documentaries. Turn data into motion graphics, produce product films or show a range of work in one reel.
+  tagline_en: Cut interviews, demos and documentaries, animate data and deliver both landscape and portrait edits.
+  tagline_zh: 天才剪辑师能把长谈剪成访谈，把录屏做成教程，把数据做成动画。也能制作纪录片、宣传片和作品集。
   pricing:
     model: vip_membership
     visibility: public
     delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的工作流、脚本、模板与使用说明
     delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the current
       workflow, scripts, templates, and usage notes
-    value_zh: 单产品介绍片展示使用场景、操作和下一步。可在商汤 Seko 的原生画布上复用素材、比较镜头，或用概念片验证想法。
-    value_en: Demonstrate a product in use, compare takes on a native Seko canvas or test an idea with a concept film.
+    value_zh: 根据素材选择剪法，保留采访原声、演示操作或动画过程。可在 Seko 选镜头，并交付横竖版、字幕、混音和封面。
+    value_en: Select takes in Seko, preserve original dialogue and recompose the edit for both desktop and mobile with captions, audio and covers.
     anchor_zh: 一次长录屏到成片任务保守可省 2–8 小时的剪辑、字幕回灌、封面返工和交付排错。
     anchor_en: A long-recording workflow can conservatively save 2–8 hours of editing,
       subtitle rework, cover iteration, and delivery debugging.
