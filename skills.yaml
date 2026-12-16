@@ -11595,11 +11595,11 @@ skills:
   repo: lovstudio/yadc-skill
   paid: false
   category: Dev Tools
-  version: 0.1.0
-  updated_at: 2026-12-16 10:25:00+00:00
-  description: Rank Mac folders by allocated or logical size in a local web panel. Skip retained folders and compare read-only snapshots.
-  tagline_zh: 在本地网页按占用给 Mac 文件夹排序。跳过想保留的目录，直接看下一个大户。
-  tagline_en: Rank Mac folders by size in a local panel. Skip what you want to keep and see what comes next.
+  version: 0.3.0
+  updated_at: 2026-12-16 10:58:46+00:00
+  description: Rank Mac folders across branches, preview contents in place, and copy, mark or skip multiple paths in a local web panel.
+  tagline_zh: Global 跨层动态排行。点「…」或右键预览文件夹，支持多选复制路径、标记和跳过。
+  tagline_en: Browse live Global rankings, preview folders and select multiple paths to copy, mark or skip.
   pricing:
     model: free_entry
     visibility: public

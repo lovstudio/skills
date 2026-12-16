@@ -50,6 +50,8 @@ public struct Size: Codable, Equatable, Sendable {
 }
 
 public struct Row: Identifiable, Sendable, Encodable {
+    public var hasChildren: Bool? = nil
+    public var pending = false
     public let path: String
     public let inode: UInt64
     public let folder: Bool
@@ -67,7 +69,7 @@ public struct Row: Identifiable, Sendable, Encodable {
     }
 }
 
-private struct FileInfo {
+private struct FileInfo: Sendable {
     let name: String
     let inode: UInt64
     let disk: Int64
@@ -108,16 +110,21 @@ private final class Listing {
 }
 
 // Keep one node per folder. Ordinary files are materialized only in an open listing.
-private final class Folder {
+// Value semantics keep a published tree immutable. Array buffers for untouched
+// subtrees are shared when a new revision is built on a background actor.
+private struct Folder: Sendable {
     let name: String
     let inode: UInt64
     var dirs: [Folder] = []
     var links: [FileInfo] = []
     var direct = Size()
     var total = Size()
+    var dirty = true
+    var hasLinks = false
+    var pending = false
     init(_ name: String, _ inode: UInt64) { self.name = name; self.inode = inode }
     func row(_ path: String) -> Row {
-        Row(path: path, inode: inode, folder: true, size: total, ranked: total)
+        Row(hasChildren: !dirs.isEmpty, pending:pending, path: path, inode: inode, folder: true, size: total, ranked: total)
     }
 }
 
@@ -131,6 +138,7 @@ public struct Filter: Sendable {
     public var skipped: Set<String> = []
     public var marked: Set<String> = []
     public var opened: Set<String> = []
+    public var foldersOnly = false
     public var search = ""
     public var limit = 250
     public init(path: String) { self.path = path }
@@ -165,7 +173,25 @@ public actor DiskIndex {
     private var progress: Progress?
     public init(root: String) { self.root = canonical(root) }
 
-    private func load(_ dir: Folder, at path: String, reuse: Bool) throws {
+    private init(root: String, device: dev_t, tree: Folder, owners: [UInt64:String], examples: [String], count: Int) {
+        self.root = root
+        self.device = device
+        self.tree = tree
+        self.owners = owners
+        self.examples = examples
+        self.foldersRead = count
+    }
+
+    private func snapshot(_ node: Folder) -> DiskIndex {
+        DiskIndex(root:root,device:device,tree:node,owners:owners,examples:examples,count:foldersRead)
+    }
+
+    func fork() -> DiskIndex {
+        guard let tree else {return DiskIndex(root:root)}
+        return snapshot(tree)
+    }
+
+    private func load(_ dir: inout Folder, at path: String, reuse: Bool) throws {
         try Task.checkCancellation()
         let list = Listing(path, device, all: false)
         foldersRead += 1
@@ -176,18 +202,19 @@ public actor DiskIndex {
         children.reserveCapacity(list.folders.count)
         for (name, ino) in list.folders {
             if let old = previous[name], old.inode == ino { children.append(old); continue }
-            let f = Folder(name, ino)
-            try load(f, at: child(path, name), reuse: false)
+            var f = Folder(name, ino)
+            try load(&f, at: child(path, name), reuse: false)
             children.append(f)
         }
         dir.direct = list.size
         dir.links = list.files
         dir.dirs = children
+        dir.dirty = true
     }
 
     // Ownership can move across sibling folders after a hard link is removed.
-    // Fold the memory index again without walking unchanged files on disk.
-    private func sum(_ dir: Folder, _ path: String) -> Size {
+    // Revisit only affected paths, hard-link owners and unreadable branches.
+    private func sum(_ dir: inout Folder, _ path: String) -> Size {
         var total = dir.direct
         if total.errors > 0 {
             if path.hasSuffix("/private/var/dirs_cleaner") {
@@ -200,26 +227,55 @@ public actor DiskIndex {
             total.disk += f.disk
             total.logical += f.logical
         }
-        for sub in dir.dirs { total = total + sum(sub, child(path, sub.name)) }
+        dir.hasLinks = !dir.links.isEmpty
+        for i in dir.dirs.indices {
+            if dir.dirs[i].dirty || dir.dirs[i].hasLinks || dir.dirs[i].total.errors > 0 {
+                let sub = child(path, dir.dirs[i].name)
+                total = total + sum(&dir.dirs[i], sub)
+            } else {total = total + dir.dirs[i].total}
+            dir.hasLinks = dir.hasLinks || dir.dirs[i].hasLinks
+        }
+        dir.dirty = false
         dir.total = total
         return total
     }
-    private func fold(_ node: Folder) {
-        owners.removeAll(keepingCapacity: true)
-        examples.removeAll()
-        _ = sum(node, root)
-    }
 
-    public func scan(progress: Progress? = nil) throws {
+    public func scan(progress: Progress? = nil, preview: (@Sendable (DiskIndex) async -> Void)? = nil) async throws {
         self.progress = progress
         defer { self.progress = nil }
         var info = stat()
         guard lstat(root, &info) == 0, info.st_mode & S_IFMT == S_IFDIR else { throw IndexError.missing(root) }
         device = info.st_dev
-        foldersRead = 0
-        let node = Folder((root as NSString).lastPathComponent, info.st_ino)
-        try load(node, at: root, reuse: false)
-        fold(node)
+        foldersRead = 1
+        owners.removeAll()
+        examples.removeAll()
+        var node = Folder((root as NSString).lastPathComponent, info.st_ino)
+        let listing = Listing(root, device, all:false)
+        node.direct = listing.size
+        node.links = listing.files
+        _ = sum(&node,root)
+        node.dirs = listing.folders.map { name, ino in
+            var entry = Folder(name,ino)
+            entry.pending = true
+            return entry
+        }
+        if let preview {await preview(snapshot(node))}
+        var last = ProcessInfo.processInfo.systemUptime
+        for i in node.dirs.indices {
+            let path = child(root,node.dirs[i].name)
+            var branch = node.dirs[i]
+            try load(&branch,at:path,reuse:false)
+            node.total = node.total + sum(&branch,path)
+            branch.pending = false
+            node.dirs[i] = branch
+            node.hasLinks = node.hasLinks || branch.hasLinks
+            let now = ProcessInfo.processInfo.systemUptime
+            if let preview, now-last >= 0.25 || i == 0 {
+                await preview(snapshot(node))
+                last = now
+            }
+        }
+        progress?.completedUnitCount = Int64(foldersRead)
         tree = node
     }
     private func folder(_ path: String) -> Folder? {
@@ -230,19 +286,33 @@ public actor DiskIndex {
         }
         return dir
     }
-    public func refresh(directories: Set<String>) throws {
-        guard let tree else { return try scan() }
+    private func revise(_ dir: inout Folder, _ parts: ArraySlice<Substring>, _ path: String, _ recursive: Bool) throws {
+        guard let next = parts.first else {return try load(&dir,at:path,reuse:!recursive)}
+        guard let i = dir.dirs.firstIndex(where: {$0.name == next}) else {return}
+        dir.dirty = true
+        try revise(&dir.dirs[i],parts.dropFirst(),path,recursive)
+    }
+
+    public func refresh(directories: Set<String>, recursive: Set<String> = []) async throws {
+        guard var draft = tree else { return try await scan() }
         var st = stat()
-        guard lstat(root, &st) == 0, st.st_ino == tree.inode, st.st_dev == device else {return try scan()}
+        guard lstat(root, &st) == 0, st.st_ino == draft.inode, st.st_dev == device else {return try await scan()}
         foldersRead = 0
         var updated: Set<String> = []
-        for var path in directories.filter({contains(root, $0)}).sorted(by: {$0.count < $1.count}) {
-            while path != root && (folder(path) == nil || lstat(path, &st) != 0 || st.st_ino != folder(path)?.inode) {
+        for var path in directories.union(recursive).filter({contains(root, $0)}).sorted(by: {$0.count < $1.count}) {
+            while path != root && (lstat(path, &st) != 0 || st.st_ino != folder(path)?.inode) {
                 path = parent(path)
             }
-            if let dir = folder(path), updated.insert(path).inserted {try load(dir, at: path, reuse: true)}
+            if updated.insert(path).inserted {
+                try revise(&draft,path.dropFirst(root.count).split(separator:"/")[...],path,recursive.contains(path))
+            }
         }
-        if foldersRead > 0 { fold(tree) }
+        if foldersRead > 0 {
+            owners.removeAll()
+            examples.removeAll()
+            _ = sum(&draft,root)
+            tree = draft
+        }
     }
 
     private func files(_ path: String) -> [Row] {
@@ -250,8 +320,19 @@ public actor DiskIndex {
     }
 
     public func page(_ filter: Filter) throws -> Page {
-        guard let tree, let dir = folder(filter.path) else {throw IndexError.missing(filter.path)}
+        guard let tree, var dir = folder(filter.path) else {throw IndexError.missing(filter.path)}
         var fileCache: [String: [Row]] = [:]
+        if dir.pending {
+            // A preview can show direct contents before the branch has finished.
+            let list = Listing(filter.path, device, all:true)
+            fileCache[filter.path] = list.files.map {$0.row(in:filter.path,owners:owners)}
+            dir.dirs = list.folders.map {name,ino in
+                var entry = Folder(name,ino)
+                entry.pending = true
+                return entry
+            }
+            dir.total.errors = list.size.errors
+        }
         func directFiles(_ path: String) -> [Row] {
             if let hit = fileCache[path] {return hit}
             let result = files(path)
@@ -280,6 +361,7 @@ public actor DiskIndex {
             return row
         }
         func before(_ a: Row, _ b: Row) -> Bool {
+            if a.pending != b.pending {return !a.pending}
             let x = a.ranked.value(filter.logical), y = b.ranked.value(filter.logical)
             return x == y ? a.path < b.path : x > y
         }
@@ -306,15 +388,15 @@ public actor DiskIndex {
                 let path = child(base, f.name)
                 if filter.skipped.contains(path) {continue}
                 let r = adjusted(f.row(path))
-                if base == filter.path { top.append(r) }
-                if filter.scope == .frontier && filter.opened.contains(path) {
+                if base == filter.path && !filter.foldersOnly { top.append(r) }
+                if filter.scope == .frontier && filter.opened.contains(path) && (!filter.foldersOnly || !f.dirs.isEmpty) {
                     try walk(f, path)
                 } else {
                     add(r)
                     if filter.scope == .all {try walk(f, path)}
                 }
             }
-            if filter.scope != .all || base == filter.path {
+            if !filter.foldersOnly && (filter.scope != .all || base == filter.path) {
                 for r in directFiles(base) where !filter.skipped.contains(r.path) {
                     if base == filter.path {top.append(r)}
                     if filter.scope != .all {add(r)}
@@ -332,6 +414,7 @@ public actor DiskIndex {
             top += directFiles(filter.path).filter { !filter.skipped.contains($0.path) }
         }
         rows.sort(by: before)
+        if filter.foldersOnly {top = Array(rows.prefix(20))}
         top.sort(by: before)
         return Page(current: adjusted(dir.row(filter.path)), rows: Array(rows.prefix(limit)), count: count,
                     plan: plan, planBytes: plan.reduce(0) { $0 + $1.size.disk }, examples: examples,

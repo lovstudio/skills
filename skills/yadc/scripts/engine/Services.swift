@@ -71,8 +71,8 @@ public struct Volume: Sendable {
 public final class Watcher {
     private var stream: FSEventStreamRef?
     private let root: String
-    private let changed: (Set<String>,Bool) -> Void
-    public init(root: String, changed: @escaping (Set<String>,Bool) -> Void) {
+    private let changed: (Set<String>,Set<String>,Bool) -> Void
+    public init(root: String, changed: @escaping (Set<String>,Set<String>,Bool) -> Void) {
         self.root = root
         self.changed = changed
     }
@@ -85,23 +85,27 @@ public final class Watcher {
             let owner = Unmanaged<Watcher>.fromOpaque(pointer).takeUnretainedValue()
             let list = paths.assumingMemoryBound(to: UnsafePointer<CChar>.self)
             var updates = Set<String>()
+            var recursive = Set<String>()
             var full = false
             for i in 0..<n {
                 let mask = Int(flags[i])
-                if mask & (kFSEventStreamEventFlagMustScanSubDirs | kFSEventStreamEventFlagRootChanged |
+                if mask & (kFSEventStreamEventFlagRootChanged |
                            kFSEventStreamEventFlagUserDropped | kFSEventStreamEventFlagKernelDropped) != 0 {
                     full = true
                 }
                 var path = String(cString: list[i])
                 if owner.root == dataRoot && !contains(dataRoot, path) {path = dataRoot + path}
                 if contains(owner.root, path) {
+                    if mask & kFSEventStreamEventFlagMustScanSubDirs != 0 {
+                        if path == owner.root {full = true} else {recursive.insert(path)}
+                    }
                     updates.insert(path == owner.root ? path : parent(path))
                     if mask & kFSEventStreamEventFlagItemIsDir != 0 && mask & kFSEventStreamEventFlagItemRemoved == 0 {
                         updates.insert(path)
                     }
                 }
             }
-            if !updates.isEmpty || full {owner.changed(updates,full)}
+            if !updates.isEmpty || full {owner.changed(updates,recursive,full)}
         }, &ctx, [root] as CFArray, FSEventStreamEventId(kFSEventStreamEventIdSinceNow), 1.0,
             FSEventStreamCreateFlags(options)) else {return false}
         stream = s
