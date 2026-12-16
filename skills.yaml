@@ -1470,16 +1470,16 @@ skills:
     card_path: pricing-cards/writing-style.md
 - name: article-creator
   runtime_name: lov-article-creator
-  updated_at: 2026-12-16 03:52:45+00:00
+  updated_at: 2026-12-16 03:56:09+00:00
   display_name: Genius Writer
   repo: lovstudio/article-creator-skill
   name_zh: 天才写手
   paid: true
   category: Content Creation
-  version: 0.15.0
-  description: Write and revise articles, compare drafts with published edits, learn an author's voice, and prepare WeChat posts or technical blogs.
-  tagline_en: Write in your own voice, learn from edits and prepare WeChat articles or technical blogs in one place.
-  tagline_zh: 一个入口写公众号和技术博客，学习文风，对读初稿与发表稿，按需要改稿、配图和审稿。
+  version: 0.16.0
+  description: Write in your own voice, edit with original media, review drafts and prepare WeChat posts, technical blogs or multi-chapter books.
+  tagline_en: Learn from your own edits and write WeChat posts, technical blogs and books in your voice.
+  tagline_zh: 从旧作和亲手改过的定稿学习文风，用真实截图、录音和视频写公众号和博客，也能逐章写书。
   depends_on:
   - branding-consistency
   - illustrate
