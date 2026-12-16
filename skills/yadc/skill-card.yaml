@@ -1,0 +1,60 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+description: "YADC 磁盘排行在 Mac 本地网页中展示文件夹占用，支持跳过、标记和巡检。"
+owner:
+  team: Lovstudio.AI
+  contact: "https://lovstudio.ai"
+license:
+  name: MIT
+  terms: "保留许可与版权声明"
+  url: LICENSE
+use_case:
+  audience: Mac 用户
+  scenario: 逐层寻找应核查的大目录
+  tasks: [按占用排序, 排除保留项, 比较巡检数据]
+deployment:
+  geography: global
+  environments: [macOS]
+requirements:
+  credentials: none
+  dependencies: [lov-branding-consistency]
+  runtime: [macOS 14+, Python 3.9+, Swift 5.10+, clang]
+risks:
+  - risk: "共享存储块和无权读取的目录影响总量"
+    mitigation: "标出缺口并用系统返回的空闲容量复核"
+  - risk: "排名含私人文件名"
+    mitigation: "仅监听回环地址，可信本机使用，不公开本机服务"
+references:
+  - title: 操作说明
+    path: SKILL.md
+output:
+  types: [本地排行, 巡检快照]
+  formats: [HTML, JSON]
+  parameters: [root, threshold]
+  validation: [tests/test_yadc.py]
+  description: "展示单层、展开和跨层排行，支持不同大小口径。"
+ethical_considerations: "仅用于获准查看的本机目录，未读项目保持未知。"
+dimensions:
+  - id: correctness
+    label: 口径
+    description: 区分稀疏文件逻辑大小和磁盘分配
+    evidence: tests/test_yadc.py
+    score: null
+  - id: effectiveness
+    label: 排序
+    description: 跳过后扣除祖先参与排行的体积
+    evidence: cases/cases.json
+    score: null
+  - id: efficiency
+    label: 刷新
+    description: 文件变化时重新枚举变化目录
+    evidence: tests/test_yadc.py
+    score: null
+pricing:
+  model: free
+  basis: 本地运行，未引入托管成本
+  boundary: 不含代清理服务
+  review_trigger: 平台支持范围变化
+distribution:
+  paid: []
+  free: [github, lovstudio]

@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: "跳过保留项后直接看到下一项，减少逐层重新计算。"
+basis: "本机运行，无托管或模型服务，缺少跨设备节时样本，免费提供。"
+boundary: "只读盘点，用户提供兼容的 Mac 与命令行工具。"
+review_trigger: "交付范围、平台支持成本或服务方式变化时复评。"
+confidence: internal

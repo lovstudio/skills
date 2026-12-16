@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YADC · 磁盘占用</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="shell">
+<header><button id="brand" title="更换位置"><svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M7 9H25M7 16H20M7 23H14" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"/></svg>YADC</button><span id="activity" role="status"></span><button id="swap" title="选择位置">换目录</button><button id="refresh" title="重新扫描" aria-label="重新扫描"></button></header>
+<main id="main"><div class="empty">读取本机容量…</div></main>
+</div>
+<dialog id="modal"><div id="sheet"></div><button class="full" id="close">完成</button></dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>

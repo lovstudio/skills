@@ -11586,3 +11586,39 @@ skills:
     review_trigger_zh: 增加批量服务或获得跨用户复用数据后复评。
     review_trigger_en: Reassess after a change in scope or evidence of repeated use across users.
     card_path: pricing-cards/paragraph-note.md
+- name: yadc
+  runtime_name: lov-yadc
+  depends_on:
+  - branding-consistency
+  display_name: Yet Another Disk Cleaner
+  name_zh: YADC 磁盘排行
+  repo: lovstudio/yadc-skill
+  paid: false
+  category: Dev Tools
+  version: 0.1.0
+  updated_at: 2026-12-16 10:25:00+00:00
+  description: Rank Mac folders by allocated or logical size in a local web panel. Skip retained folders and compare read-only snapshots.
+  tagline_zh: 在本地网页按占用给 Mac 文件夹排序。跳过想保留的目录，直接看下一个大户。
+  tagline_en: Rank Mac folders by size in a local panel. Skip what you want to keep and see what comes next.
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits: [0, 0]
+    delivery_unit_zh: 本地网页、目录索引器、只读巡检命令与隔离测试
+    delivery_unit_en: Local panel, directory index, read-only inspection commands and isolated tests
+    value_zh: 跳过项会从上级排名扣除，同时保留原始总量。
+    value_en: Skip a subtree to adjust its ancestors in the ranking while retaining raw totals.
+    anchor_zh: 窄屏实测跳过、文件变化自动更新和父子标记去重。
+    anchor_en: Tested on a narrow viewport, with file updates and nested selection checks.
+    basis_zh: 本机运行，免费提供，跨设备节时效果待验证。
+    basis_en: Free local tool. Time savings across devices remain unmeasured.
+    boundary_zh: 适用于装有命令行开发工具的 Mac，仅读取元数据，不代删文件。
+    boundary_en: Requires a Mac with command line development tools. Reads metadata and does not delete files.
+    maintenance_zh: 按系统兼容性和实际使用反馈维护。
+    maintenance_en: Maintained for platform compatibility and user feedback.
+    confidence: low
+    review_trigger_zh: 支持平台或交付范围变化时复评。
+    review_trigger_en: Reassess if platform support or scope changes.
+    card_path: pricing-cards/yadc.md
