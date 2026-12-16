@@ -45,7 +45,7 @@ def update_scalar(text: str, key: str, value: str, indent: str = '') -> str:
 
 
 def apply_names(root: Path, name_zh: str, display_name: str) -> list[Path]:
-    title = f'{name_zh} · {display_name}'
+    title = name_zh if name_zh == display_name else f'{name_zh} · {display_name}'
     changed = []
     files = ['SKILL.md', 'README.md', 'README.en.md', 'README.zh-CN.md', 'skill-card.md']
     for relative in files + ['skill.yaml', 'agents/openai.yaml']:

@@ -40,13 +40,14 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 ## 技能列表
 
 <!-- COUNT:START -->
-> **264 个技能** — 234 个免费 + 30 个付费。
+> **265 个技能** — 235 个免费 + 30 个付费。
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
 | | 英文名 | 中文名 | 描述 |
 |---|---|---|---|
 | **通用** | | | |
+| ![Free](https://img.shields.io/badge/Free-green) | [Agent Master](https://github.com/lovstudio/agent-master-skill) (`agent-master`) | [Agent Master](https://github.com/lovstudio/agent-master-skill) | 检查 Codex 的重名 Skill，用 Agent 空间管家查看 Claude 和 Codex 的本地大文件。 — 依赖: `agent-storage-butler`, `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Agent Storage Butler](https://github.com/lovstudio/agent-storage-butler-skill) (`agent-storage-butler`) | [Agent 空间管家](https://github.com/lovstudio/agent-storage-butler-skill) | 按图片、视频或文档筛选 Codex 和 Claude 的文件，从最大的看起，在本机预览并核对来源。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Requirements Compass](https://github.com/lovstudio/brainstorm-skill) (`brainstorm`) | [需求梳理](https://github.com/lovstudio/brainstorm-skill) | 通过证据和聚焦追问明确需求、约束、取舍及验收条件 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Website Filing Assistant](https://github.com/lovstudio/china-website-filing-skill) (`china-website-filing`) | [网站备案助手](https://github.com/lovstudio/china-website-filing-skill) | 把中国大陆网站从备案准备推进到 ICP、域名上线、公安联网备案与合规巡检，并保留权威证据链。 |

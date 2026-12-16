@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: 检查本地启用项和大文件，节省逐个核对的时间。
+basis: 沿用空间管家的免费入口。计算在用户设备上完成，无托管推理成本。
+boundary: 只读检查和本地图库，不包含云端托管、人工清理或数据恢复。
+review_trigger: 增加托管服务或人工支持时复评。
+confidence: case-backed

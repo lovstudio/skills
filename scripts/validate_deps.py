@@ -60,6 +60,35 @@ def load_skills() -> list[dict]:
 def validate(skills: list[dict]) -> list[str]:
     errors: list[str] = []
     by_name = {s["name"]: s for s in skills}
+    ranks = set()
+    families = {}
+
+    for s in skills:
+        if "portfolio" not in s:
+            continue
+        name, product = s["name"], s["portfolio"]
+        if not isinstance(product, dict):
+            errors.append(f"{name}.portfolio: expected a mapping")
+            continue
+        rank = product.get("rank")
+        if type(rank) is not int or rank < 1 or rank in ranks:
+            errors.append(f"{name}.portfolio: expected a unique positive rank")
+        else:
+            ranks.add(rank)
+        for key in ("zh", "en", "label_zh", "label_en", "summary_zh", "summary_en"):
+            if not isinstance(product.get(key), str) or not product[key].strip():
+                errors.append(f"{name}.portfolio: missing {key}")
+        members = product.get("members")
+        if not isinstance(members, list) or not all(isinstance(x, str) for x in members):
+            errors.append(f"{name}.portfolio: expected member IDs")
+            continue
+        for ref in [name, *members]:
+            target = by_name.get(ref)
+            if not target or target.get("test") or (target.get("pricing") or {}).get("visibility") == "internal":
+                errors.append(f"{name}.portfolio: unknown or non-public member {ref}")
+            if ref in families:
+                errors.append(f"{name}.portfolio: {ref} already listed in {families[ref]}")
+            families[ref] = name
 
     for s in skills:
         name = s["name"]

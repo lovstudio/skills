@@ -1,0 +1,70 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+description: 在本机查找 Codex 中的同名入口，或用 Agent Storage Butler 检查大文件。
+owner:
+  team: Lovstudio.AI
+  contact: https://lovstudio.ai
+license:
+  name: MIT
+  terms: 保留版权与许可声明。用户文件不随工具授权。
+  url: LICENSE
+use_case:
+  audience: 使用 Claude 或 Codex 的个人与开发团队
+  scenario: Skill 选择列表出现重复项，或本机工作区的空间占用增加
+  tasks: [检查重名, 查看文件占用, 打开只读图库]
+deployment:
+  geography: global
+  environments: [macOS, Linux]
+requirements:
+  credentials: none
+  dependencies: [lov-agent-storage-butler, lov-branding-consistency]
+  runtime: [Python 3.9+, Codex app-server 用于检查启用项]
+risks:
+  - risk: 本地路径可能含有私人信息
+    mitigation: 只在请求时列出同名入口路径，不公开文件清单。
+  - risk: 扫描结果不完整
+    mitigation: 报告发现错误和扫描警告，不擅自修改安装。
+references:
+  - title: 使用说明
+    path: README.md
+output:
+  types: [重名报告, 占用清单, 本机图库]
+  formats: [JSON, HTML]
+  parameters: [skills, storage, paths, kind, limit]
+  validation: [区分停用项, 统计重名, 限制只读操作]
+  description: 返回启用情况或工作区文件摘要，按需预览。
+ethical_considerations: 仅检查授权项目，路径和文件留在本机。
+dimensions:
+  - id: correctness
+    label: 统计口径
+    description: 仅汇总启用项的名称冲突。
+    evidence: tests/test_master.py 中的停用和同名样例
+    score: null
+  - id: coverage
+    label: 完整性
+    description: 不完整响应产生错误。
+    evidence: 发现失败与本地协议测试
+    score: null
+  - id: scope
+    label: 只读范围
+    description: 存储转交只支持扫描和只读图库。
+    evidence: 转交参数与拒绝写入测试
+    score: null
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: 本机执行，保留空间管家的免费访问。
+  boundary: 不含托管服务与人工清理。
+  review_trigger: 新增托管或人工支持时复评。
+  confidence: case-backed
+distribution:
+  paid: []
+  free: [github, lovstudio]
+  status:
+    github: pending
+    lovstudio: pending
+    workbuddy: unavailable
+    skillpay: unavailable
+  verified_on: "2026-12-16"
+  verification: "本机功能已测试。公开副本、官网与隔离安装待核对。"
