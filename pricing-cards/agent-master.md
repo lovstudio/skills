@@ -1,6 +1,6 @@
 # Agent Master
 
-0.1.0 在 Lovstudio.AI 免费提供。安装与本地运行均为 0 Credits。
+0.1.1 在 Lovstudio.AI 免费提供。安装与本地运行均为 0 Credits。
 
 在本机核对 Codex 启用的 Skill，区分同名项与已停用入口。存储任务交给 Agent Storage Butler。独立安装的空间管家、旧入口和只读图库继续可用。
 

@@ -1,5 +1,5 @@
 schema: lovstudio/skill-card/v1
-version: "0.1.0"
+version: "0.1.1"
 description: 在本机查找 Codex 中的同名入口，或用 Agent Storage Butler 检查大文件。
 owner:
   team: Lovstudio.AI

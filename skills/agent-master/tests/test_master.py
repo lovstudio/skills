@@ -46,6 +46,17 @@ for line in sys.stdin:
             program.chmod(0o700)
             self.assertEqual(master.inventory(str(program), directory), {"skills": []})
 
+    def test_project_install_finds_its_companion_before_global_copies(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve() / ".agents/skills"
+            companion = root / master.BUTLER
+            script = companion / "scripts/agent_storage_butler.py"
+            script.parent.mkdir(parents=True)
+            script.touch()
+            (companion / "SKILL.md").write_text("---\nname: lov-agent-storage-butler\n---\n")
+            with patch.object(master, "__file__", str(root / "lov-agent-master/scripts/agent_master.py")):
+                self.assertEqual(master.storage_program(None), script)
+
     def test_explicit_root_does_not_fall_back_to_a_global_install(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

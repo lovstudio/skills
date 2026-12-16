@@ -38,7 +38,7 @@ JSON 摘要、重名报告和只读文件预览。
 
 ## Skill Version
 
-0.1.0
+0.1.1
 
 ## Ethical Considerations
 
