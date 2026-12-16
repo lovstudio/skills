@@ -1,5 +1,5 @@
 ---
-name: lov-paragraph-note
+name: lov-take-note
 description: >
   把一段对话、文章摘录、观察或实测结果提炼成一段可独立阅读的笔记。适合“摘要成一段 note”“把刚才的发现记成一段笔记”。Turn a discussion or excerpt into one self-contained paragraph for my notes.
 license: MIT
@@ -8,13 +8,13 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.1.0"
+  version: "0.2.0"
   content_class: authored-prose
   card_standard: lovstudio/skill-card/v1
   tags: [notes, summarization, knowledge, writing]
 ---
 
-# 一段笔记 · Paragraph Note
+# 一段笔记 · Take Note
 
 把值得留下的那个发现写成一段话。读者过几个月只看到这段，也能想起当时为什么觉得有意思。
 
@@ -22,7 +22,7 @@ metadata:
 
 ### Activate when
 
-- “有意思，摘要成一段 note。”省略主语时，接住最近一轮已解释清楚的发现。
+- `lov-take-note` 或“有意思，摘要成一段 note。”省略主语时，接住最近一轮已解释清楚的发现。
 - “把这篇文章里讲误差的地方记成一段笔记。”只取指定部分。
 - “把这几次实测写成一段能单独看的摘记。”
 - “Turn this exchange into a one-paragraph note I can keep.”
@@ -54,7 +54,7 @@ metadata:
 
 ## User Profile
 
-每次按 [skill.yaml](skill.yaml) 读取 `user-profile/v1`，只取相关语言、篇幅和语气。当前指令、明确项目要求或环境设置、本 Skill 的 records、共享偏好、用户和品牌资料、默认值依次生效。没有配置也可以写。只在用户明确希望长期保存某项偏好时，按 [Profile 约定](references/user-profile.md) 用 `scripts/profile_store.py record --skill-id lov-paragraph-note --path records.style --value '"简明口语"' --confirm` 写入实际声明的字段和值，另报保存路径。不要存笔记原文或推断出来的偏好。
+每次按 [skill.yaml](skill.yaml) 读取 `user-profile/v1`，只取相关语言、篇幅和语气。当前指令、明确项目要求或环境设置、本 Skill 的 records、共享偏好、用户和品牌资料、默认值依次生效。旧版 `lov-paragraph-note` 的笔记偏好只作为缺省值，新旧字段冲突时按 `lov-take-note`。没有配置也可以写。只在用户明确希望长期保存某项偏好时，按 [Profile 约定](references/user-profile.md) 用 `scripts/profile_store.py record --skill-id lov-take-note --path records.style --value '"简明口语"' --confirm` 写入实际声明的字段和值，另报保存路径。不要存笔记原文或推断出来的偏好。
 
 ## Skill Group Composition
 

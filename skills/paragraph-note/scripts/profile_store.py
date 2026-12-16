@@ -179,6 +179,15 @@ def read_command(args: argparse.Namespace) -> dict[str, Any]:
     records = skill.get("records", {})
     if not isinstance(records, dict):
         records = {}
+    if args.skill_id == "lov-take-note":
+        # Fall back to the two declared preferences without rewriting the old profile.
+        old = skills.get("lov-paragraph-note", {})
+        prior = old.get("records") if isinstance(old, dict) else None
+        if isinstance(prior, dict):
+            defaults = {key: prior[key] for key in ("style", "length") if key in prior}
+            if defaults:
+                records = {**defaults, **records}
+                skill = {**skill, "records": records}
     return {
         "status": "ready",
         "schema": USER_PROFILE_SCHEMA,
