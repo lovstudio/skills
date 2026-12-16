@@ -1470,16 +1470,16 @@ skills:
     card_path: pricing-cards/writing-style.md
 - name: article-creator
   runtime_name: lov-article-creator
-  updated_at: 2026-12-16 03:56:09+00:00
+  updated_at: 2026-12-16 05:09:34+00:00
   display_name: Genius Writer
   repo: lovstudio/article-creator-skill
   name_zh: 天才写手
   paid: true
   category: Content Creation
-  version: 0.16.0
-  description: Write in your own voice, edit with original media, review drafts and prepare WeChat posts, technical blogs or multi-chapter books.
-  tagline_en: Learn from your own edits and write WeChat posts, technical blogs and books in your voice.
-  tagline_zh: 从旧作和亲手改过的定稿学习文风，用真实截图、录音和视频写公众号和博客，也能逐章写书。
+  version: 0.17.0
+  description: Write in your own voice, prepare short photo posts for WeChat and Xiaohongshu, review drafts and write technical blogs or multi-chapter books.
+  tagline_en: Write short photo posts for WeChat and Xiaohongshu, blogs and books in your own voice.
+  tagline_zh: 从自己的改稿学文风，写公众号和小红书短图文，按顺序配图，也能写博客和书稿。
   depends_on:
   - branding-consistency
   - illustrate
@@ -1491,7 +1491,7 @@ skills:
       source from the private repository at the released version (downloaded by member
       accounts), writing and review modules, regression tests, and current-version
       notes'
-    value_zh: 对读交稿和发表稿，按段号回看图文取舍，写实测短记、公众号长文和研发博客。各免费工具仍可独立安装。
+    value_zh: 对读交稿和发表稿，按段号回看图文取舍，写短图文、实测短记、公众号长文和研发博客。各免费工具仍可独立安装。
     value_en: Connect writing, template assembly, body figures, branded covers, an
       optional 4:3 hero image, repost fidelity, and pre-publication acceptance into
       one reproducible article package.
