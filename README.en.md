@@ -41,7 +41,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 ## Skills
 
 <!-- COUNT:START -->
-> **266 skills** — 236 Free + 30 Paid.
+> **267 skills** — 237 Free + 30 Paid.
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -282,6 +282,7 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 | ![Free](https://img.shields.io/badge/Free-green) | [Version Keeper](https://github.com/lovstudio/version-management-skill) (`version-management`) | Manage package versions with Changesets — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Version Review](https://github.com/lovstudio/version-management-manual-skill) (`version-management-manual`) | Create a changeset for manual review — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [XBTI Gallery](https://github.com/lovstudio/xbti-gallery-skill) (`xbti-gallery`) | Browse a gallery of XBTI personality tests — requires: `branding-consistency` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Yet Another Disk Cleaner](https://github.com/lovstudio/yadc-skill) (`yadc`) | Rank Mac folders by size in a local panel. Skip what you want to keep and see what comes next. — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Shell Shortcuts](https://github.com/lovstudio/zsh-alias-skill) (`zsh-alias`) | Add a zsh alias or function to ~/.zshrc idempotently and safely. |
 | **Video Creation** | | |
 | ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [3D Motion Atlas](https://github.com/lovstudio/3d-motion-media-creator-skill) (`3d-motion-media-creator`) | Create chapter-based 3D process, product breakdown and scale films alongside clearly labeled real-world references. — requires: `branding-consistency`, `motion-media-creator`; related: `video-studio` |
