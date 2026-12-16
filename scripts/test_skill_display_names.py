@@ -6,6 +6,15 @@ from skill_display_names import apply_catalog_names, apply_names, replace_title
 
 
 class SkillDisplayNamesTest(unittest.TestCase):
+    def test_same_name_is_not_repeated_in_the_skill_card(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            card = root / 'skill-card.md'
+            card.write_text('# Old title\n')
+            apply_names(root, 'Agent Master', 'Agent Master')
+            self.assertEqual(card.read_text(), '# Agent Master · Skill Card\n')
+            self.assertEqual(apply_names(root, 'Agent Master', 'Agent Master'), [])
+
     def test_title_keeps_identity_versions_and_code(self):
         source = '---\nname: lov-example\nmetadata:\n  version: "1.2.3"\n---\n\n```sh\n# shell comment\n```\n\n# Old title\n\nBody.\n'
         expected = source.replace('# Old title', '# 新名称 · New Name')

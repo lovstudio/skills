@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Master"
+  short_description: "核对 Codex 重名入口，用 Agent 空间管家查本地大文件"
+  default_prompt: "Use $lov-agent-master to check for duplicate skills or inspect Agent workspace storage."

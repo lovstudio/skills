@@ -156,6 +156,44 @@ skills:
       or human review.
     card_path: pricing-cards/image-translation-errata.md
 - name: image-creator
+  portfolio:
+    rank: 3
+    zh: 天才设计师
+    en: Design Studio
+    label_zh: 做设计
+    label_en: Design
+    summary_zh: 生成或修改图片，把一份材料做成海报、插图和信息图。
+    summary_en: Create and edit images, posters, illustrations and infographics.
+    members:
+    - image-translation-errata
+    - create-qrcode
+    - png2svg
+    - event-poster
+    - visual-clone
+    - find-logo
+    - document-illustrator
+    - hanzi-lens
+    - professional-portrait
+    - riso-portrait
+    - bw-portrait
+    - professional-infographic
+    - mobile-infographic
+    - business-card
+    - jessy-style-card-design
+    - naishi-style-brochure-design
+    - describe-image
+    - gen-logo
+    - illustrate
+    - nano-banana-pro
+    - gen-card
+    - image-decorator
+    - spectacular-ps
+    - table2image
+    - upload-image
+    - lookalike-meme
+    - image-style
+    - event-photo
+    - promo-poster
   runtime_name: lov-image-creator
   updated_at: 2026-11-20 12:49:26+00:00
   display_name: Image Maker
@@ -595,6 +633,34 @@ skills:
       change in support cost.
     card_path: pricing-cards/any2docx.md
 - name: any2deck
+  portfolio:
+    rank: 4
+    zh: 办公搭子
+    en: Office Buddy
+    label_zh: 办公
+    label_en: Office
+    summary_zh: 整理文档、审阅提案，把一份材料做成可以继续编辑的演示稿。
+    summary_en: Review proposals and turn documents into editable presentation decks.
+    members:
+    - any2pdf
+    - any2docx
+    - pdf2png
+    - bp
+    - bp-outline
+    - bp-deck
+    - bp-polish
+    - proposal
+    - solution-architect
+    - review-doc
+    - contract-review-pro
+    - rich-export
+    - academic-translator
+    - paper-translator
+    - video2ppt
+    - html2pptx
+    - product-onepage
+    - publish-feishu-doc
+    - competitor-research
   runtime_name: lov-any2deck
   updated_at: 2026-11-27 09:30:00+00:00
   display_name: PPT Master
@@ -1469,6 +1535,45 @@ skills:
       service, or material support-cost evidence.
     card_path: pricing-cards/writing-style.md
 - name: article-creator
+  portfolio:
+    rank: 2
+    zh: 天才写手
+    en: Writing Studio
+    label_zh: 写文章
+    label_en: Writing
+    summary_zh: 整理采访和笔记，按自己的文风写作，排好公众号图文。
+    summary_en: Turn notes and interviews into articles in your voice, ready to publish.
+    members:
+    - human-writing
+    - writing-style
+    - publish-wechat-article
+    - deep-research
+    - write-professional-book
+    - wxmp-cracker
+    - thesis-polish
+    - translation-review
+    - style-clone
+    - fact-check
+    - personal-vocabulary
+    - typeless-prompt
+    - search-twitter
+    - brainstorm
+    - daily-post
+    - kill-emoji
+    - output-wechat-moment
+    - output
+    - wxmp-cli
+    - read-wechat-article
+    - xhs
+    - anti-wechat-ai-check
+    - dev-blog
+    - lovpen-add-wechat-channel-comp
+    - lovpen-cli
+    - output-for-article
+    - repost-wechat-article
+    - wechat-article-branding
+    - wechat-article-operator
+    - blogger-cloner
   runtime_name: lov-article-creator
   updated_at: 2026-12-16 05:09:34+00:00
   display_name: Genius Writer
@@ -3130,6 +3235,46 @@ skills:
     review_trigger_en: Review when membership scope changes, once the first completed-task review has been made with it from scratch, after 10 real uses, or on a major version change.
     card_path: pricing-cards/review-media-creator.md
 - name: media-creator
+  portfolio:
+    rank: 1
+    zh: 天才剪辑师
+    en: Video Studio
+    label_zh: 剪视频
+    label_en: Video
+    summary_zh: 把采访剪成短片，做产品发布片，给同一条片子交付横竖两版。
+    summary_en: Cut interviews, launch a product, or deliver one story in two formats.
+    members:
+    - video-chapter
+    - motion-media-creator
+    - interview-media-creator
+    - group-interview-media-creator
+    - koubo-media-creator
+    - logo-sting
+    - promo-media-creator
+    - visit-media-creator
+    - review-media-creator
+    - media-publisher
+    - publish-wechat-channels
+    - media-crawler
+    - subtitle-freedom
+    - media-fetch
+    - migrate-camera-media
+    - video-moments
+    - media-preprocessor
+    - compress-video
+    - list-videos
+    - voice2srt
+    - 3d-motion-media-creator
+    - motivational-media-creator
+    - laozhang-style-media-creator
+    - motivational-media-creator-claude-version
+    - documentary-media-creator
+    - voice-director
+    - xiaonuan-style-media-creator
+    - media-cloner
+    - fourier-portrait
+    - city-arc
+    - film-series
   runtime_name: lov-video-studio
   install_name: video-studio
   depends_on:
@@ -5464,7 +5609,55 @@ skills:
     review_trigger_en: Review after a version change, ten external real uses, hosted
       infrastructure, or a material increase in upstream maintenance.
     card_path: pricing-cards/search-twitter.md
+- name: agent-master
+  portfolio:
+    rank: 6
+    zh: Agent Master
+    en: Agent Master
+    label_zh: 管理 Agent
+    label_en: Agents
+    summary_zh: 检查 Codex 里的重名 Skill，用 Agent 空间管家查看 Claude 和 Codex 的大文件。
+    summary_en: Check for duplicate Codex skills and inspect large files with Agent Storage Butler.
+    members:
+    - agent-storage-butler
+  runtime_name: lov-agent-master
+  updated_at: 2026-12-16 07:02:46+00:00
+  display_name: Agent Master
+  repo: lovstudio/agent-master-skill
+  name_zh: Agent Master
+  paid: false
+  category: General
+  version: 0.1.0
+  description: Check Codex for duplicate Skill names and inspect large files with Agent Storage Butler.
+  tagline_en: Check for duplicate Codex skills and inspect large Claude and Codex files with Agent Storage Butler.
+  tagline_zh: 检查 Codex 的重名 Skill，用 Agent 空间管家查看 Claude 和 Codex 的本地大文件。
+  depends_on:
+  - agent-storage-butler
+  - branding-consistency
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits: [0, 0]
+    delivery_unit_zh: Codex 重名检查和 Agent 空间管家的只读入口
+    delivery_unit_en: Codex skill diagnostics and read-only access to Agent Storage Butler
+    value_zh: 统计启用入口，核对重名，按类型查看本地工作区的大文件。
+    value_en: Check active entries, duplicate names and local storage by file type.
+    anchor_zh: 减少逐项核对 Skill 和查找占用文件的时间。
+    anchor_en: Spend less time checking individual entries and finding large files.
+    basis_zh: 本机运行，无托管推理成本，沿用空间管家的免费访问方式。
+    basis_en: Runs locally and keeps storage diagnostics free.
+    boundary_zh: 本机只读检查，不含托管、删除或人工恢复。
+    boundary_en: Read-only checks on this device. No hosting, deletion or recovery services.
+    maintenance_zh: 随 Codex 发现协议和空间管家接口变化更新。
+    maintenance_en: Track the Codex discovery and Agent Storage Butler interfaces.
+    confidence: case-backed
+    review_trigger_zh: 新增托管服务或人工支持时复评。
+    review_trigger_en: Review when adding hosting or assisted support.
+    card_path: pricing-cards/agent-master.md
 - name: agent-storage-butler
+  catalog_parent: agent-master
   runtime_name: lov-agent-storage-butler
   updated_at: 2026-12-15 12:05:35+00:00
   display_name: Agent Storage Butler
@@ -10108,6 +10301,19 @@ skills:
   depends_on:
   - branding-consistency
 - name: wdb-cowork
+  portfolio:
+    rank: 5
+    zh: 微信搭子
+    en: WeChat Buddy
+    label_zh: 查微信
+    label_en: WeChat
+    summary_zh: 找到聊天里的原话，梳理群里达成的共识，提取待办。
+    summary_en: Find original messages, summarize decisions and extract follow-ups.
+    members:
+    - wdb-cli
+    - wdb-networkx-analysis
+    - wdb-export
+    - wdb-avatar-history
   runtime_name: lov-wdb-cowork
   updated_at: 2026-12-02 14:37:28+00:00
   display_name: WeChat Cowork

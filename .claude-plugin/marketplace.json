@@ -155,7 +155,7 @@
     {
       "name": "general",
       "source": "./",
-      "description": "General — 38 free skills bundled together.",
+      "description": "General — 39 free skills bundled together.",
       "category": "General",
       "skills": [
         "./skills/image-translation-errata",
@@ -171,6 +171,7 @@
         "./skills/describe-image",
         "./skills/personal-vocabulary",
         "./skills/search-twitter",
+        "./skills/agent-master",
         "./skills/agent-storage-butler",
         "./skills/search-file",
         "./skills/praise-before-work",

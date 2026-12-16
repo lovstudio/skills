@@ -41,13 +41,14 @@ Skills marked ![Free](https://img.shields.io/badge/Free-green) install and run d
 ## Skills
 
 <!-- COUNT:START -->
-> **264 skills** — 234 Free + 30 Paid.
+> **265 skills** — 235 Free + 30 Paid.
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
 | | Skill | Description |
 |---|---|---|
 | **General** | | |
+| ![Free](https://img.shields.io/badge/Free-green) | [Agent Master](https://github.com/lovstudio/agent-master-skill) (`agent-master`) | Check for duplicate Codex skills and inspect large Claude and Codex files with Agent Storage Butler. — requires: `agent-storage-butler`, `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Agent Storage Butler](https://github.com/lovstudio/agent-storage-butler-skill) (`agent-storage-butler`) | See which images, videos and documents take up the most space in Codex and Claude. Preview files locally. — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Requirements Compass](https://github.com/lovstudio/brainstorm-skill) (`brainstorm`) | Help clarify requirements through brainstorming — requires: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Website Filing Assistant](https://github.com/lovstudio/china-website-filing-skill) (`china-website-filing`) | Move a mainland China website from filing readiness through ICP, domain launch, public security filing, and verified compliance follow-up. |
