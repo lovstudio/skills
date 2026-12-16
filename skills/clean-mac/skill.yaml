@@ -1,0 +1,31 @@
+schema: skill-manifest/v1
+id: lov-clean-mac
+version: 0.8.0
+runtime: skill-runtime/v1
+context:
+  profile:
+    fields: []
+  preferences:
+    namespace: macos_disk_optimizer
+    fields:
+      - path: target_free_gb
+        required: false
+        question: "磁盘优化是否有默认的最低可用空间目标？"
+      - path: buffer_gb
+        required: false
+        question: "目标空间之外是否需要固定安全余量？"
+      - path: cleanup_policy
+        required: false
+        question: "默认采用保守、均衡还是积极的清理策略？"
+      - path: cloud_remote
+        required: false
+        question: "迁移到云盘时默认使用哪个已配置的 rclone 远端位置？"
+      - path: alert_free_gb
+        required: false
+        question: "流入巡检时可用空间低于多少 GB 需要提醒？"
+      - path: content_roots
+        required: false
+        question: "视频、文章等内容项目通常放在哪些目录？"
+  interaction:
+    ask_missing: true
+    max_questions: 1

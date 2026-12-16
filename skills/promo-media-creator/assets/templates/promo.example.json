@@ -1,0 +1,51 @@
+{
+ "schema": "promo-spec/v1",
+ "_note": "虚构示例：「某云平台」的实测商单。坐标与帧号要在自己的素材和静帧上重新量，不能照抄。",
+ "theme": {
+  "bg": "#FFFFFF", "panel": "#F6F7F9", "grid": "rgba(40,48,60,0.06)", "ink": "#1F2933", "body": "#52606D", "muted": "#8A94A3",
+  "line": "#E4E7EB", "primary": "#2563EB", "primaryDeep": "#1D4ED8", "accent": "#06B6D4", "glow": "#BFDBFE", "alert": "#F97316",
+  "alertInk": "#C2410C", "capInk": "#111827", "radius": 12,
+  "gradient": "linear-gradient(46deg, #EEF2FF 0%, #BFDBFE 20%, #06B6D4 78%, #2563EB 100%)"
+ },
+ "logo": "img/logo-dark.png",
+ "sfxDir": "promo/sfx",
+ "sounds": {"whoosh": "fs-127197.mp3", "wipe": "fs-179779.mp3", "impact": "fs-728515.mp3", "click": "fs-687107.mp3", "typing": "fs-527726.mp3",
+  "slide": "fs-648387.mp3", "riser": "fs-685256.mp3", "shine": "fs-879797.mp3", "glitch": "fs-458065.mp3"},
+ "chapterSound": "wipe", "chapterGain": -10,
+ "chapters": [
+  {"line": "L04", "big": "第一关", "title": "开机", "sub": "从零起一台机器"},
+  {"line": "L09", "big": "第二关", "title": "扩容", "sub": "这次的重点", "panel": true},
+  {"line": "L13", "big": "第三关", "title": "故障", "sub": "停掉一台看看"}
+ ],
+ "chaptersEndAt": "L16",
+ "callouts": {"L03": "一句话说清这期要验证什么"},
+ "shots": {
+  "L01": {"scene": "maskWord", "topBand": false, "props": {"word": "2.0", "eyebrow": "某云平台", "sub": "开机 · 扩容 · 故障", "video": "promo/site/hero.mp4", "zoomAt": [540, 690]}},
+  "L02": {"scene": "stackList", "props": {"unit": "关实测", "items": [["开机", "从零起一台机器"], ["扩容", "这次的重点"], ["故障", "停掉一台看看"]]}},
+  "L05": {"scene": "texCam", "props": {"phases": [{"from": 0, "src": "promo/site/console-art.png", "tw": 2000, "th": 900,
+    "keys": [{"f": 0, "cx": 700, "cy": 240, "zoom": 0.84, "rotX": 12}, {"f": 30, "cx": 900, "cy": 220, "zoom": 1.3}, {"f": 60, "cx": 380, "cy": 420, "zoom": 1.3}],
+    "cursor": [[4, 1200, 760], [24, 1110, 390]], "clicks": [[28, 1110, 390]], "source": "官网示意图 · 待换实测录屏"}]}},
+  "L06": {"scene": "clipChecklist", "props": {"video": "promo/site/product.mp4", "videoNote": "官网产品动画", "title": "自动配置", "rows": ["依赖", "数据", "脚本"]}},
+  "L09": {"scene": "chargeWord", "props": {"eyebrow": "第二关 · 这次的重点", "word": "一键扩容"}},
+  "L10": {"scene": "formRoll", "props": {"title": "创建任务", "fields": [["镜像", "上一关保存的环境"], ["框架", "PyTorch"]],
+    "roll": {"key": "节点", "prefix": "worker ×", "from": 0, "to": 1}, "counter": {"label": "节点", "from": 1, "to": 2},
+    "node": {"title": "节点 1", "role": "master", "cloneTitle": "节点 2", "cloneRole": "worker"}, "button": "提交", "source": "字段名取自官方文档"}},
+  "L11": {"scene": "trackCompare", "props": {"title": "同一份数据 · 各跑一遍", "tracks": [["一台", "单节点"], ["两台", "扩容后"]], "metric": "耗时", "note": "实测后填入真实耗时"}},
+  "L14": {"scene": "tearCards", "props": {"cards": [["节点 1", "master"], ["节点 2", "worker"]], "target": 1, "label": "手动停掉这一台"}},
+  "L15": {"scene": "lockOn", "props": {"cards": [["节点 1", "master"], ["节点 2", "worker"]], "target": 1, "label": "诊断 → 节点 2"}},
+  "L16": {"scene": "rowTable", "props": {"title": "3 关 · 结果", "rows": [["开机", "从零起一台机器"], ["扩容", "这次的重点"], ["故障", "停掉一台看看"]]}},
+  "L19": {"scene": "groupPhoto", "topBand": false, "props": {"word": "某云平台", "accent": "2.0", "line": "某月某日 · 正式发布", "pending": "日期待确认",
+    "props": [{"kind": "power", "x": 200, "y": 230, "r": -4}, {"kind": "chip", "text": "保存环境", "x": 880, "y": 230, "r": 5},
+     {"kind": "pair", "x": 260, "y": 750, "r": 3}, {"kind": "reticle", "x": 840, "y": 750, "r": -4}]}}
+ },
+ "sfx": [
+  {"at": "L01", "offset": 80, "sound": "riser", "gain": -9}, {"at": "L01", "offset": 58, "sound": "whoosh", "gain": -8},
+  {"at": "L02", "offset": 8, "sound": "slide", "gain": -8},
+  {"at": "L05", "offset": 28, "sound": "click", "gain": -6},
+  {"at": "L09", "offset": 8, "sound": "shine", "gain": -8, "align": "start"},
+  {"at": "L10", "offset": 58, "sound": "click", "gain": -6}, {"at": "L10", "offset": 104, "sound": "click", "gain": -6},
+  {"at": "L14", "offset": 34, "sound": "glitch", "gain": -4, "align": "start"}, {"at": "L14", "offset": 46, "sound": "impact", "gain": -10},
+  {"at": "L15", "offset": 22, "sound": "click", "gain": -4},
+  {"at": "L19", "offset": 40, "sound": "impact", "gain": -5}, {"at": "L19", "offset": 58, "sound": "shine", "gain": -8, "align": "start"}
+ ]
+}

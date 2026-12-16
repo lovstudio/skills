@@ -1,0 +1,67 @@
+schema: skill-manifest/v1
+id: lov-promo-media-creator
+version: "0.1.1"
+runtime: skill-runtime/v1
+context:
+  profile:
+    schema: user-profile/v1
+    source: shared-profile
+    read:
+      - user
+      - brand
+      - workspace
+      - preferences
+      - skills.lov-promo-media-creator
+    persist:
+      enabled: true
+      namespace: skills.lov-promo-media-creator
+      records_path: skills.lov-promo-media-creator.records
+      write_policy: direct-user-statement
+      atomic: true
+    fields:
+      - path: user.name
+        aliases:
+          - identity.name
+        required: false
+        question: 如果本次输出需要用户身份，请提供名称。
+      - path: user.language
+        required: false
+        question: 希望使用哪种语言输出？
+      - path: user.timezone
+        required: false
+        question: 需要使用哪个时区处理日期和时间？
+      - path: brand.name
+        aliases:
+          - identity.name
+        required: false
+        question: 如果本次输出需要品牌身份，请提供品牌名称。
+      - path: brand.site
+        required: false
+        question: 如果需要品牌官网，请提供地址。
+      - path: brand.tone
+        required: false
+        question: 如果已有品牌语气或审美关键词，请提供它们。
+      - path: skills.lov-promo-media-creator.records.default_format
+        required: false
+        question: 产品宣传片默认做哪种画幅？（目前只验证过 9:16 口播）
+      - path: skills.lov-promo-media-creator.records.sfx_bus_db
+        required: false
+        question: 音效总线默认增益（dB，人声优先，默认 -6）？
+      - path: skills.lov-promo-media-creator.records.watermark_logo
+        required: false
+        question: 浅色画面上用哪个版本的 Logo 做水印（深色或彩色版的路径）？
+      - path: preferences.video_outro
+        required: false
+        question: 片尾是否沿用共享品牌片尾（lov-logo-sting）？
+  preferences:
+    namespace: lov_promo_media_creator
+    fields:
+      - path: user.language
+        required: false
+        question: 希望使用哪种语言输出？
+      - path: user.timezone
+        required: false
+        question: 需要使用哪个时区处理日期和时间？
+  interaction:
+    ask_missing: true
+    max_questions: 1

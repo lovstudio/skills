@@ -1017,41 +1017,41 @@ skills:
   repo: lovstudio/proposal-skill
   skill_path: src
   name_zh: 提案专家
-  paid: true
+  paid: false
   category: Business
   description: Business proposal with architecture, budget & PDF / 完整商业提案
   tagline_en: Turn a project brief into a complete, client-ready business proposal.
   tagline_zh: 把项目简述一键变成可交付的商业提案，方案、报价、排版全配齐。
+  depends_on:
+  - branding-consistency
   version: 1.1.1
   skillpay_product_id: P0806000200844922
   distribution:
     skillpay: planned
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的安装与使用说明
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with installation
-      and usage notes for the current version
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 把项目简述一键变成可交付的商业提案，方案、报价、排版全配齐。
     value_en: Turn a project brief into a complete, client-ready business proposal.
     anchor_zh: 一次交付可替代数小时至一天的资料整理、初稿编排或逐项审阅。
     anchor_en: A run can replace several hours to a day of research collation, drafting,
       or item-by-item review.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。交付的是可直接进入沟通、评审或执行的商务产物。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. It delivers
-      a business deliverable ready for discussion, review, or execution. Membership
-      pricing follows the current plan.
+    basis_zh: 把项目简述一键变成可交付的商业提案，方案、报价、排版全配齐。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 交付的是结构化初稿与审阅框架；最终法律、财务或商业决策仍需由专业人员确认。
     boundary_en: The deliverable is a structured draft and review framework; final
       legal, financial, or business decisions still need professional confirmation.
-    maintenance_zh: 按模板、法规、平台导出格式和真实项目反馈变化复评。
-    maintenance_en: Review when templates, regulations, platform export formats, or
-      project feedback change.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 版本变化、连续 10 次真实使用或支持成本明显变化时复评。
-    review_trigger_en: Review after a version change, 10 real uses, or a material
-      change in support cost.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/proposal.md
+  reviewed_release: true
 - name: solution-architect
   runtime_name: lov-solution-architect
   updated_at: 2026-11-20 12:49:26+00:00
@@ -1253,13 +1253,17 @@ skills:
   repo: lovstudio/event-poster-skill
   skill_path: src
   name_zh: 专业海报
-  paid: true
+  paid: false
   category: Design
   version: 0.6.5
   description: Generate event and exhibition posters via HTML + Playwright / 活动与展览海报生成
   tagline_en: Turn an event brief into a polished poster, ready to share or print
     for exhibitions.
   tagline_zh: 把活动信息一键变成高质感海报，可直接分享或用于线下展览。
+  depends_on:
+  - branding-consistency
+  - create-qrcode
+  - image-creator
   related:
   - publish-event-onto-hdx
   - promo-poster
@@ -1267,39 +1271,37 @@ skills:
   distribution:
     skillpay: live
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的安装与使用说明
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with installation
-      and usage notes for the current version
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 把活动信息一键变成高质感海报，可直接分享或用于线下展览。
     value_en: Turn an event brief into a polished poster, ready to share or print
       for exhibitions.
     anchor_zh: 一次结果通常可减少 1–6 小时的试稿、排版或资产整理。
     anchor_en: A result typically removes 1–6 hours of drafting, layout, or asset
       organization.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。交付的是可预览、可导出、可继续编辑的视觉结果，价值来自减少反复试稿。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. It delivers
-      a previewable, exportable, and reusable visual result, with value coming from
-      fewer draft iterations. Membership pricing follows the current plan.
+    basis_zh: 把活动信息一键变成高质感海报，可直接分享或用于线下展览。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 结果依赖输入素材、品牌约束和外部模型；复杂定制、素材采购与线下制作另计。
     boundary_en: Results depend on source assets, brand constraints, and external
       models; complex customization, asset sourcing, and physical production are separate.
-    maintenance_zh: 随渲染工具、字体、模型和品牌资产变化复评；保持输出结构比追逐单一风格更重要。
-    maintenance_en: Review against rendering tools, fonts, models, and brand assets;
-      output structure matters more than chasing a single style.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 版本变化、连续 10 次真实使用或支持成本明显变化时复评。
-    review_trigger_en: Review after a version change, 10 real uses, or a material
-      change in support cost.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/event-poster.md
+  reviewed_release: true
 - name: visual-clone
   runtime_name: lov-visual-clone
   updated_at: 2026-11-16 15:55:49+00:00
   display_name: Style Sampler
   repo: lovstudio/visual-clone-skill
   name_zh: 风格采样
-  paid: true
+  paid: false
   category: Design
   skill_path: ''
   version: 1.1.1
@@ -1307,36 +1309,36 @@ skills:
   tagline_en: Extract the design DNA of a reference image so you can recreate the
     look.
   tagline_zh: 从参考图中提取设计要素，生成可复刻同款风格的指令。
+  depends_on:
+  - branding-consistency
   skillpay_product_id: P0806000200847220
   distribution:
     skillpay: planned
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的安装与使用说明
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with installation
-      and usage notes for the current version
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 从参考图中提取设计要素，生成可复刻同款风格的指令。
     value_en: Extract the design DNA of a reference image so you can recreate the
       look.
     anchor_zh: 一次结果通常可减少 1–6 小时的试稿、排版或资产整理。
     anchor_en: A result typically removes 1–6 hours of drafting, layout, or asset
       organization.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。交付的是可预览、可导出、可继续编辑的视觉结果，价值来自减少反复试稿。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. It delivers
-      a previewable, exportable, and reusable visual result, with value coming from
-      fewer draft iterations. Membership pricing follows the current plan.
+    basis_zh: 从参考图中提取设计要素，生成可复刻同款风格的指令。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 结果依赖输入素材、品牌约束和外部模型；复杂定制、素材采购与线下制作另计。
     boundary_en: Results depend on source assets, brand constraints, and external
       models; complex customization, asset sourcing, and physical production are separate.
-    maintenance_zh: 随渲染工具、字体、模型和品牌资产变化复评；保持输出结构比追逐单一风格更重要。
-    maintenance_en: Review against rendering tools, fonts, models, and brand assets;
-      output structure matters more than chasing a single style.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 版本变化、连续 10 次真实使用或支持成本明显变化时复评。
-    review_trigger_en: Review after a version change, 10 real uses, or a material
-      change in support cost.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/visual-clone.md
+  reviewed_release: true
 - name: find-logo
   runtime_name: lov-find-logo
   updated_at: 2026-11-20 12:49:26+00:00
@@ -1579,23 +1581,22 @@ skills:
   display_name: Genius Writer
   repo: lovstudio/article-creator-skill
   name_zh: 天才写手
-  paid: true
+  paid: false
   category: Content Creation
   version: 0.17.0
-  description: Write in your own voice, prepare short photo posts for WeChat and Xiaohongshu, review drafts and write technical blogs or multi-chapter books.
-  tagline_en: Write short photo posts for WeChat and Xiaohongshu, blogs and books in your own voice.
+  description: Write in your own voice, prepare short photo posts for WeChat and Xiaohongshu,
+    review drafts and write technical blogs or multi-chapter books.
+  tagline_en: Write short photo posts for WeChat and Xiaohongshu, blogs and books
+    in your own voice.
   tagline_zh: 从自己的改稿学文风，写公众号和小红书短图文，按顺序配图，也能写博客和书稿。
   depends_on:
   - branding-consistency
   - illustrate
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：私有仓库中对应版本的完整 Skill 源码（会员账号下载）、文章创作与审稿模块、回归测试与当前版本说明
-    delivery_unit_en: 'Included in the full Lovstudio.AI VIP Membership: full Skill
-      source from the private repository at the released version (downloaded by member
-      accounts), writing and review modules, regression tests, and current-version
-      notes'
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 对读交稿和发表稿，按段号回看图文取舍，写短图文、实测短记、公众号长文和研发博客。各免费工具仍可独立安装。
     value_en: Connect writing, template assembly, body figures, branded covers, an
       optional 4:3 hero image, repost fidelity, and pre-publication acceptance into
@@ -1603,24 +1604,21 @@ skills:
     anchor_zh: 一次完整任务可替代公众号创作、品牌包装、配图整理、转载整理和发布前验收中的多轮手工拼接。
     anchor_en: One complete task can replace several manual passes across writing,
       branding, figure preparation, repost preparation, and pre-publication review.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。相比免费入口增加正文配图决策、文风散列绑定与更严格质量门；源码保存在私有仓库，会员账号按版本下载。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Compared
-      with the free entry it adds body-figure decisions, style-review hash binding,
-      and a stricter quality gate; the source stays in a private repository and members
-      download it at the released version. Membership pricing follows the current
-      plan.
+    basis_zh: 从自己的改稿学文风，写公众号和小红书短图文，按顺序配图，也能写博客和书稿。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 包含本地文章包创建、改写、品牌化、忠实转载、正文配图、双比例视觉与质量报告；不含托管模型调用、素材授权、公众号凭据、代运营或远程发布。
     boundary_en: Includes local package creation, rewriting, branding, faithful reposting,
       body figures, dual-ratio visuals, and quality reports; excludes hosted inference,
       asset rights, WeChat credentials, managed operations, and remote publishing.
-    maintenance_zh: 随公众号格式、依赖 Skill、视觉规则、benchmark 和真实文章包反馈复评。
-    maintenance_en: Review against WeChat formats, dependency Skills, visual rules,
-      benchmarks, and real article-package feedback.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 首发 30 天、100 次会员安装、下一次版本变化、支持成本明显变化，或交付方式变化时复评。
-    review_trigger_en: Review after 30 launch days, 100 member installs, the next
-      version change, a material support-cost change, or a delivery-mode change.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/article-creator.md
+  reviewed_release: true
 - name: publish-wechat-article
   catalog_parent: article-creator
   runtime_name: lov-publish-wechat-article
@@ -1784,22 +1782,23 @@ skills:
   repo: lovstudio/write-professional-book-skill
   skill_path: src
   name_zh: 写书专家
-  paid: true
+  paid: false
   category: Content Creation
   description: Write multi-chapter books (technical, tutorial, monograph) / 逐章写书，支持多种风格
   tagline_en: Write a full multi-chapter book — technical, tutorial, or monograph
     — from an outline.
   tagline_zh: 从大纲开始，逐章写出一本完整的书，技术、教程、专著多种风格。
+  depends_on:
+  - branding-consistency
   version: 0.6.0
   skillpay_product_id: P0806000200846058
   distribution:
     skillpay: live
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的排版脚本、模板与使用说明
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the current
-      version's build scripts, templates, and usage notes
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 从大纲开始逐章写完一本书，并排出 PDF 定稿与可编辑的 DOCX 书稿。
     value_en: Write a full multi-chapter book from an outline and deliver a typeset
       PDF plus an editable DOCX manuscript.
@@ -1807,21 +1806,20 @@ skills:
     anchor_en: Saves building a Chinese book typesetting pipeline and re-aligning
       a long manuscript; a 327-page book went from outline to final PDF and DOCX in
       about 18 hours.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。交付的是能直接使用的整本书稿与排版结果，排版规则来自真实成书的逐页验收。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. It delivers
-      a finished, typeset manuscript; the typesetting rules come from page-by-page
-      review of a real book. Membership pricing follows the current plan.
+    basis_zh: 从大纲开始，逐章写出一本完整的书，技术、教程、专著多种风格。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 书的质量取决于选题、素材与事实核验；构建需要 pandoc、xelatex 和 Python 依赖，默认使用 macOS 自带字体。
     boundary_en: Book quality depends on the topic, sources, and fact-checking; builds
       need pandoc, xelatex, and Python packages, with macOS system fonts by default.
-    maintenance_zh: 随 pandoc、TeX、Word 格式变化和新书验收中发现的排版问题更新。
-    maintenance_en: Updated as pandoc, TeX, and Word formats change and as new books
-      surface typesetting issues.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 其他用户完成 3 本书、10 次会员安装、0.7.0 版本、平均支持超过 30 分钟或到 2027-04-20 时复评。
-    review_trigger_en: Review after 3 books finished by other users, 10 member installs,
-      version 0.7.0, average support above 30 minutes, or 2027-04-20.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/write-professional-book.md
+  reviewed_release: true
 - name: wxmp-cracker
   runtime_name: lov-wxmp-cracker
   updated_at: 2026-11-16 15:55:49+00:00
@@ -1829,42 +1827,44 @@ skills:
   repo: lovstudio/wxmp-cracker-skill
   skill_path: src
   name_zh: 公众号神器
-  paid: true
+  paid: false
   category: Content Creation
   version: 0.4.2
-  description: 微信公众号文章抓取
-  tagline_en: Archive WeChat Official Account articles into clean, reusable text.
-  tagline_zh: 把微信公众号的文章批量归档成可再利用的整洁文本。
+  description: Filter authorized WeChat articles by source and date, then export Markdown,
+    JSON or CSV.
+  tagline_en: Filter authorized WeChat articles by source and date, then export Markdown,
+    JSON or CSV.
+  tagline_zh: 按公众号和日期筛选已授权的文章，归档为 Markdown、JSON 或 CSV。
   skillpay_product_id: P0806000200847217
   distribution:
     skillpay: live
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的安装与使用说明
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with installation
-      and usage notes for the current version
-    value_zh: 把微信公众号的文章批量归档成可再利用的整洁文本。
-    value_en: Archive WeChat Official Account articles into clean, reusable text.
-    anchor_zh: 一次交付通常可省下 1 小时至一天的研究、编排、配图或发布准备。
-    anchor_en: A run typically saves one hour to a day of research, editing, illustration,
-      or publishing preparation.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。交付的是能继续编辑、发布或复用的内容成品，重点是流程完整和证据可追溯。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. It delivers
-      content that can be edited, published, or reused, with emphasis on a complete
-      workflow and traceable evidence. Membership pricing follows the current plan.
-    boundary_zh: 结果质量取决于素材、事实和品牌约束；平台账号、第三方模型和发布操作按实际条件处理。
-    boundary_en: Quality depends on source material, facts, and brand constraints;
-      platform accounts, third-party models, and publishing operations follow actual
-      conditions.
-    maintenance_zh: 随平台规则、内容格式、模型和素材库变化复评。
-    maintenance_en: Review when platform rules, content formats, models, or asset
-      libraries change.
+    delivery_unit_zh: 免费安装归档工作流与微探命令行。
+    delivery_unit_en: Install this Skill and its runtime files for free.
+    value_zh: 按公众号和日期筛选已授权的文章，归档为 Markdown、JSON 或 CSV。
+    value_en: Filter authorized WeChat articles by source and date, then export Markdown,
+      JSON or CSV.
+    anchor_zh: 按公众号和日期筛选已授权的文章，归档为 Markdown、JSON 或 CSV。
+    anchor_en: Filter authorized WeChat articles by source and date, then export Markdown,
+      JSON or CSV.
+    basis_zh: 按公众号和日期筛选已授权的文章，归档为 Markdown、JSON 或 CSV。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
+    boundary_zh: 需要已授权的微探文章缓存或本地文章文件。公开包不读取浏览器登录凭据。
+    boundary_en: Requires an authorized Weitan article cache or local article exports.
+      The package does not read browser credentials.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 版本变化、连续 10 次真实使用或支持成本明显变化时复评。
-    review_trigger_en: Review after a version change, 10 real uses, or a material
-      change in support cost.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/wxmp-cracker.md
+  depends_on:
+  - wxmp-cli
+  reviewed_release: true
 - name: event-curator
   runtime_name: lov-event-curator
   updated_at: 2026-11-16 15:55:49+00:00
@@ -1872,7 +1872,7 @@ skills:
   repo: lovstudio/event-curator-skill
   skill_path: src
   name_zh: 活动策划师
-  paid: true
+  paid: false
   category: Business
   version: 0.2.1
   description: 'Generate a complete professional event plan from guest background
@@ -1885,38 +1885,38 @@ skills:
   tagline_en: Turn a guest bio into a ready-to-run event plan — title, rundown, host
     questions, and gifts.
   tagline_zh: 从嘉宾履历一键生成可交付的活动策划案 — 主题文案、分钟级 rundown、主持人问题卡、伴手礼。
+  depends_on:
+  - branding-consistency
   related:
   - publish-event-onto-hdx
   skillpay_product_id: P0806000200846056
   distribution:
     skillpay: planned
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的安装与使用说明
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with installation
-      and usage notes for the current version
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 从嘉宾履历一键生成可交付的活动策划案 — 主题文案、分钟级 rundown、主持人问题卡、伴手礼。
     value_en: Turn a guest bio into a ready-to-run event plan — title, rundown, host
       questions, and gifts.
     anchor_zh: 一次交付可替代数小时至一天的资料整理、初稿编排或逐项审阅。
     anchor_en: A run can replace several hours to a day of research collation, drafting,
       or item-by-item review.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。交付的是可直接进入沟通、评审或执行的商务产物。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. It delivers
-      a business deliverable ready for discussion, review, or execution. Membership
-      pricing follows the current plan.
+    basis_zh: 从嘉宾履历一键生成可交付的活动策划案 — 主题文案、分钟级 rundown、主持人问题卡、伴手礼。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 交付的是结构化初稿与审阅框架；最终法律、财务或商业决策仍需由专业人员确认。
     boundary_en: The deliverable is a structured draft and review framework; final
       legal, financial, or business decisions still need professional confirmation.
-    maintenance_zh: 按模板、法规、平台导出格式和真实项目反馈变化复评。
-    maintenance_en: Review when templates, regulations, platform export formats, or
-      project feedback change.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 版本变化、连续 10 次真实使用或支持成本明显变化时复评。
-    review_trigger_en: Review after a version change, 10 real uses, or a material
-      change in support cost.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/event-curator.md
+  reviewed_release: true
 - name: thesis-polish
   runtime_name: lov-thesis-polish
   updated_at: 2026-11-20 12:49:26+00:00
@@ -2380,7 +2380,7 @@ skills:
   display_name: Professional Infographic
   repo: lovstudio/professional-infographic-skill
   name_zh: 专业信息图
-  paid: true
+  paid: false
   featured: true
   category: Design
   version: 0.5.3
@@ -2390,35 +2390,36 @@ skills:
   tagline_en: Turn dense material or an investment path into one sourced visual argument,
     from entry and staged exits to the decision that follows.
   tagline_zh: 把复杂材料或投资路径重构为一条可回溯的视觉论证，从进入、分阶段退出到最终判断。
+  depends_on:
+  - branding-consistency
   related:
   - image-creator
   - mobile-infographic
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的使用说明与模板
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the current-version guide and templates
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 将证据、估值、进入与分阶段退出编成一张可编辑、可导出、可审计的专业信息图。
     value_en: Turn evidence, valuations, entry, and staged exits into one editable,
       exportable, and auditable professional infographic.
     anchor_zh: 一次结果通常可减少 1–6 小时的试稿、排版或资产整理。
     anchor_en: A result typically removes 1–6 hours of drafting, layout, or asset
       organization.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。已有验收过的案例；重点价值来自可编辑、可导出、可审计的视觉结果与更少的反复试稿。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Backed
-      by accepted cases; value comes from editable, exportable, auditable visuals
-      and fewer draft iterations. Membership pricing follows the current plan.
+    basis_zh: 把复杂材料或投资路径重构为一条可回溯的视觉论证，从进入、分阶段退出到最终判断。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 结果依赖输入素材、品牌约束和外部模型；复杂定制、素材采购与线下制作另计。
     boundary_en: Results depend on source assets, brand constraints, and external
       models; complex customization, asset sourcing, and physical production are separate.
-    maintenance_zh: 随渲染工具、字体、模型和品牌资产变化复评；保持输出结构比追逐单一风格更重要。
-    maintenance_en: Review against rendering tools, fonts, models, and brand assets;
-      output structure matters more than chasing a single style.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: case-backed
-    review_trigger_zh: 首发 30 天、100 次会员安装、版本变化或支持成本明显变化时复评。
-    review_trigger_en: Review after 30 launch days, 100 member installs, a version
-      change, or a material change in support cost.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/professional-infographic.md
+  reviewed_release: true
 - name: mobile-infographic
   runtime_name: lov-mobile-infographic
   updated_at: 2026-12-13 07:40:26+00:00
@@ -2467,7 +2468,7 @@ skills:
   display_name: Website Whiz
   repo: lovstudio/oh-my-landingpage-skill
   name_zh: 官网小能手
-  paid: true
+  paid: false
   category: Design
   skill_path: ''
   version: 0.4.1
@@ -2476,15 +2477,16 @@ skills:
   tagline_en: Turn product truth into a distinctive landing page, with brand, story,
     visual direction, implementation, and production review working as one system.
   tagline_zh: 从产品与品牌事实出发，独立推导适合当前产品的叙事与视觉，并完成实现、响应式和生产回读。
+  depends_on:
+  - branding-consistency
   distribution:
     workbuddy: adapted
     skillpay: live
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，包含 5 个协作模块与当前版本说明
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with five
-      collaborating modules and current-version guidance
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 从产品与品牌事实出发，统一完成定位、叙事、产品适配视觉、实现、响应式和生产回读。
     value_en: Turn product and brand truth into one coherent landing page across positioning,
       narrative, product-fit visuals, implementation, responsive behavior, and production
@@ -2493,22 +2495,21 @@ skills:
     anchor_en: A complete landing-page build or rebuild can conservatively remove
       4–16 hours of positioning, content, visual exploration, implementation, and
       rework.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Membership
-      pricing follows the current plan.
+    basis_zh: 从产品与品牌事实出发，独立推导适合当前产品的叙事与视觉，并完成实现、响应式和生产回读。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 结果依赖真实产品证据、品牌资产、目标仓库和运行时工具；复杂品牌研究、素材采购、定制拍摄与长期代运营另计。
     boundary_en: Results depend on product evidence, brand assets, the target repository,
       and runtime tools; extensive brand research, asset sourcing, custom shoots,
       and ongoing operations are separate.
-    maintenance_zh: 随前端栈、浏览器、媒体工具和品牌资产变化复评；每个产品始终独立推导 style-fit，不继承上一项目风格。
-    maintenance_en: Review as frontend stacks, browsers, media tools, and brand assets
-      change; derive style fit independently for every product instead of inheriting
-      the prior project's look.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 首发 30 天、100 次会员安装、版本变化或平均每位用户支持超过 30 分钟时复评。
-    review_trigger_en: Review after 30 launch days, 100 member installs, a version
-      change, or average support exceeding 30 minutes per member.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/oh-my-landingpage.md
+  reviewed_release: true
 - name: business-card
   runtime_name: lov-business-card
   updated_at: 2026-09-25 16:54:46+00:00
@@ -2681,7 +2682,7 @@ skills:
   display_name: Academic Translator
   repo: lovstudio/academic-translator-skill
   name_zh: 学术译者
-  paid: true
+  paid: false
   category: Academic
   skill_path: ''
   version: 0.2.1
@@ -2690,40 +2691,39 @@ skills:
   tagline_en: Translate English papers into Chinese while preserving figures, equations,
     pages, and navigation.
   tagline_zh: 将英文论文译为中文，优先保留图表、公式、页码对应与目录跳转。
+  depends_on:
+  - branding-consistency
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的安装与使用说明
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with installation
-      and usage notes for the current version
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 将英文论文译为中文，优先保留图表、公式、页码对应与目录跳转。
     value_en: Translate English papers into Chinese while preserving figures, equations,
       pages, and navigation.
     anchor_zh: 一次处理通常可省下 1–8 小时的逐段对照、格式修整或返修整理。
     anchor_en: A run typically saves 1–8 hours of paragraph comparison, formatting,
       or revision work.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。交付的是可核对的论文或译文质量改进，重点是逐项证据、结构一致性和返修减少。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. It delivers
-      verifiable improvement to an academic document or translation, with emphasis
-      on evidence, consistency, and fewer revisions. Membership pricing follows the
-      current plan.
+    basis_zh: 将英文论文译为中文，优先保留图表、公式、页码对应与目录跳转。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 提供审校与结构建议，不替代作者署名、学术判断、事实核验或投稿机构要求。
     boundary_en: Provides review and structure suggestions; it does not replace authorship,
       academic judgment, fact checking, or venue requirements.
-    maintenance_zh: 随格式规范、术语库、文档解析器和真实返修反馈复评。
-    maintenance_en: Review against style requirements, terminology, document parsers,
-      and revision feedback.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 版本变化、连续 10 次真实使用或支持成本明显变化时复评。
-    review_trigger_en: Review after a version change, 10 real uses, or a material
-      change in support cost.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/academic-translator.md
+  reviewed_release: true
 - name: paper-translator
   updated_at: 2026-11-16 15:55:49+00:00
   display_name: Paper Translator
   repo: lovstudio/paper-translator-skill
   name_zh: 论文翻译官
-  paid: true
+  paid: false
   category: Academic
   skill_path: ''
   version: 0.2.1
@@ -2732,33 +2732,34 @@ skills:
   tagline_en: Translate academic PDFs into Chinese with matched pages, bilingual layouts,
     figures, and formulas.
   tagline_zh: 将英文论文译为中文 PDF，支持同页数、对照页与段落双语，并在保版式路线中保留图表和公式。
+  depends_on:
+  - branding-consistency
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：Skill、源码仓库与当前版本使用说明
-    delivery_unit_en: 'Included in the full Lovstudio.AI VIP Membership: one Skill,
-      its source repository, and current-version usage notes'
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 将英文论文译为中文 PDF，支持同页数、逐页对照和段落双语，并提供保图保公式的版式路线。
     value_en: Translate academic PDFs into Chinese with matched pages, facing pages,
       paragraph bilingual output, and a layout-preserving route.
     anchor_zh: 一次处理通常可减少约 1–8 小时逐页对照、重排和返修工作。
     anchor_en: A run typically saves roughly 1–8 hours of page comparison, reflow,
       and revision work.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。复杂论文的成功率与支持成本仍在验证中。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Success
-      on complex papers and the support cost are still being validated. Membership
-      pricing follows the current plan.
+    basis_zh: 将英文论文译为中文 PDF，支持同页数、对照页与段落双语，并在保版式路线中保留图表和公式。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 扫描件需先 OCR；图片内文字、模型 API、第三方工具与复杂人工排版服务另行处理。
     boundary_en: Scanned PDFs need OCR; image text, model APIs, third-party tools,
       and complex manual layout work are separate.
-    maintenance_zh: 随 PDF 解析器、pdf2zh、模型接口、字体和真实论文回归样本变化复评。
-    maintenance_en: Review against PDF parsers, pdf2zh, model APIs, fonts, and real-paper
-      regression samples.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 完成 10 次真实论文交付、达到 100 次安装、版本变化或支持成本明显变化时复评。
-    review_trigger_en: Review after 10 real paper deliveries, 100 installs, a version
-      change, or a material support-cost change.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/paper-translator.md
+  reviewed_release: true
+  runtime_name: lov-paper-translator
 - name: video-chapter
   runtime_name: lov-video-chapter
   updated_at: 2026-11-20 12:49:26+00:00
@@ -2824,7 +2825,7 @@ skills:
   display_name: Motion Atlas
   repo: lovstudio/motion-media-creator-skill
   name_zh: 动态图志
-  paid: true
+  paid: false
   category: Video Creation
   version: 0.11.0
   description: 'Motion Atlas: no-footage motion-design films told chapter by chapter
@@ -2835,11 +2836,10 @@ skills:
     language per chapter, delivered as a 16:9 film with three-ratio covers and QC.
   tagline_zh: 无实拍，把一个主题沿时间、地图、图鉴、工序或尺度分章，做成每章一种视觉、带旁白与大字幕的动态设计短片，16:9 成片、三比例封面与质检一次交付。
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的片型语法、流水线门禁、可直接起步的工程模板与真实案例
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the current
-      film grammar, pipeline gates, a ready-to-run starter project, and a real case
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 无实拍，把一个主题做成每章一种视觉、带旁白与大字幕的动态设计短片，16:9 成片、三比例封面与质检一次交付。
     value_en: Turn a topic into a narrated, no-footage motion-design film with one
       visual language per chapter, delivered as a 16:9 film with three-ratio covers
@@ -2848,23 +2848,22 @@ skills:
     anchor_en: A first film can conservatively save 1–3 days of project setup, timeline
       and font work, beat syncing, and delivery QC; comparable outsourced films are
       usually priced by the day.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。交付的是完整片型方法与起步工程，不含定制设计或代制作。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. It delivers
-      the complete film method and starter project, not custom design or production.
-      Membership pricing follows the current plan.
+    basis_zh: 无实拍，把一个主题沿时间、地图、图鉴、工序或尺度分章，做成每章一种视觉、带旁白与大字幕的动态设计短片，16:9 成片、三比例封面与质检一次交付。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 覆盖结构方案、事实台账、旁白与字幕、配乐卡点、Remotion 场景与 HUD、三比例封面与交付质检；AI 配乐、语音合成与封面生图等第三方服务费用、字体商用授权、人工设计与代发布另计。
     boundary_en: Covers structure planning, fact ledger, narration and subtitles,
       beat syncing, Remotion scenes and HUD, three cover ratios, and delivery QC;
       third-party AI music, speech and cover-image fees, font licensing, manual design,
       and publishing are separate.
-    maintenance_zh: 随 Remotion 主版本、平台交付规范、字体与配乐服务变化，以及真实使用反馈复评。
-    maintenance_en: Review when Remotion major versions, platform delivery rules,
-      font or music services, or real-use feedback change.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 首发 30 天、10 次真实使用、版本大改或单用户支持成本明显变化时复评。
-    review_trigger_en: Review after 30 launch days, 10 real uses, a major version
-      change, or a material change in per-member support cost.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/motion-media-creator.md
+  reviewed_release: true
 - name: interview-media-creator
   runtime_name: lov-interview-media-creator
   depends_on:
@@ -2881,23 +2880,23 @@ skills:
   display_name: Interview Short
   repo: lovstudio/interview-media-creator-skill
   name_zh: 采访短片
-  paid: true
+  paid: false
   category: Video Creation
   version: 0.10.0
   updated_at: 2026-11-16 08:26:42+00:00
-  description: "Interview Short: edit a phone interview into a 2–4 min vertical WeChat
-    Channels short with a cold open from the interviewee's own words, ~5 chapters,
+  description: 'Interview Short: edit a phone interview into a 2–4 min vertical WeChat
+    Channels short with a cold open from the interviewee''s own words, ~5 chapters,
     question cards, captions, name tag, generated score, A/B covers, QC and delivery
-    report."
-  tagline_en: Turn one phone interview into a 2–4 minute vertical short that opens on
-    the guest's own words, with chapters, question cards, captions, music and A/B covers.
+    report.'
+  tagline_en: Turn one phone interview into a 2–4 minute vertical short that opens
+    on the guest's own words, with chapters, question cards, captions, music and A/B
+    covers.
   tagline_zh: 把一场手机采访剪成 2–4 分钟的视频号竖版短片：被访者原话冷开场、5 章重排、提问卡与大字幕、人名条、配乐与封面 A/B 一次交付。
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的片型语法、流水线门禁、可直接起步的工程模板与真实案例
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the current
-      film grammar, pipeline gates, a ready-to-run starter project, and real cases
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 把一场手机采访剪成 2–4 分钟的视频号竖版短片，原话冷开场、分章、提问卡与大字幕、配乐、封面与质检一次交付。
     value_en: Turn one phone interview into a 2–4 minute vertical short with a cold
       open from the guest's own words, chapters, captions, music, covers and QC.
@@ -2905,23 +2904,22 @@ skills:
     anchor_en: A same-day interview short without working out transcription timing,
       cut checks, packaging components and mix gates from scratch; outsourced edits
       of this kind are usually priced per video.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits；必需依赖天才剪辑师同在会员权益中。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Its required
-      dependency, Video Studio, is included in the same membership. Membership pricing
-      follows the current plan.
+    basis_zh: 把一场手机采访剪成 2–4 分钟的视频号竖版短片：被访者原话冷开场、5 章重排、提问卡与大字幕、人名条、配乐与封面 A/B 一次交付。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 覆盖素材盘点、双模型转写与剪口核验、导演阐述、字幕与包装、配乐与混音门禁、封面 A/B 与交付质检；AI 配乐等第三方服务费用、字体商用授权、人工代剪与代发布另计。
-    boundary_en: Covers footage inventory, two-model transcription and cut checks, a
-      director's statement, captions and packaging, music and mix gates, A/B covers,
+    boundary_en: Covers footage inventory, two-model transcription and cut checks,
+      a director's statement, captions and packaging, music and mix gates, A/B covers,
       and delivery QC; third-party AI music fees, font licensing, manual editing,
       and publishing are separate.
-    maintenance_zh: 随 Remotion 主版本、天才剪辑师共享契约、平台交付规范与真实使用反馈复评。
-    maintenance_en: Review when Remotion major versions, the Video Studio shared contract,
-      platform delivery rules, or real-use feedback change.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: low
-    review_trigger_zh: 会员权益范围调整、10 次真实使用、版本大改或依赖契约变化时复评。
-    review_trigger_en: Review when membership scope changes, after 10 real uses, a
-      major version change, or a change in the dependency contract.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/interview-media-creator.md
+  reviewed_release: true
 - name: group-interview-media-creator
   runtime_name: lov-group-interview-media-creator
   depends_on:
@@ -2935,7 +2933,7 @@ skills:
   display_name: Group Interview Short
   repo: lovstudio/group-interview-media-creator-skill
   name_zh: 群访短片
-  paid: true
+  paid: false
   category: Video Creation
   version: 0.5.0
   updated_at: 2026-11-16 06:27:04+00:00
@@ -2948,11 +2946,10 @@ skills:
     privacy requests.
   tagline_zh: 把一场饭局或沙龙的多人手机实录按人组织：一条全员出场的竖版主片，每位嘉宾可再各出一条单人短片，逐人落实不露出与删词要求。
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的片型语法、流水线门禁、可直接起步的工程模板与真实案例
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the current
-      film grammar, pipeline gates, a ready-to-run starter project, and a real case
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 把一场多人实录按人组织成一条全员出场的竖版主片，每位嘉宾可再各出一条单人短片，逐人约束、字幕、配乐、封面与质检一次交付。
     value_en: Turn one multi-person recording into a vertical film where every guest
       appears, plus a solo short per guest, with per-guest constraints, captions,
@@ -2961,24 +2958,22 @@ skills:
     anchor_en: A watchable main film on the day of the recording, without working
       out the full-cast survey, per-guest privacy gates, frame-level cut builds and
       music alignment from scratch, or repeating the rework found in the first case.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits；必需依赖天才剪辑师与采访短片同在会员权益中。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Its required
-      dependencies, Video Studio and Interview Short, are included in the same membership.
-      Membership pricing follows the current plan.
+    basis_zh: 把一场饭局或沙龙的多人手机实录按人组织：一条全员出场的竖版主片，每位嘉宾可再各出一条单人短片，逐人落实不露出与删词要求。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 覆盖素材普查与全员表、逐人约束与隐私门禁、帧级剪辑与切点核验、字幕与包装、配乐与混音门禁、招牌封面与交付质检；AI 配乐等第三方服务费用、字体商用授权、人工代剪与代发布另计。
     boundary_en: Covers the footage survey and cast table, per-guest constraints and
       privacy gates, frame-level cuts and cut checks, captions and packaging, music
       and mix gates, sign covers, and delivery QC; third-party AI music fees, font
       licensing, manual editing, and publishing are separate.
-    maintenance_zh: 随 Remotion 主版本、天才剪辑师与采访短片的共享契约、平台交付规范与真实使用反馈复评。
-    maintenance_en: Review when Remotion major versions, the shared contracts with
-      Video Studio and Interview Short, platform delivery rules, or real-use feedback
-      change.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: low
-    review_trigger_zh: 会员权益范围调整、10 次真实使用、版本大改或依赖契约变化时复评。
-    review_trigger_en: Review when membership scope changes, after 10 real uses, a
-      major version change, or a change in the dependency contracts.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/group-interview-media-creator.md
+  reviewed_release: true
 - name: koubo-media-creator
   runtime_name: lov-koubo-media-creator
   depends_on:
@@ -3123,32 +3118,47 @@ skills:
   display_name: Product Promo
   repo: lovstudio/promo-media-creator-skill
   name_zh: 产品宣传片
-  paid: true
+  paid: false
   category: Video Creation
   version: 0.1.1
   updated_at: 2026-11-19 00:20:26+00:00
-  description: "Product Promo: give a finished talking-head script the product's own visual language: tokens read from its site, real product media with 2.5D camera moves and shot-card motion, honest placeholders for results not measured yet, cue-pinned CC0 sound, music and no-music mixes, and an independent final review."
-  tagline_en: Turn a product's site, docs and your final script into a vertical promo in its own colours, with real product shots, honest placeholders and an independent review.
+  description: 'Product Promo: give a finished talking-head script the product''s
+    own visual language: tokens read from its site, real product media with 2.5D camera
+    moves and shot-card motion, honest placeholders for results not measured yet,
+    cue-pinned CC0 sound, music and no-music mixes, and an independent final review.'
+  tagline_en: Turn a product's site, docs and your final script into a vertical promo
+    in its own colours, with real product shots, honest placeholders and an independent
+    review.
   tagline_zh: 给产品官网、文档和一份定稿口播稿，用产品自己的配色和真实素材做运镜镜头，没测过的结果诚实留空，配好音效、独立终检后交付竖版宣传片。
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含产品配色外壳、20 种参数化镜头、时间线与音频脚本、截图脱敏与独立终检工具和真实案例
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the product-palette shell, 20 parameterised scenes, timeline and audio scripts, screenshot redaction, an independent review loop and a real case
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 给定稿口播脚本配上产品自己的视觉语言：真实产品素材加运镜、没测过的结果诚实留空、按动作钉帧的音效、带配乐与无配乐两版，并经独立终检。
-    value_en: "Give a finished talking-head script the product's own visual language: real product shots with camera moves, honest placeholders for untested results, sound design, two mixes and an independent review."
+    value_en: 'Give a finished talking-head script the product''s own visual language:
+      real product shots with camera moves, honest placeholders for untested results,
+      sound design, two mixes and an independent review.'
     anchor_zh: 一支商单的上屏镜头、音效与终检通常要动效设计与剪辑多轮返工；这里从官网 tokens、素材报批脱敏、逐句镜头到独立终检有一条现成流程。
-    anchor_en: On-screen shots, sound and review for a sponsored video usually take several rounds of motion design and editing; here the path from site tokens and cleared media to per-line shots and an independent review is ready-made.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits；必需依赖口播短片与品牌片尾为免费 Skill。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Its required dependencies, Talking-head Short and Logo Sting, are free. Membership pricing follows the current plan.
+    anchor_en: On-screen shots, sound and review for a sponsored video usually take
+      several rounds of motion design and editing; here the path from site tokens
+      and cleared media to per-line shots and an independent review is ready-made.
+    basis_zh: 给产品官网、文档和一份定稿口播稿，用产品自己的配色和真实素材做运镜镜头，没测过的结果诚实留空，配好音效、独立终检后交付竖版宣传片。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 覆盖产品 tokens、素材报批与脱敏、逐句镜头、音效钉帧与两版混音、封装复核与独立终检；产品素材、音效文件、控制台实录、口播录制与人工代剪不在内。
-    boundary_en: Covers product tokens, cleared and redacted media, per-line scenes, cue-pinned sound with two mixes, packaging checks and an independent review; product media, sound files, console recordings, the talking-head recording and manual editing are not included.
-    maintenance_zh: 随 Remotion 主版本、口播短片共享契约、平台交付规范与真实使用反馈复评。
-    maintenance_en: Review when Remotion major versions, the Talking-head Short shared contract, platform delivery rules or real-use feedback change.
+    boundary_en: Covers product tokens, cleared and redacted media, per-line scenes,
+      cue-pinned sound with two mixes, packaging checks and an independent review;
+      product media, sound files, console recordings, the talking-head recording and
+      manual editing are not included.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: low
-    review_trigger_zh: 会员权益范围调整、10 次真实使用、16:9 发布会片经真实交付验证或版本大改时复评。
-    review_trigger_en: Review when membership scope changes, after 10 real uses, once the 16:9 launch-film variant is proven in a real delivery, or on a major version change.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/promo-media-creator.md
+  reviewed_release: true
 - name: visit-media-creator
   runtime_name: lov-visit-media-creator
   depends_on:
@@ -3186,8 +3196,8 @@ skills:
     anchor_en: "When a film speaks for another company, wrong names and wrong words cost the most. One check before review covers the four usual slips: title, footage, acronym and transcript."
     basis_zh: 免费。六维加权 3.1/5，目前只有一条真片子，先让更多人用起来。
     basis_en: "Free. Six-dimension score 3.1/5: there is one finished film so far, so it starts free to get more people using it."
-    boundary_zh: 覆盖定片名和主角、挑素材、登记出处、交审前检查和按对方意见改片；剪片用自己的剪辑软件，或接会员 Skill 天才剪辑师。素材、人工代剪、代发布和对方的公开授权不在内。
-    boundary_en: "Covers the title and subject, footage selection, the source ledger, the pre-review check and changes from the host's notes. Cut the film in your own editor, or with Video Studio if you are a member; footage, manual editing, publishing and the host's permission to publish are not included."
+    boundary_zh: 覆盖定片名和主角、挑素材、登记出处、交审前检查和按对方意见改片；剪片用自己的剪辑软件，或用天才剪辑师。素材、人工代剪、代发布和对方的公开授权不在内。
+    boundary_en: "Covers the title and subject, footage selection, the source ledger, the pre-review check and changes from the host's notes. Cut the film in your own editor, or with Video Studio; footage, manual editing, publishing and the host's permission to publish are not included."
     maintenance_zh: 真实使用中发现新的错就补成规则，无托管服务或更新时限承诺。
     maintenance_en: New rules are added as real use turns up new mistakes; no hosted service or update SLA is included.
     confidence: low
@@ -3208,32 +3218,47 @@ skills:
   display_name: Hands-on Review
   repo: lovstudio/review-media-creator-skill
   name_zh: 产品实测片
-  paid: true
+  paid: false
   category: Video Creation
   version: 0.1.0
   updated_at: 2026-12-07 13:50:04+00:00
-  description: "Hands-on Review: turn a recording of you really using a product into an honest short, good and bad. Get a one-page test sheet before you record; before review, every result, duration, cost and price in the film is checked against a ledger of where it appears in your recording. If no task was finished, the film is called a first look, not a test."
-  tagline_en: Turn a recording of you really using a product into an honest review short, with a test sheet before you record and every result, time and price checked before review.
+  description: 'Hands-on Review: turn a recording of you really using a product into
+    an honest short, good and bad. Get a one-page test sheet before you record; before
+    review, every result, duration, cost and price in the film is checked against
+    a ledger of where it appears in your recording. If no task was finished, the film
+    is called a first look, not a test.'
+  tagline_en: Turn a recording of you really using a product into an honest review
+    short, with a test sheet before you record and every result, time and price checked
+    before review.
   tagline_zh: 把真用过一款产品的录屏剪成有好有坏的短片：录之前给你一页实测单，交审前逐句核对片里的结果、用时、花费和价格。
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含七步做法、实测单、账本模板、交审前检查脚本和真实案例
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with a seven-step method, a test sheet, a ledger template, the pre-review check and a real case
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 片里每个结果、用时、花费和价格，都能在录屏里找到出处；没测过的，不说测过。
-    value_en: Every result, duration, cost and price in the film traces back to your recording, and nothing untested is called tested.
+    value_en: Every result, duration, cost and price in the film traces back to your
+      recording, and nothing untested is called tested.
     anchor_zh: 做测评最怕话说错：型号、价格、用时差一个数，观众就不信了。自己核对要一句一句回看录屏，这里交审前一次查完，还会在录之前告诉你该录什么。
-    anchor_en: "In a review, one wrong model, price or duration costs the viewer's trust. Checking by hand means rewatching the recording line by line; here one check runs before review, and you know what to record beforehand."
-    basis_zh: 会员专享，不单独定价、不兑换 Credits；剪片要用的天才剪辑师也在会员内。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Video Studio, which does the editing, is included in the same membership. Membership pricing follows the current plan.
+    anchor_en: In a review, one wrong model, price or duration costs the viewer's
+      trust. Checking by hand means rewatching the recording line by line; here one
+      check runs before review, and you know what to record beforehand.
+    basis_zh: 把真用过一款产品的录屏剪成有好有坏的短片：录之前给你一页实测单，交审前逐句核对片里的结果、用时、花费和价格。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 覆盖定立场、实测单、结论与数字登记、录屏脱敏、交审前检查和发布当天复查；剪辑渲染由天才剪辑师完成。被测产品的费用、录制、人工代剪和代发布不在内。
-    boundary_en: Covers your stance, the test sheet, the claims ledger, hiding private details, the pre-review check and a recheck on publishing day. Video Studio does the editing and rendering; the product's own cost, recording, manual editing and publishing are not included.
-    maintenance_zh: 真实使用中发现新的错就补成规则，并随天才剪辑师的版本适配。
-    maintenance_en: New rules are added as real use turns up new mistakes, and it is kept in step with Video Studio releases.
+    boundary_en: Covers your stance, the test sheet, the claims ledger, hiding private
+      details, the pre-review check and a recheck on publishing day. Video Studio
+      does the editing and rendering; the product's own cost, recording, manual editing
+      and publishing are not included.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: low
-    review_trigger_zh: 会员权益范围调整、用它从头做完第一条跑完任务的实测片、10 次真实使用或版本大改时复评。
-    review_trigger_en: Review when membership scope changes, once the first completed-task review has been made with it from scratch, after 10 real uses, or on a major version change.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/review-media-creator.md
+  reviewed_release: true
 - name: media-creator
   portfolio:
     rank: 1
@@ -3300,40 +3325,41 @@ skills:
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
   name_zh: Video Studio
-  paid: true
+  paid: false
   category: Video Creation
   version: 0.52.1
-  description: Video Studio edits interviews, talking heads, screen recordings, travel stories and documentaries. Turn data into motion graphics, produce product films or show a range of work in one reel.
-  tagline_en: Cut interviews, demos and documentaries, animate data and deliver both landscape and portrait edits.
+  description: Video Studio edits interviews, talking heads, screen recordings, travel
+    stories and documentaries. Turn data into motion graphics, produce product films
+    or show a range of work in one reel.
+  tagline_en: Cut interviews, demos and documentaries, animate data and deliver both
+    landscape and portrait edits.
   tagline_zh: 天才剪辑师能把长谈剪成访谈，把录屏做成教程，把数据做成动画。也能制作纪录片、宣传片和作品集。
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的工作流、脚本、模板与使用说明
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the current
-      workflow, scripts, templates, and usage notes
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 根据素材选择剪法，保留采访原声、演示操作或动画过程。可在 Seko 选镜头，并交付横竖版、字幕、混音和封面。
-    value_en: Select takes in Seko, preserve original dialogue and recompose the edit for both desktop and mobile with captions, audio and covers.
+    value_en: Select takes in Seko, preserve original dialogue and recompose the edit
+      for both desktop and mobile with captions, audio and covers.
     anchor_zh: 一次长录屏到成片任务保守可省 2–8 小时的剪辑、字幕回灌、封面返工和交付排错。
     anchor_en: A long-recording workflow can conservatively save 2–8 hours of editing,
       subtitle rework, cover iteration, and delivery debugging.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。交付的是完整本地媒体制作工作流，不含定制剪辑或托管执行。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. It delivers
-      the complete local media workflow, not custom editing or managed execution.
-      Membership pricing follows the current plan.
+    basis_zh: 天才剪辑师能把长谈剪成访谈，把录屏做成教程，把数据做成动画。也能制作纪录片、宣传片和作品集。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 覆盖素材扫描、剪辑规划、字幕审校、FFmpeg 渲染、原声与 BGM 混音、各槽位正式封面和交付质检；云端渲染、版权素材、账号和代发布按实际条件处理。
     boundary_en: Covers media inspection, edit planning, subtitle review, FFmpeg rendering,
       source/BGM mixing, rendered covers for every required slot, and delivery QC;
       cloud rendering, licensed assets, accounts, and platform operation are separate.
-    maintenance_zh: 随 FFmpeg、平台编码要求、播放器兼容性和真实使用反馈变化复评。
-    maintenance_en: Review when FFmpeg, platform encoding requirements, player compatibility,
-      or real-use feedback changes.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 首发 30 天、100 次会员安装、版本变化，或平台交付规范与单用户支持成本明显变化时复评。
-    review_trigger_en: Review after 30 launch days, 100 member installs, a version
-      change, or a material change in platform requirements or per-member support
-      cost.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/media-creator.md
+  reviewed_release: true
 - name: media-publisher
   runtime_name: lov-media-publisher
   updated_at: 2026-12-10 10:28:47+00:00
@@ -3552,16 +3578,15 @@ skills:
   display_name: Universal WeChat Key
   repo: lovstudio/wdb-cli-skill
   name_zh: 万能微信秘钥
-  paid: true
+  paid: false
   category: General
   skill_path: ''
   version: 0.6.7
-  description: Prepare local WeChat keys, then query isolated DB+WAL copies while
-    preserving exact record identity without opening the live database with SQLite
-    or SQLCipher.
-  tagline_en: Prepare local WeChat keys, then read isolated database copies with exact
-    record identity.
-  tagline_zh: 先为本机微信准备密钥，再通过隔离副本读取数据并保留精确记录身份。
+  description: Query contacts, chats and messages in an authorized local WeChat workspace
+    with traceable records.
+  tagline_en: Query contacts, chats and messages in an authorized local WeChat workspace
+    with traceable records.
+  tagline_zh: 在已授权的本机微信数据中查找联系人、群聊和消息，保留原始记录位置。
   related:
   - wdb-networkx-analysis
   - wdb-cowork
@@ -3571,38 +3596,32 @@ skills:
     workbuddy: review
     skillpay: live
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：完整 Skill Kit，含密钥准备、查询、图片解码、使用说明和原生
-      scanner 组件
-    delivery_unit_en: 'Included in the full Lovstudio.AI VIP Membership: complete
-      Skill Kit with key preparation, querying, image decoding, usage notes, and native
-      scanner components'
-    value_zh: 先扫描或捕获本地微信密钥，再按日期、联系人、关键词、朋友圈动态或稳定记录身份读取数据。
-    value_en: Scan or capture local WeChat keys, then query by date, contact, keyword,
-      Moment, or exact record identity.
-    anchor_zh: 自动化替代手工查表和精确定位；节省时间因数据和任务而异，尚无用户统计。
-    anchor_en: Automates table inspection and exact record lookup; time savings vary
-      and user measurements are not yet available.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。0.5.x 在真实机器上完成登录捕获与查询，新增引用回复识别和聊天图片解码；23 项测试通过，其他用户的数据待补。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Version
-      0.5.x completes real-machine login capture and querying, and adds quoted-reply
-      parsing and chat image decoding; 23 tests pass and data from other users is
-      still pending. Membership pricing follows the current plan.
-    boundary_zh: 支持 macOS 微信 4.1.10+ 登录捕获与旧版扫描；需 SQLCipher、临时磁盘空间；不跨设备导出。
-    boundary_en: Supports macOS WeChat 4.1.10+ login capture and older scans; requires
-      SQLCipher and temporary disk space; no cross-device export.
-    maintenance_zh: 随微信数据库结构、SQLCipher 环境和真实支持成本变化复评。
-    maintenance_en: Review when WeChat schemas, SQLCipher environments, or observed
-      support costs change.
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
+    value_zh: 在已授权的本机微信数据中查找联系人、群聊和消息，保留原始记录位置。
+    value_en: Query contacts, chats and messages in an authorized local WeChat workspace
+      with traceable records.
+    anchor_zh: 在已授权的本机微信数据中查找联系人、群聊和消息，保留原始记录位置。
+    anchor_en: Query contacts, chats and messages in an authorized local WeChat workspace
+      with traceable records.
+    basis_zh: 在已授权的本机微信数据中查找联系人、群聊和消息，保留原始记录位置。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
+    boundary_zh: 需要已配置的本人微信数据源与 SQLCipher。公开包提供只读查询，不含密钥获取工具。
+    boundary_en: Requires your own configured local data source and SQLCipher. This
+      read-only package does not include key collection.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 20 名会员用户、100 次成功流程、支持超过 30 分钟、微信图片或数据库格式变化、0.6.0 或 2027-02-22；优先补齐跨机器成功率。
-    review_trigger_en: Review at 20 members, 100 successful workflows, support over
-      30 minutes, WeChat image or schema changes, 0.6.0, or 2027-02-22; prioritize
-      cross-machine success rates.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/wdb-cli.md
   depends_on:
   - branding-consistency
+  reviewed_release: true
 - name: skill-creator
   runtime_name: lov-skill-creator
   display_name: Skill Studio
@@ -4772,12 +4791,12 @@ skills:
       change in support cost.
     card_path: pricing-cards/iproyal-raylink.md
 - name: subtitle-freedom
-  runtime_name: lov-subtitle-freedom
+  runtime_name: lov-subtitle-freedom-skill
   skillpay_product_id: P0806000201813011
   display_name: Subtitle Freedom
   repo: lovstudio/subtitle-freedom-skill
   name_zh: 人人字幕
-  paid: true
+  paid: false
   category: General
   version: 1.3.1
   updated_at: 2026-11-16 15:55:49+00:00
@@ -4788,43 +4807,43 @@ skills:
   tagline_en: Make learner subtitles that keep the selected level and harder expressions,
     with spoiler-safe ASS cards and optional no-burn watermark sidecars.
   tagline_zh: 以用户选定级别为最低难度线生成英语学习字幕，覆盖更高难度表达，并可选生成不剧透人物卡片与不烧录视频的 ASS/PGS 水印外置字幕。
+  depends_on:
+  - branding-consistency
   distribution:
     workbuddy: review
     skillpay: live
   skill_path: ''
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的安装与使用说明
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with installation
-      and usage notes for the current version
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 只解释真正影响理解的词汇，同时保留原字幕时间轴，并可选生成叙事安全的 ASS 人物卡片。
     value_en: Explain only vocabulary that blocks comprehension, preserve timing,
       and optionally add narrative-safe ASS character cards.
     anchor_zh: 一次电影字幕加工通常可省下 30 分钟至数小时的筛选、查词、校验和排版时间。
     anchor_en: A run typically saves 30 minutes to several hours of vocabulary selection,
       lookup, validation, and subtitle styling.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。交付的是可复用的学习字幕成品，重点是减少筛词、定位、证据核对和样式返工。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. It delivers
-      a reusable learner-subtitle result, reducing word selection, evidence checks,
-      and styling rework. Membership pricing follows the current plan.
+    basis_zh: 以用户选定级别为最低难度线生成英语学习字幕，覆盖更高难度表达，并可选生成不剧透人物卡片与不烧录视频的 ASS/PGS 水印外置字幕。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 结果依赖输入字幕、学习者 Profile、影片上下文和可用字体；联网检索与视频证据按实际条件处理。
     boundary_en: Results depend on source subtitles, learner profile, film context,
       and available fonts; web research and video evidence follow actual conditions.
-    maintenance_zh: 随字幕格式、播放器兼容性、字体和用户反馈变化复评；小版本更新通常沿用原交付范围。
-    maintenance_en: Review as subtitle formats, renderer compatibility, fonts, and
-      user feedback change; minor updates usually retain the same delivery scope.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 版本变化、连续 10 次真实使用或播放器兼容问题明显增加时复评。
-    review_trigger_en: Review after a version change, 10 real uses, or a material
-      increase in renderer-compatibility support.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/subtitle-freedom.md
+  reviewed_release: true
 - name: clean-mac
   runtime_name: lov-clean-mac
   display_name: Mac Cleaner
   repo: lovstudio/macos-disk-optimizer-skill
   name_zh: Mac 清理助手
-  paid: true
+  paid: false
   category: General
   version: 0.8.0
   updated_at: 2026-12-13 07:55:07+00:00
@@ -4836,11 +4855,10 @@ skills:
     once published; cloud archives free space only after verification.
   tagline_zh: 按目标容量整理 Mac 磁盘，找出持续回填的来源，项目发布后即时瘦身；保护应用工作区与仍被加载的构建目录，云盘迁移核对通过才释放空间。
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：Skill 源码与当前版本说明
-    delivery_unit_en: 'Included in the full Lovstudio.AI VIP Membership: Skill source
-      and current-version notes'
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 按目标容量整理 Mac 磁盘，保护应用工作区与被其它应用加载的构建目录；定期巡检找出持续回填磁盘的来源，内容项目发布后即时瘦身；不用的项目可分档瘦身后迁到外置盘或云盘，核对通过才释放本机副本，精确回收回滚项，并以真实可用空间完成验收。
     value_en: Clean up Mac storage while protecting application-managed workspaces
       and build directories other apps load from; find what keeps refilling the disk
@@ -4856,12 +4874,9 @@ skills:
       the local copy only after they were re-sent and verified; an inspection finds
       the sources that keep writing within minutes, so cleanup targets causes instead
       of repeating the same deletions.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。重点价值是可回读的空间改善、应用工作区保护、已装插件与扩展不被静默卸载、云端核对通过才释放的迁移、按来源治理的持续巡检，以及回滚可靠性。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Value
-      is centered on verifiable capacity gains, app-workspace protection, installed
-      integrations that are never silently uninstalled, cloud archives released only
-      after verification, ongoing inspection that targets what keeps filling the disk,
-      and reliable rollback. Membership pricing follows the current plan.
+    basis_zh: 按目标容量整理 Mac 磁盘，找出持续回填的来源，项目发布后即时瘦身；保护应用工作区与仍被加载的构建目录，云盘迁移核对通过才释放空间。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 默认只处理明确的可重建产物和用户确认的低频资料；照片、消息、邮件、Git 历史、Screen Studio 录制工作区、被其它应用加载的目录及其他受保护路径不进入自动清理或迁移。巡检只读，定时巡检经用户同意才创建，是否已发布以用户确认为准。云盘迁移只处理已完成的项目，删除档位由用户选定，云端逐项核对通过前不释放本机副本，不经手云盘密码。访问时间只作参考信号。
     boundary_en: 'Handles explicit rebuildable artifacts and user-confirmed cold data;
       photos, messages, mail, Git history, Screen Studio recordings, directories other
@@ -4871,16 +4886,14 @@ skills:
       finished projects only: the user picks what is deleted, local copies stay until
       every file is verified in the cloud, and cloud passwords are never handled.
       Access time is a reference signal only.'
-    maintenance_zh: 随 macOS、文件系统、归档卷挂载方式、插件宿主与浏览器 profile 结构、rclone 与云盘网关行为以及真实使用反馈变化复评。
-    maintenance_en: Review when macOS, filesystem behavior, archive-volume mounting,
-      plugin-host or browser profile layouts, rclone or cloud-gateway behavior, or
-      real-use feedback change.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: case-backed
-    review_trigger_zh: 0.8.0 发布满 30 天、累计 100 次会员安装、水位账本首次积累满 4 周趋势、版本变化，或支持成本明显变化时复评。
-    review_trigger_en: Review 30 days after the 0.8.0 release, after 100 member installs,
-      once a disk ledger first holds four weeks of trend, on a version change, or
-      on a material change in support cost.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/clean-mac.md
+  reviewed_release: true
 - name: media-fetch
   runtime_name: lov-media-fetch
   display_name: Media Finder
@@ -5419,7 +5432,7 @@ skills:
   display_name: Dictation Editor
   repo: lovstudio/typeless-prompt-skill
   name_zh: 口述成文
-  paid: true
+  paid: false
   skill_path: ''
   category: General
   version: 0.2.2
@@ -5429,37 +5442,38 @@ skills:
   tagline_en: Turn rough dictation into concise, structured, send-ready text without
     answering or executing it.
   tagline_zh: 消解口癖、重复和改口，把口述草稿整理成逻辑清楚、排版舒展、可直接发送的正文。
+  depends_on:
+  - branding-consistency
   distribution:
     workbuddy: planned
     skillpay: planned
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本指令、参考契约、真实案例和 Profile 工具
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with current
-      instructions, reference contracts, real cases, and the Profile helper
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 把口述转写中的最终意图消解、信息保留、逻辑重建和清爽排版收敛成一次可复用整理。
     value_en: Turn rough dictation into reusable, send-ready text through final-intent
       resolution, information preservation, logical reconstruction, and clean layout.
     anchor_zh: 每次可减少约 5–15 分钟的删口癖、处理改口、重排层级和 Prompt 返工。
     anchor_en: Each use may remove roughly 5–15 minutes of filler cleanup, correction
       resolution, restructuring, and prompt rework.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Membership
-      pricing follows the current plan.
+    basis_zh: 消解口癖、重复和改口，把口述草稿整理成逻辑清楚、排版舒展、可直接发送的正文。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 包含已有 ASR 文本的清理、改口消解、逻辑重建和排版；不包含音频识别、词库同步、事实研究、任务执行、托管模型、API 额度或商业
       SLA。
     boundary_en: Covers cleanup, correction resolution, logical reconstruction, and
       layout for existing ASR text; excludes transcription, vocabulary sync, research,
       task execution, hosted models, API credits, and commercial SLA.
-    maintenance_zh: instruction-only 且无外部 API 强依赖；随模型行为、用户反馈、版本和支持成本变化复评。
-    maintenance_en: Instruction-only with no hard external API dependency; review
-      against model behavior, user feedback, versions, and support cost.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: low
-    review_trigger_zh: 首发 30 天、100 次会员安装、版本变化或平均每位用户支持超过 15 分钟时复评。
-    review_trigger_en: Review after 30 launch days, 100 member installs, a version
-      change, or average support above 15 minutes per member.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/typeless-prompt.md
+  reviewed_release: true
 - name: cli2anything
   runtime_name: lov-cli2anything
   related:
@@ -7990,7 +8004,7 @@ skills:
   display_name: Weitan CLI
   repo: lovstudio/wxmp-cli-skill
   name_zh: 微探命令行
-  paid: true
+  paid: false
   category: General
   version: 0.1.2
   description: Search, read and export cached WeChat official-account articles with
@@ -8001,30 +8015,28 @@ skills:
   depends_on:
   - branding-consistency
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：完整命令行运行包与 Agent Skill
-    delivery_unit_en: 'Included in the full Lovstudio.AI VIP Membership: complete
-      CLI runtime and Agent Skill'
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 按公众号与关键词检索本机文章，并导出 Markdown、HTML、JSON 或 CSV。
     value_en: Search local articles by account and keyword; export Markdown, HTML,
       JSON or CSV.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。真实缓存读取及四种格式导出已验证；六维评分 3.2/5，其他用户的证据仍待积累。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Real cache
-      reads and four export formats verified; scored 3.2/5, with evidence from other
-      users pending. Membership pricing follows the current plan.
+    basis_zh: 检索公众号文章缓存，导出四种格式，内含完整命令行运行包
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 需要 macOS、uv 和本机缓存；在线操作需要有效登录，成功在线采集尚未现场验证。不含账号服务、人工代采集和文章发布。
     boundary_en: Requires macOS, uv and local cache; online actions require a valid
       login and have not been field-verified. Accounts, managed collection and publishing
       are excluded.
-    maintenance_zh: 按版本交付；外部登录或采集行为变化可能需要后续适配。
-    maintenance_en: Versioned delivery; upstream login and collection changes may
-      require later adaptation.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium
-    review_trigger_zh: 20 名会员用户、100 次成功流程、平均支持超过 30 分钟或六个月后复评。
-    review_trigger_en: Review after 20 members, 100 successful workflows, support
-      exceeding 30 minutes on average, or six months.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/wxmp-cli.md
+  reviewed_release: true
 - name: read-wechat-article
   runtime_name: lov-read-wechat-article
   display_name: WeChat Article Reader
@@ -10259,7 +10271,7 @@ skills:
   display_name: WeChat Network Analysis
   repo: lovstudio/wdb-networkx-analysis-skill
   name_zh: 微信人脉网络分析
-  paid: true
+  paid: false
   category: General
   skill_path: ''
   version: 0.1.0
@@ -10272,34 +10284,33 @@ skills:
   - wdb-cli
   - wdb-avatar-history
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：只读导出、17 类网络分析、8 张图表、本地 HTML 报告与演示网络
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with read-only
-      export, 17 network analyses, 8 charts, a local HTML report, and a demo network
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 看清谁是枢纽和桥、哪些人处在核心圈、关系网能切出哪些结构社区、哪些关系只挂在一个群上。
     value_en: See who the hubs and bridges are, who sits in your core circle, which
       structural communities exist, and which ties hang on a single group.
     anchor_zh: 替代数小时到数天的数据导出、建模与编码；节省时间因数据与经验而异，尚无用户统计。
     anchor_en: Replaces hours to days of data export, modeling, and coding; time savings
       vary and user measurements are not yet available.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。在 8,663 位好友、2,944 个群的真实通讯录上完成全流程，结果可复现。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Completed
-      end to end on a real address book with 8,663 friends and 2,944 groups with reproducible
-      results. Membership pricing follows the current plan.
-    boundary_zh: 需 macOS 本机微信 4.x、已完成密钥准备的万能微信秘钥与 Python 3.10+；报告只在本机生成，不含云端运行或人工解读。
-    boundary_en: Requires macOS WeChat 4.x, Universal WeChat Key with keys prepared,
-      and Python 3.10+; reports stay local, with no cloud runs or human interpretation.
-    maintenance_zh: 随微信本地库结构、分析库版本和真实支持成本变化复评。
-    maintenance_en: Review when WeChat schemas, analysis library versions, or observed
-      support costs change.
+    basis_zh: 把微信好友和群聊看成一张网：枢纽、桥、核心圈与单线关系，一份本地报告讲清楚。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
+    boundary_zh: 需本人已配置的本地微信数据源。仅处理明确授权的数据，不包含账号、数据恢复或第三方服务。
+    boundary_en: Requires an authorized local WeChat workspace. Accounts, data recovery
+      and third-party services are not included.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium-low
-    review_trigger_zh: 首批 20 位会员用户或 2026-12-31；微信库结构变化或分析库主版本升级时复评。
-    review_trigger_en: Review at the first 20 members or 2026-12-31, or when WeChat
-      schemas or the analysis library major version change.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/wdb-networkx-analysis.md
   depends_on:
   - branding-consistency
+  - wdb-cli
+  reviewed_release: true
 - name: wdb-cowork
   portfolio:
     rank: 5
@@ -10319,7 +10330,7 @@ skills:
   display_name: WeChat Cowork
   repo: lovstudio/wdb-cowork-skill
   name_zh: 微信工作搭子
-  paid: true
+  paid: false
   category: General
   skill_path: ''
   version: 0.4.2
@@ -10337,12 +10348,10 @@ skills:
   - gmail-cowork
   - visit-media-creator
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：会话上下文构建器、本机语音转写、四种协作模式（回复、补进度、干活、待回清单）与回归测试
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with a conversation
-      context builder, local voice transcription, four cowork modes (reply, catch-up,
-      work, inbox), and regression tests
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 不用再翻聊天记录找上下文：谁在等你、@你说了什么、对方发的文件和语音讲了什么，一次理清，再按你在这段聊天里的说话方式起草回复或直接交付成果。
     value_en: Stop scrolling for context. See who is waiting on you, what mentions
       you, where their files are and what their voice messages said, then get replies
@@ -10351,32 +10360,30 @@ skills:
     anchor_en: Replaces the 10–30 minutes of scrolling, file hunting, requirement
       gathering, and wording each time; savings vary with usage and user measurements
       are not yet available.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。在真实账号的私聊与 254 人群聊上验证，含一个客户咨询的完整案例；语音转写在一个私聊的 11 条语音上验证。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Verified
-      on a real account's private chat and a 254-member group, including a complete
-      client consulting case; voice transcription verified on 11 voice messages in
-      a private chat. Membership pricing follows the current plan.
-    boundary_zh: 需 macOS 本机微信 4.x、已完成密钥准备的万能微信秘钥与 Python 3.9+；语音转文字另需本机 whisper.cpp 与模型；只起草不发送，不含图片识别或人工代回复。
-    boundary_en: Requires macOS WeChat 4.x, Universal WeChat Key with keys prepared,
-      and Python 3.9+; voice transcription also needs a local whisper.cpp and model;
-      drafts only and never sends, with no image recognition or human reply service.
-    maintenance_zh: 随微信本地库结构与语音格式、万能微信秘钥输出契约和真实支持成本变化复评。
-    maintenance_en: Review when WeChat schemas or voice formats, the Universal WeChat
-      Key output contract, or observed support costs change.
+    basis_zh: 说出一个微信联系人或群，帮你按自己的语气起草回复、补上要你接的话、把对方要的活做出来，语音也在本机转成文字；只起草，不发送。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
+    boundary_zh: 需本人已配置的本地微信数据源。仅处理明确授权的数据，不包含账号、数据恢复或第三方服务。
+    boundary_en: Requires an authorized local WeChat workspace. Accounts, data recovery
+      and third-party services are not included.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium-low
-    review_trigger_zh: 首批 20 位会员用户或 2026-12-31；微信库结构或万能微信秘钥输出契约变化时复评。
-    review_trigger_en: Review at the first 20 members or 2026-12-31, or when WeChat
-      schemas or the Universal WeChat Key output contract change.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/wdb-cowork.md
   depends_on:
   - branding-consistency
+  - wdb-cli
+  reviewed_release: true
 - name: wdb-export
   runtime_name: lov-wdb-export
   updated_at: 2026-11-16 15:14:44+00:00
   display_name: WeChat Chat Export
   repo: lovstudio/wdb-export-skill
   name_zh: 微信聊天导出
-  paid: true
+  paid: false
   category: General
   skill_path: ''
   version: 0.1.4
@@ -10391,12 +10398,10 @@ skills:
   - wdb-cowork
   - wdb-avatar-history
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中，含导出脚本（列出、导出、核对）、数据格式与页面约定说明、28
-      项测试
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with an export
-      script (list, export, verify), record-format and page notes, and 28 tests
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 一张很长的嵌套聊天记录卡片，在微信里只能一层层点开；导出后是一个可离线打开的网页，发送人、时间、原文逐条保留，点开过的图片内嵌，链接可点，左侧目录随滚动高亮。
     value_en: A long nested chat-record card can only be opened layer by layer in
       WeChat; the export is one offline page that keeps every sender, time and message,
@@ -10406,26 +10411,23 @@ skills:
     anchor_en: Replaces opening, copying and screenshotting layer by layer; the longer
       the card, the more it saves. Buyer measurements are not yet available and no
       specific saving is promised.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits；需要先装的万能微信秘钥同在会员权益中。已在一张外层 7 项、共 535 条消息的真实卡片上验证，逐条回读一致。会员价格以当前会员方案为准。
-    basis_en: Members only; not sold separately or redeemable with Credits. Universal
-      WeChat Key, which it needs, is included in the same membership. Verified on
-      a real card with 7 top-level items and 535 messages, every message read back
-      identical. Membership pricing follows the current plan.
-    boundary_zh: 需 macOS 本机微信 4.x、已完成密钥准备的万能微信秘钥与 Python 3.9+；只处理聊天记录卡片，不导出整段会话；视频号视频与分享卡片的完整内容导不出；发布成分享链接目前仅站点所有者可用。
-    boundary_en: Requires macOS WeChat 4.x, Universal WeChat Key with keys prepared,
-      and Python 3.9+; handles chat-record cards only, not whole conversations; Channels
-      videos and the full content behind share cards are not exported; publishing
-      a share link is currently available to the site owner only.
-    maintenance_zh: 随微信本地库结构、万能微信秘钥输出契约和真实支持成本变化复评。
-    maintenance_en: Review when WeChat schemas, the Universal WeChat Key output contract,
-      or observed support costs change.
+    basis_zh: 把别人转发来的微信聊天记录卡片导成一个网页：原文逐条保留、图片内嵌、链接可点、侧边目录，导出后自动与源数据核对。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
+    boundary_zh: 需本人已配置的本地微信数据源。仅处理明确授权的数据，不包含账号、数据恢复或第三方服务。
+    boundary_en: Requires an authorized local WeChat workspace. Accounts, data recovery
+      and third-party services are not included.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium-low
-    review_trigger_zh: 会员权益范围调整、出现第 3 个真实案例、微信库结构或万能微信秘钥输出契约变化时复评。
-    review_trigger_en: Review when membership scope changes, at a third real case,
-      or when WeChat schemas or the Universal WeChat Key output contract change.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/wdb-export.md
   depends_on:
   - branding-consistency
+  - wdb-cli
+  reviewed_release: true
 - name: claude-account-migrate
   runtime_name: lov-claude-account-migrate
   display_name: Claude Account Mover
@@ -10469,29 +10471,37 @@ skills:
   display_name: 3D Motion Atlas
   repo: lovstudio/3d-motion-media-creator-skill
   name_zh: 三维图志
-  paid: true
+  paid: false
   category: Video Creation
   version: 0.1.1
   updated_at: '2026-10-14'
-  description: '三维图志 · 3D Motion Atlas: product-film 3D chapters with three.js/R3F in Remotion, on top
-    of lov-motion-media-creator''s narration, music, covers and delivery pipeline.'
-  tagline_en: Create chapter-based 3D process, product breakdown and scale films alongside clearly labeled
-    real-world references.
+  description: '三维图志 · 3D Motion Atlas: product-film 3D chapters with three.js/R3F
+    in Remotion, on top of lov-motion-media-creator''s narration, music, covers and
+    delivery pipeline.'
+  tagline_en: Create chapter-based 3D process, product breakdown and scale films alongside
+    clearly labeled real-world references.
   tagline_zh: 没有实拍也能把工序、产品构造与尺度做成三维分章短片，示意画面与真实资料清楚并置。
   depends_on:
   - branding-consistency
   - motion-media-creator
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: VIP Membership 全套 Skill 权益中的三维片型，与动态图志基座一起使用，不单独售卖。
-    delivery_unit_en: The 3D film format in the complete VIP Membership Skill bundle; use with Motion
-      Atlas, with no separate purchase.
-    basis_zh: 随现行 VIP Membership 提供，不设单项价格。
-    basis_en: Included in the existing VIP Membership, with no individual Skill price.
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
+    basis_zh: 没有实拍也能把工序、产品构造与尺度做成三维分章短片，示意画面与真实资料清楚并置。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
     boundary_zh: 包含三维起步层、场景工具库、风格语法、渲染与授权规则；不含 GPU、第三方服务费用或人工代制作。
-    boundary_en: Includes the 3D starter layer, scene kit, style, rendering and licensing rules; excludes
-      GPU, third-party service fees and managed production.
+    boundary_en: Includes the 3D starter layer, scene kit, style, rendering and licensing
+      rules; excludes GPU, third-party service fees and managed production.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
+    card_path: pricing-cards/3d-motion-media-creator.md
+  reviewed_release: true
 - name: motivational-media-creator
   runtime_name: lov-motivational-media-creator
   display_name: Motivational Film
@@ -10679,8 +10689,8 @@ skills:
     anchor_en: Re-checking one published portrait film under these rules found one error and six warnings, four of them directly fixable, and the narration check separated a rejected draft from an approved one; independent user time savings remain unmeasured.
     basis_zh: 免费。六维加权 2.75/5，还没有一条按它从头做完并发布的片子，传播设计里的关键条目是推断，先积累读数。
     basis_en: "Free. Six-dimension score 2.75/5: no film has yet been made and published with it from scratch, and the key spread rules are inferences, so it starts free while the numbers come in."
-    boundary_zh: 覆盖选题、证据账本、方案、旁白与时间线检查、成片检查和发布后记数；渲染用自己的剪辑工具，或接会员 Skill 天才剪辑师。素材与音乐授权、语音合成、封面生成和代发布不在内；不承诺播放量。
-    boundary_en: "Covers the topic gate, evidence ledger, plan, narration and timeline checks, the final-cut check and the post-publish ledger. Render in your own editor, or with Video Studio if you are a member; footage and music rights, voice synthesis, covers and publishing are not included, and no view count is promised."
+    boundary_zh: 覆盖选题、证据账本、方案、旁白与时间线检查、成片检查和发布后记数；渲染用自己的剪辑工具，或用天才剪辑师。素材与音乐授权、语音合成、封面生成和代发布不在内；不承诺播放量。
+    boundary_en: "Covers the topic gate, evidence ledger, plan, narration and timeline checks, the final-cut check and the post-publish ledger. Render in your own editor, or with Video Studio; footage and music rights, voice synthesis, covers and publishing are not included, and no view count is promised."
     maintenance_zh: 每条片子的复盘读数回来后修订规则；随 FFmpeg 与宿主变化适配，无托管服务或更新时限承诺。
     maintenance_en: Rules are revised as each film's numbers come back and kept in step with FFmpeg and host changes; no hosted service or update SLA is included.
     confidence: low
@@ -11025,35 +11035,50 @@ skills:
   display_name: Fourier Portrait
   repo: lovstudio/fourier-portrait-skill
   name_zh: 傅里叶画像
-  paid: true
+  paid: false
   category: Video Creation
   version: 0.2.2
-  description: "Fourier Portrait: turn a single-person photo into a ready-to-post vertical short where rotating Fourier circles redraw the face from N=1 to 1024, with a slow-motion zoom, a reveal on the music drop, generated music, narration with captions, effects and an optional call-to-action card."
-  tagline_en: "Turn one portrait photo into a vertical short where rotating Fourier circles redraw the whole face, with music, narration and a reveal on the drop."
-  tagline_zh: "把一张人像照片做成竖版短片：一串旋转的圆逐级画出整张脸，配乐、旁白与音效卡点，在重拍处揭晓。"
+  description: 'Fourier Portrait: turn a single-person photo into a ready-to-post
+    vertical short where rotating Fourier circles redraw the face from N=1 to 1024,
+    with a slow-motion zoom, a reveal on the music drop, generated music, narration
+    with captions, effects and an optional call-to-action card.'
+  tagline_en: Turn one portrait photo into a vertical short where rotating Fourier
+    circles redraw the whole face, with music, narration and a reveal on the drop.
+  tagline_zh: 把一张人像照片做成竖版短片：一串旋转的圆逐级画出整张脸，配乐、旁白与音效卡点，在重拍处揭晓。
   depends_on:
-    - branding-consistency
+  - branding-consistency
   related:
-    - media-creator
+  - media-creator
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: "包含在 Lovstudio.AI VIP 会员全套权益中，含当前版本的线稿与傅里叶流水线、电影化渲染、配乐与旁白调用、音效与混音门禁和两组真实案例"
-    delivery_unit_en: "Included in the full Lovstudio.AI VIP Membership, with the current line-art and Fourier pipeline, cinematic renderer, music and narration callers, effects, mix gates and two real cases"
-    value_zh: "一张照片做成可直接发的傅里叶画像短片：扫描转线稿、1 到 1024 个圆逐级绘制、慢镜头推近笔尖、在音乐重拍处揭晓照片与线稿对照，配乐、旁白字幕、音效和片尾引流卡一次交付。"
-    value_en: "Turn one photo into a ready-to-post Fourier portrait short: scan into line art, staged passes from 1 to 1024 circles, a slow-motion zoom on the pen, a photo / line-art reveal on the music drop, with music, captioned narration, effects and an end card."
-    anchor_zh: "一条当天可发的数学动效短片：省去开源实现摸索、线稿清理、连线处理、镜头设计、配乐卡点与旁白混音；外包同类动效短片通常按条计价。"
-    anchor_en: "A same-day math-animation short without working out implementations, line-art cleanup, connector strokes, shot design, music sync and narration mixing; outsourced clips of this kind are usually priced per video."
-    basis_zh: "会员专享，不单独定价、不兑换 Credits；会员价格以当前会员方案为准。"
-    basis_en: "Members only; not sold separately or redeemable with Credits. Membership pricing follows the current plan."
-    boundary_zh: "覆盖线稿、傅里叶路径、电影化渲染、配乐生成调用、TTS 旁白与字幕、音效、混音与质检报告；OpenRouter 与火山引擎调用费用、字体与照片授权、封面设计与代发布另计。"
-    boundary_en: "Covers line art, the Fourier path, cinematic rendering, music generation calls, TTS narration with captions, effects, mixing and the QC report; OpenRouter and Volcengine usage, font and photo rights, cover design and publishing are separate."
-    maintenance_zh: "随 skia-python、OpenCV、macOS Vision、Lyria 与 Seed-TTS 接口变化及不同人物的真实使用反馈复评。"
-    maintenance_en: "Review when skia-python, OpenCV, macOS Vision, Lyria or Seed-TTS interfaces change, and against real use on different people."
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
+    value_zh: 一张照片做成可直接发的傅里叶画像短片：扫描转线稿、1 到 1024 个圆逐级绘制、慢镜头推近笔尖、在音乐重拍处揭晓照片与线稿对照，配乐、旁白字幕、音效和片尾引流卡一次交付。
+    value_en: 'Turn one photo into a ready-to-post Fourier portrait short: scan into
+      line art, staged passes from 1 to 1024 circles, a slow-motion zoom on the pen,
+      a photo / line-art reveal on the music drop, with music, captioned narration,
+      effects and an end card.'
+    anchor_zh: 一条当天可发的数学动效短片：省去开源实现摸索、线稿清理、连线处理、镜头设计、配乐卡点与旁白混音；外包同类动效短片通常按条计价。
+    anchor_en: A same-day math-animation short without working out implementations,
+      line-art cleanup, connector strokes, shot design, music sync and narration mixing;
+      outsourced clips of this kind are usually priced per video.
+    basis_zh: 把一张人像照片做成竖版短片：一串旋转的圆逐级画出整张脸，配乐、旁白与音效卡点，在重拍处揭晓。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
+    boundary_zh: 覆盖线稿、傅里叶路径、电影化渲染、配乐生成调用、TTS 旁白与字幕、音效、混音与质检报告；OpenRouter 与火山引擎调用费用、字体与照片授权、封面设计与代发布另计。
+    boundary_en: Covers line art, the Fourier path, cinematic rendering, music generation
+      calls, TTS narration with captions, effects, mixing and the QC report; OpenRouter
+      and Volcengine usage, font and photo rights, cover design and publishing are
+      separate.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: low
-    review_trigger_zh: "会员权益范围调整、10 次真实外部使用、五组不同人物的案例或版本大改时复评。"
-    review_trigger_en: "Review when membership scope changes, after 10 real external uses, five cases on different people, or a major version change."
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/fourier-portrait.md
+  reviewed_release: true
 - name: project-handover
   runtime_name: lov-project-handover
   display_name: Project Handover
@@ -11182,37 +11207,52 @@ skills:
   display_name: Gmail Cowork
   repo: lovstudio/gmail-cowork-skill
   name_zh: Gmail 工作搭子
-  paid: true
+  paid: false
   category: General
   skill_path: ''
   version: 0.1.0
-  description: Read one Gmail message or thread via ego-browser to understand who is waiting on you and what they want, then draft a reply in your voice, catch up a thread, or produce the requested work; drafts only and confirms before sending.
-  tagline_en: Name a sender, subject or search and get the thread read for who is waiting and what they want, a reply drafted in your own voice, and the work they asked for — drafted, never sent without your go-ahead.
+  description: Read one Gmail message or thread via ego-browser to understand who
+    is waiting on you and what they want, then draft a reply in your voice, catch
+    up a thread, or produce the requested work; drafts only and confirms before sending.
+  tagline_en: Name a sender, subject or search and get the thread read for who is
+    waiting and what they want, a reply drafted in your own voice, and the work they
+    asked for — drafted, never sent without your go-ahead.
   tagline_zh: 说出发件人、主题或搜索，读懂这封邮件或整条线程里谁在等你回、对方要什么，按你的语气起草回复、把要的活做出来；只起草，发送前先确认。
   related:
   - wdb-cowork
   - tencent-meeting-cowork
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：Gmail 读懂—起草—（经同意）发送流程、四种协作模式（回复、补进度、干活、待回清单）、ego-browser 操作做法与作者性约束
-    delivery_unit_en: Included in the full Lovstudio.AI VIP Membership, with the Gmail read-draft-(on approval) send flow, four cowork modes (reply, catch-up, work, inbox), ego-browser operating recipes, and an authorship-integrity contract
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 不用再逐封翻邮件、找附件、查证、斟酌措辞：谁在等你回、对方要什么一次理清，再按你在这条线程里的语气起草回复，或把对方要的成果直接做出来。
-    value_en: Stop scrolling, hunting attachments, verifying and wording each email. See who is waiting and what they want, then get a reply in the way you write in that thread, or the finished work itself.
+    value_en: Stop scrolling, hunting attachments, verifying and wording each email.
+      See who is waiting and what they want, then get a reply in the way you write
+      in that thread, or the finished work itself.
     anchor_zh: 替代每次手动读懂邮件、翻附件、查证、斟酌措辞的 10-30 分钟；节省时间因邮件量而异，尚无用户统计。
-    anchor_en: Replaces the 10-30 minutes of reading a thread, hunting attachments, verifying and wording each time; savings vary with email volume and user measurements are not yet available.
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。在一封发到产品 support 邮箱的真实 bug 反馈线程上端到端验证：ego-browser 定位读取、对照产品源码逐条查证、起草并经同意后发出。会员价格以当前会员方案为准。
-    basis_en: 'Members only; not sold separately or redeemable with Credits. Verified end to end on a real product-support bug thread: located and read via ego-browser, answered point by point against the product''s own source, drafted and sent on approval. Membership pricing follows the current plan.'
-    boundary_zh: 需 macOS/桌面宿主、已登录用户 Gmail 的 ego-browser(ego lite) 与 Python 3.9+（仅 Profile 读写用标准库）；Gmail 登录与凭据由用户完成；只起草不发送，发送与存草稿前需用户同意；不含自动收发、定时群发与附件 OCR。
-    boundary_en: Requires a macOS/desktop host, ego-browser (ego lite) signed in to the user's Gmail, and Python 3.9+ (standard library only, for the profile); Gmail sign-in and credentials are the user's; drafts only and asks before sending or saving a draft; no auto send/receive, scheduled blasts, or attachment OCR.
-    maintenance_zh: 随 Gmail 界面结构、ego-browser 接口与真实支持成本变化复评。
-    maintenance_en: Review when Gmail's interface, the ego-browser interface, or observed support costs change.
+    anchor_en: Replaces the 10-30 minutes of reading a thread, hunting attachments,
+      verifying and wording each time; savings vary with email volume and user measurements
+      are not yet available.
+    basis_zh: 说出发件人、主题或搜索，读懂这封邮件或整条线程里谁在等你回、对方要什么，按你的语气起草回复、把要的活做出来；只起草，发送前先确认。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
+    boundary_zh: 需 macOS/桌面宿主、已登录用户 Gmail 的 ego-browser(ego lite) 与 Python 3.9+（仅
+      Profile 读写用标准库）；Gmail 登录与凭据由用户完成；只起草不发送，发送与存草稿前需用户同意；不含自动收发、定时群发与附件 OCR。
+    boundary_en: Requires a macOS/desktop host, ego-browser (ego lite) signed in to
+      the user's Gmail, and Python 3.9+ (standard library only, for the profile);
+      Gmail sign-in and credentials are the user's; drafts only and asks before sending
+      or saving a draft; no auto send/receive, scheduled blasts, or attachment OCR.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium-low
-    review_trigger_zh: 首批 20 位会员用户或 2026-12-31；Gmail 界面结构或 ego-browser 接口变化导致定位/发送做法失效时复评。
-    review_trigger_en: Review at the first 20 members or 2026-12-31, or when Gmail's interface or the ego-browser interface breaks the locate/send recipes.
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/gmail-cowork.md
   depends_on:
   - branding-consistency
+  reviewed_release: true
 - name: event-photo
   runtime_name: lov-event-photo
   display_name: Event Photo Retoucher
@@ -11259,12 +11299,15 @@ skills:
   display_name: WeChat Avatar Time Machine
   repo: lovstudio/wdb-avatar-history-skill
   name_zh: 微信头像时光机
-  paid: true
+  paid: false
   category: General
   skill_path: ''
   version: 0.1.0
-  description: "Recover your own past WeChat avatars from group icons via lov-wdb-cli: crop, deduplicate, check and date them, then lay them out by year on one image and save each as a file."
-  tagline_en: "Find the avatars you used to have on WeChat and see them year by year on one image. Only your own, and no chats are read."
+  description: 'Recover your own past WeChat avatars from group icons via lov-wdb-cli:
+    crop, deduplicate, check and date them, then lay them out by year on one image
+    and save each as a file.'
+  tagline_en: Find the avatars you used to have on WeChat and see them year by year
+    on one image. Only your own, and no chats are read.
   tagline_zh: 找回你微信用过的旧头像，按年份排成一张图，每张单独存好；只找自己的，不读聊天。
   skillpay_product_id: P0806000216862310
   distribution:
@@ -11274,64 +11317,86 @@ skills:
   - wdb-export
   - wdb-networkx-analysis
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：找回、去重、核对、定日期、出图和找清晰版的脚本，22 项自测
-    delivery_unit_en: "Included in the full Lovstudio.AI VIP Membership, with scripts that recover, deduplicate, check and date your avatars, lay them out and look for sharper originals, and 22 self-tests"
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 微信只能看到上一张头像。这个 Skill 把更早的也找回来，按年份排成一张图，每张另存一个文件。
-    value_en: "WeChat only shows your previous avatar. This finds the earlier ones too, lays them out by year on one image and saves each as a file."
+    value_en: WeChat only shows your previous avatar. This finds the earlier ones
+      too, lays them out by year on one image and saves each as a file.
     anchor_zh: 靠自己翻，要一个群一个群点开群头像截图、裁切、去重，几百个群估计要一两天，还分不清先后；尚无用户统计。
-    anchor_en: "By hand this means opening group icons one by one to screenshot, crop and compare them: an estimated day or two for a few hundred groups, with no way to tell the order. User measurements are not yet available."
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。在一个有 3,000 多个群的真实账号上验证：不到 2 分钟找回 72 张，与手工还原的结果一一对应。会员价格以当前会员方案为准。
-    basis_en: "Members only; not sold separately or redeemable with Credits. Verified on one real account with over 3,000 groups: 72 avatars in under two minutes, matching a hand-made reconstruction one to one. Membership pricing follows the current plan."
-    boundary_zh: 需 macOS、微信 4.x、已准备好密钥的万能微信秘钥、Python 3.9+、Pillow 和 NumPy；只找本人的头像；群越多、越老，找回的越多，没被群头像留住的找不回来；不含密钥准备、Windows 和手机。
-    boundary_en: "Requires macOS, WeChat 4.x, Universal WeChat Key with keys ready, Python 3.9+, Pillow and NumPy. Finds your own avatars only. More and older groups mean more avatars; ones no group icon kept cannot be recovered. Excludes key preparation, Windows and phones."
-    maintenance_zh: 随微信群头像的拼法、服务器返回的日期和万能微信秘钥的变化复评。
-    maintenance_en: "Review when WeChat changes how it builds or dates group icons, or when Universal WeChat Key changes."
+    anchor_en: 'By hand this means opening group icons one by one to screenshot, crop
+      and compare them: an estimated day or two for a few hundred groups, with no
+      way to tell the order. User measurements are not yet available.'
+    basis_zh: 找回你微信用过的旧头像，按年份排成一张图，每张单独存好；只找自己的，不读聊天。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
+    boundary_zh: 需本人已配置的本地微信数据源。仅处理明确授权的数据，不包含账号、数据恢复或第三方服务。
+    boundary_en: Requires an authorized local WeChat workspace. Accounts, data recovery
+      and third-party services are not included.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium-low
-    review_trigger_zh: 会员权益范围或商业模式调整、出现第 3 个真实案例，或微信改动群头像时复评。
-    review_trigger_en: "Review when membership scope or the business model changes, at the third real case, or when WeChat changes group icons."
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/wdb-avatar-history.md
   depends_on:
   - branding-consistency
+  - wdb-cli
+  reviewed_release: true
 - name: promo-poster
   runtime_name: lov-promo-poster
   updated_at: 2026-12-08 03:32:24+00:00
   display_name: Promo Poster Master
   repo: lovstudio/promo-poster-skill
   name_zh: 宣传图大师
-  paid: true
+  paid: false
   category: Design
   skill_path: ''
   version: 0.1.1
-  description: "Make a set of promo images for WeChat Moments and group chats: study the real product or event, make one point per image, and export high-resolution images with tested QR codes."
-  tagline_en: "Promo images you can post to WeChat right away: one point each, visuals that belong to your product, and QR codes that scan."
+  description: 'Make a set of promo images for WeChat Moments and group chats: study
+    the real product or event, make one point per image, and export high-resolution
+    images with tested QR codes.'
+  tagline_en: 'Promo images you can post to WeChat right away: one point each, visuals
+    that belong to your product, and QR codes that scan.'
   tagline_zh: 给一个链接或一堆素材，做一组能直接发朋友圈的图：一张讲一个点，画面是你自己的，码扫得出。
   related:
   - event-poster
   - mobile-infographic
   - promo-media-creator
   pricing:
-    model: vip_membership
+    model: free_entry
     visibility: public
-    delivery_unit_zh: 包含在 Lovstudio.AI VIP 会员全套权益中：选题、画面和发送的方法，排版起始文件，查版面、生成物件、出成图和核对扫码的脚本，25 项自测
-    delivery_unit_en: "Included in the full Lovstudio.AI VIP Membership, with methods for choosing points, finding visuals and posting, starter files, scripts that check layout, generate objects, export images and test QR codes, and 25 self-tests"
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
     value_zh: 给一个链接或一堆素材，拿到一组能直接发的图：每张讲一个点，画面取自产品自己的东西，二维码扫得出。
-    value_en: "Give it a link or a pile of material and get images you can post right away: one point each, visuals taken from the product itself, and QR codes that scan."
+    value_en: 'Give it a link or a pile of material and get images you can post right
+      away: one point each, visuals taken from the product itself, and QR codes that
+      scan.'
     anchor_zh: 套模板的图换个名字谁都能用；自己想画面、排版、出图、试扫码，估计要大半天；尚无用户统计。
-    anchor_en: "A template image would suit anyone after a change of name. Finding the visual, laying it out, exporting it and testing the QR code yourself takes an estimated half a day or more. User measurements are not yet available."
-    basis_zh: 会员专享，不单独定价、不兑换 Credits。做过两组：六张约 30 分钟、生图约 1 美元，用户采用；另外三张是作者自测。会员价格以当前会员方案为准。
-    basis_en: "Members only; not sold separately or redeemable with Credits. Used twice so far: six images in about 30 minutes with about one US dollar of image generation, accepted by the user, and three images as the author's own test. Membership pricing follows the current plan."
-    boundary_zh: 需 Python 3.9+、Playwright、Pillow、NumPy 和 qrcode，Agent 要能看图；在 macOS 上做过，其他系统没有试；不含生图费用、代发、印刷海报和视频，也不保证转发量。
-    boundary_en: "Requires Python 3.9+, Playwright, Pillow, NumPy and qrcode, and an agent that can view images. Used on macOS; other systems are untested. Excludes image generation fees, posting for you, print posters and video, and does not promise reach."
-    maintenance_zh: 随默认的生图模型和朋友圈的图片显示方式复评。
-    maintenance_en: "Review when the default image model or the way WeChat Moments shows images changes."
+    anchor_en: A template image would suit anyone after a change of name. Finding
+      the visual, laying it out, exporting it and testing the QR code yourself takes
+      an estimated half a day or more. User measurements are not yet available.
+    basis_zh: 给一个链接或一堆素材，做一组能直接发朋友圈的图：一张讲一个点，画面是你自己的，码扫得出。
+    basis_en: Free to install from the catalog without a Lovstudio.AI account, subscription
+      or credits.
+    boundary_zh: 需 Python 3.9+、Playwright、Pillow、NumPy 和 qrcode，Agent 要能看图；在 macOS
+      上做过，其他系统没有试；不含生图费用、代发、印刷海报和视频，也不保证转发量。
+    boundary_en: Requires Python 3.9+, Playwright, Pillow, NumPy and qrcode, and an
+      agent that can view images. Used on macOS; other systems are untested. Excludes
+      image generation fees, posting for you, print posters and video, and does not
+      promise reach.
+    maintenance_zh: 由维护者随版本更新使用说明和兼容性。
+    maintenance_en: Usage guidance and compatibility are maintained with each release.
     confidence: medium-low
-    review_trigger_zh: 会员权益范围或商业模式调整、出现第 5 个真实案例，或生图模型、朋友圈显示方式改变时复评。
-    review_trigger_en: "Review when membership scope or the business model changes, at the fifth real case, or when the image model or Moments display changes."
+    review_trigger_zh: 功能范围、安装依赖或服务成本变化时复核。
+    review_trigger_en: Review when features, installation requirements or service
+      costs change.
     card_path: pricing-cards/promo-poster.md
   depends_on:
   - branding-consistency
+  reviewed_release: true
 - name: read-claude-session
   runtime_name: lov-read-claude-session
   display_name: Claude Session Handoff

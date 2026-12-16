@@ -1,0 +1,94 @@
+{
+  "commit": "eae17bc2c101cdf2c935d86072c3ac6574f7f3a5",
+  "modules": {
+    "blogger-cloner": {
+      "files": {
+        "LICENSE": "ad0073f215108cb8613ddf3a133fd14b84d425f5418d2ef20213f11067635073",
+        "assets/writer-skill/README.md.tmpl": "c346786bd9af4fcfa124a0fb56e0e8f23e926e59f635e107e5b73b6db8d91229",
+        "assets/writer-skill/SKILL.md.tmpl": "d011473ee19df2ba006323d1b1041acfc8362237c6e86345990eb2c1589896f5",
+        "assets/writer-skill/cases/cases.json.tmpl": "e14051f0bcdc1aac521bb262fad10cc952089ed301898785b74a6b6ed5ea5541",
+        "assets/writer-skill/pricing-card.yaml.tmpl": "74737f4d9dc8c6bf394a27fd30ed3668580636ae669cebe4d9e421e70f0395be",
+        "assets/writer-skill/references/skill-composition.md.tmpl": "a1f90f586df2c36e11e02ff6ba7c7b139c9e79b73742e12b50cc4b00548f04ff",
+        "assets/writer-skill/references/writing-protocol.md.tmpl": "e48ba26345da3f9476f50d047e501f41151cb67090bd33cc32c17b380bb9b51f",
+        "assets/writer-skill/skill-card.md.tmpl": "3885dc719a958c61748b55b92f9a37b2ecfecb85928a9b42eba31e18d633951e",
+        "assets/writer-skill/skill-card.yaml.tmpl": "334a8cb23427e000f7c5ba209ca4ee002eb64102f7c623058d460c16d3e392c6",
+        "guide.md": "5a6687f3ff4b99cc63734dba640b5f2418156880317b9a33ff357af76af92840",
+        "references/authorship-integrity.md": "782ba7a9dac333525c9cad341384611ddd8ac77a99fab1507ffcc94e13989a26",
+        "references/deliverables.md": "a227839d620fee09f39d2fb1a711a4ff793e10059ab9dbdfcb3c10fcc70d12aa",
+        "references/dimensions.md": "6d95b4a6975dd8254b0ce8988dd908b232d1a9eac3762a468a96bb0a8351c3a6",
+        "references/holdout-and-trials.md": "f0dc14c1137c1611378ce9509586acfb42f845d4c3505cf393845c2c460e5250",
+        "references/packaging.md": "5d1b45a25f6c65f19b20ebda3960e26398f3212767d90948661913cd2e541796",
+        "references/platforms-and-corpus.md": "1b5ffa31bec6f6481e3fbcf390718d2f8d73606c49929299d52b889148a2e7c6",
+        "references/rules-and-evidence.md": "c0f31d8dd73e3a82231bf1ccbe41658a2a587c9d5c4e969248b85140ac03af36",
+        "references/skill-card-standard.md": "bf07e7e49921707b89c8e9b562d49669b710839fcba99be1729767a2daba9a26",
+        "references/skill-composition.md": "b5af92c1fe82f96f96f2e00fc4b11acd45a5a2c02018b0daa2b5cb17274a9821",
+        "references/user-profile.md": "2523592a7d59ac454a90de8121407c57cbbcdce9df6fe094cc4044f5e9312905",
+        "scripts/cloner.py": "8670c7233f2d6c743ffc6fafabad7c29a126959a09630551fc170eea513c469a",
+        "scripts/profile_store.py": "f1184f9ac4630691b5d8f6af90ed3c4171d1a2bb14769642249e8ea73658fb0e",
+        "scripts/stylometry.py": "a6faf75c91926b7d9c055258d234f7eca74e2d100c76c70862d95e350d0637b8",
+        "skill.yaml": "e0df0308408dc53dd781e298443de5f521122f2099df92094409ded83ccfe9b2"
+      },
+      "version": "0.1.0"
+    },
+    "dev-blog": {
+      "files": {
+        "references/inline-media.md": "13125d2be422254e849da40efbae065e3877a1cb8dc5aeee510d14cd9069bc07",
+        "references/writing-style.md": "3ff9360df8c871e00a0a0c15d955ba56d072d69cbaa7468b9130b3a671cc9d9e",
+        "scripts/publish_blog_post.py": "d4daf371b01ca63979311c55b55e9ef01c7183986f112219566c4a4318ae34ad",
+        "scripts/upload_blog_assets.py": "98ac236cb73975c3c2a9412747a3b93fe1dd3c5d6738cccc682387b4b28183ab",
+        "skill.yaml": "6e9eafc0b14fd31726720576b73263240460064e20736262415b92cbcd5526d6"
+      },
+      "version": "0.5.3"
+    },
+    "human-writing": {
+      "files": {
+        "LICENSE": "3577ef5e65c0dc01bb54c3059f1e76f99c121cdec08bfc95d18bb7715ec9a64d",
+        "guide.md": "6d3615bfb562b46c4b263eb5b1832365ee7aefddc7644980b98d4e6db38a5f25",
+        "references/authorship-integrity.md": "261830e130f4773c52872effc4b78e709e9725a8bc1d908a328f06497b5fdebf",
+        "references/benchmark.md": "874a8d8c27e4e2ae9912fd34dcf2da0383f8c3e87718fa381adcd6c19ea4a4a8",
+        "references/skill-card-standard.md": "bf07e7e49921707b89c8e9b562d49669b710839fcba99be1729767a2daba9a26",
+        "references/skill-composition.md": "8793a7c160bfd3bd328c7568e496b0c4acd00987d8882820fffabac46a83691a",
+        "references/user-profile.md": "763b6558feae12fd90cc59917938b8e9c57a8aa161173e7249da82209362904c",
+        "references/workflows/authorship-ledger.md": "7e1f124cc404617dbfd5cc37e2a9f4325865d74ede385f094bb3f5c6fa503f61",
+        "references/workflows/discourse-audit.md": "5af4a7008c7e80065e0783bc9d310ad2fd7ace46bb70e6217ab1fbf788895855",
+        "references/workflows/editorial-rewrite.md": "48e47fc1dd51f5c8ec3aac0cbc805a47c7ba855d1d665b2f5ebb9351b2bf90c1",
+        "references/workflows/surface-audit.md": "ec070bf99332d69515ab0969c20abfbd96e20dd4f7af92493f9b0ee5ef45db21",
+        "scripts/discourse_gate.py": "9f4e969423eede6c7f6bb69c852f7082232c2340a5bcd6460bdf18f2acadb943",
+        "scripts/measure.py": "e399adcdbcd4d2b1bc9bc44d2606069ad2a095af707653a8d80a121a7d5ca2c8",
+        "scripts/profile_store.py": "f1184f9ac4630691b5d8f6af90ed3c4171d1a2bb14769642249e8ea73658fb0e",
+        "skill.yaml": "9851195de95d5212dc403cecb8dea371c80c8d88aa31cea6185ed33b029d38d3"
+      },
+      "version": "0.4.0"
+    },
+    "publish-wechat-article": {
+      "files": {
+        "scripts/prepare_cover.py": "7e3caf0a70ee60211176aefee55ce68ae880216fada4f6e2abe39db3ecb925f6"
+      },
+      "version": "0.13.0"
+    },
+    "style-clone": {
+      "files": {
+        "guide.md": "e6c118247eb94e9b19f3f455d9c9a0fd7533e9a0b275725a2fac7bac27d632a8",
+        "skill.yaml": "9da3f8f1bb7a82ec97e983b327b445eb88bf2c31e9654e5af2d8d3ec723b13f9"
+      },
+      "version": "0.2.2"
+    },
+    "writing-style": {
+      "files": {
+        "LICENSE": "3577ef5e65c0dc01bb54c3059f1e76f99c121cdec08bfc95d18bb7715ec9a64d",
+        "guide.md": "0848fc9cb46d3c55d0c63dd66d1162e7e0379796450b4a73697ec5986a879d9c",
+        "references/negative-calibration.md": "74e58cbe62427fcee4c43bfd81587f2af38172cb8e3f9394d259f3bbf66c437d",
+        "references/skill-card-standard.md": "430cb8b0032a5234b0faf091adbeb3ee9c284c923dbb3bd0609c163687579e20",
+        "references/skill-composition.md": "3f671458ff886f501ffb29bd44848c24b5b3b1dc733f741cd563093ee8119a7a",
+        "references/style-profile.md": "616d8c4f34b49342e2c82b2d00e7f7aa58c0524f9d732a725eeafc6876a8a9c3",
+        "references/user-profile.md": "763b6558feae12fd90cc59917938b8e9c57a8aa161173e7249da82209362904c",
+        "references/writing-modes.md": "24739835f323368688ae89ac57aa37d062171e43dea869c2a82ec97b5d4e132a",
+        "scripts/profile_store.py": "f1184f9ac4630691b5d8f6af90ed3c4171d1a2bb14769642249e8ea73658fb0e",
+        "scripts/style_audit.py": "cbb5204ba1fcdf9b601979c0a85726ee9d83c1b903093909eb2af811386f1bd9",
+        "skill.yaml": "0797094deb04d2a377dac2f9e5c815d18f588b1f3c15cea8e7de4ec866b3f110"
+      },
+      "version": "2.6.6"
+    }
+  },
+  "source": "lovstudio/skills"
+}

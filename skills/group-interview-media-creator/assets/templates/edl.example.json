@@ -1,0 +1,93 @@
+{
+  "schema": "lovstudio/media-edit/v1",
+  "version": "v0.1",
+  "note": "合成示例，素材和台词都是虚构的。字段说明见 references/project-schema.md 第 3 节。时间单位：source_start、source_end、subs 的 at 和 to、freeze、freeze_head、still、cutaways、trigger.src、tag.trigger_src 是源素材秒数；卡片的 offset、duration、beats、prints、sfx 里的时间是相对锚点或卡片开头的秒数；xfade_in 是帧数。单人片的 clip-title 卡由 build_clips.py 按 project.json 的 cards.clip_title_lines 生成，lines 依次是栏目名、人名、日期。复制后删掉这条 note。",
+  "title": "示例栏目 主片",
+  "stamp_text": "'26 01 15",
+  "preview_audio": "audio/preview-v0.1-main.m4a",
+  "throughline": ["开场一句反差", "片名", "嘉宾各自说一句", "回到开场那句话"],
+  "segments": [
+    {
+      "id": "m01", "kind": "video", "source": "CLIP_A", "source_start": 12.4, "source_end": 18.6,
+      "audio": true, "xfade_in": 0, "no_snap": true, "fade_out_ms": 30,
+      "zoom": [1.2, 1.2], "focus": [0.6, 0.45],
+      "freeze": {"at": 17.2, "from": 17.2},
+      "subs": [{"text": "示例开场第一句", "at": 12.6, "to": 13.8}, {"text": "示例开场第二句", "at": 13.8, "to": 14.9}],
+      "intent": "clear", "role": "冷开场",
+      "rationale": "话说完才出字卡，字卡压在后面的定格上"
+    },
+    {
+      "id": "m02", "kind": "photo", "file": "PHOTO_A", "duration": 3.2, "fit": "cover", "focus": [0.55, 0.5],
+      "xfade_in": 4, "zoom": [1.0, 1.05],
+      "role": "片名卡底图"
+    },
+    {
+      "id": "m03", "kind": "video", "source": "CLIP_B", "source_start": 200.1, "source_end": 206.4,
+      "audio": true, "xfade_in": 0, "gain_db": 2.0, "fade_in_ms": 8, "fade_out_ms": 30, "zoom": [1.0, 1.0],
+      "tag": {"name": "嘉宾甲", "note": "示例身份", "offset": 0.9, "hold": 2.5, "trigger_src": 200.9},
+      "subs": [{"text": "大家好 我是嘉宾甲", "at": 200.3, "to": 201.9}, "示例自我介绍的后半句"],
+      "intent": "clear", "role": "嘉宾甲自我介绍",
+      "rationale": "第一句的时间是人工核过的，优先于转写对齐；这一句偏轻，整段抬 2 dB"
+    },
+    {
+      "id": "m04", "kind": "video", "source": "CLIP_B", "source_start": 230.0, "source_end": 238.5,
+      "audio": true, "xfade_in": 0, "line_db": -3, "zoom": [1.05, 1.05], "focus": [0.5, 0.4],
+      "tag": {"name": "嘉宾乙", "note": "示例身份", "pos": "right", "top": 360, "offset": 0.6, "hold": 2.2},
+      "cutaways": [{"at": 233.0, "to": 235.0, "source": "CLIP_A", "from": 80.0, "zoom": [1.0, 1.05]}],
+      "subs": ["示例接话第一句", "说到谁就切到谁", "示例接话第三句"],
+      "intent": "feature", "role": "嘉宾接话",
+      "rationale": "声音走本段，第 233 到 235 秒画面切到被提到的人，人名条在切走之前收掉。这段后半是全桌大笑，混音时压低 3 dB，让音效露出来；离麦的台词不要这样做，先抬段增益"
+    },
+    {
+      "id": "m05", "kind": "video", "source": "CLIP_A", "source_start": 90.0, "source_end": 96.0,
+      "audio": true, "xfade_in": 0, "zoom": [1.0, 1.0],
+      "freeze_head": {"at": 90.6},
+      "subs": ["开头是甩镜，首帧定格到稳住的那一帧"],
+      "intent": "clear", "role": "画外作答"
+    },
+    {
+      "id": "m06", "kind": "video", "source": "CLIP_B", "source_start": 250.0, "source_end": 255.0,
+      "audio": true, "xfade_in": 0, "zoom": [1.0, 1.0],
+      "still": {"at": 248.0},
+      "subs": ["这一句本人不在画里"],
+      "intent": "clear", "role": "用本人静帧接画外声",
+      "rationale": "整段画面定格在同一素材另一时刻，声音照常。不能确认是谁的声音时不要用这个办法"
+    },
+    {
+      "id": "m07", "kind": "video", "source": "CLIP_A", "source_start": 100.0, "source_end": 103.0,
+      "audio": false, "xfade_in": 12, "zoom": [1.02, 1.08],
+      "subs": [],
+      "role": "无对白的桌面空镜"
+    },
+    {
+      "id": "m08", "kind": "photo", "file": "PHOTO_B", "duration": 5.0, "fit": "cover", "focus": [0.5, 0.45],
+      "xfade_in": 12, "zoom": [1.02, 1.08],
+      "role": "片尾底图"
+    }
+  ],
+  "cards": [
+    {
+      "kind": "beat", "anchor": "m01", "offset": 2.6, "duration": 3.0, "dim": 0.65, "music_db": 6,
+      "beats": [
+        {"at": 0, "fade_at": 1.8, "parts": [{"text": "示例字卡第一行", "size": 100}]},
+        {"at": 0.3, "fade_at": 1.8, "fade_to": 0.5, "parts": [{"text": "以为是", "size": 120}, {"text": "这个", "size": 150, "accent": true, "strike_at": 1.5}]},
+        {"at": 1.9, "style": "slam", "parts": [{"text": "结果是", "size": 110}, {"text": "那个", "size": 200, "accent": true, "dx": 10}]}
+      ],
+      "sfx": [{"name": "pop", "at": 0, "db": -9}, {"name": "pop", "at": 0.3, "db": -9}, {"name": "snare", "at": 1.9, "db": -9}],
+      "trigger": {"segment": "m01", "src": 14.9, "extra_hold": 0.3, "reason": "字卡跟在开场第一句说完之后"}
+    },
+    {
+      "kind": "title", "anchor": "m02", "offset": 0.2, "duration": 2.8,
+      "lines": ["示例栏目", "一句交代语境的话", "2026 第一期 · 1.15 · 示例城市"],
+      "prints": [
+        {"file": "PHOTO_A", "crop": [0.3, 0.05, 0.72, 0.8], "at": 0.5, "x": 500, "y": 420, "w": 760, "rot": -2},
+        {"file": "PHOTO_B", "crop": [0.0, 0.0, 1.0, 1.0], "at": 1.0, "x": 360, "y": 900, "w": 520, "rot": 2}
+      ],
+      "sfx": [{"name": "shutter", "at": 0.5, "db": -11}, {"name": "shutter", "at": 1.0, "db": -13}]
+    },
+    {
+      "kind": "end", "anchor": "m08", "offset": 1.0, "duration": 4.0, "pos": "low",
+      "lines": ["示例栏目", "谢谢收看"]
+    }
+  ]
+}

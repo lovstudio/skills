@@ -1,0 +1,27 @@
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src data:; base-uri 'none'; form-action 'none'">
+<title>Video Studio · 工作流画布</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><b class="mark">◩</b><h1 id="title"></h1><small id="count"></small>
+<button id="brief">创意与验证</button><button id="add">＋ 素材</button><button id="save" class="go">保存画布</button></header>
+<main>
+<section id="space"><div id="world"><svg id="lines"></svg><div id="nodes"></div></div>
+<div id="toolbar"><button id="less" title="缩小">−</button><button id="fit">全览</button><button id="more" title="放大">＋</button><button id="layout">整理</button><button id="undo">撤销</button></div>
+<div id="hint"></div></section>
+<aside>
+<div class="bar"><b id="current"></b><button id="play" class="go">▶ 连播</button></div>
+<div id="screen"><div id="media"></div><span id="missing"></span></div>
+<div class="bar"><input type="range" id="seek" min="0" step=".01" value="0" aria-label="时间线"><small id="time"></small></div>
+<div id="props"></div>
+</aside>
+</main>
+<dialog id="sheet"><div class="bar"><h2></h2><button id="close">完成</button></div><div id="form"></div></dialog>
+<input type="file" id="file" hidden>
+<script type="application/json" id="plan"><!--PLAN--></script>
+<script>/*SCRIPT*/</script>
+</body></html>

@@ -1,0 +1,29 @@
+:root { color-scheme: light; --ink: #172e2d; --accent: #006855; --edge: #c8d3cc; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #f6f6ef; font: 16px/1.65 system-ui, sans-serif; overflow-wrap: anywhere; }
+main { width: min(92%, 1440px); margin: 3vw auto 6rem; }
+header { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .4rem; font-variant-numeric: tabular-nums; }
+main > header { padding-bottom: .7rem; border-bottom: 2px solid; }
+span, figcaption { color: #526460; font-size: .85rem; }
+h1, h2, h3, p, figure, dd { margin: 0; }
+h1 { margin: .55em 0 .1em; font-size: clamp(2rem, 4vw, 4rem); letter-spacing: -.035em; line-height: 1.3; }
+.lead, .script { max-width: 48em; font-size: 1.15rem; white-space: pre-line; }
+h2 { margin: 1.55em 0 .65em; font-size: 1.4rem; }
+.anchors, .shots, .gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); }
+.anchors { padding: 1.1rem 0; margin: 1.6rem 0 1rem; border-block: 1px solid var(--edge); }
+b, a, summary, dt { color: var(--accent); }
+article { background: white; padding: 1rem; border: 1px solid var(--edge); border-radius: 8px; display: flex; flex-direction: column; gap: .85rem; }
+article b { font: 600 1.25rem ui-monospace, monospace; }
+article .gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 126px), 1fr)); gap: .4rem; }
+figure { min-width: 0; }
+img, video { width: 100%; height: clamp(150px, 20vw, 300px); object-fit: contain; background: #eef1ed; display: block; }
+figcaption { margin-top: .3rem; }
+h3 { font-size: 1rem; line-height: 1.55; }
+.line { margin-bottom: .5rem; padding-left: .7rem; border-left: 3px solid #db9858; white-space: pre-line; }
+details { margin-top: auto; border-top: 1px solid var(--edge); font-size: .9rem; }
+summary { cursor: pointer; padding-top: .7rem; }
+details p { padding: .6rem 0; }
+dl { display: grid; grid-template-columns: 5em 1fr; gap: .7rem; max-width: 58rem; }
+dt { font-weight: 600; }
+@media (max-width: 600px) { main { margin-top: 1.25rem; } .anchors { gap: .65rem; } }
+@media print { article, figure { break-inside: avoid; } body { background: white; } }

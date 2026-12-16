@@ -1,0 +1,42 @@
+{
+  "schema": "lovstudio/group-interview-project/v1",
+  "version": "v0.1",
+  "language": "zh",
+  "target": {"width": 1080, "height": 1920, "fps": 30, "sample_rate": 48000},
+  "sources": {
+    "CLIP_A": {"file": "CLIP_A.MOV", "order": 1, "contact_step_s": 10},
+    "CLIP_B": {"file": "CLIP_B.MOV", "order": 2, "contact_step_s": 10}
+  },
+  "brand": {
+    "series": "示例栏目",
+    "issue": "2026 第一期",
+    "date_label": "1.15",
+    "place": "示例城市",
+    "stamp": "'26 01 15",
+    "file_prefix": "示例栏目-2026-01-15"
+  },
+  "theme": {
+    "logo_white": "brand/logo-white.svg",
+    "font_sans": "fonts/sans.ttf",
+    "font_serif": "fonts/serif.ttf",
+    "palette": {"paper": "#F6EFE2", "ink": "#1F1A14", "ember": "#FF8A2A", "logo": "#D97757"}
+  },
+  "cards": {
+    "clip_title_lines": ["{series}", "{name}", "{issue} · {date_label} · {place}"],
+    "clip_title_offset_s": 0.15,
+    "clip_title_duration_s": 2.6
+  },
+  "asr": {
+    "models": {"v3": "mlx-community/whisper-large-v3-mlx", "turbo": "mlx-community/whisper-large-v3-turbo"},
+    "nouns": ["示例专名"]
+  },
+  "render": {"beauty": 0.75, "crf": 14, "workers": 3},
+  "privacy": {
+    "banned_terms": {"text": ["示例禁用词"], "pinyin": ["\\bjin yong ci\\b"]}
+  },
+  "clips": {
+    "guest_a": {"label": "嘉宾甲"},
+    "guest_b": {"label": "嘉宾乙"}
+  },
+  "delivery": {"phone_mb": 28, "review_scale": 0.5, "review_crf": 23}
+}

@@ -1,0 +1,360 @@
+{
+  "schema": "lov-media-creator/modules/v1",
+  "sources": [
+    "https://lovstudio.cn/supabase/storage/v1/object/public/{object}",
+    "https://lovstudio.ai/supabase/storage/v1/object/public/{object}",
+    "https://nouchjcfeoobplxkwasg.supabase.co/storage/v1/object/public/{object}"
+  ],
+  "styles": [
+    {
+      "id": "koubo",
+      "name": "口播短片",
+      "promise": "一个人对着镜头，讲清一个观点。",
+      "from": "一个主题",
+      "to": "上素材下出镜的竖版短片",
+      "modules": [
+        "koubo"
+      ]
+    },
+    {
+      "id": "interview",
+      "name": "采访短片",
+      "promise": "让被访者用自己的话，讲完一个故事。",
+      "from": "手机录的采访或饭局实录",
+      "to": "2–4 分钟的视频号竖版",
+      "modules": [
+        "interview",
+        "group-interview"
+      ]
+    },
+    {
+      "id": "footage",
+      "name": "实录精剪",
+      "promise": "把录屏、课程和旅行素材，剪成值得看完的成片。",
+      "from": "长录屏、整场课程、全景与手机素材",
+      "to": "横竖双版成片与封面",
+      "built_in": "references/styles/footage.md",
+      "modules": [
+        "visit",
+        "review"
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "动态设计",
+      "promise": "没有实拍，用设计讲完一个主题。",
+      "from": "一个主题，或一张人像",
+      "to": "带旁白与配乐的动态设计短片",
+      "modules": [
+        "motion",
+        "3d-motion",
+        "fourier-portrait"
+      ]
+    },
+    {
+      "id": "motivational",
+      "name": "励志纪录",
+      "promise": "讲一个人或一支团队，真实的倒下与起来。",
+      "from": "真实经历与授权素材",
+      "to": "有节奏、有出处的励志短片",
+      "modules": [
+        "motivational",
+        "motivational-rhythm",
+        "documentary"
+      ]
+    },
+    {
+      "id": "promo",
+      "name": "产品宣传片",
+      "promise": "从用户遇到的麻烦出发，演示一次真实操作，让观众知道怎样开始。也能在 Seko 验证产品想法。",
+      "from": "产品名、链接、仓库、产品设想或定稿商单",
+      "to": "单产品介绍片、Seko 原生无限画布或概念片与反馈记录",
+      "built_in": "references/styles/seko-native.md",
+      "modules": [
+        "promo"
+      ]
+    },
+    {
+      "id": "clone",
+      "name": "风格复刻",
+      "promise": "学会一位博主的剪法，讲你自己的内容。",
+      "from": "博主的公开作品，加上你的选题或录像",
+      "to": "风格包、剪辑计划与竖版成片",
+      "modules": [
+        "cloner"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "koubo",
+      "skill": "lov-koubo-media-creator",
+      "name": "口播短片",
+      "role": "style",
+      "repo": "lovstudio/koubo-media-creator-skill",
+      "ref": "v0.5.1",
+      "version": "0.5.1",
+      "commit": "cd6ed363e0b6",
+      "files": 40,
+      "bytes": 109078,
+      "sha256": "389eed13b2a7702879faa8723b554992c6d57991593791876924ff0e8c0e692d",
+      "requires": [
+        "lov-branding-consistency",
+        "lov-logo-sting"
+      ],
+      "object": "skill-modules/media-creator/lov-koubo-media-creator-0.5.1-389eed13b2a7.zip"
+    },
+    {
+      "id": "interview",
+      "skill": "lov-interview-media-creator",
+      "name": "采访短片",
+      "role": "style",
+      "repo": "lovstudio/interview-media-creator-skill",
+      "ref": "v0.10.0",
+      "version": "0.10.0",
+      "commit": "49700f555d24",
+      "files": 52,
+      "bytes": 188589,
+      "sha256": "77cbe881fd0c433fe3639bfdd8bbda75ae42f6b5b53c3f9703d6e5a52150b5a2",
+      "requires": [
+        "lov-video-studio",
+        "lov-branding-consistency",
+        "lov-logo-sting"
+      ],
+      "object": "skill-modules/media-creator/lov-interview-media-creator-0.10.0-77cbe881fd0c.zip"
+    },
+    {
+      "id": "group-interview",
+      "skill": "lov-group-interview-media-creator",
+      "name": "群访短片",
+      "role": "style",
+      "repo": "lovstudio/group-interview-media-creator-skill",
+      "ref": "v0.5.0",
+      "version": "0.5.0",
+      "commit": "fdbf6a2ed03c",
+      "files": 80,
+      "bytes": 336825,
+      "sha256": "48d61bc9076bf71ed5f8b871feb0046f726f8429717f98523fcd14e1636268b6",
+      "requires": [
+        "lov-video-studio",
+        "lov-branding-consistency",
+        "lov-interview-media-creator",
+        "lov-logo-sting"
+      ],
+      "object": "skill-modules/media-creator/lov-group-interview-media-creator-0.5.0-48d61bc9076b.zip"
+    },
+    {
+      "id": "motion",
+      "skill": "lov-motion-media-creator",
+      "name": "动态图志",
+      "role": "style",
+      "repo": "lovstudio/motion-media-creator-skill",
+      "ref": "v0.11.0",
+      "version": "0.11.0",
+      "commit": "3a27c60a8a73",
+      "files": 90,
+      "bytes": 322569,
+      "sha256": "384424274a58f7ffd7565dcd1ea461cd8595b75d1b5f9c46770c6708daea1575",
+      "requires": [
+        "lov-branding-consistency",
+        "lov-logo-sting"
+      ],
+      "object": "skill-modules/media-creator/lov-motion-media-creator-0.11.0-384424274a58.zip"
+    },
+    {
+      "id": "3d-motion",
+      "skill": "lov-3d-motion-media-creator",
+      "name": "三维图志",
+      "role": "style",
+      "repo": "lovstudio/3d-motion-media-creator-skill",
+      "ref": "v0.1.1",
+      "version": "0.1.1",
+      "commit": "0be5394aec91",
+      "files": 50,
+      "bytes": 169215,
+      "sha256": "3ad5c2304f398a2ba6f2d2108ba00328cf49bf32ba0d125feb00790516629434",
+      "requires": [
+        "lov-branding-consistency",
+        "lov-motion-media-creator"
+      ],
+      "object": "skill-modules/media-creator/lov-3d-motion-media-creator-0.1.1-3ad5c2304f39.zip"
+    },
+    {
+      "id": "fourier-portrait",
+      "skill": "lov-fourier-portrait",
+      "name": "傅里叶画像",
+      "role": "style",
+      "repo": "lovstudio/fourier-portrait-skill",
+      "ref": "v0.2.2",
+      "version": "0.2.2",
+      "commit": "0d8aff8b163a",
+      "files": 22,
+      "bytes": 61283,
+      "sha256": "57852a3a3e32285cf69bc2d2716a16a74b33bb096412ff2b47b0f31d2de65acc",
+      "requires": [
+        "lov-branding-consistency"
+      ],
+      "object": "skill-modules/media-creator/lov-fourier-portrait-0.2.2-57852a3a3e32.zip"
+    },
+    {
+      "id": "motivational",
+      "skill": "lov-motivational-media-creator",
+      "name": "励志视频",
+      "role": "style",
+      "repo": "lovstudio/motivational-media-creator-skill",
+      "ref": "v0.3.0",
+      "extra_paths": [
+        "cases/original-demo"
+      ],
+      "version": "0.3.0",
+      "commit": "c47542a93581",
+      "files": 23,
+      "bytes": 66607,
+      "sha256": "5fb53150d5e0296aafd5c8c0fd16ee3fa6a11ede20ee7e50ad7511b0b98621b4",
+      "requires": [
+        "lov-branding-consistency",
+        "lov-logo-sting"
+      ],
+      "object": "skill-modules/media-creator/lov-motivational-media-creator-0.3.0-5fb53150d5e0.zip"
+    },
+    {
+      "id": "motivational-rhythm",
+      "skill": "lov-motivational-media-creator-claude-version",
+      "name": "励志短片 · 参考片节奏",
+      "role": "style",
+      "repo": "lovstudio/motivational-media-creator-claude-version-skill",
+      "ref": "v0.2.2",
+      "version": "0.2.2",
+      "commit": "bddec267ed76",
+      "files": 20,
+      "bytes": 56729,
+      "sha256": "1015c845b24cdce66ba5550bb6f3b286420ac04c49c4dab64bbe55e0ef90d51f",
+      "requires": [
+        "lov-branding-consistency"
+      ],
+      "object": "skill-modules/media-creator/lov-motivational-media-creator-claude-version-0.2.2-1015c845b24c.zip"
+    },
+    {
+      "id": "promo",
+      "skill": "lov-promo-media-creator",
+      "name": "产品宣传片",
+      "role": "style",
+      "repo": "lovstudio/promo-media-creator-skill",
+      "ref": "v0.1.1",
+      "version": "0.1.1",
+      "commit": "0a3aef89e14e",
+      "files": 29,
+      "bytes": 89082,
+      "sha256": "4ca35eff2b2f7f27893b1ef7e4e72d1e661dad8d3c5b7de5b63dea392cca63b7",
+      "requires": [
+        "lov-branding-consistency",
+        "lov-koubo-media-creator",
+        "lov-logo-sting"
+      ],
+      "object": "skill-modules/media-creator/lov-promo-media-creator-0.1.1-4ca35eff2b2f.zip"
+    },
+    {
+      "id": "cloner",
+      "skill": "lov-media-cloner",
+      "name": "视频风格复刻",
+      "role": "style",
+      "repo": "lovstudio/media-cloner-skill",
+      "ref": "v0.1.0",
+      "version": "0.1.0",
+      "commit": "a85acb7d0897",
+      "files": 46,
+      "bytes": 95429,
+      "sha256": "44600535afd7c31b8af7d028ee53b5ded44eca0b2542914ad2af0f510d787507",
+      "requires": [
+        "lov-branding-consistency"
+      ],
+      "object": "skill-modules/media-creator/lov-media-cloner-0.1.0-44600535afd7.zip"
+    },
+    {
+      "id": "visit",
+      "skill": "lov-visit-media-creator",
+      "name": "企业探访片",
+      "role": "style",
+      "repo": "lovstudio/visit-media-creator-skill",
+      "ref": "v0.2.0",
+      "version": "0.2.0",
+      "commit": "85eb831fd764",
+      "files": 16,
+      "bytes": 42418,
+      "sha256": "6bf6d9985002864d041d5f219a016df66d90524d1452f8c88d0b92fada6baf95",
+      "requires": [
+        "lov-video-studio",
+        "lov-branding-consistency"
+      ],
+      "object": "skill-modules/media-creator/lov-visit-media-creator-0.2.0-6bf6d9985002.zip"
+    },
+    {
+      "id": "review",
+      "skill": "lov-review-media-creator",
+      "name": "产品实测片",
+      "role": "style",
+      "repo": "lovstudio/review-media-creator-skill",
+      "ref": "v0.1.0",
+      "requires": [
+        "lov-video-studio",
+        "lov-branding-consistency"
+      ],
+      "version": "0.1.0",
+      "commit": "2fe72b1052f8",
+      "files": 16,
+      "bytes": 40637,
+      "sha256": "794b9c8a89b70cd21fbfa7cf1fde5cd9756b8d674335bb55b4cc0ccc827a5e72",
+      "object": "skill-modules/media-creator/lov-review-media-creator-0.1.0-794b9c8a89b7.zip"
+    },
+    {
+      "id": "documentary",
+      "skill": "lov-documentary-media-creator",
+      "name": "纪录短片",
+      "role": "style",
+      "repo": "lovstudio/documentary-media-creator-skill",
+      "ref": "v0.1.1",
+      "extra_paths": [
+        "cases/why-buffett-recheck"
+      ],
+      "requires": [
+        "lov-branding-consistency"
+      ],
+      "version": "0.1.1",
+      "commit": "dad999ce1863",
+      "files": 30,
+      "bytes": 95650,
+      "sha256": "286dffe214ad2840bf3e1cf83f3a05aad985d4056b6dbf63ecbfcbf029218d26",
+      "object": "skill-modules/media-creator/lov-documentary-media-creator-0.1.1-286dffe214ad.zip"
+    },
+    {
+      "id": "logo-sting",
+      "skill": "lov-logo-sting",
+      "name": "品牌片尾",
+      "role": "support",
+      "repo": "lovstudio/logo-sting-skill",
+      "ref": "v0.2.0",
+      "version": "0.2.0",
+      "commit": "0f3680efc313",
+      "files": 23,
+      "bytes": 86184,
+      "sha256": "f5ec68a20e67f4a7c7009738809dde7cc0a0ae1c23fa5b9bce9d238fc5ac73cc",
+      "requires": [],
+      "object": "skill-modules/media-creator/lov-logo-sting-0.2.0-f5ec68a20e67.zip"
+    },
+    {
+      "id": "branding",
+      "skill": "lov-branding-consistency",
+      "name": "品牌一致性门禁",
+      "role": "support",
+      "repo": "lovstudio/branding-consistency-skill",
+      "ref": "c2050a527c39",
+      "version": "0.3.1",
+      "commit": "c2050a527c39",
+      "files": 15,
+      "bytes": 34800,
+      "sha256": "23df3f2242a4c75cf179195f391d1ad098ca49e37ce0f67eb9c95db22e491d2a",
+      "requires": [],
+      "object": "skill-modules/media-creator/lov-branding-consistency-0.3.1-23df3f2242a4.zip"
+    }
+  ]
+}

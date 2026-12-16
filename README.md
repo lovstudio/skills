@@ -1,8 +1,8 @@
-<h1 align="center">Lovstudio Skills</h1>
+<h1 align="center">Lovstudio.AI Skills</h1>
 
 <p align="center">
-  <strong>Lovstudio Claude Code AI 编程技能生态的总索引。</strong><br>
-  <sub>由 <a href="https://lovstudio.ai">Lovstudio</a> 出品 · <a href="https://agentskills.io">agentskills.io</a></sub>
+  <strong>面向创作、办公和开发的免费 Agent Skill。</strong><br>
+  <sub>由 <a href="https://lovstudio.ai">Lovstudio.AI</a> 出品 · <a href="https://agentskills.io">agentskills.io</a></sub>
 </p>
 
 <p align="center">
@@ -21,26 +21,14 @@
 
 ## 这是什么
 
-本仓库是 Lovstudio 技能生态的**统一总索引**，所有可发现的 Skill 都从这里汇总。
-Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<name>/` 中，或维护在
-`lovstudio/{name}-skill` 这样的独立仓库中。
+这是 Lovstudio.AI 的公开 Skill 目录。全部公开 Skill 均可免费安装，无需登录或购买会员。使用第三方模型、账号或素材时，费用和许可由相应服务决定。
 
-本仓库包含：
-
-- [`skills.yaml`](skills.yaml) — 机器可读清单。每个技能包含两类描述：`description` 是给 Agent 看的英文触发文案，由 CI 自动从各自 GitHub 仓库 description 同步；`tagline_en` / `tagline_zh` 是给人看的中英文一句话简介，由维护者手工填写，也就是下方表格里展示的那一列。
-- [`README.md`](README.md) / [`README.en.md`](README.en.md) — 由清单自动渲染生成。
-- [`skills/`](skills) — 只包含免费技能的公开镜像，从各自独立仓库同步而来，供安装器和 lovstudio.ai 技能页读取。源码仓库默认私有，这里就是免费技能的公开副本。付费技能的源码在私有仓库，不进入本仓库。
-
-标记为 ![Free](https://img.shields.io/badge/Free-green) 的技能可以直接安装和使用。标记为 ![Paid](https://img.shields.io/badge/Paid-blueviolet) 的技能需要登录并用 Credits 兑换；兑换或持有对应 license 的账号才能下载，装好后就是普通文件，没有加密。购买或咨询请扫码关注公众号 **手工川**：
-
-<p align="center">
-  <img src="assets/shougongchuan-banner.jpg" alt="关注公众号「手工川」获取付费技能" width="720">
-</p>
+[按六大产品浏览](https://lovstudio.ai/skills) · [完整目录](skills.yaml) · [公开安装包](skills/)
 
 ## 技能列表
 
 <!-- COUNT:START -->
-> **267 个技能** — 237 个免费 + 30 个付费。
+> **267 个技能，全部免费**
 <!-- COUNT:END -->
 
 <!-- SKILLS:START -->
@@ -51,7 +39,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [Agent Storage Butler](https://github.com/lovstudio/agent-storage-butler-skill) (`agent-storage-butler`) | [Agent 空间管家](https://github.com/lovstudio/agent-storage-butler-skill) | 按图片、视频或文档筛选 Codex 和 Claude 的文件，从最大的看起，在本机预览并核对来源。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Requirements Compass](https://github.com/lovstudio/brainstorm-skill) (`brainstorm`) | [需求梳理](https://github.com/lovstudio/brainstorm-skill) | 通过证据和聚焦追问明确需求、约束、取舍及验收条件 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Website Filing Assistant](https://github.com/lovstudio/china-website-filing-skill) (`china-website-filing`) | [网站备案助手](https://github.com/lovstudio/china-website-filing-skill) | 把中国大陆网站从备案准备推进到 ICP、域名上线、公安联网备案与合规巡检，并保留权威证据链。 |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Mac Cleaner](https://github.com/lovstudio/macos-disk-optimizer-skill) (`clean-mac`) | [Mac 清理助手](https://github.com/lovstudio/macos-disk-optimizer-skill) | 按目标容量整理 Mac 磁盘，找出持续回填的来源，项目发布后即时瘦身；保护应用工作区与仍被加载的构建目录，云盘迁移核对通过才释放空间。 |
+| ![Free](https://img.shields.io/badge/Free-green) | [Mac Cleaner](https://github.com/lovstudio/macos-disk-optimizer-skill) (`clean-mac`) | [Mac 清理助手](https://github.com/lovstudio/macos-disk-optimizer-skill) | 按目标容量整理 Mac 磁盘，找出持续回填的来源，项目发布后即时瘦身；保护应用工作区与仍被加载的构建目录，云盘迁移核对通过才释放空间。 |
 | ![Free](https://img.shields.io/badge/Free-green) | [QR Studio](https://github.com/lovstudio/create-qrcode-skill) (`create-qrcode`) | [二维码工坊](https://github.com/lovstudio/create-qrcode-skill) | 复用已保存偏好生成可扫码二维码；默认只输出码本体，明确需要时才加海报框架。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Dev Diary](https://github.com/lovstudio/daily-post-skill) (`daily-post`) | [开发日记](https://github.com/lovstudio/daily-post-skill) | 将近期真实项目更新写成面向读者的简短日更文案 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Image Narrator](https://github.com/lovstudio/describe-image-skill) (`describe-image`) | [看图说话](https://github.com/lovstudio/describe-image-skill) | 给纯文本模型"看图"：用免费视觉模型把任意图片转成文字描述。 — 依赖: `branding-consistency` |
@@ -59,7 +47,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [Fact Checker](https://github.com/lovstudio/fact-check-skill) (`fact-check`) | [事实核查员](https://github.com/lovstudio/fact-check-skill) | 用尽调思路确认事实：查一手资料、找反例、标证据等级，给出置信度和下一步。 — 依赖: `branding-consistency`; 相关: `image-translation-errata`, `competitor-research` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Ebook Finder](https://github.com/lovstudio/find-ebook-skill) (`find-ebook`) | [电子书寻宝](https://github.com/lovstudio/find-ebook-skill) | 用尽调式检索寻找指定书籍的合法授权电子书资源和获取路径，优先确认中文译本、非扫描电子版、GitHub/GitBook明确授权仓库、PDF、EPUB、MOBI、K |
 | ![Free](https://img.shields.io/badge/Free-green) | [Five-Unit Replies](https://github.com/lovstudio/five-skill) (`five`) | [五字答](https://github.com/lovstudio/five-skill) | 在明确要求时使用五单位以内的简短回复，并支持随时恢复正常 — 依赖: `branding-consistency` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Gmail Cowork](https://github.com/lovstudio/gmail-cowork-skill) (`gmail-cowork`) | [Gmail 工作搭子](https://github.com/lovstudio/gmail-cowork-skill) | 说出发件人、主题或搜索，读懂这封邮件或整条线程里谁在等你回、对方要什么，按你的语气起草回复、把要的活做出来；只起草，发送前先确认。 — 依赖: `branding-consistency`; 相关: `wdb-cowork`, `tencent-meeting-cowork` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Gmail Cowork](https://github.com/lovstudio/gmail-cowork-skill) (`gmail-cowork`) | [Gmail 工作搭子](https://github.com/lovstudio/gmail-cowork-skill) | 说出发件人、主题或搜索，读懂这封邮件或整条线程里谁在等你回、对方要什么，按你的语气起草回复、把要的活做出来；只起草，发送前先确认。 — 依赖: `branding-consistency`; 相关: `wdb-cowork`, `tencent-meeting-cowork` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Hanzi Lens](https://github.com/lovstudio/hanzi-lens-skill) (`hanzi-lens`) | [汉字镜](https://github.com/lovstudio/hanzi-lens-skill) | 用证据看懂一个汉字：读音、字形、字书、经典语境与专业信息图。 — 依赖: `professional-infographic`, `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Image Maker](https://github.com/lovstudio/image-creator-skill) (`image-creator`) | [造图师](https://github.com/lovstudio/image-creator-skill) | 按用途生成图像、制作可编辑图文布局或整理图像提示词 — 依赖: `branding-consistency`; 相关: `professional-infographic`, `professional-portrait`, `riso-portrait`, `image-translation-errata`, `bw-portrait`, `image-style` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Image Translation Review](https://github.com/lovstudio/image-translation-errata-skill) (`image-translation-errata`) | [图片译校](https://github.com/lovstudio/image-translation-errata-skill) | 保留错误机翻的证据，用校样式删改给出正确译文，同时尽量不动原图布局。 — 依赖: `branding-consistency`; 相关: `translation-review`, `image-creator`, `fact-check` |
@@ -84,17 +72,17 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [File Finder](https://github.com/lovstudio/search-file-skill) (`search-file`) | [文件寻踪](https://github.com/lovstudio/search-file-skill) | 从历史 AI 对话找回仍然存在的文件，并用会话证据与存储耐久度排序。 |
 | ![Free](https://img.shields.io/badge/Free-green) | [X Post Recovery](https://github.com/lovstudio/search-twitter-skill) (`search-twitter`) | [X 原帖寻回](https://github.com/lovstudio/search-twitter-skill) | 恢复 X/Twitter 逐字正文与截图证据，并明确列出仍无法证明的缺口。 |
 | ![Free](https://img.shields.io/badge/Free-green) | [Session Sharing](https://github.com/lovstudio/share-session-skill) (`share-session`) | [会话分享](https://github.com/lovstudio/share-session-skill) | 把Agent会话转成免费公开或按Credits解锁的LovStudio在线页 — 依赖: `branding-consistency` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Subtitle Freedom](https://github.com/lovstudio/subtitle-freedom-skill) (`subtitle-freedom`) | [人人字幕](https://github.com/lovstudio/subtitle-freedom-skill) | 以用户选定级别为最低难度线生成英语学习字幕，覆盖更高难度表达，并可选生成不剧透人物卡片与不烧录视频的 ASS/PGS 水印外置字幕。 |
+| ![Free](https://img.shields.io/badge/Free-green) | [Subtitle Freedom](https://github.com/lovstudio/subtitle-freedom-skill) (`subtitle-freedom`) | [人人字幕](https://github.com/lovstudio/subtitle-freedom-skill) | 以用户选定级别为最低难度线生成英语学习字幕，覆盖更高难度表达，并可选生成不剧透人物卡片与不烧录视频的 ASS/PGS 水印外置字幕。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Tencent Meeting Cowork](https://github.com/lovstudio/tencent-meeting-cowork-skill) (`tencent-meeting-cowork`) | [腾讯会议工作搭子](https://github.com/lovstudio/tencent-meeting-cowork-skill) | 给一个腾讯会议元宝笔记链接，帮你列出会后要办的事、找回摘要漏掉的要求和数字、做出答应的材料并起草跟进；只起草，不发送。 — 依赖: `branding-consistency`; 相关: `wdb-cowork`, `gmail-cowork` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Deep Thinking](https://github.com/lovstudio/think-skill) (`think`) | [深度思考](https://github.com/lovstudio/think-skill) | 围绕复杂问题比较方案、验证假设并给出有依据的决策建议 — 依赖: `branding-consistency` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Dictation Editor](https://github.com/lovstudio/typeless-prompt-skill) (`typeless-prompt`) | [口述成文](https://github.com/lovstudio/typeless-prompt-skill) | 消解口癖、重复和改口，把口述草稿整理成逻辑清楚、排版舒展、可直接发送的正文。 |
+| ![Free](https://img.shields.io/badge/Free-green) | [Dictation Editor](https://github.com/lovstudio/typeless-prompt-skill) (`typeless-prompt`) | [口述成文](https://github.com/lovstudio/typeless-prompt-skill) | 消解口癖、重复和改口，把口述草稿整理成逻辑清楚、排版舒展、可直接发送的正文。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Image Uploader](https://github.com/lovstudio/upload-image-skill) (`upload-image`) | [图片上云](https://github.com/lovstudio/upload-image-skill) | 复用用户现有PicGo配置上传一张或多张本地图片并返回网址，也可批量把Markdown内的本地图片引用改成在线地址 |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [WeChat Avatar Time Machine](https://github.com/lovstudio/wdb-avatar-history-skill) (`wdb-avatar-history`) | [微信头像时光机](https://github.com/lovstudio/wdb-avatar-history-skill) | 找回你微信用过的旧头像，按年份排成一张图，每张单独存好；只找自己的，不读聊天。 — 依赖: `branding-consistency`; 相关: `wdb-cli`, `wdb-export`, `wdb-networkx-analysis` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Universal WeChat Key](https://github.com/lovstudio/wdb-cli-skill) (`wdb-cli`) | [万能微信秘钥](https://github.com/lovstudio/wdb-cli-skill) | 先为本机微信准备密钥，再通过隔离副本读取数据并保留精确记录身份。 — 依赖: `branding-consistency`; 相关: `wdb-networkx-analysis`, `wdb-cowork`, `wdb-export`, `wdb-avatar-history` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [WeChat Cowork](https://github.com/lovstudio/wdb-cowork-skill) (`wdb-cowork`) | [微信工作搭子](https://github.com/lovstudio/wdb-cowork-skill) | 说出一个微信联系人或群，帮你按自己的语气起草回复、补上要你接的话、把对方要的活做出来，语音也在本机转成文字；只起草，不发送。 — 依赖: `branding-consistency`; 相关: `wdb-cli`, `wdb-export`, `tencent-meeting-cowork`, `gmail-cowork`, `visit-media-creator` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [WeChat Chat Export](https://github.com/lovstudio/wdb-export-skill) (`wdb-export`) | [微信聊天导出](https://github.com/lovstudio/wdb-export-skill) | 把别人转发来的微信聊天记录卡片导成一个网页：原文逐条保留、图片内嵌、链接可点、侧边目录，导出后自动与源数据核对。 — 依赖: `branding-consistency`; 相关: `wdb-cli`, `wdb-cowork`, `wdb-avatar-history` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [WeChat Network Analysis](https://github.com/lovstudio/wdb-networkx-analysis-skill) (`wdb-networkx-analysis`) | [微信人脉网络分析](https://github.com/lovstudio/wdb-networkx-analysis-skill) | 把微信好友和群聊看成一张网：枢纽、桥、核心圈与单线关系，一份本地报告讲清楚。 — 依赖: `branding-consistency`; 相关: `wdb-cli`, `wdb-avatar-history` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Weitan CLI](https://github.com/lovstudio/wxmp-cli-skill) (`wxmp-cli`) | [微探命令行](https://github.com/lovstudio/wxmp-cli-skill) | 检索公众号文章缓存，导出四种格式，内含完整命令行运行包 — 依赖: `branding-consistency` |
+| ![Free](https://img.shields.io/badge/Free-green) | [WeChat Avatar Time Machine](https://github.com/lovstudio/wdb-avatar-history-skill) (`wdb-avatar-history`) | [微信头像时光机](https://github.com/lovstudio/wdb-avatar-history-skill) | 找回你微信用过的旧头像，按年份排成一张图，每张单独存好；只找自己的，不读聊天。 — 依赖: `branding-consistency`, `wdb-cli`; 相关: `wdb-cli`, `wdb-export`, `wdb-networkx-analysis` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Universal WeChat Key](https://github.com/lovstudio/wdb-cli-skill) (`wdb-cli`) | [万能微信秘钥](https://github.com/lovstudio/wdb-cli-skill) | 在已授权的本机微信数据中查找联系人、群聊和消息，保留原始记录位置。 — 依赖: `branding-consistency`; 相关: `wdb-networkx-analysis`, `wdb-cowork`, `wdb-export`, `wdb-avatar-history` |
+| ![Free](https://img.shields.io/badge/Free-green) | [WeChat Cowork](https://github.com/lovstudio/wdb-cowork-skill) (`wdb-cowork`) | [微信工作搭子](https://github.com/lovstudio/wdb-cowork-skill) | 说出一个微信联系人或群，帮你按自己的语气起草回复、补上要你接的话、把对方要的活做出来，语音也在本机转成文字；只起草，不发送。 — 依赖: `branding-consistency`, `wdb-cli`; 相关: `wdb-cli`, `wdb-export`, `tencent-meeting-cowork`, `gmail-cowork`, `visit-media-creator` |
+| ![Free](https://img.shields.io/badge/Free-green) | [WeChat Chat Export](https://github.com/lovstudio/wdb-export-skill) (`wdb-export`) | [微信聊天导出](https://github.com/lovstudio/wdb-export-skill) | 把别人转发来的微信聊天记录卡片导成一个网页：原文逐条保留、图片内嵌、链接可点、侧边目录，导出后自动与源数据核对。 — 依赖: `branding-consistency`, `wdb-cli`; 相关: `wdb-cli`, `wdb-cowork`, `wdb-avatar-history` |
+| ![Free](https://img.shields.io/badge/Free-green) | [WeChat Network Analysis](https://github.com/lovstudio/wdb-networkx-analysis-skill) (`wdb-networkx-analysis`) | [微信人脉网络分析](https://github.com/lovstudio/wdb-networkx-analysis-skill) | 把微信好友和群聊看成一张网：枢纽、桥、核心圈与单线关系，一份本地报告讲清楚。 — 依赖: `branding-consistency`, `wdb-cli`; 相关: `wdb-cli`, `wdb-avatar-history` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Weitan CLI](https://github.com/lovstudio/wxmp-cli-skill) (`wxmp-cli`) | [微探命令行](https://github.com/lovstudio/wxmp-cli-skill) | 检索公众号文章缓存，导出四种格式，内含完整命令行运行包 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [XBTI Studio](https://github.com/lovstudio/xbti-creator-skill) (`xbti-creator`) | [XBTI 工坊](https://github.com/lovstudio/xbti-creator-skill) | CreateacompletecustomBTIpersonalitytest(likeLBTI,FBTI,etc.)basedontheXBTIarchite — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Xiaohongshu Researcher](https://github.com/lovstudio/xhs-skill) (`xhs`) | [小红书调研助手](https://github.com/lovstudio/xhs-skill) | 把小红书主题变成有来源的调研报告，而不只是再搜一次。 — 依赖: `branding-consistency` |
 | **商务** | | | |
@@ -104,11 +92,11 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [BP Polish](https://github.com/lovstudio/bp-skill) (`bp-polish`) | [BP 精修](https://github.com/lovstudio/bp-skill) | 给已有 BP 做投资逻辑、证据、文字、图表和视觉体检，输出评分报告与逐页修改，不为好看改事实。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Competitor Research](https://github.com/lovstudio/competitor-research-skill) (`competitor-research`) | [竞品调研](https://github.com/lovstudio/competitor-research-skill) | 对点名的产品或开源仓库做竞品调研：查清区别、是不是二次开发、含金量与投资价值，结论带可复核证据。 — 依赖: `branding-consistency`; 相关: `deep-research`, `fact-check`, `dev-research` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Contract Reviewer](https://github.com/lovstudio/contract-review-pro-skill) (`contract-review-pro`) | [合同批注专家](https://github.com/lovstudio/contract-review-pro-skill) | 专业级合同审阅 — 四层方法论（主体核验 + 基础 + 业务 + 法务），结构化批注含风险等级，附合同摘要、综合意见与业务流程图。 |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Event Planner](https://github.com/lovstudio/event-curator-skill) (`event-curator`) | [活动策划师](https://github.com/lovstudio/event-curator-skill) | 从嘉宾履历一键生成可交付的活动策划案 — 主题文案、分钟级 rundown、主持人问题卡、伴手礼。 — 相关: `publish-event-onto-hdx` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Event Planner](https://github.com/lovstudio/event-curator-skill) (`event-curator`) | [活动策划师](https://github.com/lovstudio/event-curator-skill) | 从嘉宾履历一键生成可交付的活动策划案 — 主题文案、分钟级 rundown、主持人问题卡、伴手礼。 — 依赖: `branding-consistency`; 相关: `publish-event-onto-hdx` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Expense Assistant](https://github.com/lovstudio/expense-report-skill) (`expense-report`) | [报销管家](https://github.com/lovstudio/expense-report-skill) | 发票图片或文字一键整理成分类报销 Excel，业务招待、差旅、办公自动归类。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Product Problem Solver](https://github.com/lovstudio/harness-issue-skill) (`harness-issue`) | [需求解题师](https://github.com/lovstudio/harness-issue-skill) | 从用户角度深度、全面思考接下来的产品需求 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Product OnePage](https://github.com/lovstudio/product-onepage-skill) (`product-onepage`) | [产品一页纸](https://github.com/lovstudio/product-onepage-skill) | Turnaproductbrief,currentconversation,URL,repository,Markdown,screenshots,orrese — 依赖: `branding-consistency` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Proposal Expert](https://github.com/lovstudio/proposal-skill) (`proposal`) | [提案专家](https://github.com/lovstudio/proposal-skill) | 把项目简述一键变成可交付的商业提案，方案、报价、排版全配齐。 |
+| ![Free](https://img.shields.io/badge/Free-green) | [Proposal Expert](https://github.com/lovstudio/proposal-skill) (`proposal`) | [提案专家](https://github.com/lovstudio/proposal-skill) | 把项目简述一键变成可交付的商业提案，方案、报价、排版全配齐。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Huodongxing Diagnostics](https://github.com/lovstudio/publish-event-onto-hdx-skill) (`publish-event-onto-hdx`) | [活动行诊断](https://github.com/lovstudio/publish-event-onto-hdx-skill) | 一次看清活动行活动为什么在分类页找不到，以及改哪个字段、用哪种排序能被看见。 — 依赖: `branding-consistency`; 相关: `event-curator`, `event-poster` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Contract Polish](https://github.com/lovstudio/review-doc-skill) (`review-doc`) | [合同精修](https://github.com/lovstudio/review-doc-skill) | 审阅文档或合同，输出带批注的 docx，直接拿给同事或客户。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Solution Architect](https://github.com/lovstudio/solution-architect-skill) (`solution-architect`) | [方案架构师](https://github.com/lovstudio/solution-architect-skill) | 把产品或技术需求转成有调研依据、开源优先的可执行解决方案。 — 依赖: `branding-consistency` |
@@ -116,7 +104,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [Business Card Studio](https://github.com/lovstudio/business-card-skill) (`business-card`) | [名片工坊](https://github.com/lovstudio/business-card-skill) | 把任何人的姓名、头衔、金句一键变成精美的编辑式名片，输出高清 PNG 与可点击下载的 HTML。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [B&W Portrait](https://github.com/lovstudio/bw-portrait-skill) (`bw-portrait`) | [黑白人像](https://github.com/lovstudio/bw-portrait-skill) | 把一张照片重绘成仍然像本人的黑白棚拍头像，并检查五官、牙齿、饰品与小尺寸辨识度。 — 依赖: `branding-consistency`; 相关: `riso-portrait`, `professional-portrait`, `image-creator` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Event Photo Retoucher](https://github.com/lovstudio/event-photo-skill) (`event-photo`) | [活动修图师](https://github.com/lovstudio/event-photo-skill) | 活动照片批量修图：自然美颜还是本人，Logo 全组位置大小一致，照片不出本机。 — 相关: `professional-portrait`, `video-moments`, `image-decorator` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Professional Poster](https://github.com/lovstudio/event-poster-skill) (`event-poster`) | [专业海报](https://github.com/lovstudio/event-poster-skill) | 把活动信息一键变成高质感海报，可直接分享或用于线下展览。 — 相关: `publish-event-onto-hdx`, `promo-poster` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Professional Poster](https://github.com/lovstudio/event-poster-skill) (`event-poster`) | [专业海报](https://github.com/lovstudio/event-poster-skill) | 把活动信息一键变成高质感海报，可直接分享或用于线下展览。 — 依赖: `branding-consistency`, `create-qrcode`, `image-creator`; 相关: `publish-event-onto-hdx`, `promo-poster` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Logo Radar](https://github.com/lovstudio/find-logo-skill) (`find-logo`) | [Logo 雷达](https://github.com/lovstudio/find-logo-skill) | 按品牌名或网址抓取 logo，自动评分择优（偏好长条形 + 透明底），统一归档到本地，方便网站/PPT/海报罗列。 |
 | ![Free](https://img.shields.io/badge/Free-green) | [Interface Designer](https://github.com/lovstudio/frontend-design-skill) (`frontend-design`) | [界面设计师](https://github.com/lovstudio/frontend-design-skill) | 把真实内容和现有代码落实为有辨识度、交互一致、媒体可用的界面，并留下验收证据。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Knowledge Card Studio](https://github.com/lovstudio/gen-card-skill) (`gen-card`) | [知识卡片工坊](https://github.com/lovstudio/gen-card-skill) | 把结构化内容与独立示意图排成可复制、可下载的高清知识卡片，输出自包含HTML和2×PNG — 依赖: `branding-consistency` |
@@ -127,16 +115,16 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [Partner Directory](https://github.com/lovstudio/maintain-partners-skill) (`maintain-partners`) | [伙伴名录](https://github.com/lovstudio/maintain-partners-skill) | 一键抓取品牌 logo、标准化处理并接入官网 partners 区块，多语言全覆盖。 — 依赖: `find-logo`, `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Mobile Infographic](https://github.com/lovstudio/mobile-infographic-skill) (`mobile-infographic`) | [手机信息图](https://github.com/lovstudio/mobile-infographic-skill) | 把已有结论重排成手机上真能读完的竖版信息图，自带字号下限、安全区与可复核审计报告。 — 依赖: `branding-consistency`; 相关: `professional-infographic`, `promo-poster` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Naishi Style Brochure Design](https://github.com/lovstudio/naishi-style-brochure-design-skill) (`naishi-style-brochure-design`) | [奈势风格宣传册设计](https://github.com/lovstudio/naishi-style-brochure-design-skill) | 照奈势宣传册的方形册页主题，换上你的品牌资料与照片，输出可编辑 PPTX 与 PDF。 — 依赖: `branding-consistency` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Website Whiz](https://github.com/lovstudio/oh-my-landingpage-skill) (`oh-my-landingpage`) | [官网小能手](https://github.com/lovstudio/oh-my-landingpage-skill) | 从产品与品牌事实出发，独立推导适合当前产品的叙事与视觉，并完成实现、响应式和生产回读。 |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Professional Infographic](https://github.com/lovstudio/professional-infographic-skill) (`professional-infographic`) | [专业信息图](https://github.com/lovstudio/professional-infographic-skill) | 把复杂材料或投资路径重构为一条可回溯的视觉论证，从进入、分阶段退出到最终判断。 — 相关: `image-creator`, `mobile-infographic` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Website Whiz](https://github.com/lovstudio/oh-my-landingpage-skill) (`oh-my-landingpage`) | [官网小能手](https://github.com/lovstudio/oh-my-landingpage-skill) | 从产品与品牌事实出发，独立推导适合当前产品的叙事与视觉，并完成实现、响应式和生产回读。 — 依赖: `branding-consistency` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Professional Infographic](https://github.com/lovstudio/professional-infographic-skill) (`professional-infographic`) | [专业信息图](https://github.com/lovstudio/professional-infographic-skill) | 把复杂材料或投资路径重构为一条可回溯的视觉论证，从进入、分阶段退出到最终判断。 — 依赖: `branding-consistency`; 相关: `image-creator`, `mobile-infographic` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Professional Portrait](https://github.com/lovstudio/professional-portrait-skill) (`professional-portrait`) | [职业形象照](https://github.com/lovstudio/professional-portrait-skill) | 把一张普通人像修成干净、自然、仍然像本人的职业形象照。 — 相关: `event-photo`, `image-creator`, `riso-portrait`, `bw-portrait` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Promo Poster Master](https://github.com/lovstudio/promo-poster-skill) (`promo-poster`) | [宣传图大师](https://github.com/lovstudio/promo-poster-skill) | 给一个链接或一堆素材，做一组能直接发朋友圈的图：一张讲一个点，画面是你自己的，码扫得出。 — 依赖: `branding-consistency`; 相关: `event-poster`, `mobile-infographic`, `promo-media-creator` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Promo Poster Master](https://github.com/lovstudio/promo-poster-skill) (`promo-poster`) | [宣传图大师](https://github.com/lovstudio/promo-poster-skill) | 给一个链接或一堆素材，做一组能直接发朋友圈的图：一张讲一个点，画面是你自己的，码扫得出。 — 依赖: `branding-consistency`; 相关: `event-poster`, `mobile-infographic`, `promo-media-creator` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Riso Portrait](https://github.com/lovstudio/riso-portrait-skill) (`riso-portrait`) | [Riso 人像](https://github.com/lovstudio/riso-portrait-skill) | 把一张照片重绘成仍然像本人的 Riso 头像，并检查五官、手指、物件与圆形裁切。 — 依赖: `branding-consistency`; 相关: `image-creator`, `professional-portrait`, `bw-portrait`, `image-style` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Spectacular Portraits](https://github.com/lovstudio/spectacular-ps-skill) (`spectacular-ps`) | [人像大片](https://github.com/lovstudio/spectacular-ps-skill) | 将旅行或户外照片修成保留本人特征的环境人像大片，兼顾微信头像裁切，按需附真实对比图与复刻Prompt — 依赖: `branding-consistency`; 相关: `lookalike-meme` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Style Sampler](https://github.com/lovstudio/visual-clone-skill) (`visual-clone`) | [风格采样](https://github.com/lovstudio/visual-clone-skill) | 从参考图中提取设计要素，生成可复刻同款风格的指令。 |
+| ![Free](https://img.shields.io/badge/Free-green) | [Style Sampler](https://github.com/lovstudio/visual-clone-skill) (`visual-clone`) | [风格采样](https://github.com/lovstudio/visual-clone-skill) | 从参考图中提取设计要素，生成可复刻同款风格的指令。 — 依赖: `branding-consistency` |
 | **学术** | | | |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Academic Translator](https://github.com/lovstudio/academic-translator-skill) (`academic-translator`) | [学术译者](https://github.com/lovstudio/academic-translator-skill) | 将英文论文译为中文，优先保留图表、公式、页码对应与目录跳转。 |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Paper Translator](https://github.com/lovstudio/paper-translator-skill) (`paper-translator`) | [论文翻译官](https://github.com/lovstudio/paper-translator-skill) | 将英文论文译为中文 PDF，支持同页数、对照页与段落双语，并在保版式路线中保留图表和公式。 |
+| ![Free](https://img.shields.io/badge/Free-green) | [Academic Translator](https://github.com/lovstudio/academic-translator-skill) (`academic-translator`) | [学术译者](https://github.com/lovstudio/academic-translator-skill) | 将英文论文译为中文，优先保留图表、公式、页码对应与目录跳转。 — 依赖: `branding-consistency` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Paper Translator](https://github.com/lovstudio/paper-translator-skill) (`paper-translator`) | [论文翻译官](https://github.com/lovstudio/paper-translator-skill) | 将英文论文译为中文 PDF，支持同页数、对照页与段落双语，并在保版式路线中保留图表和公式。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Thesis Polish](https://github.com/lovstudio/thesis-polish-skill) (`thesis-polish`) | [论文精修](https://github.com/lovstudio/thesis-polish-skill) | MBA 论文全维度润色，对标国优标准，打磨语言、结构、论证与创新四个面。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Translation Review](https://github.com/lovstudio/translation-review-skill) (`translation-review`) | [译文校对](https://github.com/lovstudio/translation-review-skill) | 中译英译文审阅，从六个维度逐条对照原文，找出问题并给出改写建议。 — 依赖: `branding-consistency`; 相关: `image-translation-errata` |
 | **办公** | | | |
@@ -155,7 +143,7 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [Yoda Automation](https://github.com/lovstudio/yoda-automation-skill) (`yoda-automation`) | [Yoda 自动化](https://github.com/lovstudio/yoda-automation-skill) | 把一次性提醒和周期跟进变成可核验的 Yoda 原生自动化，带时区、运行证据、去重与完成后停用。 |
 | **内容创作** | | | |
 | ![Free](https://img.shields.io/badge/Free-green) | [Writing Pattern Scan (Legacy)](https://github.com/lovstudio/anti-wechat-ai-check-skill) (`anti-wechat-ai-check`) | [文风扫描（旧入口）](https://github.com/lovstudio/anti-wechat-ai-check-skill) | 兼容旧命令的中文表层模式扫描器，只定位套话、句段均匀和过渡词等可观察特征，不判断作者身份或平台风险 — 依赖: `branding-consistency` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Genius Writer](https://github.com/lovstudio/article-creator-skill) (`article-creator`) | [天才写手](https://github.com/lovstudio/article-creator-skill) | 从自己的改稿学文风，写公众号和小红书短图文，按顺序配图，也能写博客和书稿。 — 依赖: `branding-consistency`, `illustrate` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Genius Writer](https://github.com/lovstudio/article-creator-skill) (`article-creator`) | [天才写手](https://github.com/lovstudio/article-creator-skill) | 从自己的改稿学文风，写公众号和小红书短图文，按顺序配图，也能写博客和书稿。 — 依赖: `branding-consistency`, `illustrate` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Creator Clone](https://github.com/lovstudio/blogger-cloner-skill) (`blogger-cloner`) | [博主克隆](https://github.com/lovstudio/blogger-cloner-skill) | 把任一博主的公开文章变成带逐字证据、经过盲测与留出检验的八维风格包，并封装成能写同风格文章的专属 Skill，不复制原作者身份。 — 依赖: `branding-consistency`; 相关: `media-cloner`, `style-clone` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Brand Editor](https://github.com/lovstudio/branding-consistency-skill) (`branding-consistency`) | [品牌审校官](https://github.com/lovstudio/branding-consistency-skill) | 从受众、品牌角色、组件惯例和真实发布语境审校可见文案，并允许删除多余文字。 |
 | ![Free](https://img.shields.io/badge/Free-green) | [Deep Research](https://github.com/lovstudio/deep-research-skill) (`deep-research`) | [深度研究](https://github.com/lovstudio/deep-research-skill) | 生成带引用、证据和主张校验的深度研究报告，并收集分享 GitHub 等平台的已核验开源方案。 — 依赖: `branding-consistency`, `dev-blog`, `rich-export`; 相关: `competitor-research` |
@@ -170,9 +158,9 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [Voice Replica](https://github.com/lovstudio/style-clone-skill) (`style-clone`) | [文风复刻](https://github.com/lovstudio/style-clone-skill) | 从样本文章中提取文风画像，再把任意内容改写成该文风。 — 依赖: `branding-consistency`; 相关: `blogger-cloner` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Article Branding (Legacy)](https://github.com/lovstudio/wechat-article-branding-skill) (`wechat-article-branding`) | [文章品牌化（旧入口）](https://github.com/lovstudio/wechat-article-branding-skill) | 公众号文章品牌化的旧兼容入口；不再独立执行或拥有规则，新任务统一路由到lov-article-creator的brand管线 — 依赖: `article-creator`, `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [WeChat Draft Operator (Legacy)](https://github.com/lovstudio/wechat-article-operator-skill) (`wechat-article-operator`) | [公众号草稿操作（旧入口）](https://github.com/lovstudio/wechat-article-operator-skill) | 公众号已有草稿操作的旧兼容入口；不再独立执行或拥有规则，新任务统一路由到lov-publish-wechat-article的existing-draft管线 |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Book Writing Expert](https://github.com/lovstudio/write-professional-book-skill) (`write-professional-book`) | [写书专家](https://github.com/lovstudio/write-professional-book-skill) | 从大纲开始，逐章写出一本完整的书，技术、教程、专著多种风格。 |
+| ![Free](https://img.shields.io/badge/Free-green) | [Book Writing Expert](https://github.com/lovstudio/write-professional-book-skill) (`write-professional-book`) | [写书专家](https://github.com/lovstudio/write-professional-book-skill) | 从大纲开始，逐章写出一本完整的书，技术、教程、专著多种风格。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [My Writing Voice](https://github.com/lovstudio/writing-style-skill) (`writing-style`) | [我的文风](https://github.com/lovstudio/writing-style-skill) | 用 19 篇真实样本校准的个人声音完成新写、保真改写与诊断，并经过作者性、篇章、表层和品牌语境门禁。 — 依赖: `branding-consistency`, `human-writing` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [WeChat Archiver](https://github.com/lovstudio/wxmp-cracker-skill) (`wxmp-cracker`) | [公众号神器](https://github.com/lovstudio/wxmp-cracker-skill) | 把微信公众号的文章批量归档成可再利用的整洁文本。 |
+| ![Free](https://img.shields.io/badge/Free-green) | [WeChat Archiver](https://github.com/lovstudio/wxmp-cracker-skill) (`wxmp-cracker`) | [公众号神器](https://github.com/lovstudio/wxmp-cracker-skill) | 按公众号和日期筛选已授权的文章，归档为 Markdown、JSON 或 CSV。 — 依赖: `wxmp-cli` |
 | **开发工具** | | | |
 | ![Free](https://img.shields.io/badge/Free-green) | [Task Capture](https://github.com/lovstudio/add-task-skill) (`add-task`) | [任务随手记](https://github.com/lovstudio/add-task-skill) | 在当前任务清单中按优先级和位置追加事项并保留已有状态 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Web Tool Studio](https://github.com/lovstudio/add-tool-skill) (`add-tool`) | [小工具工坊](https://github.com/lovstudio/add-tool-skill) | 为现有网站新增可用的在线工具，并接入多语言、工具目录、站点地图和必要的成本提示 — 依赖: `branding-consistency` |
@@ -284,28 +272,28 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 | ![Free](https://img.shields.io/badge/Free-green) | [Yet Another Disk Cleaner](https://github.com/lovstudio/yadc-skill) (`yadc`) | [YADC 磁盘排行](https://github.com/lovstudio/yadc-skill) | Global 跨层动态排行。点「…」或右键预览文件夹，支持多选复制路径、标记和跳过。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Shell Shortcuts](https://github.com/lovstudio/zsh-alias-skill) (`zsh-alias`) | [终端快捷指令](https://github.com/lovstudio/zsh-alias-skill) | Addazshalias/functiontotheuser's~/.zshrc,idempotentlyandsafely.SupportsbothASCII |
 | **Video Creation** | | | |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [3D Motion Atlas](https://github.com/lovstudio/3d-motion-media-creator-skill) (`3d-motion-media-creator`) | [三维图志](https://github.com/lovstudio/3d-motion-media-creator-skill) | 没有实拍也能把工序、产品构造与尺度做成三维分章短片，示意画面与真实资料清楚并置。 — 依赖: `branding-consistency`, `motion-media-creator`; 相关: `video-studio` |
+| ![Free](https://img.shields.io/badge/Free-green) | [3D Motion Atlas](https://github.com/lovstudio/3d-motion-media-creator-skill) (`3d-motion-media-creator`) | [三维图志](https://github.com/lovstudio/3d-motion-media-creator-skill) | 没有实拍也能把工序、产品构造与尺度做成三维分章短片，示意画面与真实资料清楚并置。 — 依赖: `branding-consistency`, `motion-media-creator`; 相关: `video-studio` |
 | ![Free](https://img.shields.io/badge/Free-green) | [A City in an Arc](https://github.com/lovstudio/city-arc-skill) (`city-arc`) | [一弧一城](https://github.com/lovstudio/city-arc-skill) | 跟着抵达广播剪一部城市短片，让站棚、伞面和碗沿接成同一道弧。每镜有当地的声音和中英文题名，剪完逐刀叠看。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Video Shrink](https://github.com/lovstudio/compress-video-skill) (`compress-video`) | [视频瘦身](https://github.com/lovstudio/compress-video-skill) | 把指定视频压到尽可能小且画质不明显下降：默认HEVCCRF28保留分辨率，可选质量档、目标体积、VMAF画质门禁与替换原文件模式 |
 | ![Free](https://img.shields.io/badge/Free-green) | [Documentary Short](https://github.com/lovstudio/documentary-media-creator-skill) (`documentary-media-creator`) | [纪录短片](https://github.com/lovstudio/documentary-media-creator-skill) | 用真实影像和当事人自己的话，把一个人或一段反复发生的历史做成 1.5–5 分钟的纪录短片；数字和引语都有出处，出片前后各查一遍。 — 依赖: `branding-consistency`; 相关: `video-studio`, `motivational-media-creator-claude-version`, `voice-director` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Film Series](https://github.com/lovstudio/film-series-skill) (`film-series`) | [系列微电影](https://github.com/lovstudio/film-series-skill) | 一集拍校园，下一集拍灯塔。保留栏目的片头和画幅，换一个人、一个故事，剪出双版短片和分镜。 — 依赖: `branding-consistency` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Fourier Portrait](https://github.com/lovstudio/fourier-portrait-skill) (`fourier-portrait`) | [傅里叶画像](https://github.com/lovstudio/fourier-portrait-skill) | 把一张人像照片做成竖版短片：一串旋转的圆逐级画出整张脸，配乐、旁白与音效卡点，在重拍处揭晓。 — 依赖: `branding-consistency`; 相关: `video-studio` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Group Interview Short](https://github.com/lovstudio/group-interview-media-creator-skill) (`group-interview-media-creator`) | [群访短片](https://github.com/lovstudio/group-interview-media-creator-skill) | 把一场饭局或沙龙的多人手机实录按人组织：一条全员出场的竖版主片，每位嘉宾可再各出一条单人短片，逐人落实不露出与删词要求。 — 依赖: `branding-consistency`, `video-studio`, `interview-media-creator`; 相关: `interview-media-creator`, `video-studio`, `media-publisher` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Interview Short](https://github.com/lovstudio/interview-media-creator-skill) (`interview-media-creator`) | [采访短片](https://github.com/lovstudio/interview-media-creator-skill) | 把一场手机采访剪成 2–4 分钟的视频号竖版短片：被访者原话冷开场、5 章重排、提问卡与大字幕、人名条、配乐与封面 A/B 一次交付。 — 依赖: `branding-consistency`, `video-studio`; 相关: `group-interview-media-creator`, `koubo-media-creator`, `video-studio`, `media-publisher`, `motion-media-creator`, `logo-sting`, `visit-media-creator` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Fourier Portrait](https://github.com/lovstudio/fourier-portrait-skill) (`fourier-portrait`) | [傅里叶画像](https://github.com/lovstudio/fourier-portrait-skill) | 把一张人像照片做成竖版短片：一串旋转的圆逐级画出整张脸，配乐、旁白与音效卡点，在重拍处揭晓。 — 依赖: `branding-consistency`; 相关: `video-studio` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Group Interview Short](https://github.com/lovstudio/group-interview-media-creator-skill) (`group-interview-media-creator`) | [群访短片](https://github.com/lovstudio/group-interview-media-creator-skill) | 把一场饭局或沙龙的多人手机实录按人组织：一条全员出场的竖版主片，每位嘉宾可再各出一条单人短片，逐人落实不露出与删词要求。 — 依赖: `branding-consistency`, `video-studio`, `interview-media-creator`; 相关: `interview-media-creator`, `video-studio`, `media-publisher` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Interview Short](https://github.com/lovstudio/interview-media-creator-skill) (`interview-media-creator`) | [采访短片](https://github.com/lovstudio/interview-media-creator-skill) | 把一场手机采访剪成 2–4 分钟的视频号竖版短片：被访者原话冷开场、5 章重排、提问卡与大字幕、人名条、配乐与封面 A/B 一次交付。 — 依赖: `branding-consistency`, `video-studio`; 相关: `group-interview-media-creator`, `koubo-media-creator`, `video-studio`, `media-publisher`, `motion-media-creator`, `logo-sting`, `visit-media-creator` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Talking-head Short](https://github.com/lovstudio/koubo-media-creator-skill) (`koubo-media-creator`) | [口播短片](https://github.com/lovstudio/koubo-media-creator-skill) | 给一个主题，口播稿、提词器、上屏证据与封面全备好；你照提词器录一条，它自动挑出念对的那一遍，剪成上素材下出镜的竖版成片。 — 依赖: `branding-consistency`; 相关: `interview-media-creator`, `media-publisher`, `logo-sting`, `promo-media-creator`, `video-studio`, `review-media-creator` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Laozhang Psychology Style Video](https://github.com/lovstudio/laozhang-style-media-creator-skill) (`laozhang-style-media-creator`) | [老张心理风格短视频](https://github.com/lovstudio/laozhang-style-media-creator-skill) | 用可追溯的参考风格，把新选题写成原创口播、分镜和剪辑计划，不复制原作者身份。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Logo Sting](https://github.com/lovstudio/logo-sting-skill) (`logo-sting`) | [品牌片尾](https://github.com/lovstudio/logo-sting-skill) | 把官方 Logo 做成卡拍的片尾动画与同帧音效：笔画逐拍砸入、字标落在小节线，所有视频 Skill 共用这一段片尾。 — 相关: `koubo-media-creator`, `interview-media-creator`, `video-studio`, `promo-media-creator` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Video Style Cloner](https://github.com/lovstudio/media-cloner-skill) (`media-cloner`) | [视频风格复刻](https://github.com/lovstudio/media-cloner-skill) | 把任一博主的公开作品变成可追溯的八维风格包、留出检验、风格说明书与 Remotion 包装模板，不复制原作者身份。 — 依赖: `branding-consistency`; 相关: `blogger-cloner`, `video-studio` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Video Studio](https://lovstudio.ai/skills/video-studio) (`video-studio`) | [Video Studio](https://lovstudio.ai/skills/video-studio) | 天才剪辑师能把长谈剪成访谈，把录屏做成教程，把数据做成动画。也能制作纪录片、宣传片和作品集。 — 依赖: `branding-consistency`; 相关: `group-interview-media-creator`, `interview-media-creator`, `media-publisher`, `motion-media-creator`, `motivational-media-creator`, `logo-sting`, `fourier-portrait`, `koubo-media-creator`, `promo-media-creator`, `media-cloner`, `3d-motion-media-creator`, `motivational-media-creator-claude-version`, `visit-media-creator`, `review-media-creator`, `documentary-media-creator`, `voice-director` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Video Studio](https://lovstudio.ai/skills/video-studio) (`video-studio`) | [Video Studio](https://lovstudio.ai/skills/video-studio) | 天才剪辑师能把长谈剪成访谈，把录屏做成教程，把数据做成动画。也能制作纪录片、宣传片和作品集。 — 依赖: `branding-consistency`; 相关: `group-interview-media-creator`, `interview-media-creator`, `media-publisher`, `motion-media-creator`, `motivational-media-creator`, `logo-sting`, `fourier-portrait`, `koubo-media-creator`, `promo-media-creator`, `media-cloner`, `3d-motion-media-creator`, `motivational-media-creator-claude-version`, `visit-media-creator`, `review-media-creator`, `documentary-media-creator`, `voice-director` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Video Prep](https://github.com/lovstudio/media-preprocessor-skill) (`media-preprocessor`) | [视频素材精整](https://github.com/lovstudio/media-preprocessor-skill) | 把长实录提亮、按内容整理，交付可剪素材与源时间码。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Video Publisher](https://github.com/lovstudio/media-publisher-skill) (`media-publisher`) | [视频分发助手](https://github.com/lovstudio/media-publisher-skill) | 发布视频号、B 站、小红书或抖音时冻结用户终稿，逐项核验封面与字段，经确认后再提交并回读状态。 — 依赖: `branding-consistency`; 相关: `group-interview-media-creator`, `interview-media-creator`, `koubo-media-creator`, `video-studio`, `motion-media-creator`, `motivational-media-creator`, `promo-media-creator`, `visit-media-creator`, `review-media-creator`, `voice-director` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Camera Media Keeper](https://github.com/lovstudio/migrate-camera-media-skill) (`migrate-camera-media`) | [相机素材管家](https://github.com/lovstudio/migrate-camera-media-skill) | 把相机素材完整转存到 SSD，逐文件校验，并留下可复查的转存报告。 — 依赖: `branding-consistency` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Motion Atlas](https://github.com/lovstudio/motion-media-creator-skill) (`motion-media-creator`) | [动态图志](https://github.com/lovstudio/motion-media-creator-skill) | 无实拍，把一个主题沿时间、地图、图鉴、工序或尺度分章，做成每章一种视觉、带旁白与大字幕的动态设计短片，16:9 成片、三比例封面与质检一次交付。 — 依赖: `branding-consistency`; 相关: `interview-media-creator`, `video-studio`, `media-publisher`, `motivational-media-creator` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Motion Atlas](https://github.com/lovstudio/motion-media-creator-skill) (`motion-media-creator`) | [动态图志](https://github.com/lovstudio/motion-media-creator-skill) | 无实拍，把一个主题沿时间、地图、图鉴、工序或尺度分章，做成每章一种视觉、带旁白与大字幕的动态设计短片，16:9 成片、三比例封面与质检一次交付。 — 依赖: `branding-consistency`; 相关: `interview-media-creator`, `video-studio`, `media-publisher`, `motivational-media-creator` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Motivational Film](https://github.com/lovstudio/motivational-media-creator-skill) (`motivational-media-creator`) | [励志视频](https://github.com/lovstudio/motivational-media-creator-skill) | 按手工川的创作标准，把真实困境与选择整理成原创口播、分镜、声音设计及权利可查的制作包；不含自动拍摄、渲染、素材授权或平台发布。 — 依赖: `branding-consistency`; 相关: `video-studio`, `motion-media-creator`, `media-publisher` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Motivational Film (Claude edition)](https://github.com/lovstudio/motivational-media-creator-claude-version-skill) (`motivational-media-creator-claude-version`) | [励志短片 · Claude 版](https://github.com/lovstudio/motivational-media-creator-claude-version-skill) | 按参考片实测的节奏，把一个人或团队真实的倒下与起来做成励志短片，渲染前体检时间线，渲染后复测成片。 — 依赖: `branding-consistency`; 相关: `video-studio`, `documentary-media-creator` |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Product Promo](https://github.com/lovstudio/promo-media-creator-skill) (`promo-media-creator`) | [产品宣传片](https://github.com/lovstudio/promo-media-creator-skill) | 给产品官网、文档和一份定稿口播稿，用产品自己的配色和真实素材做运镜镜头，没测过的结果诚实留空，配好音效、独立终检后交付竖版宣传片。 — 依赖: `branding-consistency`, `koubo-media-creator`; 相关: `koubo-media-creator`, `logo-sting`, `media-publisher`, `video-studio`, `visit-media-creator`, `review-media-creator`, `promo-poster` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Product Promo](https://github.com/lovstudio/promo-media-creator-skill) (`promo-media-creator`) | [产品宣传片](https://github.com/lovstudio/promo-media-creator-skill) | 给产品官网、文档和一份定稿口播稿，用产品自己的配色和真实素材做运镜镜头，没测过的结果诚实留空，配好音效、独立终检后交付竖版宣传片。 — 依赖: `branding-consistency`, `koubo-media-creator`; 相关: `koubo-media-creator`, `logo-sting`, `media-publisher`, `video-studio`, `visit-media-creator`, `review-media-creator`, `promo-poster` |
 | ![Free](https://img.shields.io/badge/Free-green) | [WeChat Channels Publisher](https://github.com/lovstudio/publish-wechat-channels-skill) (`publish-wechat-channels`) | [视频号发布助手](https://github.com/lovstudio/publish-wechat-channels-skill) | 通过视频号助手发布视频，逐项回读文案、话题、封面与原创状态，并核验最终结果。 |
-| ![Paid](https://img.shields.io/badge/Paid-blueviolet) | [Hands-on Review](https://github.com/lovstudio/review-media-creator-skill) (`review-media-creator`) | [产品实测片](https://github.com/lovstudio/review-media-creator-skill) | 把真用过一款产品的录屏剪成有好有坏的短片：录之前给你一页实测单，交审前逐句核对片里的结果、用时、花费和价格。 — 依赖: `branding-consistency`, `video-studio`; 相关: `koubo-media-creator`, `video-studio`, `media-publisher`, `promo-media-creator`, `visit-media-creator` |
+| ![Free](https://img.shields.io/badge/Free-green) | [Hands-on Review](https://github.com/lovstudio/review-media-creator-skill) (`review-media-creator`) | [产品实测片](https://github.com/lovstudio/review-media-creator-skill) | 把真用过一款产品的录屏剪成有好有坏的短片：录之前给你一页实测单，交审前逐句核对片里的结果、用时、花费和价格。 — 依赖: `branding-consistency`, `video-studio`; 相关: `koubo-media-creator`, `video-studio`, `media-publisher`, `promo-media-creator`, `visit-media-creator` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Video Chapters](https://github.com/lovstudio/video-chapter-skill) (`video-chapter`) | [视频章节师](https://github.com/lovstudio/video-chapter-skill) | 从字幕确定章节，在 React 工作台调整切点与样式，再导出透明章节条、烧录成片或剪辑软件素材包。 — 依赖: `branding-consistency` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Video Stills](https://github.com/lovstudio/video-moments-skill) (`video-moments`) | [精彩定格](https://github.com/lovstudio/video-moments-skill) | 从课程和活动视频挑选真实瞬间，完成色彩还原与统一提亮，交付可回溯的照片组。 — 依赖: `branding-consistency`; 相关: `event-photo` |
 | ![Free](https://img.shields.io/badge/Free-green) | [Video2PPT](https://github.com/lovstudio/video2ppt-skill) (`video2ppt`) | [视频转 PPT](https://github.com/lovstudio/video2ppt-skill) | 把演讲、网课和录屏视频还原成去重后的幻灯片，裁掉讲者与字幕，导出带时间点的 PPTX 和 PDF。 |
@@ -328,41 +316,13 @@ Skill 的实际内容有两种组织方式：直接放在本仓库的 `skills/<n
 
 ## 安装
 
-统一使用 `npx lovstudio` 入口：
-
 ```bash
-# 装单个技能
-npx lovstudio skills add any2pdf
-
-# 一次安装全部免费技能；付费技能请逐个兑换
-npx lovstudio skills add skills
-
-# 付费技能：登录后确认 Credits 兑换
-npx lovstudio skills add proposal
+npx lovstudio skills add video-studio -g -y
 ```
-
-免费技能会直接安装。付费技能会先完成登录与 Credits 兑换，再从 lovstudio.ai 下载源码安装；非交互环境请追加
-`-y`，例如 `npx lovstudio skills add proposal -y`。
-
-通过 [agentskills.io](https://agentskills.io) 可浏览并一键安装。
 
 ## 工作原理
 
-```
-lovstudio/skills (本仓库)            ← Lovstudio 技能生态统一总索引
-├── README.md                        ← 中文版总索引（默认）
-├── README.en.md                     ← English index
-└── skills/<name>/                    ← 免费技能镜像
-
-lovstudio/<name>-skill               ← 常规技能的独立源码仓库
-├── SKILL.md                         ← 技能定义（frontmatter + 文档）
-├── scripts/                         ← 实现（Python / Shell / Node）
-├── README.md                        ← 单技能安装与使用说明
-└── examples/ · references/          ← 可选资源
-
-```
-
-**`paid` 字段**放在 `skills.yaml`（本仓库）中，而不是每个 SKILL.md 里——它是商业分类，不是技能本身的属性。付费技能代码私有，但公开的触发信息（名称、简介、分类）仍在此索引，以便 agentskills.io 展示并引导购买。
+所有公开 Skill 均通过免费镜像安装。安装器会一并解析依赖。源仓库与公开安装包分开管理。
 
 ## 贡献
 
@@ -372,9 +332,7 @@ lovstudio/<name>-skill               ← 常规技能的独立源码仓库
 
 ## 许可证
 
-- **本索引仓库**：MIT
-- **免费技能**：MIT（详见各仓库的 LICENSE）
-- **付费技能**：商业许可——详见各技能的购买页面
+本索引仓库采用 MIT 许可。免费安装不改变各 Skill 的许可条件，使用时请查看对应的许可文件。
 
 ## Star 历史
 
@@ -383,5 +341,5 @@ lovstudio/<name>-skill               ← 常规技能的独立源码仓库
 ---
 
 <p align="center">
-  <sub>使用 <a href="https://claude.com/claude-code">Claude Code</a> 构建 · 由 <a href="https://lovstudio.ai">Lovstudio</a> 出品</sub>
+  <sub>使用 <a href="https://claude.com/claude-code">Claude Code</a> 构建 · 由 <a href="https://lovstudio.ai">Lovstudio.AI</a> 出品</sub>
 </p>
