@@ -1,5 +1,7 @@
 schema: lovstudio/skill-card/v1
-version: "0.1.0"
+version: "0.2.0"
+display_name: "Take Note"
+name_zh: "一段笔记"
 description: 把对话、实测或观察里的一件发现写成一段独立可读的笔记。
 owner:
   team: Lovstudio.AI

@@ -11551,14 +11551,14 @@ skills:
     review_trigger_en: Review after ten real samples with ground truth or a rendering change.
     card_path: pricing-cards/mosaic-reader.md
 - name: paragraph-note
-  runtime_name: lov-paragraph-note
-  display_name: Paragraph Note
+  runtime_name: lov-take-note
+  display_name: Take Note
   name_zh: 一段笔记
   repo: lovstudio/paragraph-note-skill
   paid: false
   category: General
-  version: 0.1.0
-  updated_at: 2026-12-16 09:41:50+00:00
+  version: 0.2.0
+  updated_at: 2026-12-16 09:56:00+00:00
   description: Turn a discussion, observation or excerpt into a self-contained paragraph with the key example and its explanation.
   tagline_zh: 把对话里值得记住的发现写成一段笔记，留住具体的例子和恍然大悟的那一步。
   tagline_en: Turn a discovery into one short note that keeps the example and the explanation together.

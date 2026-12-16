@@ -1,6 +1,6 @@
-# 一段笔记 · Paragraph Note
+# 一段笔记 · Take Note
 
-![Version](https://img.shields.io/badge/version-0.1.0-CC785C)
+![Version](https://img.shields.io/badge/version-0.2.0-CC785C)
 
 一场对话里，有时只想留住弄明白一件事的那几句话。说「有意思，摘要成一段 note」，就能得到一段可以直接放进笔记本的文字。
 
@@ -16,11 +16,13 @@
 
 ## 使用与安装
 
+直接调用 `lov-take-note`，或说「摘要成一段 note」。原来的安装短名 `paragraph-note` 和网页链接保持不变。
+
 ```bash
 npx lovstudio skills add paragraph-note -g -y
 ```
 
-- 接在讨论后说「摘要成一段 note」，默认写最近弄明白的那件事。
+- 接在讨论后直接用 `lov-take-note`，默认写最近弄明白的那件事。
 - 选中材料说「只记这里为什么算出两个数，术语保留英文」。
 - 也可以说「100 字内，纯文本，把没弄清的原因留着」。
 
