@@ -155,7 +155,7 @@
     {
       "name": "general",
       "source": "./",
-      "description": "General — 39 free skills bundled together.",
+      "description": "General — 40 free skills bundled together.",
       "category": "General",
       "skills": [
         "./skills/image-translation-errata",
@@ -198,7 +198,8 @@
         "./skills/project-handover",
         "./skills/init-jam",
         "./skills/prompt-distiller",
-        "./skills/mosaic-reader"
+        "./skills/mosaic-reader",
+        "./skills/paragraph-note"
       ],
       "strict": false
     },

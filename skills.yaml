@@ -11550,3 +11550,39 @@ skills:
     review_trigger_zh: 获得十组有原文的真实样本或渲染方式变化时复评。
     review_trigger_en: Review after ten real samples with ground truth or a rendering change.
     card_path: pricing-cards/mosaic-reader.md
+- name: paragraph-note
+  runtime_name: lov-paragraph-note
+  display_name: Paragraph Note
+  name_zh: 一段笔记
+  repo: lovstudio/paragraph-note-skill
+  paid: false
+  category: General
+  version: 0.1.0
+  updated_at: 2026-12-16 09:41:50+00:00
+  description: Turn a discussion, observation or excerpt into a self-contained paragraph with the key example and its explanation.
+  tagline_zh: 把对话里值得记住的发现写成一段笔记，留住具体的例子和恍然大悟的那一步。
+  tagline_en: Turn a discovery into one short note that keeps the example and the explanation together.
+  depends_on:
+  - branding-consistency
+  pricing:
+    model: free_entry
+    visibility: public
+    list_price_credits: 0
+    launch_price_credits: 0
+    price_range_credits: [0, 0]
+    delivery_unit_zh: 单段笔记写法、取舍示例和可复现的对照实验
+    delivery_unit_en: A writing guide, examples and a reproducible comparison
+    value_zh: 回看笔记时，无需翻找原对话就能重温问题、证据和解释。
+    value_en: Revisit the question, evidence and explanation without reopening the chat.
+    anchor_zh: 五句话留住一次问答中的发现。另用字符串去重实验核对两种计数和结果。
+    anchor_en: A five-sentence note captures one discovery. A separate text experiment verifies the counts.
+    basis_zh: 通用模型即可使用，尚无独立省时数据，免费开放。
+    basis_en: Free to use with a general text model. Time savings have not been independently measured.
+    boundary_zh: 根据已有材料成段，不含模型用量、外部调查、存储和发布。
+    boundary_en: Uses supplied material only. Model usage, research, storage and publishing are excluded.
+    maintenance_zh: 依据真实反馈维护写法和示例。
+    maintenance_en: Update the examples in response to writing feedback.
+    confidence: low
+    review_trigger_zh: 增加批量服务或获得跨用户复用数据后复评。
+    review_trigger_en: Reassess after a change in scope or evidence of repeated use across users.
+    card_path: pricing-cards/paragraph-note.md
