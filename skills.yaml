@@ -3151,13 +3151,13 @@ skills:
   - review-media-creator
   - documentary-media-creator
   - voice-director
-  updated_at: 2026-12-16 03:50:16+00:00
+  updated_at: 2026-12-16 03:56:53+00:00
   display_name: Video Studio
   repo: lovstudio/media-creator-skill
   name_zh: Video Studio
   paid: true
   category: Video Creation
-  version: 0.52.0
+  version: 0.52.1
   description: Video Studio edits interviews, talking heads, screen recordings, travel stories and documentaries. Turn data into motion graphics, produce product films or show a range of work in one reel.
   tagline_en: Cut interviews, demos and documentaries, animate data and deliver both landscape and portrait edits.
   tagline_zh: 天才剪辑师能把长谈剪成访谈，把录屏做成教程，把数据做成动画。也能制作纪录片、宣传片和作品集。
