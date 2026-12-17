@@ -701,6 +701,10 @@ class Context:
         self._load_schema(database)
         return self._tables[key]
 
+    def cached_tables(self, database: Database) -> Optional[List[str]]:
+        """Use an already-read directory without opening another snapshot."""
+        return self._tables.get(str(database.spec.path))
+
     def columns(self, database: Database, table: str) -> List[str]:
         key = (str(database.spec.path), table)
         self._load_schema(database)
@@ -1188,6 +1192,8 @@ def message_rows(
     end_ts: Optional[int],
     limit: int,
     include_deleted: bool,
+    *,
+    exact_tables: Optional[Sequence[str]] = None,
 ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], Dict[str, Any]]:
     errors: List[Dict[str, Any]] = []
     contacts, contact_errors = contact_rows(ctx, contact, 1000) if contact else ([], [])
@@ -1198,6 +1204,10 @@ def message_rows(
     if contact and contact not in identifiers:
         identifiers.append(contact)
     allowed_tables = {variant.lower() for identity in identifiers for variant in table_variants(identity)} if contact else None
+    if exact_tables is not None:
+        # Page selections have already been resolved. Never expand a display
+        # name to partial contact matches when reading an individual thread.
+        allowed_tables = {table.lower() for table in exact_tables}
     table_to_identity = {
         variant.lower(): item["username"] for item in contacts for variant in table_variants(item["username"])
     }
@@ -1868,10 +1878,8 @@ def moment_media_rows(posts: List[Dict[str, Any]], target: Path) -> Tuple[List[D
 
 
 def record_row(ctx: Context, database_path: str, table: str, rowid: int) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
-    target = Path(database_path).expanduser().resolve()
-    database = next((db for db in ctx.databases if db.spec.path == target), None)
-    if database is None:
-        raise WdbError("指定数据库不在当前数据源中", "record", databasePath=str(target))
+    database = select_database(ctx, database_path)
+    target = database.spec.path
     tables = ctx.tables(database)
     actual_table = next((item for item in tables if item.lower() == table.lower()), None)
     if not actual_table:
@@ -2203,6 +2211,14 @@ def build_parser() -> argparse.ArgumentParser:
     doctor = subparsers.add_parser("doctor", help="检查数据源、依赖、数据库可读性和能力")
     add_format_arg(doctor)
 
+    page = subparsers.add_parser("page", help="本机 WDB Page，浏览会话、选消息和起草回复，不发送")
+    page.add_argument("action", nargs="?", default="start",
+                      choices=["start", "status", "context", "draft", "stop", "serve"],
+                      metavar="{start,status,context,draft,stop}")
+    page.add_argument("--demo", action="store_true", help="仅使用内置合成数据，与本机微信隔离")
+    page.add_argument("--basis", help="写回草稿时传入 page context 的版本标识，正文从标准输入读取")
+    page.add_argument("--limit", type=int, default=20, help="交给宿主的最近消息条数，默认 20，最多 100")
+
     contacts = subparsers.add_parser("contacts", help="查询联系人基本信息")
     contacts.add_argument("--match", help="昵称、备注、微信号或 wxid 片段")
     contacts.add_argument("--limit", type=int, default=200)
@@ -2244,7 +2260,7 @@ def build_parser() -> argparse.ArgumentParser:
     add_format_arg(stats)
 
     record = subparsers.add_parser("record", help="按 databasePath + tableName + rowid 精确读取")
-    record.add_argument("--database", dest="record_database", required=True)
+    record.add_argument("--database", dest="record_database", required=True, help="完整路径或唯一文件名")
     record.add_argument("--table", required=True)
     record.add_argument("--rowid", type=int, required=True)
     add_format_arg(record)
@@ -2266,6 +2282,20 @@ def build_parser() -> argparse.ArgumentParser:
 def run(args: argparse.Namespace) -> Tuple[Any, Dict[str, Any]]:
     if getattr(args, "limit", 1) <= 0:
         raise WdbError("limit 必须大于 0", "arguments", limit=args.limit)
+    if args.command == "page":
+        # Both the kit's compatibility entry point and the query module use
+        # one copy of the local page. Other CLI commands stay standalone.
+        here = Path(__file__).resolve().parent
+        module = here if (here / "wdb_page.py").is_file() else here.parent / "skills" / "wdb-query" / "scripts"
+        if not (module / "wdb_page.py").is_file():
+            raise WdbError("请安装包含 WDB Page 的完整查询模块", "page")
+        sys.path.insert(0, str(module))
+        try:
+            import wdb_page
+            data = wdb_page.command(args, sys.modules[__name__])
+            return data, build_meta("page", data, [])
+        finally:
+            sys.path.pop(0)
     direct_selector = None
     if args.command == "record":
         direct_selector = args.record_database
