@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="wdb-session" content="__WDB_NONCE__">
+  <title>WDB · 微信会话</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/page.css">
+  <script defer src="/page.js"></script>
+</head>
+<body>
+<main id="desk">
+  <section id="inbox" aria-label="微信会话">
+    <header class="bar">
+      <svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="currentColor"/>
+        <path d="M7 10.5A3.5 3.5 0 0 1 10.5 7h11A3.5 3.5 0 0 1 25 10.5v8a3.5 3.5 0 0 1-3.5 3.5h-6L10 26v-4.1a3.6 3.6 0 0 1-3-3.4Z" fill="white"/>
+        <path d="M11 12.5h10M11 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <h1>WDB</h1><small id="demo" hidden>演示</small>
+      <span id="sync" role="status">正在读取</span>
+      <button id="refresh" class="icon" data-icon="refresh" aria-label="刷新会话" title="刷新会话"></button>
+    </header>
+    <div class="tools">
+      <label class="search"><span data-icon="search"></span>
+        <input type="search" id="query" placeholder="搜索会话或最近消息" aria-label="搜索会话或最近消息" title="在最近 160 个会话中搜索名称和最后一条消息" autocomplete="off">
+      </label>
+      <button class="icon" id="filter" data-icon="filter" aria-label="筛选会话类型" title="筛选会话类型"></button>
+    </div>
+    <nav id="tabs" aria-label="筛选会话">
+      <button data-tab="all" aria-pressed="true">最近</button>
+      <button data-tab="pending" title="最后一条消息来自对方的私聊">待回 <span></span></button>
+      <button data-tab="unread">未读 <span></span></button>
+      <button data-tab="drafts">草稿 <span></span></button>
+    </nav>
+    <div class="notice" id="inboxNotice" hidden></div>
+    <div class="scroll" id="list" aria-busy="true">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </section>
+  <section id="reader" aria-label="聊天记录">
+    <div id="welcome" class="empty">
+      <span data-icon="chat"></span>
+      <p>选择会话，查看消息</p>
+    </div>
+    <div id="thread" hidden>
+      <header class="bar">
+        <button class="icon" id="back" data-icon="back" aria-label="返回会话" title="返回会话"></button>
+        <div class="person"><h2 id="title"></h2><div id="subtitle"></div></div>
+        <button class="icon" id="find" data-icon="search" aria-label="查找消息" title="查找消息"></button>
+        <button class="icon" id="threadRefresh" data-icon="refresh" aria-label="刷新消息" title="刷新消息"></button>
+        <button class="icon" id="more" data-icon="more" aria-label="更多操作" title="更多操作"></button>
+      </header>
+      <div id="findBar" class="tools" hidden>
+        <label class="search"><span data-icon="search"></span>
+          <input id="needle" type="search" placeholder="查找已加载的消息" aria-label="查找已加载的消息" autocomplete="off">
+          <span id="found"></span>
+        </label>
+        <button id="prev" class="icon" data-icon="up" aria-label="上一条"></button>
+        <button id="next" class="icon" data-icon="down" aria-label="下一条"></button>
+        <button id="closeFind" class="icon" data-icon="x" aria-label="关闭查找"></button>
+      </div>
+      <div id="threadNotice" class="notice" hidden></div>
+      <div id="timeline">
+        <div id="messages" class="scroll" tabindex="0" aria-label="消息"></div>
+        <button id="bottom" hidden><span data-icon="down"></span>回到最新</button>
+      </div>
+      <footer>
+        <div class="notice" id="conflict" role="alert" hidden>
+          <span>未能保存，输入仍在本页</span>
+          <button id="keepLocal">保留输入</button>
+          <button id="useSaved">用已存稿</button>
+        </div>
+        <div class="selection" id="selection" hidden>
+          <span data-icon="quote"></span>
+          <button id="jump"></button>
+          <button id="copySelected" class="icon" data-icon="copy" aria-label="复制选中消息" title="复制选中消息"></button>
+          <button id="clear" class="icon" data-icon="x" aria-label="取消选择" title="取消选择"></button>
+        </div>
+        <div class="compose">
+          <textarea id="draft" rows="2" placeholder="写回复…" aria-label="回复草稿" maxlength="6000" spellcheck="false" autocomplete="off"></textarea>
+          <div class="actions">
+            <small id="saved">仅本次会话保留</small>
+            <button id="copy" class="primary" disabled title="⌘ Enter 复制回复，去微信粘贴发送"><span data-icon="copy"></span>复制回复</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+<dialog id="menu" aria-label="操作菜单"><div id="choices"></div></dialog>
+<dialog id="manual" aria-label="手动复制">
+  <h2>手动复制</h2><p>浏览器未允许写入剪贴板，请按 ⌘C 复制。</p>
+  <textarea readonly id="copyText" rows="6" aria-label="待复制内容"></textarea>
+  <form method="dialog"><button class="primary">完成</button></form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

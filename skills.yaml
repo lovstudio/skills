@@ -3573,7 +3573,7 @@ skills:
     card_path: pricing-cards/repo2docs.md
 - name: wdb-cli
   runtime_name: lov-wdb-cli
-  updated_at: 2026-11-16 15:55:49+00:00
+  updated_at: 2026-12-17 02:47:11+00:00
   skillpay_product_id: P0806000201871143
   display_name: Universal WeChat Key
   repo: lovstudio/wdb-cli-skill
@@ -3581,12 +3581,10 @@ skills:
   paid: false
   category: General
   skill_path: ''
-  version: 0.6.7
-  description: Query contacts, chats and messages in an authorized local WeChat workspace
-    with traceable records.
-  tagline_en: Query contacts, chats and messages in an authorized local WeChat workspace
-    with traceable records.
-  tagline_zh: 在已授权的本机微信数据中查找联系人、群聊和消息，保留原始记录位置。
+  version: 0.7.0
+  description: Find local WeChat conversations, review open replies and select messages to draft a response in WDB Page.
+  tagline_en: Find local WeChat conversations, review open replies and select messages to draft a response in WDB Page.
+  tagline_zh: 在本机查找微信会话，用 WDB Page 筛选待回私聊、选择消息和起草回复，核对后自行发送。
   related:
   - wdb-networkx-analysis
   - wdb-cowork
@@ -3600,9 +3598,8 @@ skills:
     visibility: public
     delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
     delivery_unit_en: Install this Skill and its runtime files for free.
-    value_zh: 在已授权的本机微信数据中查找联系人、群聊和消息，保留原始记录位置。
-    value_en: Query contacts, chats and messages in an authorized local WeChat workspace
-      with traceable records.
+    value_zh: 在本机查找微信会话，用 WDB Page 筛选待回私聊、选择消息和起草回复，核对后自行发送。
+    value_en: Find local WeChat conversations, review open replies and select messages to draft a response in WDB Page.
     anchor_zh: 在已授权的本机微信数据中查找联系人、群聊和消息，保留原始记录位置。
     anchor_en: Query contacts, chats and messages in an authorized local WeChat workspace
       with traceable records.
