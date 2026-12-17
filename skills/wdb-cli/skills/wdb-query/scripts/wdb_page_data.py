@@ -16,6 +16,7 @@ from typing import Optional
 
 LIMIT = 160
 MAX_MESSAGES = 300
+PIN_MASK = 0x800  # macOS WeChat 4.x, contact.flag bit 11 (shared by chats and groups).
 BACKGROUND = {"filehelper", "fmessage", "medianote", "newsapp", "weixin", "notifymessage",
               "notification_messages", "brandsessionholder", "officialaccounts", "folded_chats",
               "qqmail", "tmessage", "floatbottle", "weixinreminder", "message_fold"}
@@ -59,6 +60,13 @@ class Chat:
     muted: bool
     own: Optional[bool]
     last_id: str = ""
+    pinned: bool = False
+
+    @property
+    def special(self):
+        if self.username == "filehelper":
+            return "文件传输助手"
+        return "公众号" if self.username.startswith("gh_") else ""
 
     @property
     def stamp(self):
@@ -66,7 +74,8 @@ class Chat:
 
     def view(self):
         return dict(id=self.key, name=self.name, group=self.group, time=self.time,
-                    preview=self.preview, unread=self.unread, muted=self.muted, own=self.own)
+                    preview=self.preview, unread=self.unread, muted=self.muted, own=self.own,
+                    pinned=self.pinned, special=self.special)
 
 
 def col(api, columns, options, default="NULL"):
@@ -74,7 +83,7 @@ def col(api, columns, options, default="NULL"):
     return api.quote_identifier(match) if match else default
 
 
-def session_rows(api, ctx, db):
+def session_rows(api, ctx, db, pins):
     table = next((t for t in ctx.tables(db) if t.lower() == "sessiontable"), None)
     if not table:
         return None
@@ -87,13 +96,24 @@ def session_rows(api, ctx, db):
         "sender": ["last_msg_sender"],
         "speaker": ["last_sender_display_name"],
         "kind": ["last_msg_type"],
-        "mid": ["last_msg_local_id", "last_msg_server_id", "last_msg_id"],
+        "mid": ["last_msg_local_id", "last_msg_locald_id", "last_msg_server_id", "last_msg_id"],
     }
     select = ", ".join(col(api, columns, keys) + " AS " + api.quote_identifier(key)
                        for key, keys in fields.items())
     hidden = col(api, columns, ["is_hidden"], "0")
-    return db.query(f"SELECT {select} FROM {api.quote_identifier(table)} "
-                    f"WHERE coalesce({hidden},0)=0 ORDER BY stamp DESC LIMIT {LIMIT * 3}")
+    # Pin membership must be resolved BEFORE the SQL limit. A chat may have
+    # been silent for years. sort_timestamp orders rows but is not a message
+    # timestamp (e.g. it can change with a draft).
+    user = col(api, columns, fields["user"])
+    sort = col(api, columns, ["sort_timestamp"])
+    priority = ""
+    if pins:
+        ids = ",".join(api.sql_text(uid) for uid in sorted(pins))
+        priority = f"({user} IN ({ids})) DESC, "
+    return db.query(f"SELECT {select}, {sort} AS sort_time FROM {api.quote_identifier(table)} "
+                    f"WHERE coalesce({hidden},0)=0 ORDER BY {priority}"
+                    f"coalesce(nullif(sort_time,0),stamp,0) DESC, stamp DESC, {user} "
+                    f"LIMIT {LIMIT * 3 + len(pins)}")
 
 
 def contacts(api, ctx, databases, users):
@@ -157,6 +177,7 @@ class Source:
         self.identity = None
         self.watch_paths = []
         self.directory = {}
+        self.pin_index = {}
 
     @contextlib.contextmanager
     def scope(self):
@@ -203,6 +224,32 @@ class Source:
     def signature(self):
         return [self.fingerprint(path) for path in self.watch_paths]
 
+    def pinned_users(self, ctx, databases):
+        """Only exact contact ids. Cache no chat bodies and invalidate on WAL changes."""
+        api, result = self.api, set()
+        for db in api.one_snapshot_at_a_time(databases):
+            path = db.spec.path
+            before = self.fingerprint(path)
+            cached = self.pin_index.get(path)
+            if before and cached and cached[0] == before:
+                result.update(cached[1])
+                continue
+            table = api.find_contact_table(ctx, db)
+            if not table:
+                continue
+            columns = ctx.columns(db, table)
+            user = col(api, columns, api.CONTACT_USERNAME_COLUMNS)
+            flag = col(api, columns, ["flag"])
+            if user == "NULL" or flag == "NULL":
+                continue
+            rows = db.query(f"SELECT {user} AS uid FROM {api.quote_identifier(table)} "
+                            f"WHERE ({flag} & {PIN_MASK}) != 0")
+            pins = {str(row["uid"]) for row in rows if row.get("uid")}
+            if before and before == self.fingerprint(path):
+                self.pin_index[path] = before, pins
+            result.update(pins)
+        return result
+
     def remember(self, ctx, db, before):
         """Only exclude shards known to lack a table, never cache an open snapshot."""
         tables = ctx.cached_tables(db)
@@ -233,35 +280,46 @@ class Source:
                 if stamp >= heads.get(name, {}).get("stamp", 0):
                     heads[name] = dict(user=name, stamp=stamp, sender=row["sender"], direction=row["direction"],
                                        tables=tuple(api.table_variants(name)[:2]) if table in ids else (table,))
-        return sorted(heads.values(), key=lambda r: -r["stamp"])[:LIMIT]
+        return sorted(heads.values(), key=lambda r: -r["stamp"])
 
     def inbox(self):
         api = self.api
         with self.scope() as (ctx, sessions, labels, messages, owner, gap):
+            pins = self.pinned_users(ctx, labels)
             rows = None
             for db in api.one_snapshot_at_a_time(sessions):
-                rows = session_rows(api, ctx, db)
+                rows = session_rows(api, ctx, db, pins)
                 if rows is not None:
                     break
             if rows is None:
                 if not messages:
                     raise PageError("没有可用的会话库或消息库，请检查 WDB CLI 数据源。")
                 rows = self._fallback(ctx, messages, labels, owner)
-            self.watch_paths = [db.spec.path for db in sessions or messages]
-            picked = {}
+            self.watch_paths = list(dict.fromkeys(db.spec.path for db in [*(sessions or messages), *labels]))
+            pinned, recent = {}, {}
             for row in rows:
                 user = str(row.get("user") or "")
-                if not user or user.lower() in BACKGROUND or user.startswith(("gh_", "@", "brandse")):
+                if not user or user.startswith(("@", "brandse")):
                     continue
-                picked.setdefault(user, row)
-                if len(picked) == LIMIT:
-                    break
+                # Preserve the ordinary inbox scope. Explicitly pinned official
+                # accounts and File Transfer Assistant are not pending DMs.
+                if user == "filehelper" or user.startswith("gh_"):
+                    if user not in pins:
+                        continue
+                elif user.lower() in BACKGROUND:
+                    continue
+                if user in pins:
+                    pinned.setdefault(user, row)
+                elif len(recent) < LIMIT:
+                    recent.setdefault(user, row)
+            picked = {**pinned, **recent}
             names, muted = contacts(api, ctx, labels, set(picked))
             chats = []
             for user, row in picked.items():
                 key = tag(self.secret, user)
                 group = user.endswith("@chatroom")
-                title = display(names.get(user), ("群聊" if group else "会话") + " " + key[:4].upper())
+                fallback = "文件传输助手" if user == "filehelper" else ("群聊" if group else "会话") + " " + key[:4].upper()
+                title = display(names.get(user), fallback)
                 own = self._side(row, owner, user)
                 preview = clean(row.get("preview"), 160)
                 summary = display(row.get("speaker"), "") if group else ""
@@ -269,7 +327,8 @@ class Source:
                     preview = summary + " · " + preview
                 chats.append(Chat(key, user, row.get("tables") or tuple(api.table_variants(user)[:2]),
                                   title, group, api.normalize_timestamp(row.get("stamp")) or 0, preview,
-                                  max(0, int(row.get("unread") or 0)), user in muted, own, str(row.get("mid") or "")))
+                                  max(0, int(row.get("unread") or 0)), user in muted, own, str(row.get("mid") or ""),
+                                  pinned=user in pinned))
             warning = "有消息分库未覆盖，最新记录可能不完整。" if gap or not messages else ""
             return chats, warning
 

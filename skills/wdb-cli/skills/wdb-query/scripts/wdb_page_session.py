@@ -11,6 +11,7 @@ from wdb_page_data import MAX_MESSAGES, PageError, tag
 MAX_DRAFT = 6000
 MAX_SELECT = 30
 EMPTY = {"messages": [], "more": False, "warning": ""}
+OUTSIDE_LIST = "会话已不在最近列表中，请在微信核对最新内容。"
 
 
 class Desk:
@@ -133,6 +134,8 @@ class Desk:
         for chat in rows:
             key = chat.key
             book = self.books.setdefault(key, dict(draft="", chosen=[], handled=False, rev=0, error="", limit=60))
+            if book["error"] == OUTSIDE_LIST:
+                book["error"] = ""
             unchanged = key in old and chat.stamp == old[key].stamp
             if unchanged and chat.own is None:
                 chat = replace(chat, own=old[key].own)
@@ -143,13 +146,15 @@ class Desk:
             self.chats[key] = chat
             if self.focus == key and (key == reload or not unchanged) and not self.busy(key):
                 self.schedule(key, book["limit"])
-            if not chat.group and chat.own is None and chat.time and (not unchanged or key == reload):
+            if not chat.group and not chat.special and chat.own is None and chat.time and (not unchanged or key == reload):
                 self.check.append(chat)
         for key in old.keys() - self.chats.keys():
             # Retain unfinished drafts, keeping the exact original conversation id.
             if self.books[key]["draft"] or key == self.focus:
-                self.chats[key] = old[key]
-                self.books[key]["error"] = "会话已不在最近列表中，请在微信核对最新内容。"
+                # Unpinning an old conversation may move it beyond the recent
+                # window. Keep the open editor and draft, never a stale pin.
+                self.chats[key] = replace(old[key], pinned=False)
+                self.books[key]["error"] = OUTSIDE_LIST
             else:
                 self.books.pop(key, None)
                 self.histories.pop(key, None)
@@ -278,7 +283,8 @@ class Desk:
                     items = [m for i, m in enumerate(messages) if i in relevant]
                 else:
                     items = messages[-limit:]
-                return dict(name=chat.name, group=chat.group, basis=version, draft=book["draft"],
+                return dict(name=chat.name, group=chat.group, pinned=chat.pinned, special=chat.special,
+                            basis=version, draft=book["draft"],
                             messages=[dict(m, selected=m["id"] in selected) for m in items],
                             warning=" ".join(filter(None, [self.error, self.warning, book["error"], history["warning"]])),
                             sent=False)

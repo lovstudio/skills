@@ -14,6 +14,7 @@ const icons = {
   mute:'M3 3l18 18M9 5a6 6 0 0 1 9 5v3M6 8v5l-2 4h11m-5 3h4',
   tick:'M4 12l5 5L20 6', box:'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM8 12l3 3 5-6',
   emptyBox:'M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+  pin:'M15 3l6 6-3 1-4 5-1 4-8-8 4-1 5-4 1-3ZM9 15l-6 6',
   all:'M4 5h16M4 12h16M4 19h16',
 };
 function icon(name) {
@@ -42,7 +43,8 @@ let revision = -1, historyTag = '', listTag = '', first = true, seq = 0, applied
 let queue = Promise.resolve(), writing = 0, pollTimer, toastTimer, loading = false;
 const revs = new Map(), local = new Map(), positions = new Map(), conflicts = new Set();
 const current = () => model.chats.find(c => c.id === active);
-const pending = c => !c.group && c.own === false && !c.handled;
+let pinsExpanded;
+const pending = c => !c.group && !c.special && c.own === false && !c.handled;
 const hasDraft = c => local.has(c.id) ? !!local.get(c.id) : c.hasDraft;
 const criteria = {all:()=>true, pending, unread:c=>c.unread>0, drafts:hasDraft};
 const pad = value => String(value).padStart(2,'0');
@@ -123,32 +125,24 @@ function empty(text, glyph='chat') {
   el.append(icon(glyph),node('p','',text));
   return el;
 }
-function paintList() {
-  const query = $('query').value.trim().toLocaleLowerCase();
-  const signature=JSON.stringify([tab,kind,query,active,model.chats,model.updating,model.checking,model.error,
-    [...local].map(([id,text])=>[id,!!text])]);
-  if(signature===listTag)return;
-  listTag=signature;
-  const scoped = model.chats.filter(c => (kind==='all'||c.group===(kind==='group')) &&
-    (!query || (c.name+' '+c.preview).toLocaleLowerCase().includes(query)));
-  for(const button of $('tabs').children) {
-    const key = button.dataset.tab;
-    button.setAttribute('aria-pressed',String(tab===key));
-    const count = button.querySelector('span');
-    if(count) count.textContent = scoped.filter(criteria[key]).length || '';
-  }
-  const rows = scoped.filter(criteria[tab]).map(c => {
-    const row = node('button','chat');
+function chatRow(c) {
+    const row = node('button',c.pinned?'chat pinned':'chat');
     row.dataset.key = c.id;
     row.setAttribute('aria-current', String(c.id===active));
     const info = node('span','summary'), firstLine = node('span','line'), second = node('span','line');
     firstLine.append(node('b','',c.name));
+    if(c.pinned) {
+      const mark=node('span','pin-mark');
+      mark.title='已置顶';mark.setAttribute('aria-label','已置顶');mark.setAttribute('role','img');
+      mark.append(icon('pin'));firstLine.append(mark);
+    }
     if(c.muted && c.group) firstLine.append(icon('mute'));
     if(c.handled) firstLine.append(icon('tick'));
     const at = node('time','',day(c.time)==='今天'?clock(c.time):day(c.time));
     firstLine.append(at);
     if(hasDraft(c)) second.append(node('span','draft-label','草稿'));
-    second.append(node('span','preview',c.preview || (c.group?'群聊':'私聊')));
+    if(c.special==='公众号')second.append(node('span','service-label',c.special));
+    second.append(node('span','preview',c.preview || (c.special?'暂无消息':c.group?'群聊':'私聊')));
     if(c.unread) second.append(node('span','count'+(c.muted?' muted':''),c.unread>99?'99+':c.unread));
     else if(pending(c)) {
       const dot = node('span','dot');
@@ -159,8 +153,59 @@ function paintList() {
     row.append(avatar(c.name,c.group),info);
     row.onclick = () => openChat(c.id);
     return row;
-  });
+}
+function pinPreference() {return model.demo?'wdb.demo.pinsExpanded':'wdb.pinsExpanded';}
+function pinnedSection(pins) {
+  const section=node('section','pin-section');
+  section.setAttribute('aria-label','置顶聊天');
+  const items=node('div','pin-items');
+  items.id='pinnedChats';items.hidden=!pinsExpanded;
+  if(pinsExpanded)items.append(...pins.map(chatRow));
+  const toggle=node('button','pin-toggle');
+  toggle.id='pinToggle';
+  toggle.setAttribute('aria-expanded',String(pinsExpanded));
+  toggle.setAttribute('aria-controls',items.id);
+  toggle.classList.toggle('contains-active',!pinsExpanded && pins.some(c=>c.id===active));
+  toggle.append(icon('pin'),pinsExpanded?'收起置顶聊天':pins.length+' 个聊天已置顶');
+  if(pinsExpanded)toggle.append(node('span','pin-count',String(pins.length)));
+  const unread=pins.filter(c=>c.unread>0).length;
+  if(!pinsExpanded && unread)toggle.append(node('span','pin-count',unread+' 个未读'));
+  toggle.append(icon(pinsExpanded?'up':'down'));
+  toggle.onclick=()=>{
+    pinsExpanded=!pinsExpanded;
+    // This is a local display preference. Never store ids, names or messages.
+    try {localStorage.setItem(pinPreference(),String(pinsExpanded));} catch {}
+    paintList();$('list').scrollTop=0;
+    $('pinToggle')?.focus({preventScroll:true});
+  };
+  section.append(items,toggle);
+  return section;
+}
+function paintList() {
+  const query = $('query').value.trim().toLocaleLowerCase();
+  if(pinsExpanded===undefined && model.demo!==undefined) {
+    try {pinsExpanded=localStorage.getItem(pinPreference())!=='false';} catch {pinsExpanded=true;}
+  }
+  const signature=JSON.stringify([tab,kind,query,active,pinsExpanded,model.chats,model.updating,model.checking,model.error,
+    [...local].map(([id,text])=>[id,!!text])]);
+  if(signature===listTag)return;
+  listTag=signature;
+  const scoped = model.chats.filter(c => (kind==='all'||(!c.special && c.group===(kind==='group'))) &&
+    (!query || (c.name+' '+c.preview).toLocaleLowerCase().includes(query)));
+  for(const button of $('tabs').children) {
+    const key = button.dataset.tab;
+    button.setAttribute('aria-pressed',String(tab===key));
+    const count = button.querySelector('span');
+    if(count) count.textContent = scoped.filter(criteria[key]).length || '';
+  }
+  // Search, pending, unread, drafts and explicit type filters never hide matches.
+  const visible=scoped.filter(criteria[tab]);
+  const pins=tab==='all' && kind==='all' && !query ? visible.filter(c=>c.pinned) : [];
+  const rows=pins.length ? [pinnedSection(pins),...visible.filter(c=>!c.pinned).map(chatRow)] : visible.map(chatRow);
   const list = $('list'), top = list.scrollTop;
+  const focus = list.contains(document.activeElement) ? document.activeElement : null;
+  const anchor = top>0 && [...list.querySelectorAll('.chat')].find(el=>el.getBoundingClientRect().bottom>list.getBoundingClientRect().top);
+  const offset = anchor && anchor.getBoundingClientRect().top;
   list.setAttribute('aria-busy',String(model.updating));
   if(!rows.length && model.updating && !model.chats.length) {
     list.replaceChildren(...[1,2,3,4].map(()=>node('div','skeleton'))); return;
@@ -169,6 +214,10 @@ function paintList() {
     unread:'暂无未读消息',drafts:'还没有回复草稿'})[tab];
   list.replaceChildren(...(rows.length?rows:[empty(model.error?'暂时无法读取会话':blank,query?'search':'chat')]));
   list.scrollTop = top;
+  const newRow=el=>el && list.querySelector('[data-key="'+el.dataset.key+'"]');
+  const moved=newRow(anchor);
+  if(moved)list.scrollTop+=moved.getBoundingClientRect().top-offset;
+  if(focus)(newRow(focus)||$('pinToggle'))?.focus({preventScroll:true});
 }
 $('query').oninput = () => {paintList(); $('list').scrollTop=0;};
 $('tabs').onclick = e => {
@@ -304,7 +353,7 @@ function saved(text, problem=false) {
 function paint() {
   $('demo').hidden=!model.demo;
   $('sync').textContent=model.error?'读取失败':model.updating?'更新中':model.checking?'核对中':clock(model.updated)+' 更新';
-  $('sync').title='最近 '+model.chats.length+' 个会话。待回仅统计对方最后发言的私聊。';
+  $('sync').title='共 '+model.chats.length+' 个会话，置顶 '+model.chats.filter(c=>c.pinned).length+' 个。待回仅统计对方最后发言的私聊。';
   $('sync').classList.toggle('error',!!model.error);
   $('refresh').classList.toggle('busy',model.updating);
   $('refresh').disabled=model.updating;
@@ -314,8 +363,8 @@ function paint() {
   if(!t || t.id!==active || !chat)return;
   revs.set(active,t.rev);
   $('title').textContent=chat.name;
-  const label=chat.group?'群聊':chat.own===false?'对方最后发言':chat.own===true?'我最后发言':'私聊';
-  $('subtitle').textContent=t.busy?'正在读取消息…':chat.handled?'已在本页处理':label+(chat.unread?' · '+chat.unread+' 条未读':'');
+  const label=chat.special||(chat.group?'群聊':chat.own===false?'对方最后发言':chat.own===true?'我最后发言':'私聊');
+  $('subtitle').textContent=(chat.pinned?'置顶 · ':'')+(t.busy?'正在读取消息…':chat.handled?'已在本页处理':label+(chat.unread?' · '+chat.unread+' 条未读':''));
   $('threadRefresh').disabled=t.busy||model.updating;
   $('threadRefresh').classList.toggle('busy',t.busy||model.updating);
   notice($('threadNotice'),t.error||model.error||t.warning||model.warning,t.error?()=>sync('retry'):null);

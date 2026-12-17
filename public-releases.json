@@ -139,9 +139,9 @@
   },
   "wdb-cli": {
     "repo": "lovstudio/wdb-cli-skill",
-    "sha256": "639ebc4120eaae7743b445f54cd9d2597623cfb077a2ebb1538f7ab5b8f54e6e",
-    "source_commit": "af3d784acba419079d63e23691b997c8b42468c0",
-    "version": "0.7.0"
+    "sha256": "4e74ea87cdc0adc95dfe828740c54c97ff9ce0ce2fca7fb285539e2f2f3b614e",
+    "source_commit": "d1fb7a01ca367b0d64d66d37687cec7afe29756e",
+    "version": "0.7.1"
   },
   "wdb-cowork": {
     "repo": "lovstudio/wdb-cowork-skill",
