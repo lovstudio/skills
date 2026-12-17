@@ -54,7 +54,7 @@ THREADS = [
 ]
 
 
-def create(root: Path) -> Path:
+def create(root: Path, *, pinned=False) -> Path:
     path = root / "demo.db"
     now = int(dt.datetime.now().timestamp())
     with closing(sqlite3.connect(str(path))) as db, db:
@@ -87,4 +87,7 @@ def create(root: Path) -> Path:
                            (timestamp, kind, text, int(not own), names[speaker]))
             db.execute("INSERT INTO SessionTable VALUES (?,?,?,?,?,?,0,?)",
                        (user, body, unread, timestamp, "demo-self" if own else ident, speaker, kind))
+        if pinned:
+            db.execute("ALTER TABLE WCContact ADD COLUMN flag INTEGER DEFAULT 0")
+            db.execute("UPDATE WCContact SET flag=2051 WHERE m_nsUsrName IN ('xiayu','design@chatroom','ye')")
     return path

@@ -25,7 +25,7 @@ from wdb_page_session import Desk, MAX_DRAFT
 STATIC = Path(__file__).resolve().parent.parent / "assets" / "page"
 FILES = {"/": ("index.html", "text/html"), "/page.css": ("page.css", "text/css"),
          "/page.js": ("page.js", "text/javascript")}
-VERSION = "0.7.0"
+VERSION = "0.7.1"
 EXPIRY = 4 * 3600
 
 
@@ -85,11 +85,14 @@ class Handler(BaseHTTPRequestHandler):
         return self.headers.get_all("Host") == [self.server.address]
 
     def do_GET(self):
-        if not self.valid_host() or self.path not in FILES:
+        # A versioned link makes an already-open sidebar navigate after an
+        # upgrade. It must go through exactly the same owner check as "/".
+        path = "/" if re.fullmatch(r"/\?v=\d{1,4}\.\d{1,4}\.\d{1,4}", self.path) else self.path
+        if not self.valid_host() or path not in FILES:
             return self.reply(404, {})
-        name, mime = FILES[self.path]
+        name, mime = FILES[path]
         payload = (STATIC / name).read_bytes()
-        if self.path == "/":
+        if path == "/":
             if not self.server.desk.demo and not owned_client(self.client_address[1], self.server.server_port):
                 return self.reply(403, "无法核验本机访问用户，请用启动页面的系统账号打开，或刷新重试。".encode(), "text/plain")
             payload = payload.replace(b"__WDB_NONCE__", self.server.browser_token.encode())
@@ -133,8 +136,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class Server(ThreadingHTTPServer):
-    def __init__(self, desk, host_token):
-        super().__init__(("127.0.0.1", 0), Handler)
+    def __init__(self, desk, host_token, port=0):
+        super().__init__(("127.0.0.1", port), Handler)
         self.address = f"127.0.0.1:{self.server_port}"
         self.host_token = host_token
         self.browser_token = secrets.token_hex(32)
@@ -171,10 +174,15 @@ def serve(api, args):
         if args.demo:
             from wdb_page_demo import create
             temp = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="wdb-page-fixture-")))
-            args.database, args.keys, args.sqlcipher = [str(create(temp))], str(temp / "no-keys"), None
+            args.database, args.keys, args.sqlcipher = [str(create(temp, pinned=True))], str(temp / "no-keys"), None
         source = Source(api, args, secrets.token_bytes(32))
         desk = Desk(source, args.demo)
-        server = stack.enter_context(Server(desk, token))
+        # A local upgrade can preserve the sidebar URL. The listen address is
+        # always loopback and each run still issues fresh credentials.
+        port = 0 if args.demo else int(os.environ.get("WDB_PAGE_PORT", "0"))
+        if port and not 1024 <= port <= 65535:
+            raise PageError("WDB_PAGE_PORT 须为 1024 到 65535 之间的本机端口。")
+        server = stack.enter_context(Server(desk, token, port))
         def stop(*_):
             desk.stopped = True
         signal.signal(signal.SIGTERM, stop)
