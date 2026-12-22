@@ -30,7 +30,7 @@ const bar = (value,total,cls='bar')=>'<div class="'+cls+'"><span style="width:'+
 let gen=-1, data=null, path='', scope='level', opened=[], ticket=0, toastTimer, polling=false, scanning=false
 const rootData='/System/Volumes/Data'
 let globalMode=false, localView=null, branches=[], activeRoot=null, switching=false
-let loading=0, progress=0, cold=true, previewID=0
+let loading=0, cold=true, previewID=0
 const flat=()=>globalMode&&scope==='global'
 const below=(p,base)=>p===base||p.startsWith(base+'/')
 function setGlobal(enabled){
@@ -99,11 +99,12 @@ async function select(root){
 }
 $('brand').onclick=$('swap').onclick=()=>select(null).catch(err)
 $('refresh').onclick=async()=>{
+  const generation=gen
   try{
-    $('activity').textContent='更新中'
-    await api('refresh')
-    await poll()
-  }catch(e){err(e)}
+    $('refresh').disabled=true
+    const s=await api('refresh')
+    if(!switching&&generation===gen)await sync({...s,generation,root:activeRoot})
+  }catch(e){if(generation===gen){$('refresh').disabled=false;err(e)}}
 }
 function reset(){
   mainList.reset()
@@ -112,9 +113,37 @@ function reset(){
   $('modal').close()
   ticket++;scope=globalMode?'global':'level';opened=[];data=null
 }
-function showProgress(){
-  const label=$('progress')
-  if(label)label.textContent=progress?'已扫描 '+progress.toLocaleString()+' 个目录':'正在统计文件夹'
+function duration(seconds){
+  const fields=[Math.floor(seconds/60)%60,seconds%60]
+  if(seconds>=3600)fields.unshift(Math.floor(seconds/3600))
+  return fields.map(n=>String(n).padStart(2,'0')).join(':')
+}
+function showProgress(s){
+  const host=$('progress'), scan=s.indexing
+  // Older local servers can still be finishing a first scan after an update.
+  host.hidden=!scan&&!!s.ready
+  if(host.hidden)return
+  if(!host.firstChild)host.innerHTML=
+    '<div class="scanInfo"><div><strong id="scanCount"></strong><span id="scanSpeed"></span><span id="scanTime"></span></div>'+
+    '<div id="scanEstimate"></div></div>'+
+    '<div id="scanTrack" role="progressbar" aria-label="索引进度"><span></span></div>'+
+    '<div class="scanLocation"><span id="scanStage"></span><span class="cut" dir="rtl"><bdi id="scanPath"></bdi></span></div>'
+  const rate=scan?.foldersPerSecond, pct=scan?.estimatedPercent, eta=scan?.remainingSeconds
+  const track=$('scanTrack')
+  $('scanCount').textContent='已扫描 '+s.progress.toLocaleString()+' 个目录'
+  $('scanSpeed').textContent=rate==null?'':rate.toLocaleString(undefined,{maximumFractionDigits:rate<1?1:0})+' 个/秒'
+  $('scanTime').textContent=scan?'已用 '+duration(scan.elapsed):''
+  const estimate=pct!=null?'约 '+pct+'%'+(eta!=null?' · 还需约 '+duration(eta):''):
+    scan?.directory&&scan.previousFolders?'已达到上次目录数':''
+  $('scanEstimate').textContent=estimate
+  $('scanEstimate').title=scan?.previousFolders?'上次扫描共 '+scan.previousFolders.toLocaleString()+' 个目录':''
+  if(pct!=null)track.setAttribute('aria-valuenow',pct)
+  else track.removeAttribute('aria-valuenow')
+  track.setAttribute('aria-valuetext',estimate||$('scanCount').textContent)
+  track.firstChild.style.width=pct!=null?pct+'%':''
+  $('scanStage').textContent=!scan?'排行实时更新':!scan.directory?'正在汇总':
+    rate===0&&scan.elapsed>=5?'等待读取':'正在扫描'
+  $('scanPath').textContent=$('scanPath').title=scan?.directory||''
 }
 async function sync(s,restore=null){
   if(gen!==s.generation){
@@ -126,19 +155,16 @@ async function sync(s,restore=null){
     }
     $('swap').hidden=$('refresh').hidden=!path
     if(!path){cold=false;home(s);$('activity').textContent='本机只读';return}
+    $('main').innerHTML='<div id="summary"><h1>'+esc(globalMode?'全局排行':name(path))+'</h1></div>'+
+      '<div id="progress" hidden></div><div id="tabs"></div><div id="tools"></div><div id="mainList" class="initial"></div>'
   }
   if(!s.root)return
   cold=!s.ready
-  progress=s.progress||0
   scanning=!!s.busy
   $('refresh').disabled=scanning
-  $('activity').textContent=cold?'统计中':scanning?'更新中':data?.watching?'自动更新':'本机只读'
-  if(!s.ready&&!s.partial){
-    if(!$('progress'))$('main').innerHTML='<div class="initial"><h1>'+esc(globalMode?'全局排行':name(s.root))+'</h1><p id="progress"></p></div>'
-    showProgress()
-    return
-  }
-  showProgress()
+  $('activity').textContent=cold?'索引中':s.indexing?'重新扫描中':scanning?'更新中':data?.watching?'自动更新':'本机只读'
+  showProgress(s)
+  if(!s.ready&&!s.partial)return
   if(!data||data.version!==s.version)await load(!!data)
 }
 async function poll(){
@@ -148,7 +174,7 @@ async function poll(){
     const old=ticket
     const s=await api('status')
     if(!switching&&ticket===old&&(s.root||gen!==s.generation))await sync(s)
-  }catch(e){$('activity').textContent='连接中断';err(e)}
+  }catch(e){$('activity').textContent='连接中断';if($('progress'))$('progress').hidden=true;err(e)}
   finally{polling=false}
 }
 async function load(background=false){
@@ -420,8 +446,7 @@ function pathHeader(row,location,heading,logical,{partial=false,count,details=fa
   const amount=bytes(logical?row.size.logical:row.size.disk)
   const alt=logical?'占用 '+bytes(row.size.disk):'逻辑 '+bytes(row.size.logical)
   const meta=[]
-  if(partial)meta.push('<span id="progress"></span>','排行实时更新')
-  else{
+  if(!partial){
     if(!row.pending)meta.push(alt)
     if(count!=null)meta.push(count.toLocaleString()+' 项')
     else if(details)meta.push(row.size.files.toLocaleString()+' 个文件')
@@ -441,11 +466,11 @@ function render(){
   const t=globalMode?'全局排行':path===root?(root===rootData?'整个数据卷':name(root)):title(path)
   const back=path!==root?'<button aria-label="上一级" data-up>'+icon('back')+'<span class="cut">'+esc(name(parent(path)))+'</span></button>':''
   const location=globalMode?'<span class="flex grow" title="'+esc(root)+'">'+icon('home')+'个人目录</span>':back+pathLabel(path)
-  let html=pathHeader(r,location+'<button data-detail>空间构成</button>',t,mainList.logical,{partial:data.partial,details:true})+tabs()
-  if(!$('mainList'))$('main').innerHTML='<div id="summary"></div><div id="tools"></div><div id="mainList"></div>'
+  let html=pathHeader(r,location+'<button data-detail>空间构成</button>',t,mainList.logical,{partial:data.partial,details:true})
+  $('mainList').classList.remove('initial')
   $('mainList').hidden=scope==='history'
   region('summary',html)
-  showProgress()
+  region('tabs',tabs())
   html=''
   if(scope==='history'){
     html=historyPanel()

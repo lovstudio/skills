@@ -170,7 +170,7 @@ public actor DiskIndex {
     private var owners: [UInt64: String] = [:]
     private var examples: [String] = []
     private var foldersRead = 0
-    private var progress: Progress?
+    private var progress: ScanProgress?
     public init(root: String) { self.root = canonical(root) }
 
     private init(root: String, device: dev_t, tree: Folder, owners: [UInt64:String], examples: [String], count: Int) {
@@ -193,9 +193,9 @@ public actor DiskIndex {
 
     private func load(_ dir: inout Folder, at path: String, reuse: Bool) throws {
         try Task.checkCancellation()
+        progress?.report(path, completed:foldersRead)
         let list = Listing(path, device, all: false)
         foldersRead += 1
-        if foldersRead.isMultiple(of: 256) {progress?.completedUnitCount = Int64(foldersRead)}
         var previous: [String: Folder] = [:]
         if reuse { for f in dir.dirs { previous[f.name] = f } }
         var children: [Folder] = []
@@ -240,7 +240,7 @@ public actor DiskIndex {
         return total
     }
 
-    public func scan(progress: Progress? = nil, preview: (@Sendable (DiskIndex) async -> Void)? = nil) async throws {
+    func scan(progress: ScanProgress? = nil, preview: (@Sendable (DiskIndex) async -> Void)? = nil) async throws {
         self.progress = progress
         defer { self.progress = nil }
         var info = stat()
@@ -251,6 +251,7 @@ public actor DiskIndex {
         examples.removeAll()
         var node = Folder((root as NSString).lastPathComponent, info.st_ino)
         let listing = Listing(root, device, all:false)
+        progress?.report(root, completed:foldersRead)
         node.direct = listing.size
         node.links = listing.files
         _ = sum(&node,root)
@@ -265,6 +266,7 @@ public actor DiskIndex {
             let path = child(root,node.dirs[i].name)
             var branch = node.dirs[i]
             try load(&branch,at:path,reuse:false)
+            progress?.report(path, completed:foldersRead)
             node.total = node.total + sum(&branch,path)
             branch.pending = false
             node.dirs[i] = branch
@@ -275,7 +277,7 @@ public actor DiskIndex {
                 last = now
             }
         }
-        progress?.completedUnitCount = Int64(foldersRead)
+        progress?.report(nil, completed:foldersRead)
         tree = node
     }
     private func folder(_ path: String) -> Folder? {

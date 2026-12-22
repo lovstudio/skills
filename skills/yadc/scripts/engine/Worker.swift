@@ -39,7 +39,8 @@ struct ResultPage: Encodable {
     var failure: String?
     var run: Task<Void,Never>?
     var volume: Volume
-    let progress = Progress(totalUnitCount:-1)
+    var scan: ScanProgress?
+    var lastCount = 0
     init(_ path: String) {
         db = DiskIndex(root:path)
         root = db.root
@@ -79,13 +80,13 @@ struct ResultPage: Encodable {
         needsScan = false
         busy = true
         failure = nil
-        if full {progress.completedUnitCount = 0}
+        if full {scan = ScanProgress(root:root)}
         run = Task {
-            defer {busy = false; version += 1; schedule()}
+            defer {scan = nil; busy = false; version += 1; schedule()}
             do {
                 // Queries retain their own revision even during a complete rescan.
                 let next: DiskIndex
-                if full {
+                if let progress = scan {
                     next = DiskIndex(root:root)
                     if ready {
                         try await next.scan(progress:progress)
@@ -94,6 +95,7 @@ struct ResultPage: Encodable {
                     }
                     let path = root
                     volume = await Task.detached {Volume(path:path,detail:true)}.value
+                    lastCount = progress.saveCount()
                 } else {
                     next = await db.fork()
                     try await next.refresh(directories:dirs,recursive:rescan)
@@ -113,9 +115,13 @@ struct ResultPage: Encodable {
         if input.action == "refresh" { update(true) }
         if input.action == "status" || input.action == "refresh" {
             if let failure {throw Notice(failure)}
-            try send(["version":version,"busy":busy ? 1:0,"ready":ready ? 1:0,
-                      "partial":partial ? 1:0,
-                      "progress":Int(progress.completedUnitCount)])
+            struct Status: Encodable {
+                let version, busy, ready, partial, progress: Int
+                let indexing: ScanProgress.Snapshot?
+            }
+            let reading = scan?.snapshot()
+            try send(Status(version:version, busy:busy ? 1:0, ready:ready ? 1:0,
+                            partial:partial ? 1:0, progress:reading?.0 ?? lastCount, indexing:reading?.1))
             return
         }
         guard ready || (partial && input.action != "record") else { throw Notice(failure ?? "正在扫描") }
