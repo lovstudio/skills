@@ -1,14 +1,14 @@
 ---
 name: lov-yadc
 description: >
-  打开 YADC 本地磁盘排行，用 Global 模式跨层展开或收起文件夹，预览内容、多选复制路径、跳过保留项、标记候选、对比巡检记录。Use for a local Mac disk panel, flat folder ranking or read-only storage checks.
+  打开 YADC 本地磁盘排行，查看索引进度，用 Global 模式跨层展开或收起文件夹，预览内容、多选复制路径、跳过保留项、标记候选、对比巡检记录。Use for a local Mac disk panel, live indexing progress, flat folder ranking or read-only storage checks.
 license: MIT
 compatibility: "macOS 14+, Python 3.9+, Xcode Command Line Tools with Swift 5.10+ and clang. No model or server account."
 depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.4.0"
+  version: "0.5.0"
   card_standard: lovstudio/skill-card/v1
   content_class: deterministic-output
   tags: [macos, disk-usage, local-web, read-only]
@@ -26,6 +26,7 @@ metadata:
 - “打开 Global 模式”“展开这两个目录一起排”“回到上一级，其他分支保持展开”。
 - “Show the local disk usage panel” or “Rank folders on my Mac”.
 - 已在使用 YADC 时，用户说“看看当前层”“对比上次巡检”。
+- “索引到哪里了”“还要扫多久”。
 
 ### Do not activate when
 
@@ -61,6 +62,12 @@ python3 "$SKILL_DIR/scripts/yadc.py" scan --root "$HOME/Downloads"
 python3 "$SKILL_DIR/scripts/yadc.py" inspect --root "$HOME/Downloads" --threshold 100
 python3 "$SKILL_DIR/scripts/yadc.py" stop
 ```
+
+## 索引进度
+
+用户询问进度时运行 `status`。`progress` 是已扫描目录数。全量扫描期间，`indexing` 给出当前目录 `directory`、已用秒数 `elapsed` 和近期速度 `foldersPerSecond`。没有当前目录时正在汇总。速度为零时不要据此断定扫描进程已退出。
+
+首次扫描没有百分比。同一位置再次全量扫描时，以前一次完成的目录总数 `previousFolders` 为基准，`estimatedPercent` 和 `remainingSeconds` 只表示估算。超出基准或缺少速度样本时，不补猜缺失的估算值。手动重扫期间 `ready` 仍可为 1，展示的是上次排行。需要最新全量结果时等 `indexing` 消失、`ready` 为 1 且 `partial` 为 0 后再读取。
 
 ## Validation
 

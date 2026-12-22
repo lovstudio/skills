@@ -11657,11 +11657,11 @@ skills:
   repo: lovstudio/yadc-skill
   paid: false
   category: Dev Tools
-  version: 0.4.0
-  updated_at: 2026-12-16 13:19:41+00:00
+  version: 0.5.0
+  updated_at: 2026-12-22 07:00:28+00:00
   description: Rank Mac folders across branches, preview contents in place, and copy, mark or skip multiple paths in a local web panel.
-  tagline_zh: 跨层查看 Mac 文件夹占用，在主排行和预览里都能筛选、多选、复制路径、标记和跳过。
-  tagline_en: Rank Mac folders across branches. Filter and select paths in the main list or any folder preview.
+  tagline_zh: 实时查看 Mac 磁盘索引进度，跨层比较文件夹占用，批量复制路径、标记或跳过。
+  tagline_en: Track indexing progress on your Mac, rank folders across branches and copy, mark or skip paths in bulk.
   pricing:
     model: free_entry
     visibility: public
