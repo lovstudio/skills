@@ -52,6 +52,7 @@ public struct Size: Codable, Equatable, Sendable {
 public struct Row: Identifiable, Sendable, Encodable {
     public var hasChildren: Bool? = nil
     public var pending = false
+    public var cloudOnly = false
     public let path: String
     public let inode: UInt64
     public let folder: Bool
@@ -87,6 +88,7 @@ private struct FileInfo: Sendable {
     }
 }
 private final class Listing {
+    var cloudOnly = false
     var folders: [(String, UInt64)] = []
     var files: [FileInfo] = []
     var size = Size()
@@ -101,6 +103,7 @@ private final class Listing {
                                        logical: item.logical, linked: item.linked))
             }
         }
+        cloudOnly = stats.error == ENODATA
         size.disk = stats.allocated
         size.logical = stats.logical
         size.files = stats.files
@@ -122,9 +125,10 @@ private struct Folder: Sendable {
     var dirty = true
     var hasLinks = false
     var pending = false
+    var cloudOnly = false
     init(_ name: String, _ inode: UInt64) { self.name = name; self.inode = inode }
     func row(_ path: String) -> Row {
-        Row(hasChildren: !dirs.isEmpty, pending:pending, path: path, inode: inode, folder: true, size: total, ranked: total)
+        Row(hasChildren: !dirs.isEmpty, pending:pending, cloudOnly:cloudOnly, path: path, inode: inode, folder: true, size: total, ranked: total)
     }
 }
 
@@ -207,6 +211,7 @@ public actor DiskIndex {
             children.append(f)
         }
         dir.direct = list.size
+        dir.cloudOnly = list.cloudOnly
         dir.links = list.files
         dir.dirs = children
         dir.dirty = true
@@ -253,6 +258,7 @@ public actor DiskIndex {
         let listing = Listing(root, device, all:false)
         progress?.report(root, completed:foldersRead)
         node.direct = listing.size
+        node.cloudOnly = listing.cloudOnly
         node.links = listing.files
         _ = sum(&node,root)
         node.dirs = listing.folders.map { name, ino in
@@ -334,6 +340,7 @@ public actor DiskIndex {
                 return entry
             }
             dir.total.errors = list.size.errors
+            dir.cloudOnly = list.cloudOnly
         }
         func directFiles(_ path: String) -> [Row] {
             if let hit = fileCache[path] {return hit}

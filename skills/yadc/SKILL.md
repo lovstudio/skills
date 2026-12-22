@@ -1,14 +1,14 @@
 ---
 name: lov-yadc
 description: >
-  打开 YADC 本地磁盘排行，查看索引进度，用 Global 模式跨层展开或收起文件夹，预览内容、多选复制路径、跳过保留项、标记候选、对比巡检记录。Use for a local Mac disk panel, live indexing progress, flat folder ranking or read-only storage checks.
+  打开 YADC 本地磁盘排行，查看索引进度，在 Finder 中定位路径，用 Global 模式跨层展开或收起文件夹，预览内容、多选复制路径、跳过保留项、标记候选、对比巡检记录。Use for Mac disk rankings, indexing progress, Finder navigation and read-only storage checks.
 license: MIT
 compatibility: "macOS 14+, Python 3.9+, Xcode Command Line Tools with Swift 5.10+ and clang. No model or server account."
 depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.5.0"
+  version: "0.6.0"
   card_standard: lovstudio/skill-card/v1
   content_class: deterministic-output
   tags: [macos, disk-usage, local-web, read-only]
@@ -63,6 +63,10 @@ python3 "$SKILL_DIR/scripts/yadc.py" inspect --root "$HOME/Downloads" --threshol
 python3 "$SKILL_DIR/scripts/yadc.py" stop
 ```
 
+## 在 Finder 中打开
+
+点击顶部路径、Global 的「个人目录」、扫描进度或预览中的路径，可在 Finder 打开目录。行尾「…」和右键菜单也提供此操作。文件、应用包和云端占位目录只在 Finder 中选中。只能操作本轮扫描范围内的本机路径，不跟随符号链接。
+
 ## 索引进度
 
 用户询问进度时运行 `status`。`progress` 是已扫描目录数。全量扫描期间，`indexing` 给出当前目录 `directory`、已用秒数 `elapsed` 和近期速度 `foldersPerSecond`。没有当前目录时正在汇总。速度为零时不要据此断定扫描进程已退出。
@@ -73,6 +77,7 @@ python3 "$SKILL_DIR/scripts/yadc.py" stop
 
 - 按已分配空间或逻辑大小降序显示。跳过子目录后，祖先扣减排名值，原始总量保留。标记父子项只计父项。
 - 不把权限缺口、其他卷或 APFS 共享块解释为垃圾。处置前核对用途、备份与活跃进程，标记不构成删除或迁移授权。
+- 云端占位目录标为「云端未读」，不触发下载。报告统计缺口时包含这些目录，不能把未读内容解释为 0 B。
 - 回读时区分实际可用空间与候选体积。检查窗口内的变化会自动更新，必要时手动刷新。测试用 python3 -B tests/test_yadc.py。
 - Web 资源位于 [界面](assets/index.html)、[样式](assets/style.css) 和 [交互](assets/app.js)。扫描器在 scripts/engine 内，编译缓存和状态存放于用户的 Application Support/YADC 目录。
 

@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 import signal
+import stat
 from pathlib import Path
 import platform
 import subprocess
@@ -22,8 +23,8 @@ SRC = BASE / 'scripts' / 'engine'
 STATE = Path(os.getenv('YADC_STATE_DIR', Path.home() / 'Library/Application Support/YADC')).resolve()
 INFO = STATE / 'server.json'
 DATA = '/System/Volumes/Data'
-ACTIONS = {'select', 'status', 'page', 'mark', 'skip', 'reset', 'goal', 'record', 'refresh', 'home'}
-VERSION = '0.5.0'
+ACTIONS = {'select', 'status', 'page', 'mark', 'skip', 'reset', 'goal', 'record', 'refresh', 'home', 'finder'}
+VERSION = '0.6.0'
 
 
 def key():
@@ -62,6 +63,41 @@ def validate(raw):
     if not path.is_dir():
         raise ValueError('请指定文件夹')
     return str(path)
+
+
+def show_in_finder(root, raw):
+    if not isinstance(raw, str) or not raw.startswith('/') or '\0' in raw:
+        raise ValueError('请指定本机路径')
+    base, target = Path(root), Path(raw)
+    if '..' in target.parts or not target.is_relative_to(base):
+        raise ValueError('路径超出本次扫描范围')
+    # Reject replaced entries before following a link or crossing a mount point.
+    item = base
+    try:
+        info = item.lstat()
+        device = info.st_dev
+        if not stat.S_ISDIR(info.st_mode):
+            raise ValueError('扫描位置已变更，请重新选择')
+        for part in target.relative_to(base).parts:
+            item /= part
+            info = item.lstat()
+            if stat.S_ISLNK(info.st_mode) or info.st_dev != device:
+                raise ValueError('路径超出本次扫描范围')
+    except OSError as exc:
+        raise ValueError('路径已移动或无法访问，请重新扫描') from exc
+    if not (stat.S_ISREG(info.st_mode) or stat.S_ISDIR(info.st_mode)):
+        raise ValueError('只能定位文件或文件夹')
+    # SF_DATALESS is absent from Python 3.9's stat module. Reveal placeholders
+    # and bundles without asking macOS to download or launch their contents.
+    reveal = (not stat.S_ISDIR(info.st_mode) or info.st_flags & 0x40000000
+              or target.suffix.lower() in {'.app', '.bundle', '.pkg', '.plugin', '.framework', '.kext', '.appex'})
+    options = ['-R'] if reveal else ['-b', 'com.apple.finder']
+    try:
+        subprocess.run(['/usr/bin/open', *options, str(target)], check=True, timeout=5,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ValueError('Finder 无法显示此路径') from exc
+    return dict(revealed=bool(reveal))
 
 
 class Worker:
@@ -124,6 +160,8 @@ class Session:
                 return self.status()
             if not self.worker or body.get('generation') != self.generation:
                 raise ValueError('扫描位置已变更，请刷新')
+            if action == 'finder':
+                return show_in_finder(self.worker.root, body.get('path'))
             result = self.worker.call(body)
             if action == 'page' and not body.get('preview'):
                 self.current = {k:body[k] for k in ('scope','logical','query','opened','foldersOnly') if k in body}

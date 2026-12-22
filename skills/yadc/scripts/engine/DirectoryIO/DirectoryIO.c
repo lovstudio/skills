@@ -56,6 +56,10 @@ Summary enumerateItems(const char *path, dev_t device, bool all, void *ctx, Visi
     if (fstat(fd, &st) != 0 || st.st_dev != device) {
         out.error = EXDEV; close(fd); return out;
     }
+    // Enumerating a placeholder can wait indefinitely for its file provider.
+    if (st.st_flags & SF_DATALESS) {
+        out.error = ENODATA; close(fd); return out;
+    }
     const uint32_t common = ATTR_CMN_NAME | ATTR_CMN_DEVID | ATTR_CMN_OBJTYPE | ATTR_CMN_FLAGS | ATTR_CMN_FILEID;
     const uint32_t file = ATTR_FILE_LINKCOUNT | ATTR_FILE_TOTALSIZE | ATTR_FILE_ALLOCSIZE;
     struct attrlist attrs = { .bitmapcount = ATTR_BIT_MAP_COUNT,

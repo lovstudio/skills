@@ -6,13 +6,50 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import Mock, patch
 import urllib.request
 import urllib.error
 
 CLI = Path(__file__).resolve().parents[1]/'scripts/yadc.py'
+sys.path.insert(0, str(CLI.parent))
+import yadc
 
 
 class Panel(unittest.TestCase):
+    def test_finder(self):
+        with tempfile.TemporaryDirectory() as t, patch('yadc.subprocess.run') as run:
+            root=Path(t).resolve()
+            base=root/'sample'
+            folder=base/'资料 & 100% "test"'
+            folder.mkdir(parents=True)
+            file=folder/'do not run.command'
+            file.touch()
+            app=base/'Example.app'
+            app.mkdir()
+            (base/'link').symlink_to(root)
+            session=yadc.Session(None)
+            session.worker=Mock(root=str(base))
+            def show(path, generation=0):
+                return session.action(dict(action='finder',path=str(path),generation=generation))
+            for path in (base,folder):
+                self.assertFalse(show(path)['revealed'])
+                self.assertEqual(run.call_args.args[0],['/usr/bin/open','-b','com.apple.finder',str(path)])
+            for path in (file,app):
+                self.assertTrue(show(path)['revealed'])
+                self.assertEqual(run.call_args.args[0],['/usr/bin/open','-R',str(path)])
+            run.reset_mock()
+            for path in (root,base/'..',base/'missing',base/'link'/'sample',base/'link','relative','file:///tmp'):
+                with self.assertRaises(ValueError):
+                    show(path)
+            with self.assertRaises(ValueError):
+                show(folder,1)
+            run.assert_not_called()
+            session.worker.call.assert_not_called()
+            self.assertIsNone(session.current)
+            run.side_effect=subprocess.TimeoutExpired('open',5)
+            with self.assertRaisesRegex(ValueError,'Finder'):
+                show(folder)
+
     def cli(self,*args):
         return subprocess.check_output([sys.executable,CLI,*args],env=self.env,text=True).strip()
 
@@ -49,6 +86,12 @@ class Panel(unittest.TestCase):
                 with self.assertRaises(urllib.error.HTTPError) as blocked:
                     self.post('status',origin='https://example.org')
                 self.assertEqual(blocked.exception.code,403)
+                with self.assertRaises(urllib.error.HTTPError) as blocked:
+                    self.post('finder',origin='https://example.org',path=str(root))
+                self.assertEqual(blocked.exception.code,403)
+                with self.assertRaises(urllib.error.HTTPError) as outside:
+                    self.post('finder',path=str(base))
+                self.assertEqual(outside.exception.code,400)
                 p=self.ready()
                 status=self.post('status')
                 self.assertEqual(status['progress'],5)

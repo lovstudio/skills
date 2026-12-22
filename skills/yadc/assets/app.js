@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id)
 const esc = text => String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const icons = {
+  finder:'M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5',
   home:'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
   disk:'M3 13 6 4h12l3 9m-18 0h18v7H3zM6 16h2m3 0h1',
   apps:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
@@ -24,7 +25,16 @@ const aliases = new Map([['com.tencent.xinwechat','微信 · WeChat'],['com.dock
 const title = p => aliases.get(name(p).toLowerCase()) || name(p)
 const parent = p => p.slice(0,p.lastIndexOf('/')) || '/'
 const metric = size => mainList.amount(size)
-const pathLabel=p=>'<span class="cut grow" title="'+esc(p)+'" dir="rtl"><bdi>'+esc(p)+'</bdi></span>'
+const opensFolder=r=>r.folder&&!r.cloudOnly&&!/\.(app|bundle|pkg|plugin|framework|kext|appex)$/i.test(r.path)
+function pathLabel(p,folder=true,home=false){
+  const label=folder?'在 Finder 中打开':'在 Finder 中显示'
+  return '<button class="finderPath" data-finder="'+esc(encodeURIComponent(p))+'" title="'+label+' · '+esc(p)+'" aria-label="'+label+' '+esc(p)+'">'+
+    (home?icon('home')+'个人目录':'<span class="cut" dir="rtl"><bdi>'+esc(p)+'</bdi></span>')+icon('finder')+'</button>'
+}
+document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-finder]')
+  if(button)api('finder',{path:decodeURIComponent(button.dataset.finder)}).catch(err)
+})
 const pair=(key,value)=>'<div class="pair"><span>'+esc(key)+'</span><b>'+esc(value)+'</b></div>'
 const bar = (value,total,cls='bar')=>'<div class="'+cls+'"><span style="width:'+Math.max(0,Math.min(100,100*value/Math.max(1,total)))+'%"></span></div>'
 let gen=-1, data=null, path='', scope='level', opened=[], ticket=0, toastTimer, polling=false, scanning=false
@@ -127,7 +137,7 @@ function showProgress(s){
     '<div class="scanInfo"><div><strong id="scanCount"></strong><span id="scanSpeed"></span><span id="scanTime"></span></div>'+
     '<div id="scanEstimate"></div></div>'+
     '<div id="scanTrack" role="progressbar" aria-label="索引进度"><span></span></div>'+
-    '<div class="scanLocation"><span id="scanStage"></span><span class="cut" dir="rtl"><bdi id="scanPath"></bdi></span></div>'
+    '<div class="scanLocation"><span id="scanStage"></span><button id="scanFinder" class="finderPath" aria-label="在 Finder 中打开扫描目录"><span class="cut" dir="rtl"><bdi id="scanPath"></bdi></span>'+icon('finder')+'</button></div>'
   const rate=scan?.foldersPerSecond, pct=scan?.estimatedPercent, eta=scan?.remainingSeconds
   const track=$('scanTrack')
   $('scanCount').textContent='已扫描 '+s.progress.toLocaleString()+' 个目录'
@@ -141,9 +151,16 @@ function showProgress(s){
   else track.removeAttribute('aria-valuenow')
   track.setAttribute('aria-valuetext',estimate||$('scanCount').textContent)
   track.firstChild.style.width=pct!=null?pct+'%':''
-  $('scanStage').textContent=!scan?'排行实时更新':!scan.directory?'正在汇总':
-    rate===0&&scan.elapsed>=5?'等待读取':'正在扫描'
-  $('scanPath').textContent=$('scanPath').title=scan?.directory||''
+  const waiting=rate===0&&scan.elapsed>=5
+  track.classList.toggle('waiting',waiting)
+  $('scanStage').textContent=!scan?'旧版服务，请重启 YADC':!scan.directory?'正在汇总':waiting?'等待读取':'正在扫描'
+  const target=$('scanFinder')
+  target.hidden=!scan?.directory
+  if(!target.hidden&&!target.matches(':active')){
+    $('scanPath').textContent=scan.directory
+    target.dataset.finder=encodeURIComponent(scan.directory)
+    target.title='在 Finder 中打开 · '+scan.directory
+  }
 }
 async function sync(s,restore=null){
   if(gen!==s.generation){
@@ -334,7 +351,7 @@ class PathList {
     const label=marked?'取消标记':'标记'
     const blocked=this.preview&&r.folder&&this.page.here.pending
     const nameHTML=esc(title(r.path))+(r.size.errors?' <span class="warn">!</span>':'')
-    const size=r.pending?'<small>统计中</small>':'<b>'+bytes(amount)+'</b>'
+    const size=r.cloudOnly?'<small>云端未读</small>':r.pending?'<small>统计中</small>':'<b>'+bytes(amount)+'</b>'
     let tools=''
     if(!this.multi){
       if(fold)tools+='<button class="icon fold" data-parent aria-label="'+esc(fold)+'" title="'+esc(fold)+'">'+icon('undo')+'</button>'
@@ -446,7 +463,7 @@ function pathHeader(row,location,heading,logical,{partial=false,count,details=fa
   const amount=bytes(logical?row.size.logical:row.size.disk)
   const alt=logical?'占用 '+bytes(row.size.disk):'逻辑 '+bytes(row.size.logical)
   const meta=[]
-  if(!partial){
+  if(!partial&&!row.cloudOnly){
     if(!row.pending)meta.push(alt)
     if(count!=null)meta.push(count.toLocaleString()+' 项')
     else if(details)meta.push(row.size.files.toLocaleString()+' 个文件')
@@ -457,7 +474,7 @@ function pathHeader(row,location,heading,logical,{partial=false,count,details=fa
   }
   return '<div class="crumb flex">'+location+'</div>'+
     '<div class="pair"><h1 class="cut" title="'+esc(heading)+'">'+esc(heading)+'</h1><div class="metric">'+
-    (partial&&row.path===activeRoot?'<small>已统计 </small>':'')+(row.pending?'统计中':amount)+'</div></div>'+
+    (partial&&row.path===activeRoot?'<small>已统计 </small>':'')+(row.cloudOnly?'云端未读':row.pending?'统计中':amount)+'</div></div>'+
     '<div class="stats flex">'+meta.join('<i>·</i>')+'</div>'
 }
 function render(){
@@ -465,7 +482,7 @@ function render(){
   const {here:r,review:v,root}=data
   const t=globalMode?'全局排行':path===root?(root===rootData?'整个数据卷':name(root)):title(path)
   const back=path!==root?'<button aria-label="上一级" data-up>'+icon('back')+'<span class="cut">'+esc(name(parent(path)))+'</span></button>':''
-  const location=globalMode?'<span class="flex grow" title="'+esc(root)+'">'+icon('home')+'个人目录</span>':back+pathLabel(path)
+  const location=globalMode?pathLabel(root,true,true):back+pathLabel(path,opensFolder(r))
   let html=pathHeader(r,location+'<button data-detail>空间构成</button>',t,mainList.logical,{partial:data.partial,details:true})
   $('mainList').classList.remove('initial')
   $('mainList').hidden=scope==='history'
@@ -497,7 +514,7 @@ function render(){
 
 function historyPanel(){
   const hist=data.history, [a,b]=hist
-  let h='<h2>巡检范围</h2><p>'+esc(data.root)+'</p><div class="smallbox"><div class="pair">可用空间警戒线 GB<input id="threshold" type="number" min="1" value="'+(a?.threshold||100)+'"></div><button class="textLink" data-record '+(data.partial?'disabled':'')+'>'+(data.partial?'扫描完成后可记录':'记录当前用量')+'</button></div>'
+  let h='<h2>巡检范围</h2>'+pathLabel(data.root)+'<div class="smallbox"><div class="pair">可用空间警戒线 GB<input id="threshold" type="number" min="1" value="'+(a?.threshold||100)+'"></div><button class="textLink" data-record '+(data.partial?'disabled':'')+'>'+(data.partial?'扫描完成后可记录':'记录当前用量')+'</button></div>'
   if(a&&b){
     h+=pair('与上次相比 · 可用空间',bytes(a.free-b.free))
     const growth=Object.keys(a.largest).filter(k=>a.largest[k]>b.largest[k]).sort((x,y)=>a.largest[y]-b.largest[y]-a.largest[x]+b.largest[x])
@@ -510,8 +527,8 @@ function detail(){
   const diff=d.capacity-d.free-Object.values(d.volumes).reduce((a,b)=>a+b,0)-d.rootSize.disk
   sheet('<h1>磁盘空间构成</h1>'+bar(d.capacity-d.free,d.capacity,'capacity')+pair('容量',bytes(d.capacity))+pair('可用',bytes(d.free))+Object.entries(d.volumes).map(([k,n])=>pair(k,bytes(n))).join('')+pair('扫描范围',bytes(d.rootSize.disk))+pair('其他数据与差额',bytes(diff))+
     '<p>包含扫描范围以外的数据、快照、权限缺口和文件系统开销。APFS 共享块可能重复估算，差额不能当作可释放量。</p><h2>本层</h2>'+pair('逻辑大小',bytes(d.here.size.logical))+pair('磁盘占用',bytes(d.here.size.disk))+pair('压缩标记',d.here.size.compressed+' 个文件')+
-    (d.root===rootData?'<h2>数据卷主要目录</h2>'+d.primary.map(r=>pair(r.path,bytes(r.size.disk))).join(''):'')+
-    '<h2>未完整读取 · '+d.rootSize.errors+' 处</h2>'+d.examples.map(p=>'<p>'+esc(p)+'</p>').join('')+
+    (d.root===rootData?'<h2>数据卷主要目录</h2>'+d.primary.map(r=>'<div class="pair">'+pathLabel(r.path)+'<b>'+bytes(r.size.disk)+'</b></div>').join(''):'')+
+    '<h2>未完整读取 · '+d.rootSize.errors+' 处</h2>'+d.examples.map(p=>'<p>'+pathLabel(p)+'</p>').join('')+
     ((d.root===rootData||d.root==='/private/var')?'<p>历史临时文件可检查 /private/var/dirs_cleaner。没有权限时不估算其大小。</p>':''))
 }
 async function copy(text){
@@ -530,6 +547,7 @@ function rowMenu(view,r,anchor,point){
   const option=(id,symbol,label,disabled=false)=>'<button data-do="'+id+'" '+(disabled?'disabled':'')+'>'+icon(symbol)+label+'</button>'
   menu.innerHTML='<strong class="cut">'+esc(name(r.path))+'</strong>'+
     option('preview',r.folder?'folder':'file',r.folder?'查看内容':'查看信息',view.preview&&r.folder&&view.page.here.pending)+
+    option('finder','finder',opensFolder(r)?'在 Finder 中打开':'在 Finder 中显示')+
     option('copy','copy','复制路径')+
     option('multi','check',view.selected.has(r.path)?'取消选中':view.multi?'加入多选':'多选')+
     (inherited?'':'<hr>'+(skipped?'':option(marked?'unmark':'mark','mark',marked?'取消标记':'标记',!canMark))+
@@ -548,6 +566,7 @@ function rowMenu(view,r,anchor,point){
     if(!view.mounted)return
     try{
       if(op==='preview')return await inspect(r)
+      if(op==='finder')return await api('finder',{path:r.path})
       if(op==='multi')return view.select(r.path)
       await view.apply(op,[r.path])
     }catch(error){err(error)}
@@ -556,7 +575,7 @@ function rowMenu(view,r,anchor,point){
 const stack=[]
 function previewHead(row,count){
   const back=stack.length>1?'<button data-prev aria-label="返回预览上一级">'+icon('back')+'</button>':''
-  const location=back+pathLabel(row.path)+'<button data-copy-folder aria-label="复制路径" title="复制路径">'+icon('copy')+'</button>'
+  const location=back+pathLabel(row.path,opensFolder(row))+'<button data-copy-folder aria-label="复制路径" title="复制路径">'+icon('copy')+'</button>'
   return pathHeader(row,location,title(row.path),stack.at(-1).list.logical,{count})
 }
 async function readPreview(){
@@ -568,7 +587,7 @@ async function readPreview(){
     const p=await api('page',{path:row.path,scope:'level',preview:true,...list.params()})
     if(id!==previewID||!$('modal').open||frame!==stack.at(-1))return
     region('previewHeader',previewHead(p.here,p.count))
-    list.show(p,p.here.size.errors?'无法读取此文件夹':'此文件夹为空')
+    list.show(p,p.here.cloudOnly?'此目录仅在云端，未读取内容':p.here.size.errors?'无法读取此文件夹':'此文件夹为空')
   }catch(e){
     if(id!==previewID||!$('modal').open)return
     $('previewList').innerHTML='<p>'+esc(e.message)+'</p>'
