@@ -38,6 +38,12 @@ form input,.grow{flex:1;min-width:0}
 form#openPath{margin:18px 0 12px}
 .crumb{font-size:12px;color:var(--muted);margin-bottom:9px;gap:4px}
 .crumb button{max-width:60%;overflow:hidden;padding:4px;flex-shrink:1}
+.finderPath,.crumb .finderPath,#previewHeader .crumb .finderPath{min-width:0;max-width:100%;justify-content:flex-start;gap:5px;padding:4px 0;color:var(--muted);font-size:12px;flex:0 1 auto;vertical-align:middle}
+.finderPath svg:last-child{width:14px;height:14px;color:var(--accent)}
+.finderPath:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.crumb .finderPath{margin-right:auto}
+.crumb [data-detail],.crumb [data-copy-folder]{flex:none}
+#scanFinder{font-size:inherit;padding:0;line-height:inherit}
 .cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .pair{justify-content:space-between;margin:9px 0;gap:12px}
 .pair b{font-weight:540;flex:none}
@@ -103,6 +109,7 @@ select{font-size:12px;padding:5px 0;color:var(--muted)}
 #scanTrack{height:5px;border-radius:4px;overflow:hidden;background:var(--line);margin:8px 0}
 #scanTrack span{display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .45s ease}
 #scanTrack:not([aria-valuenow]) span{width:32%;animation:scanning 1.6s ease-in-out infinite alternate}
+#scanTrack.waiting span{animation-play-state:paused;background:var(--warn)}
 @keyframes scanning{from{transform:translateX(0)}to{transform:translateX(212.5%)}}
 @media(prefers-reduced-motion:reduce){
   #scanTrack span{transition:none}

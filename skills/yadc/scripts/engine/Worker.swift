@@ -187,6 +187,9 @@ struct ResultPage: Encodable {
 @main enum Engine {
     @MainActor static func main() async {
         guard CommandLine.arguments.count == 2 else {exit(64)}
+        // Cover races where a cloud directory becomes dataless after fstat.
+        setiopolicy_np(IOPOL_TYPE_VFS_MATERIALIZE_DATALESS_FILES, IOPOL_SCOPE_PROCESS,
+                       IOPOL_MATERIALIZE_DATALESS_FILES_OFF)
         let worker = Worker(CommandLine.arguments[1])
         worker.start()
         while let line = await Task.detached(operation: { readLine() }).value {
