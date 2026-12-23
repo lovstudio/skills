@@ -163,7 +163,7 @@
     {
       "name": "general",
       "source": "./",
-      "description": "General — 50 free skills bundled together.",
+      "description": "General — 51 free skills bundled together.",
       "category": "General",
       "skills": [
         "./skills/image-translation-errata",
@@ -208,6 +208,7 @@
         "./skills/upload-image",
         "./skills/xbti-creator",
         "./skills/wdb-networkx-analysis",
+        "./skills/wdb-sidebar",
         "./skills/wdb-cowork",
         "./skills/wdb-export",
         "./skills/tencent-meeting-cowork",

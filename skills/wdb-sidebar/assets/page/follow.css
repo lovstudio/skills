@@ -1,0 +1,33 @@
+#bindingBar,.split,.inline {display:flex;align-items:center;gap:6px}
+#bindingBar {padding:6px 14px;background:var(--bg);border-bottom:1px solid var(--line);font-size:12px;flex:none}
+#bindingBar button,#suggestions button:not(.primary),.inline button {color:var(--teal);font-weight:550;font-size:12px}
+#bindingBar button {background:var(--selected);flex:none}
+#watchState {color:var(--soft);margin-right:auto}
+.linked {font-size:11px;font-weight:500;color:var(--teal);white-space:nowrap}
+.split {justify-content:space-between}
+.inline {flex-wrap:wrap;gap:3px;margin-top:6px}
+.inline button {padding:6px 8px}
+.inline .danger {color:var(--warn);margin-left:auto}
+#bindings {width:min(420px,94vw);padding:20px;max-height:90dvh}
+#bindings h2 {font-size:17px}
+#chatName {margin-bottom:14px;color:var(--soft)}
+#bindings label {font-size:13px;font-weight:560;display:block;margin:12px 0}
+#bindings input,#bindings select {display:block;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;width:100%;padding:9px;margin-top:6px;outline-offset:2px;font:inherit;font-weight:400;font-size:14px}
+#bindings input:focus {outline:2px solid var(--teal)}
+#bindings .primary {width:100%;padding:10px;margin-top:12px}
+#bindings p,#suggestions p,#bindings strong,#suggestions strong {overflow-wrap:anywhere;white-space:pre-wrap}
+#bindNote,#consent,#bindError {font-size:12px;line-height:1.65;color:var(--soft)}
+#bindNote,#bindError:not(:empty) {margin-top:12px}
+#bindError {color:var(--warn)}
+.boundItem {padding:10px 0;border-block-start:1px solid var(--line)}
+.boundItem p {font-size:13px;margin-top:4px;color:var(--soft)}
+#suggestions {flex:none;max-height:36dvh;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);background:var(--bg)}
+.advice {padding:12px 16px;font-size:13px}
+.advice+.advice {border-top:1px solid var(--line)}
+.advice strong {color:var(--teal)}
+.advice>small {display:block;margin-top:8px}
+.advice p {margin-top:3px}
+.advice .primary {color:var(--bg)}
+#timeline {min-height:60px}
+@media(max-width:360px){nav{margin-inline:9px;gap:2px}nav button{font-size:12px;gap:2px}#bindingBar{padding-inline:8px}}
+@media(max-height:570px){#suggestions{max-height:26dvh}#thread{overflow-y:auto}}

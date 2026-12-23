@@ -1,0 +1,10 @@
+schema: lovstudio/pricing-card/v1
+version: "0.1.0"
+model: free
+currency: CNY
+list_price_cny: 0
+value_anchor: "减少在微信和项目会话之间反复转述上下文的操作。尚无实际节省时间的用户统计。"
+basis: "参考 WDB CLI 与微信工作搭子的免费安装方式。服务运行在使用者本机，模型由使用者自行配置。"
+boundary: "包含侧栏、事件监听、绑定、草稿和模拟环境。不包含账号、数据恢复、托管与模型调用费用。"
+review_trigger: "首批 20 条使用反馈、模型接入条件或本机微信数据结构发生变化时复核。"
+confidence: internal

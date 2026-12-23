@@ -3586,6 +3586,7 @@ skills:
   tagline_en: Find local WeChat conversations, review open replies and select messages to draft a response in WDB Page.
   tagline_zh: 在本机查找微信会话，用 WDB Page 筛选待回私聊、选择消息和起草回复，核对后自行发送。
   related:
+  - wdb-sidebar
   - wdb-networkx-analysis
   - wdb-cowork
   - wdb-export
@@ -10308,6 +10309,49 @@ skills:
   - branding-consistency
   - wdb-cli
   reviewed_release: true
+- name: wdb-sidebar
+  runtime_name: lov-wdb-sidebar
+  updated_at: 2026-12-23 09:50:51+00:00
+  display_name: WDB Sidebar
+  repo: lovstudio/wdb-sidebar-skill
+  name_zh: 微信会话侧栏
+  paid: false
+  category: General
+  skill_path: ''
+  version: 0.1.0
+  description: Bind WeChat chats to saved Codex threads and draft replies and next
+    steps when local macOS file events signal new messages.
+  tagline_en: Link WeChat chats to Codex threads. New messages trigger draft replies
+    and next steps for you to review.
+  tagline_zh: 把微信好友或群绑定到 Codex 项目会话，新来信到了就给你回复草稿和下一步建议。
+  related:
+  - wdb-cli
+  - wdb-cowork
+  pricing:
+    model: free_entry
+    visibility: public
+    delivery_unit_zh: 免费安装当前版本的 Skill 和运行所需的配套文件。
+    delivery_unit_en: Install this Skill and its runtime files for free.
+    value_zh: 每个项目会话可以单独设置关注重点。来信到达后，可在侧栏复核建议，按需继续拟稿。
+    value_en: Set a focus for each thread, review incoming suggestions in the
+      sidebar and choose when to continue drafting.
+    anchor_zh: 减少在微信和项目会话之间反复转述上下文的操作。尚无实际节省时间的用户统计。
+    anchor_en: Replaces repeated copying between WeChat and Codex. Time savings
+      have not been measured.
+    basis_zh: 与 WDB CLI 和微信工作搭子一样免费安装，使用者自备运行环境。
+    basis_en: Free to install like WDB CLI and WeChat Cowork. Runs on your Mac.
+    boundary_zh: 需有权使用的本机微信数据源及 Codex。来信会进入已绑定会话的模型服务，模型费用另计。仅起草，不发送。
+    boundary_en: Requires authorized local WeChat data and Codex. Messages reach
+      the selected thread's model, which may incur fees. Drafts only.
+    maintenance_zh: 随版本更新使用说明和兼容性。
+    maintenance_en: Guidance and compatibility are updated with each release.
+    confidence: medium-low
+    review_trigger_zh: 首批 20 条使用反馈、模型接入条件或本机微信数据结构发生变化时复核。
+    review_trigger_en: Review after 20 reports or changes to the model or data source.
+    card_path: pricing-cards/wdb-sidebar.md
+  depends_on:
+  - branding-consistency
+  reviewed_release: true
 - name: wdb-cowork
   portfolio:
     rank: 5
@@ -10322,6 +10366,7 @@ skills:
     - wdb-networkx-analysis
     - wdb-export
     - wdb-avatar-history
+    - wdb-sidebar
   runtime_name: lov-wdb-cowork
   updated_at: 2026-12-02 14:37:28+00:00
   display_name: WeChat Cowork
@@ -10339,6 +10384,7 @@ skills:
     — drafted, never sent.
   tagline_zh: 说出一个微信联系人或群，帮你按自己的语气起草回复、补上要你接的话、把对方要的活做出来，语音也在本机转成文字；只起草，不发送。
   related:
+  - wdb-sidebar
   - wdb-cli
   - wdb-export
   - tencent-meeting-cowork

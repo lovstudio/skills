@@ -161,6 +161,12 @@
     "source_commit": "1512fa82da17e0e838b61cf39d4ae57645585a71",
     "version": "0.1.0"
   },
+  "wdb-sidebar": {
+    "repo": "lovstudio/wdb-sidebar-skill",
+    "sha256": "d4386df96146d067763d0da287525308fc27074ac5b6b7f035e907b31f45a762",
+    "source_commit": "f8c40ffd14eda1e5f15c9190caf1c3c87785ce05",
+    "version": "0.1.0"
+  },
   "write-professional-book": {
     "repo": "lovstudio/write-professional-book-skill",
     "sha256": "8a7daaf76aaf776e7ad21490f023da86e667eab450ac0c747da8d102efe058af",
