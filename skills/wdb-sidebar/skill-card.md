@@ -64,4 +64,4 @@
 
 ### Distribution
 
-GitHub 与 LovStudio 官网免费分发。2026-12-23 状态为 pending，官网版本与隔离安装待核验。未开通付费渠道。
+GitHub 与 LovStudio 官网免费分发。2026-12-23 状态为 live。[官网详情页](https://lovstudio.ai/skills/wdb-sidebar)返回 HTTP 200，显示 0.1.0。隔离目录安装通过，核心脚本与发布副本一致。未开通付费渠道。
