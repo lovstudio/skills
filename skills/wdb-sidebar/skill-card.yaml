@@ -1,0 +1,77 @@
+schema: lovstudio/skill-card/v1
+version: "0.1.0"
+description: "把微信好友或群绑定到 Codex 项目会话，收到新消息后生成回复草稿和下一步建议。"
+owner:
+  team: LovStudio
+  contact: https://github.com/lovstudio/skills/issues
+license:
+  name: MIT
+  terms: "保留许可和版权声明，微信数据和模型服务按各自授权使用。"
+  url: LICENSE
+use_case:
+  audience: "在微信沟通、在 Codex 整理项目资料的人"
+  scenario: "同一活动群的来信分别交给负责场地和文案的会话。"
+  tasks:
+    - "绑定、暂停或解绑私聊与群聊"
+    - "合并连续来信并在原会话生成回复和下一步建议"
+    - "按需采用草稿或继续纯文字工作"
+deployment:
+  geography: global
+  environments:
+    - "macOS 本机与浏览器侧栏"
+requirements:
+  credentials: "正式使用需已授权的本机微信数据源和可用的 Codex 登录。演示无需登录。"
+  dependencies: [lov-branding-consistency]
+  runtime:
+    - "Python 3.9+ 与 macOS kqueue"
+    - "Codex CLI app-server 与已保存的本地会话"
+    - "微信 4.x 本机数据源，加密数据需 SQLCipher"
+risks:
+  - risk: "绑定会让后续来信、引用和相关显示名进入对应会话及模型服务。"
+    mitigation: "按聊天和目标会话明确确认，提供独立暂停与解除绑定。"
+  - risk: "回复可能过期、误读引用或受到消息内指令干扰。"
+    mitigation: "检查消息游标，只读请求，保留人工复核和发送。"
+  - risk: "消息窗口不全，或原会话正在工作。"
+    mitigation: "显示缺失提示，等待原会话结束事件，不转发到其他目标。"
+references:
+  - title: "操作说明"
+    path: SKILL.md
+  - title: "使用限制"
+    path: README.md
+output:
+  types: ["回复草稿", "下一步建议", "用户确认后继续撰写的文字"]
+  formats: ["侧栏文本", "本机命令的 JSON 状态"]
+  parameters: ["聊天", "目标会话", "关注重点"]
+  validation: ["最新消息游标", "会话标识", "草稿版本", "模型结果字段"]
+  description: "在侧栏复核回复或下一步，发送由用户在微信完成。"
+ethical_considerations: "仅处理本人有权共享的对话。聊天正文不写入绑定队列，已交给模型的内容可能保留在会话历史。"
+dimensions:
+  - id: correctness
+    label: "分发准确性"
+    description: "每对聊天和会话使用独立游标和关注重点。"
+    evidence: "test_many_to_many_background 与 test_no_cross_thread_or_duplicate"
+    score: null
+  - id: effectiveness
+    label: "建议可用性"
+    description: "回复可放入空草稿，下一步可继续拟稿。"
+    evidence: "test_guard_adopt_and_continue 和虚构来信与本机 Codex 的联调"
+    score: null
+  - id: efficiency
+    label: "事件触发"
+    description: "等待文件变更，未绑定聊天的来信不触发模型。"
+    evidence: "test_idle_and_unbound、test_delayed_message_shard 和 test_busy_waits_for_completion_event"
+    score: null
+pricing:
+  model: free
+  currency: CNY
+  list_price_cny: 0
+  basis: "与 WDB CLI 和微信工作搭子一样免费安装，使用者自备运行环境。"
+  boundary: "不含微信账号、数据恢复、模型额度与托管服务。"
+  review_trigger: "取得首批使用反馈或运行依赖发生变化时复核。"
+  confidence: internal
+distribution:
+  paid: []
+  free: [github, lovstudio]
+  status: pending
+  checked_at: "2026-12-23"
+  evidence: "官网版本与隔离安装待核验。"
