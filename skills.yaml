@@ -11703,11 +11703,11 @@ skills:
   repo: lovstudio/yadc-skill
   paid: false
   category: Dev Tools
-  version: 0.6.0
-  updated_at: 2026-12-22 07:21:31+00:00
+  version: 0.7.0
+  updated_at: 2026-12-29 10:24:49+00:00
   description: Rank Mac folders across branches, preview contents in place, and copy, mark or skip multiple paths in a local web panel.
-  tagline_zh: 跨层比较 Mac 文件夹占用，查看索引进度，点击路径在 Finder 中打开目录或选中文件。
-  tagline_en: Rank Mac folders across branches, track indexing progress and open folders or reveal files in Finder.
+  tagline_zh: 跨层比较 Mac 文件夹占用。再次打开时先看上次排行，后台补扫变化，索引库最多占用 32 MiB。
+  tagline_en: Rank Mac folders across branches and reopen saved rankings while changes are checked. The local index is capped at 32 MiB.
   pricing:
     model: free_entry
     visibility: public
@@ -11718,8 +11718,8 @@ skills:
     delivery_unit_en: Local panel, directory index, read-only inspection commands and isolated tests
     value_zh: 跳过项会从上级排名扣除，同时保留原始总量。
     value_en: Skip a subtree to adjust its ancestors in the ranking while retaining raw totals.
-    anchor_zh: 窄屏实测跳过、文件变化自动更新和父子标记去重。
-    anchor_en: Tested on a narrow viewport, with file updates and nested selection checks.
+    anchor_zh: 实测离线改动后补扫与全扫结果一致，验证索引淘汰与压缩。
+    anchor_en: Verified offline changes against a full rescan and tested cache eviction and compaction.
     basis_zh: 本机运行，免费提供，跨设备节时效果待验证。
     basis_en: Free local tool. Time savings across devices remain unmeasured.
     boundary_zh: 适用于装有命令行开发工具的 Mac，仅读取元数据，不代删文件。

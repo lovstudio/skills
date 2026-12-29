@@ -34,11 +34,11 @@ macOS 14 或更高版本、Python 3.9 以上、Swift 5.10 以上与 clang。
 
 ## Skill Output
 
-本地网页和 JSON 统计。可查看索引进度、跨层排行和巡检快照。再次扫描同一位置时可估算剩余时间。在主榜或预览中可多选、复制路径、标记，也可用 Finder 打开目录或选中文件。
+本地网页和 JSON 统计。重开时可先查看上次排行，补扫有变化的目录。压缩索引数据库上限为 32 MiB。支持跨层排行、巡检快照、多选、复制路径、标记和 Finder 定位。
 
 ## Skill Version
 
-0.6.0
+0.7.0
 
 ## Ethical Considerations
 

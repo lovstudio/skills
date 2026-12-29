@@ -1,4 +1,5 @@
 import Foundation
+import CoreServices
 
 struct Input: Decodable {
     let action: String
@@ -41,6 +42,19 @@ struct ResultPage: Encodable {
     var volume: Volume
     var scan: ScanProgress?
     var lastCount = 0
+    struct CacheStatus: Encodable {
+        var state = "loading"
+        var reason: String?
+        var savedAt: Int?
+        var bytes: Int?
+        var replayedFolders: Int?
+        var writeError: String?
+    }
+    var cache = CacheStatus()
+    private var identity: Checkpoint.Identity?
+    private var cursor: UInt64 = 0
+    private var replaying = false
+    private var lastWrite: TimeInterval = 0
     init(_ path: String) {
         db = DiskIndex(root:path)
         root = db.root
@@ -49,14 +63,63 @@ struct ResultPage: Encodable {
         review = prefs[root] ?? Review()
     }
     func start() {
-        monitor = Watcher(root:root) { [weak self] updates, recursive, full in
-            self?.pending.formUnion(updates)
-            self?.recursive.formUnion(recursive)
-            if full { self?.needsScan = true }
-            self?.schedule()
+        busy = true
+        identity = Checkpoint.Identity(root)
+        run = Task { [self] in
+            if let identity {
+                do {
+                    if let saved = try await Task.detached(operation: {try Checkpoint.load(identity)}).value {
+                        let restored = DiskIndex(root:root)
+                        await restored.restore(saved)
+                        if Checkpoint.Identity(root) == identity && listen(since:saved.cursor) {
+                            db = restored
+                            partial = true
+                            replaying = true
+                            cursor = saved.cursor
+                            lastCount = saved.folders
+                            lastWrite = TimeInterval(saved.date)
+                            cache = CacheStatus(state:"replaying",savedAt:saved.date,bytes:saved.bytes)
+                            version += 1
+                            // An unavailable history stream must never leave a stale view marked ready.
+                            Task { [weak self] in
+                                try? await Task.sleep(nanoseconds:15_000_000_000)
+                                if self?.replaying == true { self?.finishHistory(fallback:"timeout") }
+                            }
+                            return
+                        }
+                        cache.reason = "unavailable"
+                    } else { cache.reason = "first" }
+                } catch { cache.reason = String(describing:error) }
+            } else { cache.reason = "unavailable" }
+            listen()
+            busy = false
+            update(true)
         }
-        watching = monitor?.start() ?? false
-        update(true)
+    }
+    @discardableResult private func listen(since: UInt64? = nil) -> Bool {
+        monitor?.stop()
+        monitor = Watcher(root:root) { [weak self] updates, recursive, full, done, eventID in
+            guard let self else {return}
+            self.pending.formUnion(updates)
+            self.recursive.formUnion(recursive)
+            self.cursor = max(self.cursor,eventID)
+            if full { self.needsScan = true; self.cache.reason = "events" }
+            if self.replaying {
+                if done { self.finishHistory(fallback:nil) }
+            } else { self.schedule() }
+        }
+        watching = monitor?.start(since:since) ?? false
+        return watching
+    }
+    private func finishHistory(fallback: String?) {
+        replaying = false
+        busy = false
+        if let fallback {
+            cache.reason = fallback
+            needsScan = true
+            listen()
+        }
+        update(needsScan)
     }
     func schedule() {
         guard !scheduled, !busy, !pending.isEmpty || needsScan else {return}
@@ -80,7 +143,15 @@ struct ResultPage: Encodable {
         needsScan = false
         busy = true
         failure = nil
-        if full {scan = ScanProgress(root:root)}
+        let restoring = !full && cache.state == "replaying"
+        if full {
+            scan = ScanProgress(root:root)
+            cache.state = "full"
+            cache.replayedFolders = nil
+            identity = Checkpoint.Identity(root)
+            cursor = FSEventsGetCurrentEventId()
+        }
+        let through = cursor
         run = Task {
             defer {scan = nil; busy = false; version += 1; schedule()}
             do {
@@ -99,11 +170,37 @@ struct ResultPage: Encodable {
                 } else {
                     next = await db.fork()
                     try await next.refresh(directories:dirs,recursive:rescan)
+                    if restoring {
+                        cache.replayedFolders = await next.readCount
+                        let path = root
+                        volume = await Task.detached {Volume(path:path,detail:true)}.value
+                    }
+                }
+                let now = Date().timeIntervalSince1970
+                // Checkpoint a large offline backlog once, but never rewrite
+                // the database on every file event or on each quick reopen.
+                let backlog = restoring && (cache.replayedFolders ?? 0) >= 128
+                if let identity, !needsScan, full || now-lastWrite >= (backlog ? 60 : 900) {
+                    lastWrite = now
+                    do {
+                        cache.bytes = try await next.save(identity,cursor:through,folders:lastCount)
+                        cache.savedAt = Int(now)
+                        cache.writeError = nil
+                    } catch {
+                        cache.writeError = String(describing:error)
+                    }
+                }
+                if restoring {
+                    if needsScan { return }
+                    cache.state = "restored"
                 }
                 db = next
                 partial = false
                 ready = true
-            } catch {failure = error.localizedDescription}
+            } catch {
+                if !full { needsScan = true; cache.reason = "changed" }
+                else { failure = error.localizedDescription }
+            }
         }
     }
     func send<T: Encodable>(_ value:T) throws {
@@ -112,19 +209,21 @@ struct ResultPage: Encodable {
         FileHandle.standardOutput.write(data)
     }
     func handle(_ input: Input) async throws {
-        if input.action == "refresh" { update(true) }
+        if input.action == "refresh" { cache.reason = "manual"; update(true) }
         if input.action == "status" || input.action == "refresh" {
             if let failure {throw Notice(failure)}
             struct Status: Encodable {
                 let version, busy, ready, partial, progress: Int
                 let indexing: ScanProgress.Snapshot?
+                let cache: CacheStatus
             }
             let reading = scan?.snapshot()
             try send(Status(version:version, busy:busy ? 1:0, ready:ready ? 1:0,
-                            partial:partial ? 1:0, progress:reading?.0 ?? lastCount, indexing:reading?.1))
+                            partial:partial ? 1:0, progress:reading?.0 ?? lastCount, indexing:reading?.1,cache:cache))
             return
         }
-        guard ready || (partial && input.action != "record") else { throw Notice(failure ?? "正在扫描") }
+        guard (ready || partial) && !(input.action == "record" && (!ready || scan != nil || needsScan))
+            else { throw Notice(failure ?? "正在扫描") }
         let path = input.path ?? root
         guard contains(root,path), !(path as NSString).pathComponents.contains("..") else {throw Notice("路径超出本次范围")}
         if ["mark","skip","goal","reset"].contains(input.action) {
@@ -187,6 +286,7 @@ struct ResultPage: Encodable {
 @main enum Engine {
     @MainActor static func main() async {
         guard CommandLine.arguments.count == 2 else {exit(64)}
+        umask(0o077)
         // Cover races where a cloud directory becomes dataless after fstat.
         setiopolicy_np(IOPOL_TYPE_VFS_MATERIALIZE_DATALESS_FILES, IOPOL_SCOPE_PROCESS,
                        IOPOL_MATERIALIZE_DATALESS_FILES_OFF)

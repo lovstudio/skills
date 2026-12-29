@@ -41,6 +41,11 @@ let gen=-1, data=null, path='', scope='level', opened=[], ticket=0, toastTimer, 
 const rootData='/System/Volumes/Data'
 let globalMode=false, localView=null, branches=[], activeRoot=null, switching=false
 let loading=0, cold=true, previewID=0
+let cache=null
+const reasons={first:'未找到已存索引',manual:'手动重扫',events:'文件变更记录不完整',timeout:'读取变更超时',
+  changed:'目录或卷已变更',invalid:'索引校验失败',unavailable:'本机索引不可用',tooLarge:'超过缓存上限',lowSpace:'可用空间不足'}
+const replaying=()=>cache?.state==='replaying'
+const savedTime=()=>new Date(cache.savedAt*1000).toLocaleString()
 const flat=()=>globalMode&&scope==='global'
 const below=(p,base)=>p===base||p.startsWith(base+'/')
 function setGlobal(enabled){
@@ -133,14 +138,18 @@ function showProgress(s){
   // Older local servers can still be finishing a first scan after an update.
   host.hidden=!scan&&!!s.ready
   if(host.hidden)return
-  if(!host.firstChild)host.innerHTML=
+  if(!scan&&cache){
+    host.textContent=cache.savedAt?'上次排行 · '+savedTime()+' · 正在核对变更':'正在读取本机索引…'
+    return
+  }
+  if(!$('scanTrack'))host.innerHTML=
     '<div class="scanInfo"><div><strong id="scanCount"></strong><span id="scanSpeed"></span><span id="scanTime"></span></div>'+
     '<div id="scanEstimate"></div></div>'+
     '<div id="scanTrack" role="progressbar" aria-label="索引进度"><span></span></div>'+
     '<div class="scanLocation"><span id="scanStage"></span><button id="scanFinder" class="finderPath" aria-label="在 Finder 中打开扫描目录"><span class="cut" dir="rtl"><bdi id="scanPath"></bdi></span>'+icon('finder')+'</button></div>'
   const rate=scan?.foldersPerSecond, pct=scan?.estimatedPercent, eta=scan?.remainingSeconds
   const track=$('scanTrack')
-  $('scanCount').textContent='已扫描 '+s.progress.toLocaleString()+' 个目录'
+  $('scanCount').textContent=(reasons[cache?.reason]?reasons[cache.reason]+' · ':'')+'已扫描 '+s.progress.toLocaleString()+' 个目录'
   $('scanSpeed').textContent=rate==null?'':rate.toLocaleString(undefined,{maximumFractionDigits:rate<1?1:0})+' 个/秒'
   $('scanTime').textContent=scan?'已用 '+duration(scan.elapsed):''
   const estimate=pct!=null?'约 '+pct+'%'+(eta!=null?' · 还需约 '+duration(eta):''):
@@ -177,9 +186,10 @@ async function sync(s,restore=null){
   }
   if(!s.root)return
   cold=!s.ready
+  cache=s.cache||null
   scanning=!!s.busy
   $('refresh').disabled=scanning
-  $('activity').textContent=cold?'索引中':s.indexing?'重新扫描中':scanning?'更新中':data?.watching?'自动更新':'本机只读'
+  $('activity').textContent=replaying()?'核对变更':cold?'索引中':s.indexing?'重新扫描中':scanning?'更新中':data?.watching?'自动更新':'本机只读'
   showProgress(s)
   if(!s.ready&&!s.partial)return
   if(!data||data.version!==s.version)await load(!!data)
@@ -474,7 +484,7 @@ function pathHeader(row,location,heading,logical,{partial=false,count,details=fa
   }
   return '<div class="crumb flex">'+location+'</div>'+
     '<div class="pair"><h1 class="cut" title="'+esc(heading)+'">'+esc(heading)+'</h1><div class="metric">'+
-    (partial&&row.path===activeRoot?'<small>已统计 </small>':'')+(row.cloudOnly?'云端未读':row.pending?'统计中':amount)+'</div></div>'+
+    (partial&&row.path===activeRoot?(replaying()?'<small>上次 </small>':'<small>已统计 </small>'):'')+(row.cloudOnly?'云端未读':row.pending?'统计中':amount)+'</div></div>'+
     '<div class="stats flex">'+meta.join('<i>·</i>')+'</div>'
 }
 function render(){
@@ -522,13 +532,21 @@ function historyPanel(){
   }
   return h+'<p>只记录用量和前 20 项。</p>'+hist.map(x=>'<div class="smallbox">'+new Date((x.date+978307200)*1000).toLocaleString()+(x.free<x.threshold*1e9?' · 低于警戒线':'')+pair('可用',bytes(x.free))+pair('已扫描',bytes(x.size.disk))+'<small>'+x.size.errors+' 处未读</small></div>').join('')
 }
+function indexDetail(){
+  if(!cache)return ''
+  const mode=cache.state==='restored'?'已恢复 · 补扫 '+cache.replayedFolders.toLocaleString()+' 个目录':
+    replaying()?'正在核对变更':cache.state==='loading'?'读取中':'全量扫描 · '+(reasons[cache.reason]||'重建索引')
+  return '<h2>本机索引</h2>'+pair('扫描方式',mode)+
+    (cache.savedAt?pair('保存时间',savedTime())+pair('此位置的压缩索引',bytes(cache.bytes)):'')+
+    (cache.writeError?'<p>本次未保存 · '+(reasons[cache.writeError]||'无法写入缓存')+'</p>':'')
+}
 function detail(){
   const d=data
   const diff=d.capacity-d.free-Object.values(d.volumes).reduce((a,b)=>a+b,0)-d.rootSize.disk
   sheet('<h1>磁盘空间构成</h1>'+bar(d.capacity-d.free,d.capacity,'capacity')+pair('容量',bytes(d.capacity))+pair('可用',bytes(d.free))+Object.entries(d.volumes).map(([k,n])=>pair(k,bytes(n))).join('')+pair('扫描范围',bytes(d.rootSize.disk))+pair('其他数据与差额',bytes(diff))+
     '<p>包含扫描范围以外的数据、快照、权限缺口和文件系统开销。APFS 共享块可能重复估算，差额不能当作可释放量。</p><h2>本层</h2>'+pair('逻辑大小',bytes(d.here.size.logical))+pair('磁盘占用',bytes(d.here.size.disk))+pair('压缩标记',d.here.size.compressed+' 个文件')+
     (d.root===rootData?'<h2>数据卷主要目录</h2>'+d.primary.map(r=>'<div class="pair">'+pathLabel(r.path)+'<b>'+bytes(r.size.disk)+'</b></div>').join(''):'')+
-    '<h2>未完整读取 · '+d.rootSize.errors+' 处</h2>'+d.examples.map(p=>'<p>'+pathLabel(p)+'</p>').join('')+
+    indexDetail()+'<h2>未完整读取 · '+d.rootSize.errors+' 处</h2>'+d.examples.map(p=>'<p>'+pathLabel(p)+'</p>').join('')+
     ((d.root===rootData||d.root==='/private/var')?'<p>历史临时文件可检查 /private/var/dirs_cleaner。没有权限时不估算其大小。</p>':''))
 }
 async function copy(text){
@@ -698,7 +716,7 @@ if(location.hash==='#global')toggleGlobal(true).catch(err)
 else poll()
 async function tick(){
   if(!document.hidden)await poll()
-  setTimeout(tick,cold?550:scanning?1000:2300)
+  setTimeout(tick,cold?(cache?.state==='loading'?120:550):scanning?1000:2300)
 }
 setTimeout(tick,180)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})

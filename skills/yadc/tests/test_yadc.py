@@ -1,5 +1,6 @@
 import json
 import os
+import sqlite3
 from pathlib import Path
 import subprocess
 import sys
@@ -67,6 +68,107 @@ class Panel(unittest.TestCase):
                 return self.post('page')
             time.sleep(.15)
         self.fail('timed out')
+
+    def settled(self):
+        for _ in range(200):
+            state=self.post('status')
+            if state.get('ready') and not state['busy']:
+                self.assertNotIn('indexing',state)
+                self.assertEqual(state['partial'],0)
+                return state
+            time.sleep(.1)
+        self.fail('index did not settle')
+
+    def test_persistent_index(self):
+        with tempfile.TemporaryDirectory() as t:
+            base=Path(t).resolve()
+            state=base/'state'
+            self.env=dict(os.environ,YADC_STATE_DIR=str(state))
+            root=base/'sample'
+            for i in range(25):
+                d=root/str(i)/'子目录'
+                d.mkdir(parents=True)
+                (d/'one').write_bytes(b'a'*(300+i))
+            os.link(root/'0/子目录/one',root/'duplicate')
+            (root/'cycle').symlink_to(root)
+            def run():
+                self.url=self.cli('start','--root',root)
+                try:
+                    s=self.settled()
+                    return s,self.post('page',scope='all')
+                finally:
+                    self.cli('stop')
+            first,before=run()
+            self.assertEqual(first['cache']['state'],'full')
+            self.assertEqual(first['cache']['reason'],'first')
+            db=state/'index.sqlite'
+            self.assertLess(db.stat().st_size,32*1024*1024)
+            self.assertEqual(db.stat().st_mode & 0o777,0o600)
+            warm,unchanged=run()
+            self.assertEqual(warm['cache']['state'],'restored')
+            self.assertEqual(before['rootSize'],unchanged['rootSize'])
+            (root/'0/子目录/one').unlink()
+            (root/'1/子目录/one').write_bytes(b'b'*9090)
+            (root/'2').rename(root/'改名')
+            (root/'new/deep').mkdir(parents=True)
+            (root/'new/deep/two').write_bytes(b'c'*900)
+            (root/'3/子目录/one').unlink()
+            (root/'3/子目录').rmdir()
+            self.url=self.cli('start','--root',root)
+            try:
+                restored=self.settled()
+                self.assertEqual(restored['cache']['state'],'restored')
+                self.assertTrue(restored['cache']['bytes']>0)
+                changed=self.post('page',scope='all')
+                self.assertNotEqual(changed['rootSize'],before['rootSize'])
+                self.post('refresh')
+                full=self.settled()
+                self.assertEqual(full['cache']['reason'],'manual')
+                current=self.post('page',scope='all')
+                self.assertEqual(changed['rootSize'],current['rootSize'])
+                self.assertEqual(changed['rows'],current['rows'])
+            finally:
+                self.cli('stop')
+            with sqlite3.connect(db) as con:
+                con.execute("UPDATE snapshots SET payload=zeroblob(length(payload))")
+            recovered,p=run()
+            self.assertEqual(recovered['cache']['reason'],'invalid')
+            self.assertEqual(current['rootSize'],p['rootSize'])
+            self.assertEqual(run()[0]['cache']['state'],'restored')
+            root.rename(base/'old')
+            root.mkdir()
+            replaced,p=run()
+            self.assertEqual(replaced['cache']['reason'],'changed')
+            self.assertEqual(p['rootSize']['files'],0)
+
+    def test_checkpoint_budget(self):
+        with tempfile.TemporaryDirectory() as t:
+            base=Path(t).resolve()
+            self.env=dict(os.environ,YADC_STATE_DIR=str(base/'state'))
+            db=base/'state/index.sqlite'
+            self.url=self.cli('start')
+            try:
+                def visit(i):
+                    root=base/str(i)
+                    root.mkdir()
+                    self.post('select',path=str(root))
+                    status=self.settled()
+                    self.assertGreater(status['cache']['bytes'],0)
+                visit(0)
+                with sqlite3.connect(db) as con:
+                    for i in range(1,10):
+                        visit(i)
+                    self.assertEqual(con.execute('SELECT COUNT(*) FROM snapshots').fetchone()[0],8)
+                    con.execute("DELETE FROM snapshots")
+                    con.execute("INSERT INTO snapshots(root,payload) VALUES('large',zeroblob(31457280))")
+                    con.commit()
+                    self.assertGreater(db.stat().st_size,30*1024*1024)
+                    self.assertLessEqual(db.stat().st_size,32*1024*1024)
+                    visit(10)
+                    self.assertEqual(con.execute('SELECT COUNT(*) FROM snapshots').fetchone()[0],1)
+                    self.assertLess(db.stat().st_size,65536)
+            finally:
+                self.cli('stop')
 
     def test_panel(self):
         with tempfile.TemporaryDirectory() as t:
@@ -191,15 +293,17 @@ class Panel(unittest.TestCase):
                 with self.assertRaises(urllib.error.HTTPError):
                     self.post('page',path=str(base))
                 self.post('home')
-                reopened=self.post('select',path=str(root))
-                self.assertEqual(reopened['indexing']['previousFolders'],5)
+                self.post('select',path=str(root))
+                reopened=self.settled()
+                self.assertEqual(reopened['cache']['state'],'restored')
+                self.assertEqual(reopened['progress'],5)
                 self.assertEqual(len(json.loads(self.cli('scan','--root',root))['top']),4)
                 self.assertTrue(json.loads(self.cli('inspect','--root',root,'--threshold','100000'))['low'])
                 self.assertEqual(len(self.post('page',generation=3)['review']['marked']),2)
-                other=self.post('select',path=str(root/'Prints'))['indexing']
-                self.assertNotIn('previousFolders',other)
-                self.assertNotIn('estimatedPercent',other)
-                self.assertNotIn('remainingSeconds',other)
+                self.post('select',path=str(root/'Prints'))
+                other=self.settled()
+                self.assertEqual(other['cache']['reason'],'first')
+                self.assertEqual(other['progress'],1)
             finally:
                 self.cli('stop')
 
