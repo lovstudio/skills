@@ -70,7 +70,7 @@ public struct Row: Identifiable, Sendable, Encodable {
     }
 }
 
-private struct FileInfo: Sendable {
+struct FileInfo: Sendable {
     let name: String
     let inode: UInt64
     let disk: Int64
@@ -115,7 +115,7 @@ private final class Listing {
 // Keep one node per folder. Ordinary files are materialized only in an open listing.
 // Value semantics keep a published tree immutable. Array buffers for untouched
 // subtrees are shared when a new revision is built on a background actor.
-private struct Folder: Sendable {
+struct Folder: Sendable {
     let name: String
     let inode: UInt64
     var dirs: [Folder] = []
@@ -174,6 +174,7 @@ public actor DiskIndex {
     private var owners: [UInt64: String] = [:]
     private var examples: [String] = []
     private var foldersRead = 0
+    var readCount: Int { foldersRead }
     private var progress: ScanProgress?
     public init(root: String) { self.root = canonical(root) }
 
@@ -193,6 +194,18 @@ public actor DiskIndex {
     func fork() -> DiskIndex {
         guard let tree else {return DiskIndex(root:root)}
         return snapshot(tree)
+    }
+
+    func restore(_ checkpoint: Checkpoint) {
+        device = checkpoint.identity.device
+        var node = checkpoint.tree
+        _ = sum(&node,root)
+        tree = node
+    }
+
+    func save(_ identity: Checkpoint.Identity, cursor: UInt64, folders: Int) throws -> Int {
+        guard let tree else { throw Checkpoint.Failure.invalid }
+        return try Checkpoint.save(tree,identity:identity,cursor:cursor,folders:folders)
     }
 
     private func load(_ dir: inout Folder, at path: String, reuse: Bool) throws {
@@ -302,9 +315,9 @@ public actor DiskIndex {
     }
 
     public func refresh(directories: Set<String>, recursive: Set<String> = []) async throws {
-        guard var draft = tree else { return try await scan() }
+        guard var draft = tree else { throw Checkpoint.Failure.changed }
         var st = stat()
-        guard lstat(root, &st) == 0, st.st_ino == draft.inode, st.st_dev == device else {return try await scan()}
+        guard lstat(root, &st) == 0, st.st_ino == draft.inode, st.st_dev == device else {throw Checkpoint.Failure.changed}
         foldersRead = 0
         var updated: Set<String> = []
         for var path in directories.union(recursive).filter({contains(root, $0)}).sorted(by: {$0.count < $1.count}) {

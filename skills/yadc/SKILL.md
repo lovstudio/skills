@@ -8,7 +8,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.6.0"
+  version: "0.7.0"
   card_standard: lovstudio/skill-card/v1
   content_class: deterministic-output
   tags: [macos, disk-usage, local-web, read-only]
@@ -66,6 +66,14 @@ python3 "$SKILL_DIR/scripts/yadc.py" stop
 ## 在 Finder 中打开
 
 点击顶部路径、Global 的「个人目录」、扫描进度或预览中的路径，可在 Finder 打开目录。行尾「…」和右键菜单也提供此操作。文件、应用包和云端占位目录只在 Finder 中选中。只能操作本轮扫描范围内的本机路径，不跟随符号链接。
+
+## 索引复用
+
+再次选择同一位置时先读上次保存的压缩索引，再按 macOS 文件变更记录补扫。查看 `status.cache`。状态 `loading` 表示正在读取，`replaying` 表示正在核对变更，`restored` 表示已恢复，`replayedFolders` 是本次补扫目录数。`full` 表示使用全扫，`reason` 区分首次、手动、事件缺口、超时及索引失效。`savedAt` 是保存时的 Unix 秒数，`bytes` 是当前位置的压缩数据字节数。`writeError` 表示本次未能保存，不影响已完成的扫描。
+
+恢复期间的排行可能过期。需要最新统计时，等待 `ready=1`、`busy=0`、`partial=0` 且无 `indexing` 再读取。用户只要打开面板时直接展示，不等全扫结束。不要为检查变化主动请求全量刷新。
+
+本机 `index.sqlite` 存放目录名、汇总、硬链接元数据和变更位置，最多 8 个位置共用 32 MiB，超限淘汰较早保存的记录。可用空间低于 128 MiB 或单份压缩结果超过预算时不写入。不要上传本机索引。
 
 ## 索引进度
 

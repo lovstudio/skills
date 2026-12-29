@@ -71,28 +71,32 @@ public struct Volume: Sendable {
 public final class Watcher {
     private var stream: FSEventStreamRef?
     private let root: String
-    private let changed: (Set<String>,Set<String>,Bool) -> Void
-    public init(root: String, changed: @escaping (Set<String>,Set<String>,Bool) -> Void) {
+    private let changed: (Set<String>,Set<String>,Bool,Bool,UInt64) -> Void
+    public init(root: String, changed: @escaping (Set<String>,Set<String>,Bool,Bool,UInt64) -> Void) {
         self.root = root
         self.changed = changed
     }
-    public func start() -> Bool {
+    public func start(since: UInt64? = nil) -> Bool {
         var ctx = FSEventStreamContext(version: 0, info: Unmanaged.passUnretained(self).toOpaque(),
                                        retain: nil, release: nil, copyDescription: nil)
-        let options = kFSEventStreamCreateFlagFileEvents | kFSEventStreamCreateFlagWatchRoot
-        guard let s = FSEventStreamCreate(nil, { _, pointer, n, paths, flags, _ in
+        let options = kFSEventStreamCreateFlagFileEvents | kFSEventStreamCreateFlagWatchRoot |
+            (since == nil ? 0 : kFSEventStreamCreateFlagFullHistory)
+        guard let s = FSEventStreamCreate(nil, { _, pointer, n, paths, flags, ids in
             guard let pointer else {return}
             let owner = Unmanaged<Watcher>.fromOpaque(pointer).takeUnretainedValue()
             let list = paths.assumingMemoryBound(to: UnsafePointer<CChar>.self)
             var updates = Set<String>()
             var recursive = Set<String>()
-            var full = false
+            var full = false, done = false
+            var cursor: UInt64 = 0
             for i in 0..<n {
                 let mask = Int(flags[i])
-                if mask & (kFSEventStreamEventFlagRootChanged |
+                if mask & (kFSEventStreamEventFlagRootChanged | kFSEventStreamEventFlagEventIdsWrapped |
                            kFSEventStreamEventFlagUserDropped | kFSEventStreamEventFlagKernelDropped) != 0 {
                     full = true
                 }
+                if mask & kFSEventStreamEventFlagHistoryDone != 0 { done = true; continue }
+                cursor = max(cursor,ids[i])
                 var path = String(cString: list[i])
                 if owner.root == dataRoot && !contains(dataRoot, path) {path = dataRoot + path}
                 if contains(owner.root, path) {
@@ -100,13 +104,15 @@ public final class Watcher {
                         if path == owner.root {full = true} else {recursive.insert(path)}
                     }
                     updates.insert(path == owner.root ? path : parent(path))
-                    if mask & kFSEventStreamEventFlagItemIsDir != 0 && mask & kFSEventStreamEventFlagItemRemoved == 0 {
+                    // Older history can contain directory-level notifications only.
+                    if mask & kFSEventStreamEventFlagItemRemoved == 0 &&
+                       mask & (kFSEventStreamEventFlagItemIsFile | kFSEventStreamEventFlagItemIsSymlink) == 0 {
                         updates.insert(path)
                     }
                 }
             }
-            if !updates.isEmpty || full {owner.changed(updates,recursive,full)}
-        }, &ctx, [root] as CFArray, FSEventStreamEventId(kFSEventStreamEventIdSinceNow), 1.0,
+            if !updates.isEmpty || full || done {owner.changed(updates,recursive,full,done,cursor)}
+        }, &ctx, [root] as CFArray, since ?? FSEventStreamEventId(kFSEventStreamEventIdSinceNow), 1.0,
             FSEventStreamCreateFlags(options)) else {return false}
         stream = s
         FSEventStreamSetDispatchQueue(s, .main)
