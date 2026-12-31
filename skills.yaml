@@ -11703,11 +11703,11 @@ skills:
   repo: lovstudio/yadc-skill
   paid: false
   category: Dev Tools
-  version: 0.9.0
-  updated_at: 2026-12-31 02:24:31+00:00
+  version: 0.9.1
+  updated_at: 2026-12-31 02:41:22+00:00
   description: Rank Mac folders across branches, preview contents in place, and copy, mark or skip multiple paths in a local web panel.
-  tagline_zh: 跨层比较 Mac 文件夹占用。可前进、后退，也可在排行中保留已展开的父级，点击即可收起。
-  tagline_en: Rank Mac folders across branches. Keep expanded parents visible and go back or forward between views.
+  tagline_zh: 跨层比较 Mac 文件夹占用。展开的父目录只用淡色背景区分，仍可预览、多选、标记和跳过。
+  tagline_en: Rank Mac folders across branches. Expanded parents keep their actions and a subtle background tint.
   pricing:
     model: free_entry
     visibility: public
@@ -11718,8 +11718,8 @@ skills:
     delivery_unit_en: Local panel, directory index, read-only inspection commands and isolated tests
     value_zh: 跳过项会从上级排名扣除，同时保留原始总量。
     value_en: Skip a subtree to adjust its ancestors in the ranking while retaining raw totals.
-    anchor_zh: 已验证父级提示不改变排名和计数、长列表返回定位及离线补扫。
-    anchor_en: Tested unchanged ranks and counts with parent labels, scroll restoration and offline index updates.
+    anchor_zh: 已验证父子目录共同排序和标记去重、多选、导航与离线补扫。
+    anchor_en: Tested parent and child sorting, nested bookmark totals, multiple selection, navigation and offline updates.
     basis_zh: 本机运行，免费提供，跨设备节时效果待验证。
     basis_en: Free local tool. Time savings across devices remain unmeasured.
     boundary_zh: 适用于装有命令行开发工具的 Mac，仅读取元数据，不代删文件。
