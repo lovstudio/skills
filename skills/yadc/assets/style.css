@@ -68,7 +68,7 @@ nav button.active{border-color:var(--accent);color:var(--accent);font-weight:600
 .toolbar input{width:100%;padding:6px 9px;font-size:12px}
 select{font-size:12px;padding:5px 0;color:var(--muted)}
 .item{padding:8px 0;border-bottom:1px solid var(--line);gap:2px}
-.item.expanded:not(.chosen){background:color-mix(in srgb,var(--accent) 5%,var(--bg))}
+.item.expanded:not(.chosen){background:color-mix(in srgb,var(--muted) 8%,var(--bg))}
 .item>.entry{display:flex;flex:1;min-width:0;gap:10px;text-align:left;padding:5px 4px 6px 1px;justify-content:flex-start}
 .entry>svg{color:var(--accent);width:18px}
 .entry .pair{margin:0 0 6px;gap:7px}
