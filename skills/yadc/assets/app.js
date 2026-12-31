@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id)
 const esc = text => String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const icons = {
+  left:'m15 6-6 6 6 6',up:'M12 20V4m-7 7 7-7 7 7',
   finder:'M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5',
   home:'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
   disk:'M3 13 6 4h12l3 9m-18 0h18v7H3zM6 16h2m3 0h1',
@@ -15,6 +16,8 @@ const icons = {
 }
 const icon = key => '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+icons[key]+'"/></svg>'
 $('refresh').innerHTML=icon('refresh')
+$('back').innerHTML=icon('left')
+$('forward').innerHTML=icon('right')
 const bytes = n => {
   let i=0
   while(Math.abs(n)>=1000 && i<5){n/=1000;i++}
@@ -48,28 +51,126 @@ const replaying=()=>cache?.state==='replaying'
 const savedTime=()=>new Date(cache.savedAt*1000).toLocaleString()
 const flat=()=>globalMode&&scope==='global'
 const below=(p,base)=>p===base||p.startsWith(base+'/')
+
+// Keep private paths in this tab. Only opaque IDs enter browser history.
+const trail=[],session=crypto.randomUUID(),historyLimit=50
+let position=-1,serial=0,restorePosition=null
+history.scrollRestoration='manual'
+function snapshot(){
+  const first=window.scrollY>0&&mainList.mounted&&scope!=='history'
+    ?[...mainList.items.children].find(el=>el.getBoundingClientRect().bottom>64):null
+  return {root:activeRoot,path,scope,globalMode,localView:globalMode?localView:null,
+    opened:[...opened],branches:[...branches],expanded:!!$('branches')?.open,
+    ...mainList.params(),multi:mainList.multi,selected:[...mainList.selected],
+    y:window.scrollY,anchor:first?.row.path,offset:first?.getBoundingClientRect().top}
+}
+function remember(){
+  if(position>=0)trail[position].view=restorePosition||snapshot()
+}
+function travelButtons(){
+  $('back').disabled=switching||position<=0
+  $('forward').disabled=switching||position<0||position>=trail.length-1
+}
+function addVisit(replace=false){
+  if(replace)trail.length=0
+  else trail.splice(position+1)
+  const id=session+'-'+(++serial)
+  trail.push({id})
+  if(trail.length>historyLimit)trail.shift()
+  position=trail.length-1
+  const url=location.pathname+location.search+(globalMode?'#global':'')
+  if(replace||position===0)history.replaceState({yadc:id},'',url)
+  else history.pushState({yadc:id},'',url)
+  travelButtons()
+}
+function applyView(v){
+  path=v.path;scope=v.scope;opened=[...v.opened];branches=[...v.branches]
+  localView=v.localView
+  mainList.reset()
+  mainList.logical=v.logical;mainList.query=v.query;mainList.limit=v.limit
+  mainList.multi=v.multi;mainList.selected=new Set(v.selected)
+  restorePosition=v
+}
+function restoreScroll(){
+  const v=restorePosition
+  if(!v)return
+  if($('branches'))$('branches').open=v.expanded
+  const row=v.anchor&&[...mainList.items.children].find(el=>el.row.path===v.anchor)
+  window.scrollTo(0,row?window.scrollY+row.getBoundingClientRect().top-v.offset:v.y)
+  restorePosition=null
+}
+function navigate(change){
+  if(switching)return
+  remember()
+  restorePosition=null
+  clearTimeout(mainList.timer)
+  change()
+  addVisit()
+  return load()
+}
+function travel(step){
+  if(!switching&&trail[position+step])history.go(step)
+}
+$('back').onclick=()=>travel(-1)
+$('forward').onclick=()=>travel(1)
+async function followHistory(){
+  // Browser gestures can arrive while a different scan root is still loading.
+  // Finish its transition before saving the next view, then catch up to the cursor.
+  if(switching)return
+  const index=trail.findIndex(item=>item.id===history.state?.yadc)
+  if(index<0||index===position)return
+  const v=trail[index].view
+  remember()
+  position=index
+  switching=true
+  travelButtons()
+  const id=++ticket
+  clearTimeout(mainList.timer)
+  for(const d of document.querySelectorAll('dialog[open]'))d.close()
+  try{
+    // Reuse the current scan even if the visible folder has changed.
+    const s=v.root===activeRoot?null:await api(v.root?'select':'home',{path:v.root})
+    if(id!==ticket)return
+    setGlobal(v.globalMode)
+    if(s){
+      gen=-1
+      await sync(s,v)
+    }else if(v.root){
+      applyView(v)
+      await load()
+    }
+  }catch(e){
+    err(e)
+  }finally{
+    switching=false
+    travelButtons()
+  }
+  return followHistory()
+}
+window.addEventListener('popstate',followHistory)
 function setGlobal(enabled){
   globalMode=enabled
   $('global').setAttribute('aria-checked',String(enabled))
   $('global').title=enabled?'切换回路径导航':'从个人目录开始，跨层排列文件夹'
 }
-async function toggleGlobal(enabled){
+async function toggleGlobal(enabled,replace=false){
   if(switching||enabled===globalMode)return
+  remember()
   switching=true
   const previous=localView
-  if(enabled)localView={root:activeRoot,path,scope,opened,...mainList.params()}
-  setGlobal(enabled)
+  const here=enabled?snapshot():null
   ticket++
   let s
   try{
     const target=enabled?'~':previous?.root||activeRoot
     s=target?await api('select',{path:target}):await api('status')
-  }catch(error){setGlobal(!enabled);throw error}
-  finally{switching=false}
-  history.replaceState(null,'',location.pathname+location.search+(enabled?'#global':''))
+  }finally{switching=false}
+  if(enabled)localView=here
+  setGlobal(enabled)
+  addVisit(replace)
   gen=-1
   await sync(s,enabled?null:previous)
-  window.scrollTo(0,0)
+  if(enabled||!previous?.root)window.scrollTo(0,0)
 }
 $('global').onclick=()=>toggleGlobal(!globalMode).catch(err)
 async function api(action,args={}){
@@ -101,16 +202,19 @@ function home(s){
 }
 async function select(root){
   if(switching)return
+  if(!root&&!activeRoot)return
+  remember()
   switching=true
   ticket++
   let s
   try{s=await api(root?'select':'home',{path:root})}finally{switching=false}
   setGlobal(false)
-  history.replaceState(null,'',location.pathname+location.search)
   localView=null
   branches=[]
+  addVisit()
   gen=-1
   await sync(s)
+  window.scrollTo(0,0)
 }
 $('brand').onclick=$('swap').onclick=()=>select(null).catch(err)
 $('refresh').onclick=async()=>{
@@ -173,12 +277,13 @@ function showProgress(s){
 }
 async function sync(s,restore=null){
   if(gen!==s.generation){
-    if(gen>=0&&activeRoot!==s.root){setGlobal(false);branches=[]}
+    if(gen>=0){
+      setGlobal(false);branches=[];localView=null
+      addVisit(true)
+    }else if(position<0)addVisit(true)
+    restorePosition=null
     reset();gen=s.generation;path=activeRoot=s.root
-    if(restore?.root===activeRoot&&activeRoot){
-      path=restore.path;scope=restore.scope;opened=restore.opened
-      mainList.query=restore.query;mainList.limit=restore.limit
-    }
+    if(restore?.root===activeRoot&&activeRoot)applyView(restore)
     $('swap').hidden=$('refresh').hidden=!path
     if(!path){cold=false;home(s);$('activity').textContent='本机只读';return}
     $('main').innerHTML='<div id="summary"><h1>'+esc(globalMode?'全局排行':name(path))+'</h1></div>'+
@@ -213,12 +318,18 @@ async function load(background=false){
     if(id!==ticket)return
     data=result
     render()
+    restoreScroll()
     const frame=stack.at(-1)
     if(frame?.row.folder&&frame.list.page?.version!==result.version)await readPreview()
     if(!scanning)$('activity').textContent=data.watching?'自动更新':'手动刷新'
   }catch(e){
     if(id!==ticket)return
-    if(path!==activeRoot){path=activeRoot;scope='level';return load()}
+    if(path!==activeRoot){
+      if(cold&&restorePosition)return
+      restorePosition=null
+      path=activeRoot;scope='level';mainList.reset();toast('目录暂时无法读取，已返回扫描位置')
+      return load()
+    }
     throw e
   }finally{if(loading===id)loading=0}
 }
@@ -491,7 +602,7 @@ function render(){
   const focus=document.activeElement?.id,prev=$(focus),old=prev?.value
   const {here:r,review:v,root}=data
   const t=globalMode?'全局排行':path===root?(root===rootData?'整个数据卷':name(root)):title(path)
-  const back=path!==root?'<button aria-label="上一级" data-up>'+icon('back')+'<span class="cut">'+esc(name(parent(path)))+'</span></button>':''
+  const back=path!==root?'<button aria-label="上一级" data-up>'+icon('up')+'<span class="cut">'+esc(name(parent(path)))+'</span></button>':''
   const location=globalMode?pathLabel(root,true,true):back+pathLabel(path,opensFolder(r))
   let html=pathHeader(r,location+'<button data-detail>空间构成</button>',t,mainList.logical,{partial:data.partial,details:true})
   $('mainList').classList.remove('initial')
@@ -590,9 +701,10 @@ function rowMenu(view,r,anchor,point){
     }catch(error){err(error)}
   }
 }
-const stack=[]
+const stack=[],ahead=[]
 function previewHead(row,count){
-  const back=stack.length>1?'<button data-prev aria-label="返回预览上一级">'+icon('back')+'</button>':''
+  const back='<button data-prev aria-label="预览后退" title="后退" '+(stack.length>1?'':'disabled')+'>'+icon('left')+'</button>'+
+    '<button data-next aria-label="预览前进" title="前进" '+(ahead.length?'':'disabled')+'>'+icon('right')+'</button>'
   const location=back+pathLabel(row.path,opensFolder(row))+'<button data-copy-folder aria-label="复制路径" title="复制路径">'+icon('copy')+'</button>'
   return pathHeader(row,location,title(row.path),stack.at(-1).list.logical,{count})
 }
@@ -623,22 +735,35 @@ function showFrame(){
   }
   return readPreview()
 }
-function inspect(r){
-  if(!$('modal').open)stack.length=0
+function savePreview(){
   const previous=stack.at(-1)?.list
   if(previous?.mounted){
     previous.scrollTop=previous.contents.scrollTop
     clearTimeout(previous.timer)
   }
+  return previous
+}
+function previewTravel(step){
+  if(step<0?stack.length<2:!ahead.length)return
+  savePreview()
+  if(step<0)ahead.push(stack.pop())
+  else stack.push(ahead.pop())
+  return showFrame()
+}
+function inspect(r){
+  if(!$('modal').open)stack.length=0
+  ahead.length=0
+  const previous=savePreview()
   const list=new PathList('previewList',inspect,readPreview,previous?.logical??mainList.logical)
   stack.push({row:r,list})
+  if(stack.length>historyLimit)stack.shift()
   return showFrame()
 }
 $('modal').onclose=()=>{
   if($('modal').open)return
   previewID++
   for(const frame of stack)clearTimeout(frame.list.timer)
-  stack.length=0
+  stack.length=ahead.length=0
   $('sheet').replaceChildren()
 }
 $('modal').oncancel=e=>{
@@ -651,44 +776,56 @@ $('sheet').onclick=async e=>{
   const a=button.dataset
   try{
     if('copyFolder'in a)return copy(stack.at(-1).row.path)
-    if('prev'in a&&stack.length>1){
-      clearTimeout(stack.pop().list.timer)
-      await showFrame()
-    }
+    if('prev'in a||'next'in a)await previewTravel('prev'in a?-1:1)
   }catch(error){err(error)}
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&mainList.multi&&!document.querySelector('dialog[open]'))mainList.cancel()
+  if(e.defaultPrevented||e.isComposing||e.target.closest('input,textarea,select,[contenteditable]'))return
+  const keys=e.metaKey&&!e.altKey?['BracketLeft','BracketRight']:e.altKey&&!e.metaKey?['ArrowLeft','ArrowRight']:[]
+  if(e.shiftKey||e.ctrlKey||!keys.includes(e.code)||menu.open||$('manualCopy').open)return
+  const step=e.code===keys[0]?-1:1
+  if($('modal').open){
+    if(!stack.length)return
+    e.preventDefault()
+    previewTravel(step)
+  }else if(trail[position+step]){
+    e.preventDefault()
+    travel(step)
+  }
 })
 function openDir(p){
-  path=p;scope='level';opened=[]
-  mainList.reset()
-  window.scrollTo(0,0)
-  return load()
+  return navigate(()=>{
+    path=p;scope='level';opened=[]
+    mainList.reset()
+    window.scrollTo(0,0)
+  })
 }
 function foldBranch(base){
   if(!flat()||base===activeRoot||!branches.includes(base))return
-  branches=branches.filter(p=>!below(p,base))
-  mainList.reset()
-  return load()
+  return navigate(()=>{
+    branches=branches.filter(p=>!below(p,base))
+    mainList.reset()
+  })
 }
 function openMainRow(r){
   if(!r.folder||r.pending||scope==='skipped')return inspect(r)
   if(flat()){
     if(r.hasChildren===false)return inspect(r)
-    if(!branches.includes(r.path))branches.push(r.path)
-    mainList.query=''
-    return load()
+    if(!branches.includes(r.path))return navigate(()=>{branches.push(r.path);mainList.query=''})
+    return
   }
   if(globalMode){
-    let ancestor=parent(r.path)
-    while(ancestor!==activeRoot&&ancestor!=='/'){
-      if(!branches.includes(ancestor))branches.push(ancestor)
-      ancestor=parent(ancestor)
-    }
-    scope='global';mainList.reset();return load()
+    return navigate(()=>{
+      let ancestor=parent(r.path)
+      while(ancestor!==activeRoot&&ancestor!=='/'){
+        if(!branches.includes(ancestor))branches.push(ancestor)
+        ancestor=parent(ancestor)
+      }
+      scope='global';mainList.reset()
+    })
   }
-  if(scope==='open'&&r.size.files){opened.push(r.path);return load()}
+  if(scope==='open'&&r.size.files)return navigate(()=>opened.push(r.path))
   return openDir(r.path)
 }
 async function click(b){
@@ -696,9 +833,12 @@ async function click(b){
   if('loc'in a)return select(locations[a.loc][3])
   if('detail'in a)return detail()
   if('up'in a)return openDir(parent(path))
-  if('scope'in a){mainList.reset();scope=a.scope;return load()}
+  if('scope'in a){
+    if(a.scope!==scope)return navigate(()=>{mainList.reset();scope=a.scope})
+    return
+  }
   if('fold'in a)return foldBranch(branches[Number(a.fold)])
-  if('collapse'in a){if(flat())branches=[];else opened=[];mainList.reset();return load()}
+  if('collapse'in a)return navigate(()=>{if(flat())branches=[];else opened=[];mainList.reset()})
   if('reset'in a){await api('reset');return load()}
   if('record'in a){await api('record',{threshold:Number($('threshold').value)});await load();return toast('已记录')}
 }
@@ -710,9 +850,10 @@ $('main').onchange=async e=>{
 }
 
 window.addEventListener('hashchange',()=>{
-  if(!location.hash||location.hash==='#global')toggleGlobal(location.hash==='#global').catch(err)
+  if(trail.some(item=>item.id===history.state?.yadc))return
+  if(!location.hash||location.hash==='#global')toggleGlobal(location.hash==='#global',true).catch(err)
 })
-if(location.hash==='#global')toggleGlobal(true).catch(err)
+if(location.hash==='#global')toggleGlobal(true,true).catch(err)
 else poll()
 async function tick(){
   if(!document.hidden)await poll()

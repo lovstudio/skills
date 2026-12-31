@@ -12,7 +12,13 @@ button:disabled{opacity:.4;cursor:default}
 button svg{flex:none}
 input{background:none;border:1px solid var(--line);border-radius:8px;padding:9px 10px;outline-color:var(--accent)}
 header,.flex,.pair,.seg,form,nav,.item,.location{display:flex;align-items:center;gap:8px}
-header{height:64px;gap:3px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+header{height:64px;gap:3px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);position:sticky;top:0;z-index:3;background:var(--bg)}
+html{scroll-padding-top:68px}
+#travel{display:flex;align-items:center;margin:0 9px 0 -5px}
+#travel button,.crumb button:is([data-prev],[data-next]){width:30px;height:32px;flex:none;padding:0;color:var(--ink)}
+#travel button:not(:disabled):hover,.crumb button:is([data-prev],[data-next]):not(:disabled):hover{color:var(--accent);background:var(--hover)}
+#travel button:disabled,.crumb button:is([data-prev],[data-next]):disabled{opacity:.28;background:none;transform:none}
+#travel svg{width:19px;height:19px;stroke-width:2}
 #brand{font-weight:750;font-size:18px;letter-spacing:-.7px;color:var(--ink);padding:0;background:none;gap:9px}
 #brand svg{color:var(--accent)}
 #activity{margin-left:auto;display:flex;align-items:center;gap:6px}
@@ -148,7 +154,9 @@ dialog::backdrop{background:#06131636}
 @media(max-width:420px){#modal{padding:12px;max-width:calc(100vw - 16px);width:calc(100vw - 16px)}}
 @media(max-height:415px){#modal[open]:has(#previewList){display:block;overflow:auto}#previewList .contents{max-height:none;overflow:visible}}
 @media(max-width:355px){#activity{font-size:0!important}}
-@media(max-width:450px){#activity{font-size:0;gap:0}#global{margin-left:6px}}
+@media(max-width:520px){#activity{font-size:0;gap:0}#global{margin-left:6px}}
+@media(max-width:405px){#brand span{display:none}#travel{margin-right:3px}#swap{margin-left:0}header #activity{font-size:0}}
+@media(max-width:315px){#brand{display:none}#travel{margin-right:0}}
 @media(max-width:320px){#swap{margin-left:0;padding-inline:4px}#brand{font-size:16px;gap:5px}.rank{min-width:14px}}
 @media(max-width:385px){nav{gap:13px}.shell{padding:0 11px}.item>.icon{padding:7px 5px}#activity{font-size:11px}.stats{font-size:11px}.metric{font-size:17px}.entry>svg{width:15px}.item>.entry{gap:6px}nav button{font-size:12px}}
 @media(min-width:720px){.entry strong{font-size:14px}.entry .pair b{font-size:13px}.item{padding:11px 0}.seg{max-width:360px}.toolbar input{max-width:340px}.location{padding:19px 9px}nav{gap:30px}}

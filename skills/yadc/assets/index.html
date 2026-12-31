@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-version="0.7.0">
+<html lang="zh-CN" data-version="0.8.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,7 +10,11 @@
 <body>
 <div class="shell">
 <header>
-<button id="brand" title="更换位置"><svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M7 9H25M7 16H20M7 23H14" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"/></svg>YADC</button>
+<div id="travel" role="group" aria-label="浏览历史">
+<button id="back" aria-label="后退" title="后退 (⌘[)" disabled></button>
+<button id="forward" aria-label="前进" title="前进 (⌘])" disabled></button>
+</div>
+<button id="brand" title="更换位置" aria-label="YADC · 更换位置"><svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M7 9H25M7 16H20M7 23H14" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"/></svg><span>YADC</span></button>
 <button id="global" role="switch" aria-label="Global" aria-checked="false" title="从个人目录开始，把不同层级的文件夹放在同一张榜上">Global<span></span></button>
 <span id="activity" role="status"></span><button id="swap" title="选择位置">换目录</button><button id="refresh" title="重新扫描" aria-label="重新扫描"></button></header>
 <main id="main"><div class="initial" role="status">正在连接本机索引…</div></main>
