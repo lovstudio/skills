@@ -38,7 +38,7 @@ macOS 14 或更高版本、Python 3.9 以上、Swift 5.10 以上与 clang。
 
 ## Skill Version
 
-0.9.1
+0.9.2
 
 ## Ethical Considerations
 

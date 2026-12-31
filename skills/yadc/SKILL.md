@@ -8,7 +8,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.9.1"
+  version: "0.9.2"
   card_standard: lovstudio/skill-card/v1
   content_class: deterministic-output
   tags: [macos, disk-usage, local-web, read-only]
@@ -69,7 +69,7 @@ python3 "$SKILL_DIR/scripts/yadc.py" stop
 
 ## Global 父目录
 
-「显示已展开的父级」默认开启。已展开的父目录和其他目录使用同一行布局和操作，仅以淡色背景区分。父目录可排序、筛选、预览、多选、标记和跳过。点击已展开的目录可收起该分支。关闭选项可隐藏父目录，浏览器按本机地址记住设置。父目录用量包含子目录，不能把各行相加。标记清单按路径去重。
+「显示已展开的父级」默认开启。已展开的父目录和其他目录使用同一行布局和操作，仅以淡灰背景区分。父目录可排序、筛选、预览、多选、标记和跳过。点击已展开的目录可收起该分支。关闭选项可隐藏父目录，浏览器按本机地址记住设置。父目录用量包含子目录，不能把各行相加。标记清单按路径去重。
 
 ## 前进和后退
 
