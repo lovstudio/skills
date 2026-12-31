@@ -8,7 +8,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.7.0"
+  version: "0.8.0"
   card_standard: lovstudio/skill-card/v1
   content_class: deterministic-output
   tags: [macos, disk-usage, local-web, read-only]
@@ -66,6 +66,12 @@ python3 "$SKILL_DIR/scripts/yadc.py" stop
 ## 在 Finder 中打开
 
 点击顶部路径、Global 的「个人目录」、扫描进度或预览中的路径，可在 Finder 打开目录。行尾「…」和右键菜单也提供此操作。文件、应用包和云端占位目录只在 Finder 中选中。只能操作本轮扫描范围内的本机路径，不跟随符号链接。
+
+## 前进和后退
+
+左上角的左右箭头按浏览顺序后退、前进，支持 `⌘[`、`⌘]` 和 `Alt+←`、`Alt+→`。路径旁的「上一级」进入父目录。Global 展开、收起分支后也能逐步返回。预览有独立的左右箭头，关闭后回到主排行。
+
+每组历史在当前页面保留最近 50 个视图，刷新后清空。返回时恢复筛选、排序、展开、勾选和滚动位置，标记、跳过和磁盘用量以当前数据为准。后退再打开别的目录会清空前进记录。切回另一个扫描位置可能重新加载索引。
 
 ## 索引复用
 
