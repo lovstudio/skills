@@ -79,11 +79,11 @@ test('Global remembers expansions and folds independently of the path view',asyn
     await run(`openMainRow({path:'${path}',folder:true})`)
   }
   await run("foldBranch('/sample/a')")
-  assert.equal(run("branchPaths().join()"),'/sample/b')
+  assert.equal(run("branches.join()"),'/sample/b')
   await go(-1)
-  assert.equal(run("branchPaths().join()"),'/sample/a,/sample/b,/sample/a/c')
+  assert.equal(run("branches.join()"),'/sample/a,/sample/b,/sample/a/c')
   await go(-1)
-  assert.equal(run("branchPaths().join()"),'/sample/a,/sample/b')
+  assert.equal(run("branches.join()"),'/sample/a,/sample/b')
   await go(1)
   assert.equal(run('branches.length'),3)
   await run('toggleGlobal(false)')
@@ -93,32 +93,48 @@ test('Global remembers expansions and folds independently of the path view',asyn
   assert.equal(run('location.hash'),'#global')
 })
 
-test('parent markers preserve real ranks, raw page data and the paths sent to the engine',async()=>{
-  const {run,calls}=await panel()
+test('expanded parents use the ordinary path row and keep every control',async()=>{
+  const {run}=await panel()
   await run('toggleGlobal(true)')
-  await run("openMainRow({path:'/sample/a',folder:true,ranked:{disk:80,logical:200}})")
-  await run("openMainRow({path:'/sample/a/b',folder:true,ranked:{disk:60,logical:60}})")
-  assert.deepEqual(calls.at(-1).opened,['/sample/a','/sample/a/b'])
-  run(`const page={root:'/sample',review:{skipped:[]},rows:[
-    {path:'/sample/other',ranked:{disk:100,logical:100}},
-    {path:'/sample/a/b/c',ranked:{disk:60,logical:60}}
-  ]}`)
-  assert.equal(run("withParents(page,false,'').map(r=>name(r.path)).join()"),'other,a,b,c')
-  assert.equal(run("withParents(page,true,'').map(r=>name(r.path)).join()"),'a,other,b,c')
-  assert.equal(run("withParents(page,true,'').filter(r=>!r.expanded).every((r,i)=>r===page.rows[i])"),true)
-  assert.equal(run('page.rows.length'),2)
-  assert.equal(run('showParents'),true)
+  run(`const size={disk:80,logical:200,errors:0}
+    const row={path:'/sample/a',folder:true,hasChildren:true,ranked:size,size}
+    Object.assign(mainList,{page:{root:'/sample',here:{path:'/sample'},rows:[row]},
+      marked:new Set(),skipped:new Set(),ancestors:new Set()})
+    branches=['/sample/b']`)
+  const html=()=>run('mainList.rowHTML(row)')
+  const closed=html()
+  run("branches.push(row.path);row.expanded=true")
+  const opened=html()
+  assert.equal(opened.replace('item expanded','item').replace('aria-expanded="true"','aria-expanded="false"')
+    .replace('收起 · ','展开 · '),closed)
+  for(const control of ['class="rank"','class="bar"','data-enter','data-mark','data-menu']){
+    assert.ok(opened.includes(control),control)
+  }
+  run('mainList.multi=true;mainList.selected.add(row.path)')
+  assert.match(html(),/data-check[^>]+checked/)
+  assert.match(html(),/item expanded chosen/)
 })
 
-test('filtering, skipped branches and folders that become leaves do not produce stray markers',async()=>{
-  const {run}=await panel()
-  run(`branches=[{path:'/sample/a'},{path:'/sample/a/b'},{path:'/sample/x'}]
-    const page={root:'/sample',review:{skipped:[]},rows:[{path:'/sample/a/b/c',ranked:{disk:2}}]}`)
-  assert.equal(run("withParents(page,false,'c').map(r=>name(r.path)).join()"),'a,b,c')
-  run("page.review.skipped=['/sample/a']; page.rows=[{path:'/sample/x',ranked:{disk:1}}]")
-  assert.equal(run("withParents(page,false,'').length"),1)
-  run("page.rows=[]")
-  assert.equal(run("withParents(page,false,'missing').length"),0)
+test('parent visibility changes the Global query without adding navigation or refreshing the scan',async()=>{
+  const {run,go,calls,elements}=await panel()
+  await run('toggleGlobal(true)')
+  await run("openMainRow({path:'/sample/a',folder:true})")
+  assert.deepEqual(calls.at(-1).opened,['/sample/a'])
+  assert.equal(calls.at(-1).showParents,true)
+  const before=run('position')
+  for(const checked of [false,true]){
+    await elements.main.onchange({target:{id:'showParents',checked}})
+    assert.equal(calls.at(-1).action,'page')
+    assert.equal(calls.at(-1).showParents,checked)
+    assert.deepEqual(calls.at(-1).opened,['/sample/a'])
+    assert.equal(run('position'),before)
+  }
+  await run("openMainRow({path:'/sample/a',folder:true,expanded:true})")
+  assert.deepEqual(calls.at(-1).opened,[])
+  await go(-1)
+  assert.deepEqual(calls.at(-1).opened,['/sample/a'])
+  await run('toggleGlobal(false)')
+  assert.equal(calls.at(-1).showParents,undefined)
 })
 
 test('two rapid browser back events across a root switch preserve the middle view',async()=>{

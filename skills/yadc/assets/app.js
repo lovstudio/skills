@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id)
 const esc = text => String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const icons = {
-  left:'m15 6-6 6 6 6',up:'M12 20V4m-7 7 7-7 7 7',down:'m6 9 6 6 6-6',
+  left:'m15 6-6 6 6 6',up:'M12 20V4m-7 7 7-7 7 7',
   finder:'M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5',
   home:'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
   disk:'M3 13 6 4h12l3 9m-18 0h18v7H3zM6 16h2m3 0h1',
@@ -45,7 +45,6 @@ const rootData='/System/Volumes/Data'
 let globalMode=false, localView=null, branches=[], activeRoot=null, switching=false
 let showParents=true
 try{showParents=localStorage.getItem('yadc.showParents')!=='0'}catch{}
-const branchPaths=()=>branches.map(b=>b.path)
 let loading=0, cold=true, previewID=0
 let cache=null
 const reasons={first:'未找到已存索引',manual:'手动重扫',events:'文件变更记录不完整',timeout:'读取变更超时',
@@ -316,7 +315,7 @@ async function load(background=false){
   const id=background?ticket:++ticket
   if(!background)loading=id
   try{
-    const params=flat()?{path:activeRoot,scope:'open',foldersOnly:true,opened:branchPaths()}:{path,scope,opened}
+    const params=flat()?{path:activeRoot,scope:'open',foldersOnly:true,opened:branches,showParents}:{path,scope,opened}
     const result=await api('page',{...params,...mainList.params()})
     if(id!==ticket)return
     data=result
@@ -344,50 +343,9 @@ function tabs(){
 function globalTools(){
   const toggle='<label class="showParents"><input type="checkbox" id="showParents">显示已展开的父级</label>'
   if(!branches.length)return '<div class="branchbar"><small>点目录展开，点「…」预览</small>'+toggle+'</div>'
-  const chips=branchPaths().map((p,i)=>'<button data-fold="'+i+'" title="收起 '+esc(p)+'">'+icon('undo')+'<span class="cut">'+esc(p.slice(activeRoot.length+1))+'</span></button>')
+  const chips=branches.map((p,i)=>'<button data-fold="'+i+'" title="收起 '+esc(p)+'">'+icon('undo')+'<span class="cut">'+esc(p.slice(activeRoot.length+1))+'</span></button>')
   const open=$('branches')?.open?' open':''
   return '<div class="branchbar"><details id="branches"'+open+'><summary>已展开 '+branches.length+' 个</summary><div class="chips">'+chips.join('')+'</div></details><button data-collapse>全部收起</button>'+toggle+'</div>'
-}
-// Keep a quiet marker near each folder's former position. Only real rows
-// participate in ranking, page limits, totals, selection and host context.
-function withParents(page,logical,query){
-  const {rows,root}=page
-  const visible=new Set(rows.map(r=>r.path))
-  const skipped=new Set(page.review.skipped)
-  const firstChild=new Map()
-  for(const row of rows){
-    for(let p=parent(row.path);p!==root&&p!=='/'&&!firstChild.has(p);p=parent(p)){
-      firstChild.set(p,row)
-    }
-  }
-  const markers=[]
-  for(const b of branches){
-    if(visible.has(b.path))continue
-    const child=firstChild.get(b.path)
-    if(query&&!child)continue
-    let p=b.path
-    while(p!==root&&p!=='/'&&!skipped.has(p))p=parent(p)
-    if(skipped.has(p))continue
-    // A jump from the marked list can open ancestors without a prior size.
-    const metric=logical?'logical':'disk'
-    const amount=Math.max(b.ranked?.[metric]??0,child?.ranked[metric]??0)
-    markers.push({path:b.path,amount,expanded:true})
-  }
-  const compare=(a,b)=>b.amount-a.amount||(a.path<b.path?-1:a.path>b.path?1:0)
-  markers.sort(compare)
-  const result=[]
-  let i=0
-  for(const row of rows){
-    const item={path:row.path,amount:row.pending?-1:logical?row.ranked.logical:row.ranked.disk}
-    while(i<markers.length&&compare(markers[i],item)<0)result.push(markers[i++])
-    result.push(row)
-  }
-  return result.concat(markers.slice(i))
-}
-function parentHTML(path){
-  const label=path.slice(activeRoot.length+1)
-  return '<div class="parentRow"><button data-branch aria-expanded="true" title="收起 '+esc(label)+'" aria-label="收起已展开的父级 '+esc(label)+'">'+
-    icon('down')+icon('folder')+'<span class="cut" dir="rtl"><bdi>'+esc(label)+'</bdi></span><small>已展开</small></button></div>'
 }
 function region(id,html){
   const node=typeof id==='string'?$(id):id
@@ -510,7 +468,9 @@ class PathList {
     const {marked,skipped,inherited,canMark}=this.status(r.path)
     const amount=this.amount(r.ranked), extra=parent(r.path)!==this.page.here.path?parent(r.path).replace(this.page.root+'/',''):''
     const fold=this.global&&extra?'返回上一级，收起 '+parent(r.path).slice(this.page.root.length+1):''
-    const action=this.global?(r.pending||!r.hasChildren?'查看内容':'展开')+' · ':''
+    const expanded=this.global&&r.expanded===true
+    const action=this.global?(expanded?'收起':r.pending||!r.hasChildren?'查看内容':'展开')+' · ':''
+    const disclosure=this.global&&r.hasChildren&&!r.pending&&!this.multi?' aria-expanded="'+expanded+'"':''
     const checked=this.selected.has(r.path)
     const head=this.multi?'<input data-check type="checkbox" aria-label="选择 '+esc(name(r.path))+'" '+(checked?'checked':'')+'>':this.ranked?'<span class="rank"></span>':''
     const label=marked?'取消标记':'标记'
@@ -524,8 +484,8 @@ class PathList {
       if(skipped)tools+='<button class="icon fold" data-restore title="恢复到排行" aria-label="恢复 '+esc(name(r.path))+'">'+icon('undo')+'</button>'
       else if(!inherited)tools+='<button class="icon '+(marked?'marked':'')+'" data-mark title="'+(canMark?label:'包含已跳过的项目')+'" aria-label="'+label+' '+esc(name(r.path))+'" '+(!canMark?'disabled':'')+'>'+icon('mark')+'</button>'
     }
-    return '<div class="item'+(checked?' chosen':'')+'">'+head+
-      '<button class="entry" data-enter title="'+esc(action+r.path)+'" '+(blocked&&!this.multi?'disabled':'')+'>'+icon(r.folder?'folder':'file')+
+    return '<div class="item'+(expanded?' expanded':'')+(checked?' chosen':'')+'">'+head+
+      '<button class="entry" data-enter'+disclosure+' title="'+esc(action+r.path)+'" '+(blocked&&!this.multi?'disabled':'')+'>'+icon(r.folder?'folder':'file')+
       '<div class="grow"><div class="pair"><strong class="cut">'+nameHTML+'</strong>'+size+'</div>'+
       (extra?'<small class="cut" dir="rtl"><bdi>'+esc(extra)+'</bdi></small>':'')+
       (this.preview&&(skipped||inherited)?'<small>'+(skipped?'已跳过':'上级已跳过')+'</small>':'')+
@@ -539,10 +499,8 @@ class PathList {
     const old=new Map([...this.items.children].map(el=>[el.row.path,el]))
     const template=document.createElement('template')
     let cursor=this.items.firstElementChild
-    const rows=this.global&&showParents&&branches.length?withParents(this.page,this.logical,this.query):this.page.rows
-    let rank=0
-    rows.forEach(row=>{
-      const html=row.expanded?parentHTML(row.path):this.rowHTML(row)
+    this.page.rows.forEach((row,i)=>{
+      const html=this.rowHTML(row)
       let el=old.get(row.path)
       if(!el||el.sourceHTML!==html){
         template.innerHTML=html
@@ -554,7 +512,7 @@ class PathList {
           el.replaceWith(next)
           if(focused){
             const target=focused.hasAttribute('data-menu')?'[data-menu]':focused.hasAttribute('data-mark')?'[data-mark]':'[data-check]'
-            const control=next.querySelector(target)||next.querySelector('[data-enter],[data-branch]')
+            const control=next.querySelector(target)||next.querySelector('[data-enter]')
             control.focus({preventScroll:true})
           }
         }
@@ -562,13 +520,10 @@ class PathList {
       }
       el.row=row
       old.delete(row.path)
-      if(!row.expanded){
-        const i=rank++
-        if(el.dataset.id!==String(i)){
-          el.dataset.id=i
-          const number=el.querySelector('.rank')
-          if(number)number.textContent=i+1
-        }
+      if(el.dataset.id!==String(i)){
+        el.dataset.id=i
+        const rank=el.querySelector('.rank')
+        if(rank)rank.textContent=i+1
       }
       if(el!==cursor)this.items.insertBefore(el,cursor)
       cursor=el.nextElementSibling
@@ -617,7 +572,6 @@ class PathList {
     }
     if('bulk'in a)return this.apply(a.bulk,[...this.selected])
     if('more'in a){this.limit+=100;return this.reload()}
-    if('branch'in a)return foldBranch(button.closest('.parentRow').row.path)
     const r=button.closest('.item')?.row
     if(!r)return
     if('parent'in a)return foldBranch(parent(r.path))
@@ -853,9 +807,9 @@ function openDir(p){
   })
 }
 function foldBranch(base){
-  if(!flat()||base===activeRoot||!branches.some(b=>b.path===base))return
+  if(!flat()||base===activeRoot||!branches.includes(base))return
   return navigate(()=>{
-    branches=branches.filter(b=>!below(b.path,base))
+    branches=branches.filter(p=>!below(p,base))
     mainList.reset()
   })
 }
@@ -863,16 +817,15 @@ function openMainRow(r){
   if(!r.folder||r.pending||scope==='skipped')return inspect(r)
   if(flat()){
     if(r.hasChildren===false)return inspect(r)
-    if(!branches.some(b=>b.path===r.path))return navigate(()=>{
-      branches.push({path:r.path,ranked:r.ranked});mainList.query=''
-    })
+    if(r.expanded)return foldBranch(r.path)
+    if(!branches.includes(r.path))return navigate(()=>{branches.push(r.path);mainList.query=''})
     return
   }
   if(globalMode){
     return navigate(()=>{
       let ancestor=parent(r.path)
       while(ancestor!==activeRoot&&ancestor!=='/'){
-        if(!branches.some(b=>b.path===ancestor))branches.push({path:ancestor})
+        if(!branches.includes(ancestor))branches.push(ancestor)
         ancestor=parent(ancestor)
       }
       scope='global';mainList.reset()
@@ -890,7 +843,7 @@ async function click(b){
     if(a.scope!==scope)return navigate(()=>{mainList.reset();scope=a.scope})
     return
   }
-  if('fold'in a)return foldBranch(branches[Number(a.fold)]?.path)
+  if('fold'in a)return foldBranch(branches[Number(a.fold)])
   if('collapse'in a)return navigate(()=>{if(flat())branches=[];else opened=[];mainList.reset()})
   if('reset'in a){await api('reset');return load()}
   if('record'in a){await api('record',{threshold:Number($('threshold').value)});await load();return toast('已记录')}
@@ -901,7 +854,7 @@ $('main').onchange=async e=>{
     if(e.target.id==='showParents'&&flat()){
       showParents=e.target.checked
       try{localStorage.setItem('yadc.showParents',showParents?'1':'0')}catch{}
-      mainList.draw()
+      await load()
       return
     }
     if(e.target.id==='goal'){await api('goal',{goal:Number(e.target.value)});await load()}

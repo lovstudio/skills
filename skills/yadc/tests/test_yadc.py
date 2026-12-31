@@ -214,6 +214,23 @@ class Panel(unittest.TestCase):
                 self.assertEqual(flat(),['Collection','Prints'])
                 self.assertEqual(set(flat('Collection')),{'Collection/Keep','Collection/Small','Prints'})
                 self.assertEqual(flat('Collection','Collection/Small'),flat('Collection'))
+                def expanded(**params):
+                    return self.post('page',scope='open',foldersOnly=True,showParents=True,logical=True,
+                                     opened=[str(root/'Collection')],**params)
+                parent_path=str(root/'Collection')
+                parent_row=next(r for r in self.post('page',logical=True)['rows'] if r['path']==parent_path)
+                visible=expanded()
+                self.assertEqual(visible['count'],4)
+                self.assertEqual(visible['rows'][0],dict(parent_row,expanded=True))
+                self.assertEqual([x['path'] for x in visible['rows'][1:]],
+                                 [str(root/p) for p in flat('Collection')])
+                self.assertEqual(visible['rootSize'],p['rootSize'])
+                self.assertEqual(expanded(limit=1)['rows'],visible['rows'][:1])
+                self.assertEqual(expanded(query='Small')['count'],1)
+                self.assertTrue(self.post('context')['current']['showParents'])
+                self.post('mark',paths=[parent_path,str(root/'Collection/Keep')],enabled=True)
+                self.assertEqual(expanded()['planBytes'],parent_row['size']['disk'])
+                self.post('mark',paths=[parent_path,str(root/'Collection/Keep')],enabled=False)
                 targets=[str(root/p) for p in ('Collection/Small','Prints')]
                 for _ in range(2):
                     self.post('mark',paths=targets,enabled=True)
@@ -224,6 +241,13 @@ class Panel(unittest.TestCase):
                 self.assertEqual(self.post('page',scope='skipped')['count'],0)
                 self.post('skip',paths=targets,enabled=True)
                 self.assertEqual(flat('Collection'),['Collection/Keep'])
+                self.assertEqual(expanded()['rows'][0]['ranked']['logical'],220000)
+                self.assertEqual(expanded()['rows'][0]['size']['logical'],228000)
+                self.post('skip',path=parent_path,enabled=True)
+                self.assertEqual(expanded()['count'],0)
+                self.post('skip',path=parent_path,enabled=False)
+                self.post('skip',paths=targets,enabled=True)
+                flat('Collection')
                 ctx=self.post('context')
                 preview=self.post('page',preview=True,path=str(root/'Prints'))
                 self.assertEqual(Path(preview['rows'][0]['path']).name,'sheet')

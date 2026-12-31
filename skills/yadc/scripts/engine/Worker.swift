@@ -9,6 +9,7 @@ struct Input: Decodable {
     var logical: Bool?
     var opened: [String]?
     var foldersOnly: Bool?
+    var showParents: Bool?
     var preview: Bool?
     var paths: [String]?
     var enabled: Bool?
@@ -255,6 +256,7 @@ struct ResultPage: Encodable {
             filter.logical = input.logical ?? false
             filter.opened = Set(input.opened ?? [])
             filter.foldersOnly = filter.scope == .frontier && input.foldersOnly == true
+            filter.showParents = input.showParents == true
             filter.limit = max(1,min(filter.foldersOnly ? Int.max/3 : 5000,input.limit ?? 100))
             filter.skipped = review.skipped
             filter.marked = review.marked

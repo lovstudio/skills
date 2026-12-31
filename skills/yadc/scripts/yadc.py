@@ -24,7 +24,7 @@ STATE = Path(os.getenv('YADC_STATE_DIR', Path.home() / 'Library/Application Supp
 INFO = STATE / 'server.json'
 DATA = '/System/Volumes/Data'
 ACTIONS = {'select', 'status', 'page', 'mark', 'skip', 'reset', 'goal', 'record', 'refresh', 'home', 'finder'}
-VERSION = '0.9.0'
+VERSION = '0.9.1'
 
 
 def key():
@@ -164,7 +164,7 @@ class Session:
                 return show_in_finder(self.worker.root, body.get('path'))
             result = self.worker.call(body)
             if action == 'page' and not body.get('preview'):
-                self.current = {k:body[k] for k in ('scope','logical','query','opened','foldersOnly') if k in body}
+                self.current = {k:body[k] for k in ('scope','logical','query','opened','foldersOnly','showParents') if k in body}
                 self.current.update(path=result['here']['path'],version=result['version'])
             return result
 

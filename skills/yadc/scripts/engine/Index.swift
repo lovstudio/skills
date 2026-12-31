@@ -51,6 +51,7 @@ public struct Size: Codable, Equatable, Sendable {
 
 public struct Row: Identifiable, Sendable, Encodable {
     public var hasChildren: Bool? = nil
+    public var expanded: Bool? = nil
     public var pending = false
     public var cloudOnly = false
     public let path: String
@@ -143,6 +144,7 @@ public struct Filter: Sendable {
     public var marked: Set<String> = []
     public var opened: Set<String> = []
     public var foldersOnly = false
+    public var showParents = false
     public var search = ""
     public var limit = 250
     public init(path: String) { self.path = path }
@@ -412,6 +414,11 @@ public actor DiskIndex {
                 let r = adjusted(f.row(path))
                 if base == filter.path && !filter.foldersOnly { top.append(r) }
                 if filter.scope == .frontier && filter.opened.contains(path) && (!filter.foldersOnly || !f.dirs.isEmpty) {
+                    if filter.foldersOnly && filter.showParents {
+                        var expanded = r
+                        expanded.expanded = true
+                        add(expanded)
+                    }
                     try walk(f, path)
                 } else {
                     add(r)
