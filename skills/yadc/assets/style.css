@@ -91,8 +91,17 @@ select{font-size:12px;padding:5px 0;color:var(--muted)}
 #global[aria-checked=true] span::before{transform:translateX(12px)}
 .rank{font-size:11px;color:var(--muted);min-width:19px;text-align:right;padding-right:5px}
 .branchbar,.chips{display:flex;align-items:center;gap:6px}
-.branchbar{justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.branchbar{align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
 .branchbar button{font-size:12px;color:var(--accent)}
+.showParents{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:5px 0;cursor:pointer;font-size:12px;color:var(--muted);white-space:nowrap}
+.showParents input{margin:0;accent-color:var(--accent);cursor:pointer}
+.showParents:hover,.showParents:focus-within{color:var(--accent)}
+.parentRow{border-bottom:1px solid var(--line);padding:2px 0}
+.parentRow button{width:100%;padding:7px 6px 7px 1px;gap:8px;justify-content:flex-start;color:var(--muted);font-size:12px}
+.parentRow button:hover,.parentRow button:focus-visible{background:var(--hover);color:var(--accent)}
+.parentRow svg:first-child{width:14px;height:14px;margin-right:-2px}
+.parentRow small{margin-left:auto;flex:none;font-size:11px}
+.parentRow button:is(:hover,:focus-visible) small{color:var(--accent)}
 #branches{min-width:0}
 #branches summary{cursor:pointer;font-size:12px;color:var(--muted)}
 .chips{flex-wrap:wrap;min-width:0;margin-top:10px}

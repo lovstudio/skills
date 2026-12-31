@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id)
 const esc = text => String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const icons = {
-  left:'m15 6-6 6 6 6',up:'M12 20V4m-7 7 7-7 7 7',
+  left:'m15 6-6 6 6 6',up:'M12 20V4m-7 7 7-7 7 7',down:'m6 9 6 6 6-6',
   finder:'M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5',
   home:'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
   disk:'M3 13 6 4h12l3 9m-18 0h18v7H3zM6 16h2m3 0h1',
@@ -43,6 +43,9 @@ const bar = (value,total,cls='bar')=>'<div class="'+cls+'"><span style="width:'+
 let gen=-1, data=null, path='', scope='level', opened=[], ticket=0, toastTimer, polling=false, scanning=false
 const rootData='/System/Volumes/Data'
 let globalMode=false, localView=null, branches=[], activeRoot=null, switching=false
+let showParents=true
+try{showParents=localStorage.getItem('yadc.showParents')!=='0'}catch{}
+const branchPaths=()=>branches.map(b=>b.path)
 let loading=0, cold=true, previewID=0
 let cache=null
 const reasons={first:'未找到已存索引',manual:'手动重扫',events:'文件变更记录不完整',timeout:'读取变更超时',
@@ -313,7 +316,7 @@ async function load(background=false){
   const id=background?ticket:++ticket
   if(!background)loading=id
   try{
-    const params=flat()?{path:activeRoot,scope:'open',foldersOnly:true,opened:branches}:{path,scope,opened}
+    const params=flat()?{path:activeRoot,scope:'open',foldersOnly:true,opened:branchPaths()}:{path,scope,opened}
     const result=await api('page',{...params,...mainList.params()})
     if(id!==ticket)return
     data=result
@@ -339,11 +342,52 @@ function tabs(){
   return '<nav>'+[['list','排行'],['marked','标记 '+n.marked.length],['skipped','跳过 '+n.skipped.length],['history','巡检']].map(([id,str])=>'<button class="'+(tab===id?'active':'')+'" data-scope="'+(id==='list'?(globalMode?'global':'level'):id)+'">'+str+'</button>').join('')+'</nav>'
 }
 function globalTools(){
-  const hint='<small>点击展开，点「…」预览或多选</small>'
-  if(!branches.length)return '<div class="branchbar">'+hint+'</div>'
-  const chips=branches.map((p,i)=>'<button data-fold="'+i+'" title="收起 '+esc(p)+'">'+icon('undo')+'<span class="cut">'+esc(p.slice(activeRoot.length+1))+'</span></button>')
+  const toggle='<label class="showParents"><input type="checkbox" id="showParents">显示已展开的父级</label>'
+  if(!branches.length)return '<div class="branchbar"><small>点目录展开，点「…」预览</small>'+toggle+'</div>'
+  const chips=branchPaths().map((p,i)=>'<button data-fold="'+i+'" title="收起 '+esc(p)+'">'+icon('undo')+'<span class="cut">'+esc(p.slice(activeRoot.length+1))+'</span></button>')
   const open=$('branches')?.open?' open':''
-  return '<div class="branchbar"><details id="branches"'+open+'><summary>已展开 '+branches.length+' 个文件夹</summary><div class="chips">'+chips.join('')+'</div></details><button data-collapse>全部收起</button></div>'
+  return '<div class="branchbar"><details id="branches"'+open+'><summary>已展开 '+branches.length+' 个</summary><div class="chips">'+chips.join('')+'</div></details><button data-collapse>全部收起</button>'+toggle+'</div>'
+}
+// Keep a quiet marker near each folder's former position. Only real rows
+// participate in ranking, page limits, totals, selection and host context.
+function withParents(page,logical,query){
+  const {rows,root}=page
+  const visible=new Set(rows.map(r=>r.path))
+  const skipped=new Set(page.review.skipped)
+  const firstChild=new Map()
+  for(const row of rows){
+    for(let p=parent(row.path);p!==root&&p!=='/'&&!firstChild.has(p);p=parent(p)){
+      firstChild.set(p,row)
+    }
+  }
+  const markers=[]
+  for(const b of branches){
+    if(visible.has(b.path))continue
+    const child=firstChild.get(b.path)
+    if(query&&!child)continue
+    let p=b.path
+    while(p!==root&&p!=='/'&&!skipped.has(p))p=parent(p)
+    if(skipped.has(p))continue
+    // A jump from the marked list can open ancestors without a prior size.
+    const metric=logical?'logical':'disk'
+    const amount=Math.max(b.ranked?.[metric]??0,child?.ranked[metric]??0)
+    markers.push({path:b.path,amount,expanded:true})
+  }
+  const compare=(a,b)=>b.amount-a.amount||(a.path<b.path?-1:a.path>b.path?1:0)
+  markers.sort(compare)
+  const result=[]
+  let i=0
+  for(const row of rows){
+    const item={path:row.path,amount:row.pending?-1:logical?row.ranked.logical:row.ranked.disk}
+    while(i<markers.length&&compare(markers[i],item)<0)result.push(markers[i++])
+    result.push(row)
+  }
+  return result.concat(markers.slice(i))
+}
+function parentHTML(path){
+  const label=path.slice(activeRoot.length+1)
+  return '<div class="parentRow"><button data-branch aria-expanded="true" title="收起 '+esc(label)+'" aria-label="收起已展开的父级 '+esc(label)+'">'+
+    icon('down')+icon('folder')+'<span class="cut" dir="rtl"><bdi>'+esc(label)+'</bdi></span><small>已展开</small></button></div>'
 }
 function region(id,html){
   const node=typeof id==='string'?$(id):id
@@ -495,8 +539,10 @@ class PathList {
     const old=new Map([...this.items.children].map(el=>[el.row.path,el]))
     const template=document.createElement('template')
     let cursor=this.items.firstElementChild
-    this.page.rows.forEach((row,i)=>{
-      const html=this.rowHTML(row)
+    const rows=this.global&&showParents&&branches.length?withParents(this.page,this.logical,this.query):this.page.rows
+    let rank=0
+    rows.forEach(row=>{
+      const html=row.expanded?parentHTML(row.path):this.rowHTML(row)
       let el=old.get(row.path)
       if(!el||el.sourceHTML!==html){
         template.innerHTML=html
@@ -508,7 +554,7 @@ class PathList {
           el.replaceWith(next)
           if(focused){
             const target=focused.hasAttribute('data-menu')?'[data-menu]':focused.hasAttribute('data-mark')?'[data-mark]':'[data-check]'
-            const control=next.querySelector(target)||next.querySelector('[data-enter]')
+            const control=next.querySelector(target)||next.querySelector('[data-enter],[data-branch]')
             control.focus({preventScroll:true})
           }
         }
@@ -516,10 +562,13 @@ class PathList {
       }
       el.row=row
       old.delete(row.path)
-      if(el.dataset.id!==String(i)){
-        el.dataset.id=i
-        const rank=el.querySelector('.rank')
-        if(rank)rank.textContent=i+1
+      if(!row.expanded){
+        const i=rank++
+        if(el.dataset.id!==String(i)){
+          el.dataset.id=i
+          const number=el.querySelector('.rank')
+          if(number)number.textContent=i+1
+        }
       }
       if(el!==cursor)this.items.insertBefore(el,cursor)
       cursor=el.nextElementSibling
@@ -568,6 +617,7 @@ class PathList {
     }
     if('bulk'in a)return this.apply(a.bulk,[...this.selected])
     if('more'in a){this.limit+=100;return this.reload()}
+    if('branch'in a)return foldBranch(button.closest('.parentRow').row.path)
     const r=button.closest('.item')?.row
     if(!r)return
     if('parent'in a)return foldBranch(parent(r.path))
@@ -626,6 +676,7 @@ function render(){
       if(metric(r.ranked)!==metric(r.size))html+='<p style="margin-top:10px">扣除跳过项后，参与排名 '+bytes(metric(r.ranked))+'</p>'
     }
     region('tools',html)
+    if(flat())$('showParents').checked=showParents
     mainList.show(data,scope==='marked'?'点书签标记需要核对的项目':scope==='skipped'?'还没有跳过的项目':'没有可显示的项目')
   }
   if(focus&&$(focus)&&prev!==$(focus)&&['threshold','goal'].includes(focus)){
@@ -802,9 +853,9 @@ function openDir(p){
   })
 }
 function foldBranch(base){
-  if(!flat()||base===activeRoot||!branches.includes(base))return
+  if(!flat()||base===activeRoot||!branches.some(b=>b.path===base))return
   return navigate(()=>{
-    branches=branches.filter(p=>!below(p,base))
+    branches=branches.filter(b=>!below(b.path,base))
     mainList.reset()
   })
 }
@@ -812,14 +863,16 @@ function openMainRow(r){
   if(!r.folder||r.pending||scope==='skipped')return inspect(r)
   if(flat()){
     if(r.hasChildren===false)return inspect(r)
-    if(!branches.includes(r.path))return navigate(()=>{branches.push(r.path);mainList.query=''})
+    if(!branches.some(b=>b.path===r.path))return navigate(()=>{
+      branches.push({path:r.path,ranked:r.ranked});mainList.query=''
+    })
     return
   }
   if(globalMode){
     return navigate(()=>{
       let ancestor=parent(r.path)
       while(ancestor!==activeRoot&&ancestor!=='/'){
-        if(!branches.includes(ancestor))branches.push(ancestor)
+        if(!branches.some(b=>b.path===ancestor))branches.push({path:ancestor})
         ancestor=parent(ancestor)
       }
       scope='global';mainList.reset()
@@ -837,7 +890,7 @@ async function click(b){
     if(a.scope!==scope)return navigate(()=>{mainList.reset();scope=a.scope})
     return
   }
-  if('fold'in a)return foldBranch(branches[Number(a.fold)])
+  if('fold'in a)return foldBranch(branches[Number(a.fold)]?.path)
   if('collapse'in a)return navigate(()=>{if(flat())branches=[];else opened=[];mainList.reset()})
   if('reset'in a){await api('reset');return load()}
   if('record'in a){await api('record',{threshold:Number($('threshold').value)});await load();return toast('已记录')}
@@ -845,6 +898,12 @@ async function click(b){
 $('main').onclick=e=>{const b=e.target.closest('button');if(b)click(b).catch(err)}
 $('main').onchange=async e=>{
   try{
+    if(e.target.id==='showParents'&&flat()){
+      showParents=e.target.checked
+      try{localStorage.setItem('yadc.showParents',showParents?'1':'0')}catch{}
+      mainList.draw()
+      return
+    }
     if(e.target.id==='goal'){await api('goal',{goal:Number(e.target.value)});await load()}
   }catch(error){err(error)}
 }
