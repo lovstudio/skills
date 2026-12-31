@@ -79,11 +79,11 @@ test('Global remembers expansions and folds independently of the path view',asyn
     await run(`openMainRow({path:'${path}',folder:true})`)
   }
   await run("foldBranch('/sample/a')")
-  assert.equal(run("branches.join()"),'/sample/b')
+  assert.equal(run("branchPaths().join()"),'/sample/b')
   await go(-1)
-  assert.equal(run("branches.join()"),'/sample/a,/sample/b,/sample/a/c')
+  assert.equal(run("branchPaths().join()"),'/sample/a,/sample/b,/sample/a/c')
   await go(-1)
-  assert.equal(run("branches.join()"),'/sample/a,/sample/b')
+  assert.equal(run("branchPaths().join()"),'/sample/a,/sample/b')
   await go(1)
   assert.equal(run('branches.length'),3)
   await run('toggleGlobal(false)')
@@ -91,6 +91,34 @@ test('Global remembers expansions and folds independently of the path view',asyn
   await go(-1)
   assert.equal(run('flat()'),true)
   assert.equal(run('location.hash'),'#global')
+})
+
+test('parent markers preserve real ranks, raw page data and the paths sent to the engine',async()=>{
+  const {run,calls}=await panel()
+  await run('toggleGlobal(true)')
+  await run("openMainRow({path:'/sample/a',folder:true,ranked:{disk:80,logical:200}})")
+  await run("openMainRow({path:'/sample/a/b',folder:true,ranked:{disk:60,logical:60}})")
+  assert.deepEqual(calls.at(-1).opened,['/sample/a','/sample/a/b'])
+  run(`const page={root:'/sample',review:{skipped:[]},rows:[
+    {path:'/sample/other',ranked:{disk:100,logical:100}},
+    {path:'/sample/a/b/c',ranked:{disk:60,logical:60}}
+  ]}`)
+  assert.equal(run("withParents(page,false,'').map(r=>name(r.path)).join()"),'other,a,b,c')
+  assert.equal(run("withParents(page,true,'').map(r=>name(r.path)).join()"),'a,other,b,c')
+  assert.equal(run("withParents(page,true,'').filter(r=>!r.expanded).every((r,i)=>r===page.rows[i])"),true)
+  assert.equal(run('page.rows.length'),2)
+  assert.equal(run('showParents'),true)
+})
+
+test('filtering, skipped branches and folders that become leaves do not produce stray markers',async()=>{
+  const {run}=await panel()
+  run(`branches=[{path:'/sample/a'},{path:'/sample/a/b'},{path:'/sample/x'}]
+    const page={root:'/sample',review:{skipped:[]},rows:[{path:'/sample/a/b/c',ranked:{disk:2}}]}`)
+  assert.equal(run("withParents(page,false,'c').map(r=>name(r.path)).join()"),'a,b,c')
+  run("page.review.skipped=['/sample/a']; page.rows=[{path:'/sample/x',ranked:{disk:1}}]")
+  assert.equal(run("withParents(page,false,'').length"),1)
+  run("page.rows=[]")
+  assert.equal(run("withParents(page,false,'missing').length"),0)
 })
 
 test('two rapid browser back events across a root switch preserve the middle view',async()=>{
