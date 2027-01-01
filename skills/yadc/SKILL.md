@@ -8,7 +8,7 @@ depends_on:
   - lov-branding-consistency
 metadata:
   author: lovstudio
-  version: "0.9.2"
+  version: "0.10.0"
   card_standard: lovstudio/skill-card/v1
   content_class: deterministic-output
   tags: [macos, disk-usage, local-web, read-only]
@@ -68,6 +68,8 @@ python3 "$SKILL_DIR/scripts/yadc.py" stop
 点击顶部路径、Global 的「个人目录」、扫描进度或预览中的路径，可在 Finder 打开目录。行尾「…」和右键菜单也提供此操作。文件、应用包和云端占位目录只在 Finder 中选中。只能操作本轮扫描范围内的本机路径，不跟随符号链接。
 
 ## Global 父目录
+
+全局排行按路径层级缩进文件夹图标、名称和路径，深层目录的缩进有上限。名次、用量条和大小保持对齐。刚展开的直接子目录会高亮约 4 秒，连续展开时只提示最后一组。
 
 「显示已展开的父级」默认开启。已展开的父目录和其他目录使用同一行布局和操作，仅以淡灰背景区分。父目录可排序、筛选、预览、多选、标记和跳过。点击已展开的目录可收起该分支。关闭选项可隐藏父目录，浏览器按本机地址记住设置。父目录用量包含子目录，不能把各行相加。标记清单按路径去重。
 

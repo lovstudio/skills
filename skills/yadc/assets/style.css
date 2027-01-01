@@ -69,8 +69,15 @@ nav button.active{border-color:var(--accent);color:var(--accent);font-weight:600
 select{font-size:12px;padding:5px 0;color:var(--muted)}
 .item{padding:8px 0;border-bottom:1px solid var(--line);gap:2px}
 .item.expanded:not(.chosen){background:color-mix(in srgb,var(--muted) 8%,var(--bg))}
+.item.revealed:not(.expanded,.chosen){background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+@media(prefers-reduced-motion:no-preference){
+  .item:not(.revealed,.expanded,.chosen){transition:background-color .35s}
+}
 .item>.entry{display:flex;flex:1;min-width:0;gap:10px;text-align:left;padding:5px 4px 6px 1px;justify-content:flex-start}
-.entry>svg{color:var(--accent);width:18px}
+/* Keep the bars on a common scale even when a deep folder's label moves right. */
+.entry{--indent:min(calc(var(--depth,0) * clamp(10px,3vw,16px)),clamp(30px,20vw - 36px,112px))}
+.entry>svg{color:var(--accent);width:18px;margin-left:var(--indent)}
+.entry .bar{margin-left:calc(-1 * var(--indent))}
 .entry .pair{margin:0 0 6px;gap:7px}
 .entry .pair b{font-size:12px}
 .entry strong{font-size:13px;font-weight:530}

@@ -101,14 +101,14 @@ function restoreScroll(){
   window.scrollTo(0,row?window.scrollY+row.getBoundingClientRect().top-v.offset:v.y)
   restorePosition=null
 }
-function navigate(change){
+function navigate(change,reveal){
   if(switching)return
   remember()
   restorePosition=null
   clearTimeout(mainList.timer)
   change()
   addVisit()
-  return load()
+  return load(false,reveal)
 }
 function travel(step){
   if(!switching&&trail[position+step])history.go(step)
@@ -311,7 +311,7 @@ async function poll(){
   }catch(e){$('activity').textContent='连接中断';if($('progress'))$('progress').hidden=true;err(e)}
   finally{polling=false}
 }
-async function load(background=false){
+async function load(background=false,reveal){
   const id=background?ticket:++ticket
   if(!background)loading=id
   try{
@@ -319,6 +319,7 @@ async function load(background=false){
     const result=await api('page',{...params,...mainList.params()})
     if(id!==ticket)return
     data=result
+    if(reveal)mainList.highlightChildren(reveal)
     render()
     restoreScroll()
     const frame=stack.at(-1)
@@ -364,11 +365,21 @@ class PathList {
   }
   reset(){
     clearTimeout(this.timer)
+    clearTimeout(this.highlightTimer)
+    this.highlightParent=null
     this.selected.clear()
     this.multi=false
     this.limit=100
     this.query=''
     this.scrollTop=0
+  }
+  highlightChildren(path){
+    clearTimeout(this.highlightTimer)
+    this.highlightParent=path
+    this.highlightTimer=setTimeout(()=>{
+      this.highlightParent=null
+      if(this.mounted)this.items.querySelectorAll('.revealed').forEach(el=>el.classList.remove('revealed'))
+    },4000)
   }
   get root(){return $(this.id)}
   get mounted(){return this.root?.view===this}
@@ -466,8 +477,10 @@ class PathList {
   }
   rowHTML(r){
     const {marked,skipped,inherited,canMark}=this.status(r.path)
-    const amount=this.amount(r.ranked), extra=parent(r.path)!==this.page.here.path?parent(r.path).replace(this.page.root+'/',''):''
-    const fold=this.global&&extra?'返回上一级，收起 '+parent(r.path).slice(this.page.root.length+1):''
+    const dir=parent(r.path)
+    const amount=this.amount(r.ranked),extra=dir!==this.page.here.path?dir.replace(this.page.root+'/',''):''
+    const fold=this.global&&extra?'返回上一级，收起 '+extra:''
+    const indent=this.global&&extra?' style="--depth:'+extra.split('/').length+'"':''
     const expanded=this.global&&r.expanded===true
     const action=this.global?(expanded?'收起':r.pending||!r.hasChildren?'查看内容':'展开')+' · ':''
     const disclosure=this.global&&r.hasChildren&&!r.pending&&!this.multi?' aria-expanded="'+expanded+'"':''
@@ -485,7 +498,7 @@ class PathList {
       else if(!inherited)tools+='<button class="icon '+(marked?'marked':'')+'" data-mark title="'+(canMark?label:'包含已跳过的项目')+'" aria-label="'+label+' '+esc(name(r.path))+'" '+(!canMark?'disabled':'')+'>'+icon('mark')+'</button>'
     }
     return '<div class="item'+(expanded?' expanded':'')+(checked?' chosen':'')+'">'+head+
-      '<button class="entry" data-enter'+disclosure+' title="'+esc(action+r.path)+'" '+(blocked&&!this.multi?'disabled':'')+'>'+icon(r.folder?'folder':'file')+
+      '<button class="entry" data-enter'+indent+disclosure+' title="'+esc(action+r.path)+'" '+(blocked&&!this.multi?'disabled':'')+'>'+icon(r.folder?'folder':'file')+
       '<div class="grow"><div class="pair"><strong class="cut">'+nameHTML+'</strong>'+size+'</div>'+
       (extra?'<small class="cut" dir="rtl"><bdi>'+esc(extra)+'</bdi></small>':'')+
       (this.preview&&(skipped||inherited)?'<small>'+(skipped?'已跳过':'上级已跳过')+'</small>':'')+
@@ -519,6 +532,7 @@ class PathList {
         el=next
       }
       el.row=row
+      el.classList.toggle('revealed',this.global&&this.highlightParent===parent(row.path))
       old.delete(row.path)
       if(el.dataset.id!==String(i)){
         el.dataset.id=i
@@ -818,7 +832,7 @@ function openMainRow(r){
   if(flat()){
     if(r.hasChildren===false)return inspect(r)
     if(r.expanded)return foldBranch(r.path)
-    if(!branches.includes(r.path))return navigate(()=>{branches.push(r.path);mainList.query=''})
+    if(!branches.includes(r.path))return navigate(()=>{branches.push(r.path);mainList.query=''},r.path)
     return
   }
   if(globalMode){

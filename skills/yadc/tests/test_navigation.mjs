@@ -8,6 +8,7 @@ const app=readFileSync(new URL('../assets/app.js',import.meta.url),'utf8')
 // Run the shipped event handlers with an in-memory browser history and API.
 async function panel(){
   const elements={},events={},entries=[],calls=[]
+  const timers=new Map()
   let index=-1,root='/sample',generation=1
   const location=new URL('http://127.0.0.1/')
   const history={
@@ -41,13 +42,13 @@ async function panel(){
     return {ok:true,json:async()=>({root,generation,ready:1,version:1,capacity:100,free:30})}
   }
   const context=vm.createContext({document,window,history,location,fetch,
-    crypto:{randomUUID:()=>'session'},setTimeout(){},clearTimeout(){}})
+    crypto:{randomUUID:()=>'session'},setTimeout(fn,ms){timers.set(fn,ms);return fn},clearTimeout(fn){timers.delete(fn)}})
   const run=code=>vm.runInContext(code,context)
   run(app)
   run('render=()=>{}')
   await new Promise(resolve=>setImmediate(resolve))
   assert.equal(run('position'),0)
-  return {run,entries,calls,go:step=>history.go(step),elements}
+  return {run,entries,calls,go:step=>history.go(step),elements,timers}
 }
 
 test('back restores filters, order, page size and scroll without changing scans',async()=>{
@@ -113,6 +114,50 @@ test('expanded parents use the ordinary path row and keep every control',async()
   run('mainList.multi=true;mainList.selected.add(row.path)')
   assert.match(html(),/data-check[^>]+checked/)
   assert.match(html(),/item expanded chosen/)
+})
+
+test('Global indents by relative path depth even with hidden parents and mixed ranks',async()=>{
+  const {run}=await panel()
+  await run('toggleGlobal(true)')
+  run(`const size={disk:42,logical:42,errors:0}
+    const row={folder:true,hasChildren:true,ranked:size,size}
+    const html=(p,list=mainList)=>list.rowHTML({...row,path:p})
+    const preview=new PathList('previewList')
+    for(const list of [mainList,preview])Object.assign(list,{
+      page:{root:'/sample',here:{path:'/sample'},rows:[row]},
+      marked:new Set(),skipped:new Set(),ancestors:new Set()})
+    branches=['/sample/b','/sample/a','/sample/a/c'];showParents=false`)
+  assert.doesNotMatch(run("html('/sample/b')"),/--depth/)
+  assert.match(run("html('/sample/a/c/d')"),/--depth:2"/)
+  assert.match(run("html('/sample/b/c')"),/--depth:1"/)
+  assert.doesNotMatch(run("html('/sample/a/c/d',preview)"),/--depth/)
+  run("scope='all'")
+  assert.doesNotMatch(run("html('/sample/a/c/d')"),/--depth/)
+})
+
+test('a new expansion replaces the highlight and polling or history never restarts it',async()=>{
+  const {run,go,timers}=await panel()
+  const highlights=()=>[...timers].filter(([,ms])=>ms===4000).map(([fn])=>fn)
+  await run('toggleGlobal(true)')
+  await run("openMainRow({path:'/sample/a',folder:true})")
+  assert.equal(run('mainList.highlightParent'),'/sample/a')
+  const [first]=highlights()
+  await run('load(true)')
+  assert.deepEqual(highlights(),[first])
+  await run("openMainRow({path:'/sample/a/c',folder:true})")
+  assert.equal(run('mainList.highlightParent'),'/sample/a/c')
+  assert.equal(highlights().length,1)
+  assert.ok(!timers.has(first))
+  highlights()[0]()
+  assert.equal(run('mainList.highlightParent'),null)
+  await run("openMainRow({path:'/sample/b',folder:true})")
+  await go(-1)
+  await go(1)
+  assert.equal(run('mainList.highlightParent'),null)
+  assert.deepEqual(highlights(),[])
+  await run("openMainRow({path:'/sample/d',folder:true})")
+  await run("foldBranch('/sample/d')")
+  assert.deepEqual(highlights(),[])
 })
 
 test('parent visibility changes the Global query without adding navigation or refreshing the scan',async()=>{
